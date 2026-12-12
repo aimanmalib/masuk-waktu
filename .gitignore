@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+/NEXT.md
+/CLAUDE.md
+/PELAN-*.md
+/PASTE-*.md
+/dalaman/
+eval/raw/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+/video/*.mp4
+/video/mentah/
