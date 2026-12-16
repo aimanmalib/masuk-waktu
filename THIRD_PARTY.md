@@ -28,6 +28,26 @@ Code and assets in this repository that we did not write. Everything else was wr
 
 Licences were read from each package's `package.json` in `node_modules` at install time.
 
+## Installed from PyPI (not copied)
+
+| Package | Version | Licence |
+|---|---|---|
+| pydantic-ai-slim (with the `openai` extra) | 2.81.0 | MIT |
+| sentry-sdk | 3.1.0 | MIT |
+| fastapi | 0.168.1 | MIT |
+| uvicorn | 0.57.0 | BSD-3-Clause |
+| httpx | 0.29.0 | BSD-3-Clause |
+| pytest (tests only) | 9.2.0 | MIT |
+
+Direct dependencies only; `agent/uv.lock` pins the full tree.
+
+## Data
+
+| File | Source | Changes |
+|---|---|---|
+| `agent/data/zones.json` | Zone list on JAKIM's [prayer-time page](https://www.e-solat.gov.my/index.php?siteId=24&pageId=24), read 2026-12-16 | JAKIM's text is kept in `text`; `places` is the same text split into single names |
+| `agent/data/aliases.json` | Written for this entry; each row names its source in `sumber` | |
+
 ## Our own pre-event code
 
 This repository started from our own starter kit (`mula/app` at kit commit `11799f28398b2f0e8bb349bbae3a26566248f57b`, copied 2026-12-16): design tokens, `components/kit`, the test floor, the deploy template and a sample product (`components/product`, `messages/`, `data/demo.json`).

@@ -43,3 +43,31 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   network every compose service key is a network-wide alias, so a bare `web` would answer for other projects.
 - **Undo:** `bash deploy/deploy.sh --rollback` (previous image is held by a stopped container); remove the route file from the
   proxy and the DNS record to take the site down.
+
+## D5. Agent packages: Sentry SDK 3.1.0 with Pydantic AI 2.81.0 (16 Dec 2026)
+
+- **Decision:** `agent/pyproject.toml` pins `sentry-sdk` 3.1.0, `pydantic-ai-slim[openai]` 2.81.0, `fastapi` 0.168.1,
+  `uvicorn` 0.57.0, `httpx` 0.29.0 and `pytest` 9.2.0; `agent/uv.lock` pins the rest. Python 3.12.
+- **Why:** each was the current release on this date. Sentry's integration page lists Pydantic AI 1.76.0+ as supported by SDK 3.x,
+  and a test in `agent/tests/test_config.py` runs both offline and finds the `invoke_agent` span, the input token count, the
+  model name and the conversation id in what the SDK would send. SDK 3.x records prompts and answers by default, so the 2.x workaround
+  (`send_default_pii=True`) is not needed. The slim package leaves out model providers this project never calls.
+- **Found on the way:** SDK 3.x has no `start_transaction`; use `sentry_sdk.start_span`. `set_conversation_id` is in `sentry_sdk.ai`.
+- **Undo:** change the pins, run `uv lock`, run the tests.
+
+## D6. Zone list from JAKIM, aliases with a reason (16 Dec 2026)
+
+- **Decision:** `scripts/import_zones.py` reads the zone drop-down on JAKIM's prayer-time page into `agent/data/zones.json` (60 zones).
+  JAKIM's wording stays in `text`, including its own spellings ("Genting Higlands", "S.Alam"); `places` is the same text
+  split into names. "Bahagian Tawau (Timur)" also yields the bare "Bahagian Tawau", which belongs to two zones: that is a real
+  ambiguity, and the agent should ask. `agent/data/aliases.json` maps everyday names to a listed place; every row has a
+  reason (`sebab`) and a source (`sumber`), and a test checks that the place it points at is in JAKIM's text for that zone.
+- **Why:** expected answers must come from JAKIM's text, not from memory.
+- **Undo:** edit `aliases.json`, or rerun the import.
+
+## D7. Config values the plan left open (16 Dec 2026)
+
+- **Neuron rates:** all four models are listed on the Workers AI pricing page, read on this date. GLM 4.7 Flash is 5,500 in and
+  36,400 out per million tokens, so it stays in the cost table.
+- **Daily caps:** eval 7,200, demo 1,800, dev 500. Together 9,500, under the free 10,000.
+- **Demo model:** `70b` until version 3 has been measured on `8b`; the measurement decides.

@@ -17,14 +17,26 @@ Node 22 or newer. `npm run dev` for development.
 | Name, event, URL, links to video and source, accent colour, corner radius, languages | `kit.config.json` |
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
 | The recorded run on the home page, example questions, agent versions, the build-status table | `data/demo.json` |
+| Agent versions, model, tool-call cap, conversation length | `agent/config/agent.json` |
+| Workers AI model ids and Neuron rates | `agent/config/models.json` |
+| Daily Neuron caps, web rate limit | `agent/config/limits.json` |
+| JAKIM address, request pace, cache lifetime, prayer names | `agent/config/jakim.json` |
+| Everyday place names and the JAKIM zone they belong to | `agent/data/aliases.json` |
 | Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
 
 The design rules are in [DESIGN.md](../DESIGN.md).
 
+## Agent
+
+Python 3.12 with [uv](https://docs.astral.sh/uv/), in `agent/`. `cd agent && uv sync` installs the locked versions.
+`agent/data/zones.json` is generated, not typed: `uv run --project agent python scripts/import_zones.py` reads JAKIM's
+zone list (one request) and rewrites it. Review the diff before committing.
+
 ## Tests
 
 ```bash
-bash scripts/gate.sh # the single gate: static tests + production build (agent tests join it later)
+bash scripts/gate.sh # the single gate: agent tests, static tests, production build
+(cd agent && uv run pytest)  # agent only: offline, no keys and no network needed
 npm test             # no colour or size outside tokens, same keys in every language, motion rules
 npm run e2e          # judge path + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
 ```
