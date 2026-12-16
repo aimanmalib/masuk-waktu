@@ -31,6 +31,8 @@ The design rules are in [DESIGN.md](../DESIGN.md).
 Python 3.12 with [uv](https://docs.astral.sh/uv/), in `agent/`. `cd agent && uv sync` installs the locked versions.
 `agent/data/zones.json` is generated, not typed: `uv run --project agent python scripts/import_zones.py` reads JAKIM's
 zone list (one request) and rewrites it. Review the diff before committing.
+`eval/golden.json` (the question set every agent version is scored on) is generated too: edit `eval/golden_spec.json`, then
+`uv run --project agent python scripts/build_golden.py`; a test fails if the committed file and the builder disagree.
 
 ## Tests
 

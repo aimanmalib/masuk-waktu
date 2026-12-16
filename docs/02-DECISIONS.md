@@ -102,3 +102,20 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   text or an alias) and the six special cases. No alias had to be added. The resolver only names a zone or says why it cannot; the
   wording the agent answers with is measured later by the evaluation.
 - **Undo:** delete the module, its tests and the `zone_hint` block in `agent.json`; nothing calls it yet.
+
+## D10. Golden set: 52 questions and 6 special cases, answer key from JAKIM's text (16 Dec 2026)
+
+- **Decision:** `scripts/build_golden.py` writes `eval/golden.json` from `eval/golden_spec.json`. The 26 probe cities are each
+  asked once in Malay and once in English, the same prayer and day in both, so the two languages can be compared case by case.
+  The prayer turns through Fajr, Dhuhr, Asr, Maghrib and Isha city by city, and every third city asks about tomorrow (18 of 52).
+  Both turn around an anchor, Johor Bahru, which always asks Maghrib today (`jb-maghrib-ms`, `jb-maghrib-en`): the case the write-up
+  opens with. Six special cases sit in their own list with what the agent should do: answer (Pulau Aur, "Johor Baru", "KL"),
+  ask (Bahagian Sandakan, which JAKIM splits between SBH01 and SBH02; a question with no place) or decline (Singapore).
+- **Answer key:** each expected zone is looked up in JAKIM's zone text or in an alias with a reason, and `zone_source` records
+  which (44 from JAKIM's text, 8 from aliases). The lookup is deliberately simpler than the agent's resolver (exact names, plus
+  JAKIM's "Bandar Sandakan" / "Bandar Tawau" form), so the key does not share the resolver's mistakes. The builder refuses a
+  place with no zone or with two. Times are not stored: the scorer reads JAKIM for the expected zone on the day asked
+  (`Asia/Kuala_Lumpur`), so the set does not go stale.
+- **Frozen before the first model run:** a test fails if `eval/golden.json` differs from what the builder writes, and every
+  version is scored on the same file. Changing the set after runs have started means scoring all versions again.
+- **Undo:** edit the spec and rebuild; nothing reads the file yet.

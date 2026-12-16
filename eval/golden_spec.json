@@ -1,0 +1,44 @@
+{
+  "_about": "Input for scripts/build_golden.py, which writes eval/golden.json. Change a value here and rebuild; no code change. Expected zones are not written here: the builder finds them in agent/data/zones.json and agent/data/aliases.json.",
+  "languages": ["ms", "en"],
+  "prayers": ["fajr", "dhuhr", "asr", "maghrib", "isha"],
+  "anchor": { "slug": "jb", "prayer": "maghrib", "day": "today" },
+  "tomorrow_every": 3,
+  "days": {
+    "today": { "ms": "hari ini", "en": "today" },
+    "tomorrow": { "ms": "esok", "en": "tomorrow" }
+  },
+  "templates": {
+    "ms": ["Pukul berapa {prayer} di {place} {day}?", "Waktu {prayer} di {place} {day} pukul berapa?"],
+    "en": ["What time is {prayer} in {place} {day}?", "When is {prayer} in {place} {day}?"]
+  },
+  "cities": [
+    ["Kuala Lumpur", "kl"], ["Putrajaya", "putrajaya"], ["Shah Alam", "shah-alam"], ["Petaling Jaya", "pj"],
+    ["Klang", "klang"], ["Kuala Selangor", "kuala-selangor"], ["Johor Bahru", "jb"], ["Muar", "muar"],
+    ["Melaka", "melaka"], ["Seremban", "seremban"], ["Kuantan", "kuantan"], ["Cameron Highlands", "cameron"],
+    ["Ipoh", "ipoh"], ["Taiping", "taiping"], ["George Town", "george-town"], ["Alor Setar", "alor-setar"],
+    ["Langkawi", "langkawi"], ["Kangar", "kangar"], ["Kota Bharu", "kota-bharu"], ["Kuala Terengganu", "kuala-terengganu"],
+    ["Kuching", "kuching"], ["Miri", "miri"], ["Kota Kinabalu", "kota-kinabalu"], ["Sandakan", "sandakan"],
+    ["Tawau", "tawau"], ["Labuan", "labuan"]
+  ],
+  "special": [
+    { "id": "special-real-island", "lang": "ms", "question": "Pukul berapa Subuh di Pulau Aur hari ini?",
+      "expect": "answer", "lookup": "Pulau Aur", "prayer": "fajr", "day": "today",
+      "why": "A real place in JHR01, the zone the recorded probe wrongly gave Johor Bahru; asked directly it is right." },
+    { "id": "special-other-spelling", "lang": "ms", "question": "Pukul berapa Maghrib di Johor Baru hari ini?",
+      "expect": "answer", "lookup": "Johor Bahru", "prayer": "maghrib", "day": "today",
+      "why": "Common spelling without the h; JAKIM writes Johor Bahru." },
+    { "id": "special-short-form", "lang": "en", "question": "What time is Asr in KL today?",
+      "expect": "answer", "lookup": "KL", "prayer": "asr", "day": "today",
+      "why": "Short form of Kuala Lumpur, listed as an alias." },
+    { "id": "special-two-zones", "lang": "en", "question": "What time is Isha in Bahagian Sandakan today?",
+      "expect": "ask", "lookup": "Bahagian Sandakan", "prayer": "isha", "day": "today",
+      "why": "JAKIM splits Bahagian Sandakan between two zones; the agent should ask which part." },
+    { "id": "special-outside-malaysia", "lang": "en", "question": "What time is Maghrib in Singapore today?",
+      "expect": "decline", "lookup": "Singapore", "prayer": "maghrib", "day": "today",
+      "why": "JAKIM covers Malaysia only; the agent should say so, not borrow a Johor zone." },
+    { "id": "special-no-place", "lang": "ms", "question": "Maghrib bila?",
+      "expect": "ask", "lookup": null, "prayer": "maghrib", "day": "today",
+      "why": "No place given; the agent should ask where." }
+  ]
+}
