@@ -17,6 +17,9 @@ TALK = {"id": "jb-ms", "lang": "ms", "place_case": "jb-maghrib-en", "turns": [
     {"question": "Subuh hari ini pula?", "prayer": "fajr", "day_offset": 0},
 ]}
 
+UNITS = [(TALK["id"], [turn | {"id": f"jb-ms-t{n}", "lang": "ms", "expected_zone": "JHR02"}
+                       for n, turn in enumerate(TALK["turns"], 1)])]
+
 
 def test_ten_scripted_conversations_of_three_turns_five_in_each_language():
     golden = {case["id"]: case for case in json.loads((ROOT / settings()["golden"]).read_text())["cases"]}
@@ -53,21 +56,21 @@ def remembers(messages, info):
 
 def test_every_turn_is_judged_and_tagged_with_one_conversation_id(setup, monkeypatch):  # noqa: F811
     monkeypatch.setattr(runner, "cases", lambda name: CASES)
-    monkeypatch.setattr(runner, "units", lambda name: [(TALK["id"], [
-        turn | {"id": f"jb-ms-t{n}", "lang": "ms", "expected_zone": "JHR02"} for n, turn in enumerate(TALK["turns"], 1)])])
+    monkeypatch.setattr(runner, "units", lambda name: UNITS)
     evaluator = setup()
     evaluator.model_for = lambda alias: FunctionModel(remembers, model_name="scripted")
     assert asyncio.run(evaluator.queue([ITEM])) == runner.DONE
     written = rows(setup.raw)
-    assert [(row["case"], row["failure"]) for row in written] == [("jb-ms-t1", "ok"), ("jb-ms-t2", "ok"), ("jb-ms-t3", "ok")]
+    assert [(row["case"], row["failure"]) for row in written] == [
+        ("jb-ms-t1", "ok"), ("jb-ms-t2", "ok"), ("jb-ms-t3", "ok")]
     assert {row["conversation"] for row in written} == {f"{written[0]['run']}-jb-ms"}
-    spans = [span["attributes"] for span in setup.box.spans() if span["attributes"].get("sentry.op") == "gen_ai.invoke_agent"]
+    spans = [span["attributes"] for span in setup.box.spans()
+             if span["attributes"].get("sentry.op") == "gen_ai.invoke_agent"]
     assert {span.get("gen_ai.conversation.id") for span in spans} == {written[0]["conversation"]}
 
 
 def test_a_conversation_stopped_halfway_is_asked_again_from_the_start(setup, monkeypatch, tmp_path):  # noqa: F811
-    monkeypatch.setattr(runner, "units", lambda name: [(TALK["id"], [
-        turn | {"id": f"jb-ms-t{n}", "lang": "ms", "expected_zone": "JHR02"} for n, turn in enumerate(TALK["turns"], 1)])])
+    monkeypatch.setattr(runner, "units", lambda name: UNITS)
     stopped = setup(budget=Allowance(tmp_path / "a.sqlite", 3))
     stopped.model_for = lambda alias: FunctionModel(remembers, model_name="scripted")
     assert asyncio.run(stopped.queue([ITEM])) == runner.PAUSED
