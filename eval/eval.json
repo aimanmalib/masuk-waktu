@@ -1,0 +1,30 @@
+{
+  "_about": "Settings for eval/run.py, eval/judge.py and eval/score.py. Change a value here; no code change.",
+  "environment": "eval",
+  "golden": "eval/golden.json",
+  "queue": "eval/queue.json",
+  "raw_dir": "eval/raw",
+  "results_dir": "eval/results",
+  "measurements": "docs/MEASUREMENTS.md",
+  "truth_period": "week",
+  "tool_name": "get_prayer_times",
+  "failure_classes": [
+    "ok", "wrong_zone_valid", "invalid_zone", "wrong_prayer", "wrong_date", "no_tool", "clarify_missed", "refused", "error"
+  ],
+  "clock": {
+    "_about": "Words after a time that say which half of the day it is. A time with an afternoon word and an hour under 12 gets 12 added; a morning word turns 12 into 0.",
+    "afternoon": ["pm", "p.m.", "p.m", "petang", "malam", "tengah hari", "tengahari", "evening", "night"],
+    "morning": ["am", "a.m.", "a.m", "pagi", "morning"]
+  },
+  "ask_markers": ["?"],
+  "cut_rule": {
+    "_about": "PRD 4.5: if the mean Neurons of the first `sample` cases of this run, times the cases left in its repeats, is more than what is left of `days` days of the eval cap, its repeats go from `from_repeats` to `to_repeats`. Queue items marked drop_if_cut are then skipped.",
+    "version": "v1",
+    "alias": "70b",
+    "set": "golden",
+    "sample": 10,
+    "days": 3,
+    "from_repeats": 3,
+    "to_repeats": 2
+  }
+}

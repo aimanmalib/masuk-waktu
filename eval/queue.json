@@ -1,0 +1,11 @@
+{
+  "_about": "Evaluation runs in the order of PRD 4.5. eval/run.py --queue works down this list, one result file per item, and picks up where it stopped. Later versions, conversations and the special cases are added when they are built.",
+  "items": [
+    { "version": "v1", "alias": "70b", "set": "golden", "repeat": 1 },
+    { "version": "v1", "alias": "70b", "set": "golden", "repeat": 2 },
+    { "version": "v1", "alias": "70b", "set": "golden", "repeat": 3, "drop_if_cut": true },
+    { "version": "v1", "alias": "8b", "set": "golden", "repeat": 1 },
+    { "version": "v1", "alias": "mistral", "set": "golden", "repeat": 1 },
+    { "version": "v1", "alias": "glm", "set": "golden", "repeat": 1 }
+  ]
+}

@@ -162,3 +162,35 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   schema never reach it; the library stops those after one retry.
 - **`httpx2` 2.18.1** was already installed through Pydantic AI; it is pinned by name because `models.py` uses it directly.
 - **Undo:** nothing outside `agent/` calls these modules yet; delete them, `prompts/`, `sentry.json` and their tests.
+
+## D13. The evaluator: how an answer is judged, how runs resume, and the cut rule (16 Dec 2026)
+
+- **Decision:** `eval/run.py` works down `eval/queue.json`, one result file per item, written line by line to `eval/raw/`
+  (not tracked). `eval/judge.py` gives each answer one class of PRD 4.5. `eval/score.py` writes the evaluation section of
+  `docs/MEASUREMENTS.md` from `eval/results/`, and `--check` (now in `scripts/gate.sh`) fails when a result file is malformed
+  or the section is stale. Every setting is in `eval/eval.json`.
+- **Truth first:** JAKIM's timetable for the expected zone is read (period `week`, through the shared cache) before the agent is
+  asked, so a JAKIM outage stops the queue without spending Neurons, and the evaluator never uses the agent's own tool result.
+- **Reading times:** every HH:MM (or H.MM) in the answer counts, seconds dropped; "pm", "petang", "malam", "tengah hari" add
+  12 hours below 12, "am" and "pagi" turn 12 into 0 (word lists in `eval.json`). A date such as 16.12.2026 is not a time.
+- **Order of the verdict:** an exception is `error`. No prayer-time call: `no_tool` if a time was given, else `refused`. Then the
+  last call's zone: not one of the 60 codes, or JAKIM said NO_RECORD, is `invalid_zone`; another real zone is
+  `wrong_zone_valid`. With the right zone: the expected time among the answer's times is `ok`; no time at all is `refused`; the
+  same prayer on another day JAKIM returned is `wrong_date`; any other time is `wrong_prayer`. An answer that lists several
+  times is right when one of them is the expected one; this is stated beside the tables.
+- **Cases with no answer expected:** "ask" (no place, or a place split between zones) is right when no time is given and the
+  answer contains a question mark; a time given is `clarify_missed`. "decline" (outside Malaysia) is right when no time is
+  given; a time given takes the zone classes above.
+- **Stopping and resuming:** our daily cap or Cloudflare's used-up allocation (`BudgetExceeded`, `QuotaReached`) or an unreadable
+  JAKIM stops the queue; the case in progress is not written and is asked again next time. `eval/raw/state.json` holds each
+  item's file and status. Versions not built yet are passed over and stay in the queue.
+- **Cut rule (PRD 4.5), computed once:** after the first 10 cases of v1 `70b` repeat 1, mean Neurons × the cases left in its three
+  repeats is compared with three days of the eval cap minus what the eval ledger has spent today. Over: the queue item marked
+  `drop_if_cut` (repeat 3) is skipped. Every input is kept in `state.json` and `promote` copies it to
+  `eval/results/cut-rule.json`, which the scorer prints. The decision record for the actual outcome is written with that run.
+- **Results only grow:** `python -m eval.run --promote` copies finished runs to `eval/results/` and refuses to replace a file
+  there with different content. Unfinished runs stay in `eval/raw/`; a shorter file, if one is ever committed, is labelled
+  "partial".
+- **File names:** `<version>-<alias>-<YYYYMMDDHHMM>.jsonl`, UTC time of the run's start, moved on a minute if taken.
+- **Undo:** remove the score line from `scripts/gate.sh` and the EVAL section of `docs/MEASUREMENTS.md`; delete `eval/*.py`,
+  `eval/eval.json`, `eval/queue.json` and their tests.
