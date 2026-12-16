@@ -29,3 +29,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   line so the example file stays tracked. `.dockerignore` adds `eval/`, `docs/`, `video/` and `.git` on top of the same list.
 - **Why:** local notes, secrets, raw evaluation output and build artefacts must never reach git or an image.
 - **Undo:** edit the two files.
+
+## D4. Private preview deploy behind basic auth (16 Dec 2026)
+
+- **Decision:** the site runs at `https://masuk-waktu.sasateguh.com` (Cloudflare proxied, Traefik on the origin with its own
+  Let's Encrypt certificate) behind HTTP basic auth until launch; `/post/` (images for the write-up) is a separate router with
+  no login. `deploy.sh` reads an optional private login file named by `BASIC_AUTH_ENV` in the git-ignored `deploy/site.env`,
+  parses it (never sources it: the hash contains `$`) and uses it for its own checks through a curl config on stdin. Launch =
+  empty `BASIC_AUTH_ENV` and deploy: the route then renders with no auth line at all (tested both ways in `tests/deploy.test.mjs`).
+  The compose service key is `masuk-waktu-web` (not `web`), capped at 0.5 CPU and 512 MB, labelled with the entry slug.
+  The healthcheck probes every 2 s while starting and every 2 minutes after.
+- **Why:** nothing half-built should be public before the write-up, yet the post images need a public URL. On a shared Docker
+  network every compose service key is a network-wide alias, so a bare `web` would answer for other projects.
+- **Undo:** `bash deploy/deploy.sh --rollback` (previous image is held by a stopped container); remove the route file from the
+  proxy and the DNS record to take the site down.
