@@ -1,0 +1,655 @@
+[
+  {
+    "code": "JHR01",
+    "state": "Johor",
+    "text": "Pulau Aur dan Pulau Pemanggil",
+    "places": [
+      "Pulau Aur",
+      "Pulau Pemanggil"
+    ]
+  },
+  {
+    "code": "JHR02",
+    "state": "Johor",
+    "text": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+    "places": [
+      "Johor Bahru",
+      "Kota Tinggi",
+      "Mersing",
+      "Kulai"
+    ]
+  },
+  {
+    "code": "JHR03",
+    "state": "Johor",
+    "text": "Kluang, Pontian",
+    "places": [
+      "Kluang",
+      "Pontian"
+    ]
+  },
+  {
+    "code": "JHR04",
+    "state": "Johor",
+    "text": "Batu Pahat, Muar, Segamat, Gemas Johor, Tangkak",
+    "places": [
+      "Batu Pahat",
+      "Muar",
+      "Segamat",
+      "Gemas Johor",
+      "Tangkak"
+    ]
+  },
+  {
+    "code": "KDH01",
+    "state": "Kedah",
+    "text": "Kota Setar, Kubang Pasu, Pokok Sena (Daerah Kecil)",
+    "places": [
+      "Kota Setar",
+      "Kubang Pasu",
+      "Pokok Sena"
+    ]
+  },
+  {
+    "code": "KDH02",
+    "state": "Kedah",
+    "text": "Kuala Muda, Yan, Pendang",
+    "places": [
+      "Kuala Muda",
+      "Yan",
+      "Pendang"
+    ]
+  },
+  {
+    "code": "KDH03",
+    "state": "Kedah",
+    "text": "Padang Terap, Sik",
+    "places": [
+      "Padang Terap",
+      "Sik"
+    ]
+  },
+  {
+    "code": "KDH04",
+    "state": "Kedah",
+    "text": "Baling",
+    "places": [
+      "Baling"
+    ]
+  },
+  {
+    "code": "KDH05",
+    "state": "Kedah",
+    "text": "Bandar Baharu, Kulim",
+    "places": [
+      "Bandar Baharu",
+      "Kulim"
+    ]
+  },
+  {
+    "code": "KDH06",
+    "state": "Kedah",
+    "text": "Langkawi",
+    "places": [
+      "Langkawi"
+    ]
+  },
+  {
+    "code": "KDH07",
+    "state": "Kedah",
+    "text": "Puncak Gunung Jerai",
+    "places": [
+      "Puncak Gunung Jerai"
+    ]
+  },
+  {
+    "code": "KTN01",
+    "state": "Kelantan",
+    "text": "Bachok, Kota Bharu, Machang, Pasir Mas, Pasir Puteh, Tanah Merah, Tumpat, Kuala Krai, Mukim Chiku",
+    "places": [
+      "Bachok",
+      "Kota Bharu",
+      "Machang",
+      "Pasir Mas",
+      "Pasir Puteh",
+      "Tanah Merah",
+      "Tumpat",
+      "Kuala Krai",
+      "Mukim Chiku"
+    ]
+  },
+  {
+    "code": "KTN02",
+    "state": "Kelantan",
+    "text": "Gua Musang (Daerah Galas Dan Bertam), Jeli, Jajahan Kecil Lojing",
+    "places": [
+      "Gua Musang",
+      "Daerah Galas",
+      "Bertam",
+      "Jeli",
+      "Jajahan Kecil Lojing"
+    ]
+  },
+  {
+    "code": "MLK01",
+    "state": "Melaka",
+    "text": "SELURUH NEGERI MELAKA",
+    "places": [
+      "Melaka"
+    ]
+  },
+  {
+    "code": "NGS01",
+    "state": "Negeri Sembilan",
+    "text": "Tampin, Jempol",
+    "places": [
+      "Tampin",
+      "Jempol"
+    ]
+  },
+  {
+    "code": "NGS02",
+    "state": "Negeri Sembilan",
+    "text": "Jelebu, Kuala Pilah, Rembau",
+    "places": [
+      "Jelebu",
+      "Kuala Pilah",
+      "Rembau"
+    ]
+  },
+  {
+    "code": "NGS03",
+    "state": "Negeri Sembilan",
+    "text": "Port Dickson, Seremban",
+    "places": [
+      "Port Dickson",
+      "Seremban"
+    ]
+  },
+  {
+    "code": "PHG01",
+    "state": "Pahang",
+    "text": "Pulau Tioman",
+    "places": [
+      "Pulau Tioman"
+    ]
+  },
+  {
+    "code": "PHG02",
+    "state": "Pahang",
+    "text": "Kuantan, Pekan, Muadzam Shah",
+    "places": [
+      "Kuantan",
+      "Pekan",
+      "Muadzam Shah"
+    ]
+  },
+  {
+    "code": "PHG03",
+    "state": "Pahang",
+    "text": "Jerantut, Temerloh, Maran, Bera, Chenor, Jengka",
+    "places": [
+      "Jerantut",
+      "Temerloh",
+      "Maran",
+      "Bera",
+      "Chenor",
+      "Jengka"
+    ]
+  },
+  {
+    "code": "PHG04",
+    "state": "Pahang",
+    "text": "Bentong, Lipis, Raub",
+    "places": [
+      "Bentong",
+      "Lipis",
+      "Raub"
+    ]
+  },
+  {
+    "code": "PHG05",
+    "state": "Pahang",
+    "text": "Genting Sempah, Janda Baik, Bukit Tinggi",
+    "places": [
+      "Genting Sempah",
+      "Janda Baik",
+      "Bukit Tinggi"
+    ]
+  },
+  {
+    "code": "PHG06",
+    "state": "Pahang",
+    "text": "Cameron Highlands, Genting Higlands, Bukit Fraser",
+    "places": [
+      "Cameron Highlands",
+      "Genting Higlands",
+      "Bukit Fraser"
+    ]
+  },
+  {
+    "code": "PHG07",
+    "state": "Pahang",
+    "text": "Daerah Rompin, (Mukim Rompin, Mukim Endau, Mukim Pontian)",
+    "places": [
+      "Daerah Rompin",
+      "Mukim Rompin",
+      "Mukim Endau",
+      "Mukim Pontian"
+    ]
+  },
+  {
+    "code": "PLS01",
+    "state": "Perlis",
+    "text": "Kangar, Padang Besar, Arau",
+    "places": [
+      "Kangar",
+      "Padang Besar",
+      "Arau"
+    ]
+  },
+  {
+    "code": "PNG01",
+    "state": "Pulau Pinang",
+    "text": "Seluruh Negeri Pulau Pinang",
+    "places": [
+      "Pulau Pinang"
+    ]
+  },
+  {
+    "code": "PRK01",
+    "state": "Perak",
+    "text": "Tapah, Slim River, Tanjung Malim",
+    "places": [
+      "Tapah",
+      "Slim River",
+      "Tanjung Malim"
+    ]
+  },
+  {
+    "code": "PRK02",
+    "state": "Perak",
+    "text": "Kuala Kangsar, Sg. Siput , Ipoh, Batu Gajah, Kampar",
+    "places": [
+      "Kuala Kangsar",
+      "Sg. Siput",
+      "Ipoh",
+      "Batu Gajah",
+      "Kampar"
+    ]
+  },
+  {
+    "code": "PRK03",
+    "state": "Perak",
+    "text": "Lenggong, Pengkalan Hulu, Grik",
+    "places": [
+      "Lenggong",
+      "Pengkalan Hulu",
+      "Grik"
+    ]
+  },
+  {
+    "code": "PRK04",
+    "state": "Perak",
+    "text": "Temengor, Belum",
+    "places": [
+      "Temengor",
+      "Belum"
+    ]
+  },
+  {
+    "code": "PRK05",
+    "state": "Perak",
+    "text": "Kg Gajah, Teluk Intan, Bagan Datuk, Seri Iskandar, Beruas, Parit, Lumut, Sitiawan, Pulau Pangkor",
+    "places": [
+      "Kg Gajah",
+      "Teluk Intan",
+      "Bagan Datuk",
+      "Seri Iskandar",
+      "Beruas",
+      "Parit",
+      "Lumut",
+      "Sitiawan",
+      "Pulau Pangkor"
+    ]
+  },
+  {
+    "code": "PRK06",
+    "state": "Perak",
+    "text": "Selama, Taiping, Bagan Serai, Parit Buntar",
+    "places": [
+      "Selama",
+      "Taiping",
+      "Bagan Serai",
+      "Parit Buntar"
+    ]
+  },
+  {
+    "code": "PRK07",
+    "state": "Perak",
+    "text": "Bukit Larut",
+    "places": [
+      "Bukit Larut"
+    ]
+  },
+  {
+    "code": "SBH01",
+    "state": "Sabah",
+    "text": "Bahagian Sandakan (Timur), Bukit Garam, Semawang, Temanggong, Tambisan, Bandar Sandakan, Sukau",
+    "places": [
+      "Bahagian Sandakan",
+      "Bahagian Sandakan (Timur)",
+      "Bukit Garam",
+      "Semawang",
+      "Temanggong",
+      "Tambisan",
+      "Bandar Sandakan",
+      "Sukau"
+    ]
+  },
+  {
+    "code": "SBH02",
+    "state": "Sabah",
+    "text": "Beluran, Telupid, Pinangah, Terusan, Kuamut, Bahagian Sandakan (Barat)",
+    "places": [
+      "Beluran",
+      "Telupid",
+      "Pinangah",
+      "Terusan",
+      "Kuamut",
+      "Bahagian Sandakan",
+      "Bahagian Sandakan (Barat)"
+    ]
+  },
+  {
+    "code": "SBH03",
+    "state": "Sabah",
+    "text": "Lahad Datu, Silabukan, Kunak, Sahabat, Semporna, Tungku, Bahagian Tawau (Timur)",
+    "places": [
+      "Lahad Datu",
+      "Silabukan",
+      "Kunak",
+      "Sahabat",
+      "Semporna",
+      "Tungku",
+      "Bahagian Tawau",
+      "Bahagian Tawau (Timur)"
+    ]
+  },
+  {
+    "code": "SBH04",
+    "state": "Sabah",
+    "text": "Bandar Tawau, Balong, Merotai, Kalabakan, Bahagian Tawau (Barat)",
+    "places": [
+      "Bandar Tawau",
+      "Balong",
+      "Merotai",
+      "Kalabakan",
+      "Bahagian Tawau",
+      "Bahagian Tawau (Barat)"
+    ]
+  },
+  {
+    "code": "SBH05",
+    "state": "Sabah",
+    "text": "Kudat, Kota Marudu, Pitas, Pulau Banggi, Bahagian Kudat",
+    "places": [
+      "Kudat",
+      "Kota Marudu",
+      "Pitas",
+      "Pulau Banggi",
+      "Bahagian Kudat"
+    ]
+  },
+  {
+    "code": "SBH06",
+    "state": "Sabah",
+    "text": "Gunung Kinabalu",
+    "places": [
+      "Gunung Kinabalu"
+    ]
+  },
+  {
+    "code": "SBH07",
+    "state": "Sabah",
+    "text": "Kota Kinabalu, Ranau, Kota Belud, Tuaran, Penampang, Papar, Putatan, Bahagian Pantai Barat",
+    "places": [
+      "Kota Kinabalu",
+      "Ranau",
+      "Kota Belud",
+      "Tuaran",
+      "Penampang",
+      "Papar",
+      "Putatan",
+      "Bahagian Pantai Barat"
+    ]
+  },
+  {
+    "code": "SBH08",
+    "state": "Sabah",
+    "text": "Pensiangan, Keningau, Tambunan, Nabawan, Bahagian Pendalaman (Atas)",
+    "places": [
+      "Pensiangan",
+      "Keningau",
+      "Tambunan",
+      "Nabawan",
+      "Bahagian Pendalaman",
+      "Bahagian Pendalaman (Atas)"
+    ]
+  },
+  {
+    "code": "SBH09",
+    "state": "Sabah",
+    "text": "Beaufort, Kuala Penyu, Sipitang, Tenom, Long Pasia, Membakut, Weston, Bahagian Pendalaman (Bawah)",
+    "places": [
+      "Beaufort",
+      "Kuala Penyu",
+      "Sipitang",
+      "Tenom",
+      "Long Pasia",
+      "Membakut",
+      "Weston",
+      "Bahagian Pendalaman",
+      "Bahagian Pendalaman (Bawah)"
+    ]
+  },
+  {
+    "code": "SGR01",
+    "state": "Selangor",
+    "text": "Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, S.Alam",
+    "places": [
+      "Gombak",
+      "Petaling",
+      "Sepang",
+      "Hulu Langat",
+      "Hulu Selangor",
+      "S.Alam"
+    ]
+  },
+  {
+    "code": "SGR02",
+    "state": "Selangor",
+    "text": "Kuala Selangor, Sabak Bernam",
+    "places": [
+      "Kuala Selangor",
+      "Sabak Bernam"
+    ]
+  },
+  {
+    "code": "SGR03",
+    "state": "Selangor",
+    "text": "Klang, Kuala Langat",
+    "places": [
+      "Klang",
+      "Kuala Langat"
+    ]
+  },
+  {
+    "code": "SWK01",
+    "state": "Sarawak",
+    "text": "Limbang, Lawas, Sundar, Trusan",
+    "places": [
+      "Limbang",
+      "Lawas",
+      "Sundar",
+      "Trusan"
+    ]
+  },
+  {
+    "code": "SWK02",
+    "state": "Sarawak",
+    "text": "Miri, Niah, Bekenu, Sibuti, Marudi",
+    "places": [
+      "Miri",
+      "Niah",
+      "Bekenu",
+      "Sibuti",
+      "Marudi"
+    ]
+  },
+  {
+    "code": "SWK03",
+    "state": "Sarawak",
+    "text": "Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu",
+    "places": [
+      "Pandan",
+      "Belaga",
+      "Suai",
+      "Tatau",
+      "Sebauh",
+      "Bintulu"
+    ]
+  },
+  {
+    "code": "SWK04",
+    "state": "Sarawak",
+    "text": "Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit",
+    "places": [
+      "Sibu",
+      "Mukah",
+      "Dalat",
+      "Song",
+      "Igan",
+      "Oya",
+      "Balingian",
+      "Kanowit",
+      "Kapit"
+    ]
+  },
+  {
+    "code": "SWK05",
+    "state": "Sarawak",
+    "text": "Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai",
+    "places": [
+      "Sarikei",
+      "Matu",
+      "Julau",
+      "Rajang",
+      "Daro",
+      "Bintangor",
+      "Belawai"
+    ]
+  },
+  {
+    "code": "SWK06",
+    "state": "Sarawak",
+    "text": "Lubok Antu, Sri Aman, Roban, Debak, Kabong, Lingga, Engkelili, Betong, Spaoh, Pusa, Saratok",
+    "places": [
+      "Lubok Antu",
+      "Sri Aman",
+      "Roban",
+      "Debak",
+      "Kabong",
+      "Lingga",
+      "Engkelili",
+      "Betong",
+      "Spaoh",
+      "Pusa",
+      "Saratok"
+    ]
+  },
+  {
+    "code": "SWK07",
+    "state": "Sarawak",
+    "text": "Serian, Simunjan, Samarahan, Sebuyau, Meludam",
+    "places": [
+      "Serian",
+      "Simunjan",
+      "Samarahan",
+      "Sebuyau",
+      "Meludam"
+    ]
+  },
+  {
+    "code": "SWK08",
+    "state": "Sarawak",
+    "text": "Kuching, Bau, Lundu, Sematan",
+    "places": [
+      "Kuching",
+      "Bau",
+      "Lundu",
+      "Sematan"
+    ]
+  },
+  {
+    "code": "SWK09",
+    "state": "Sarawak",
+    "text": "Zon Khas (Kampung Patarikan)",
+    "places": [
+      "Kampung Patarikan"
+    ]
+  },
+  {
+    "code": "TRG01",
+    "state": "Terengganu",
+    "text": "Kuala Terengganu, Marang, Kuala Nerus",
+    "places": [
+      "Kuala Terengganu",
+      "Marang",
+      "Kuala Nerus"
+    ]
+  },
+  {
+    "code": "TRG02",
+    "state": "Terengganu",
+    "text": "Besut, Setiu",
+    "places": [
+      "Besut",
+      "Setiu"
+    ]
+  },
+  {
+    "code": "TRG03",
+    "state": "Terengganu",
+    "text": "Hulu Terengganu",
+    "places": [
+      "Hulu Terengganu"
+    ]
+  },
+  {
+    "code": "TRG04",
+    "state": "Terengganu",
+    "text": "Dungun, Kemaman",
+    "places": [
+      "Dungun",
+      "Kemaman"
+    ]
+  },
+  {
+    "code": "WLY01",
+    "state": "Wilayah Persekutuan",
+    "text": "Kuala Lumpur, Putrajaya",
+    "places": [
+      "Kuala Lumpur",
+      "Putrajaya"
+    ]
+  },
+  {
+    "code": "WLY02",
+    "state": "Wilayah Persekutuan",
+    "text": "Labuan",
+    "places": [
+      "Labuan"
+    ]
+  }
+]
