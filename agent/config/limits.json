@@ -2,5 +2,7 @@
   "_about": "Daily Neuron caps per environment (UTC day) and the web rate limit. The caps must stay under the free allocation.",
   "free_neurons_per_day": 10000,
   "daily_neurons": { "eval": 7200, "demo": 1800, "dev": 500 },
+  "ledger_path_env": "MASUK_WAKTU_LEDGER",
+  "ledger_path_default": "~/masuk-waktu-data/neurons.sqlite",
   "rate_limit": { "requests": 10, "window_minutes": 10 }
 }
