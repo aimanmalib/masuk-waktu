@@ -1,6 +1,9 @@
 {
   "_about": "Workers AI models and their Neuron rates per million tokens, read from pricing_source on pricing_read.",
   "base_url": "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1",
+  "provider": "cloudflare",
+  "timeout_seconds": 60,
+  "max_retries": 2,
   "pricing_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
   "pricing_read": "2026-12-16",
   "usd_per_1000_neurons": 0.011,

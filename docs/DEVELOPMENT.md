@@ -19,7 +19,9 @@ Node 22 or newer. `npm run dev` for development.
 | The recorded run on the home page, example questions, agent versions, the build-status table | `data/demo.json` |
 | Agent versions, model, tool-call cap, conversation length | `agent/config/agent.json` |
 | Workers AI model ids and Neuron rates | `agent/config/models.json` |
-| Daily Neuron caps, web rate limit | `agent/config/limits.json` |
+| Daily Neuron caps, question length, web rate limit | `agent/config/limits.json` |
+| What Sentry receives, which failures are grouped | `agent/config/sentry.json` |
+| What each agent version is told | `agent/prompts/` |
 | JAKIM address, request pace, cache lifetime, prayer names | `agent/config/jakim.json` |
 | Everyday place names and the JAKIM zone they belong to | `agent/data/aliases.json` |
 | Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
@@ -29,6 +31,7 @@ The design rules are in [DESIGN.md](../DESIGN.md).
 ## Agent
 
 Python 3.12 with [uv](https://docs.astral.sh/uv/), in `agent/`. `cd agent && uv sync` installs the locked versions.
+The service is `uv run uvicorn --factory masuk_waktu.api:create_app`; the variables it reads are in `.env.example`.
 `agent/data/zones.json` is generated, not typed: `uv run --project agent python scripts/import_zones.py` reads JAKIM's
 zone list (one request) and rewrites it. Review the diff before committing.
 `eval/golden.json` (the question set every agent version is scored on) is generated too: edit `eval/golden_spec.json`, then

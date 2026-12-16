@@ -1,0 +1,84 @@
+"""Workers AI as a Pydantic AI model, with the Neuron guard around every request."""
+
+import os
+from typing import Any
+
+import httpx2
+from pydantic_ai.exceptions import ModelHTTPError
+from pydantic_ai.messages import ModelMessage, ModelMessagesTypeAdapter, ModelResponse
+from pydantic_ai.models import Model, ModelRequestParameters
+from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.models.wrapper import WrapperModel
+from pydantic_ai.profiles.openai import OpenAIModelProfile
+from pydantic_ai.providers.openai import OpenAIProvider
+from pydantic_ai.settings import ModelSettings
+
+from .budget import Budget, QuotaReached, is_quota_error, neurons
+from .run import Run
+from .settings import config
+
+
+class WorkersAIProvider(OpenAIProvider):
+    """Cloudflare's OpenAI-compatible address, under its own name in the traces."""
+
+    @property
+    def name(self) -> str:
+        return config("models")["provider"]
+
+
+def workers_ai(alias: str, http_client: httpx2.AsyncClient | None = None) -> OpenAIChatModel:
+    """`workers_ai("70b")`. Account and token come from CF_ACCOUNT_ID and CF_API_TOKEN."""
+    models = config("models")
+    provider = WorkersAIProvider(
+        base_url=models["base_url"].format(CF_ACCOUNT_ID=os.environ["CF_ACCOUNT_ID"]),
+        api_key=os.environ["CF_API_TOKEN"],
+        http_client=http_client,
+    )
+    # Workers AI reads `max_tokens`; the OpenAI default here would send `max_completion_tokens` and lose the limit.
+    profile = OpenAIModelProfile(
+        openai_chat_supports_max_completion_tokens=False, openai_supports_strict_tool_definition=False
+    )
+    return OpenAIChatModel(models["models"][alias]["id"], provider=provider, profile=profile)
+
+
+def model_settings() -> ModelSettings:
+    agent, models = config("agent"), config("models")
+    return ModelSettings(
+        temperature=agent["temperature"],
+        max_tokens=agent["max_tokens"],
+        timeout=models["timeout_seconds"],
+        max_retries=models["max_retries"],
+    )
+
+
+class MeteredModel(WrapperModel):
+    """Refuses a request that would pass the day's cap, then writes what each answer cost to the ledger and the run."""
+
+    def __init__(self, wrapped: Model, alias: str, budget: Budget, run: Run):
+        super().__init__(wrapped)
+        self.alias, self.budget, self.run = alias, budget, run
+
+    def estimate(self, messages: list[ModelMessage]) -> float:
+        """Neurons this request may cost: the text so far, plus a full-length answer."""
+        characters = len(ModelMessagesTypeAdapter.dump_json(messages))
+        return neurons(self.alias, characters // config("limits")["chars_per_token"], config("agent")["max_tokens"])
+
+    async def request(
+        self,
+        messages: list[ModelMessage],
+        model_settings: ModelSettings | None,
+        model_request_parameters: ModelRequestParameters,
+    ) -> ModelResponse:
+        self.budget.check(expected=self.estimate(messages))
+        try:
+            response = await super().request(messages, model_settings, model_request_parameters)
+        except ModelHTTPError as error:
+            if is_quota_error(error.body):
+                raise QuotaReached("Workers AI: the free allocation for today is used up") from error
+            raise
+        tokens = response.usage.input_tokens, response.usage.output_tokens
+        self.run.add_usage(*tokens, self.budget.record(self.alias, *tokens))
+        return response
+
+    def request_stream(self, *args: Any, **kwargs: Any) -> Any:
+        raise NotImplementedError("streaming would bypass the Neuron guard")

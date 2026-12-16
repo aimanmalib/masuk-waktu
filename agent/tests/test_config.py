@@ -1,12 +1,8 @@
 """Config files agree with each other, and the pinned packages work together."""
 
-import sentry_sdk
 from pydantic_ai import Agent
 from pydantic_ai.models.test import TestModel
 from sentry_sdk.ai import set_conversation_id
-from sentry_sdk.integrations.fastapi import FastApiIntegration
-from sentry_sdk.integrations.pydantic_ai import PydanticAIIntegration
-from sentry_sdk.transport import Transport
 
 from masuk_waktu.settings import config
 
@@ -44,31 +40,10 @@ def test_jakim_is_asked_politely_and_without_identity():
     assert all(set(names) == {"ms", "en"} for names in jakim["prayers"].values())
 
 
-class Outbox(Transport):
-    """Keeps envelopes in memory; nothing leaves the machine."""
-
-    def __init__(self, options=None):
-        super().__init__(options)
-        self.sent: list[str] = []
-
-    def capture_envelope(self, envelope):
-        self.sent += [item.get_bytes().decode() for item in envelope.items]
-
-
-def test_pinned_sentry_records_a_pydantic_ai_run():
-    outbox = Outbox()
-    sentry_sdk.init(
-        dsn="https://public@example.invalid/1",
-        transport=outbox,
-        traces_sample_rate=1.0,
-        integrations=[PydanticAIIntegration(), FastApiIntegration()],
-    )
-    try:
-        set_conversation_id("test-conversation")
-        assert Agent(TestModel(custom_output_text="ok"), name="probe").run_sync("hi").output == "ok"
-        sentry_sdk.flush()
-    finally:
-        sentry_sdk.init()
-    sent = " ".join(outbox.sent)
-    for expected in ("invoke_agent", "gen_ai.usage.input_tokens", "gen_ai.request.model", "test-conversation"):
-        assert expected in sent
+def test_pinned_sentry_records_a_pydantic_ai_run(outbox):
+    set_conversation_id("test-conversation")
+    assert Agent(TestModel(custom_output_text="ok"), name="probe").run_sync("hi").output == "ok"
+    spans = {span["attributes"]["sentry.op"]: span["attributes"] for span in outbox.spans()}
+    assert "gen_ai.invoke_agent" in spans
+    assert {"gen_ai.usage.input_tokens", "gen_ai.request.model"} <= set(spans["gen_ai.chat"])
+    assert spans["gen_ai.chat"]["gen_ai.conversation.id"] == "test-conversation"

@@ -137,3 +137,28 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Open for the agent:** GLM 4.7 Flash thinks before it answers and used all 400 `max_tokens` on the question without tools, leaving no text.
   If that repeats in the evaluation it is reported as a failure of that setting, not hidden.
 - **Undo:** change `base_url` in `models.json`; delete the probe scripts and `eval/probe/`.
+
+## D12. Version 1, its HTTP service, and what goes to Sentry (16 Dec 2026)
+
+- **Decision:** `agent/masuk_waktu/agent.py` builds a version from `agent.json`, its prompt file and its tools. Version 1 has one tool,
+  `get_prayer_times(zone, period)`, which returns JAKIM's answer untouched, "no record" included. `api.py` serves `POST /ask` and
+  `GET /healthz`. A version without tools in `tools.py` refuses to start, so the service cannot run until version 3 exists: the demo
+  is version 3 only.
+- **Today's date is in the prompt, for every version.** The golden set asks about tomorrow, and a model without a calendar would fail
+  for a reason that has nothing to do with zones.
+- **Tags:** each question runs in its own Sentry scope and, outside a web request, its own trace. Version, model, case and expected zone are
+  put on every span and, as tags, on every issue. The verdict (`eval.correct`, `eval.failure`) is known only after the model spans
+  have closed, so it sits on the `answer_question` span that encloses them; filter there, not on `invoke_agent`.
+- **No duplicate chat spans:** the SDK also instruments the OpenAI client, but steps aside inside an agent run. A test counts one chat
+  span per request, so nothing is disabled. The evaluation checks the same on real traces.
+- **What is not sent:** SDK 3.x collects visitor data by default. `sentry.json` turns off user info, cookies, headers, bodies and local
+  variables; the browser name had no switch and is removed in `before_send_span`. Questions and answers are sent on purpose.
+- **Workers AI details:** the library would send `max_completion_tokens`; the model profile makes it `max_tokens`, the name the H0 probe
+  used. HTTP 429 means two things there: code 3036 is the used-up day (stop until tomorrow), 3040 a busy model (retried by the
+  client, then an ordinary failure). `limits.json` `quota_error` tells them apart, and the probe now uses the same rule.
+- **Neuron guard:** every model request is checked first with an estimate (text so far at `chars_per_token`, plus a full-length answer), so
+  a year of prayer times is refused before it is sent when it would not fit under the cap. The ledger records reported tokens only.
+- **Loop limit:** the seventh tool call in one question raises `ToolBudgetExceeded`. Calls whose arguments do not fit the tool's
+  schema never reach it; the library stops those after one retry.
+- **`httpx2` 2.18.1** was already installed through Pydantic AI; it is pinned by name because `models.py` uses it directly.
+- **Undo:** nothing outside `agent/` calls these modules yet; delete them, `prompts/`, `sentry.json` and their tests.
