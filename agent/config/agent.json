@@ -11,6 +11,7 @@
   "max_tokens": 400,
   "max_tool_calls": 6,
   "fuzzy_cutoff": 0.88,
+  "zone_hint": { "cutoff": 0.6, "limit": 3 },
   "place_prefixes": ["bandar", "kg", "kampung"],
   "date_range_days": 31,
   "conversation": { "ttl_minutes": 30, "max_turns": 6 }

@@ -88,3 +88,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **`tzdata` 2026.6** is pinned so the time zone does not depend on the image having system zone files.
 - **Tests:** four answers recorded from JAKIM on this date (`agent/tests/fixtures/jakim/`) replace the network.
 - **Undo:** the client is used by nothing yet; delete the two modules, the fixtures and the `tzdata` pin.
+
+## D9. Zone resolver: exact first, fuzzy only as a fallback, ask when two zones fit (16 Dec 2026)
+
+- **Decision:** `agent/masuk_waktu/zones.py` `find_zone(name)` answers `found` (one zone), `ambiguous` (the candidate zones) or
+  `not_found` (up to `zone_hint.limit` close names at `zone_hint.cutoff` as a hint). Names come from JAKIM's places, the aliases,
+  state names and the zone codes themselves. Both sides are normalised the same way: lower case, accents and punctuation removed,
+  a leading word from `place_prefixes` dropped. A difflib match at `fuzzy_cutoff` (0.88) is tried only when nothing matches exactly,
+  and if the close names belong to more than one zone the answer is `ambiguous`: the agent asks rather than picks.
+- **Why state names and codes:** "Johor" should make the agent ask which part of Johor, and a code the user already knows should
+  just work. Both come from `zones.json`, so nothing is typed by hand.
+- **Not yet:** the acceptance tests over the plan's 26 probe cities and six special cases are added where that list is available.
+- **Undo:** delete the module, its tests and the `zone_hint` block in `agent.json`; nothing calls it yet.
