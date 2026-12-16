@@ -71,3 +71,20 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   36,400 out per million tokens, so it stays in the cost table.
 - **Daily caps:** eval 7,200, demo 1,800, dev 500. Together 9,500, under the free 10,000.
 - **Demo model:** `70b` until version 3 has been measured on `8b`; the measurement decides.
+
+## D8. JAKIM client: one cache file, a shared pace, "no record" reported to every version (16 Dec 2026)
+
+- **Decision:** `agent/masuk_waktu/jakim.py` asks e-Solat for one zone and one period and returns the whole period as JAKIM sent it
+  (`raw`) plus parsed days with local times (`Asia/Kuala_Lumpur`). Answers are kept in SQLite (`agent/masuk_waktu/jakim_cache.py`),
+  keyed by zone × period × day; `month` answers are filed under the month's first day and kept until the month ends, the rest until
+  local midnight (`cache_valid_until` in `jakim.json`). The file is `$MASUK_WAKTU_CACHE`, else `~/masuk-waktu-data/cache.sqlite`.
+- **Pace:** the next free request slot lives in the same SQLite file, claimed inside a write transaction, so the web agent and the
+  nightly evaluation together stay at one request per `min_interval_seconds`. Cache hits never wait.
+- **"No record":** JAKIM answers an unknown zone with HTTP 200 and `"status":"NO_RECORD!"`. Every answer carries `no_record`; only
+  `fetch(..., strict=True)` (version 3) raises `JakimNoRecord`, so versions 1 and 2 can still pass an empty answer along, which is what
+  the traces are meant to show. "No record" answers and HTTP failures are not cached.
+- **Dates:** the live API writes Malay month abbreviations (`16-Dis-2026`) and `HH:MM:SS` times; `jakim.json` `months` lists Malay and
+  English abbreviations, `time_format` the clock format. Extra fields such as `dhuha` stay in `raw`.
+- **`tzdata` 2026.6** is pinned so the time zone does not depend on the image having system zone files.
+- **Tests:** four answers recorded from JAKIM on this date (`agent/tests/fixtures/jakim/`) replace the network.
+- **Undo:** the client is used by nothing yet; delete the two modules, the fixtures and the `tzdata` pin.

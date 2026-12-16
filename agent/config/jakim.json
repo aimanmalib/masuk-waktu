@@ -10,6 +10,13 @@
   "status_no_record": "NO_RECORD!",
   "timezone": "Asia/Kuala_Lumpur",
   "cache_valid_until": { "today": "end_of_day", "week": "end_of_day", "month": "end_of_month", "year": "end_of_day" },
+  "cache_path_env": "MASUK_WAKTU_CACHE",
+  "cache_path_default": "~/masuk-waktu-data/cache.sqlite",
+  "time_format": "%H:%M:%S",
+  "months": {
+    "1": ["Jan"], "2": ["Feb", "Peb"], "3": ["Mac", "Mar"], "4": ["Apr"], "5": ["Mei", "May"], "6": ["Jun"],
+    "7": ["Jul"], "8": ["Ogo", "Ogos", "Aug"], "9": ["Sep"], "10": ["Okt", "Oct"], "11": ["Nov"], "12": ["Dis", "Dec"]
+  },
   "prayers": {
     "imsak": { "ms": "Imsak", "en": "Imsak" },
     "fajr": { "ms": "Subuh", "en": "Fajr" },
