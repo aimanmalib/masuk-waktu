@@ -8,7 +8,6 @@ shots
 .env.*
 !.env.example
 /NEXT.md
-/CLAUDE.md
 /PELAN-*.md
 /PASTE-*.md
 /dalaman/
