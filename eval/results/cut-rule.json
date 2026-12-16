@@ -1,0 +1,12 @@
+{
+  "run": "v1-70b-202612161006",
+  "sample": 10,
+  "mean_neurons": 44.079,
+  "cases_left": 146,
+  "needed": 6435.6,
+  "budget_left": 19219.3,
+  "days": 3,
+  "cap_per_day": 7200.0,
+  "cut": false,
+  "repeats": 3
+}

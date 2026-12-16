@@ -194,3 +194,26 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **File names:** `<version>-<alias>-<YYYYMMDDHHMM>.jsonl`, UTC time of the run's start, moved on a minute if taken.
 - **Undo:** remove the score line from `scripts/gate.sh` and the EVAL section of `docs/MEASUREMENTS.md`; delete `eval/*.py`,
   `eval/eval.json`, `eval/queue.json` and their tests.
+
+## D14. First live runs: two harness bugs found, H1 checked against the API, daily runs by cron (16 Dec 2026)
+
+- **Null content rejected.** Pydantic AI sends a tool-calling assistant turn as `content: null`, which OpenAI allows. Workers AI
+  answers the follow-up request with HTTP 400 (code 5006, `'/messages/2/content', 'string' not in 'null'`), so every answer
+  that used a tool failed. `WorkersAIChatModel` (agent/masuk_waktu/models.py) sends `""` instead; one direct request with each
+  shape confirmed it (null 400, empty 200). The first attempt asked 59 cases before it was stopped (about 1,480 Neurons). Those
+  rows measure our bug, not the agent, so they were set aside and never promoted; the cut rule was worked out again on clean rows.
+- **Sentry before the agent.** The Pydantic AI integration adds its span hooks inside `Agent.__init__`. The evaluator built the
+  agent before the first `sentry_sdk.init`, so the first queue item of each process had chat spans (from the OpenAI client) but
+  no `invoke_agent` or `execute_tool`. Repeat 1 of v1 `70b` (`v1-70b-202612161006`) was run that way: its answers and scores are
+  unaffected and kept, its traces are incomplete. Repeat 2 onwards, and every run after this fix, has the full tree. The
+  evaluator now starts Sentry first; a test pins the order. `api.py` already did.
+- **H1 passes.** `scripts/sentry_spans.py` reads traces back through the Sentry API (`us.sentry.io`, spans dataset, read only)
+  and checks invoke_agent, chat and execute_tool spans, token and model fields on every chat span, and exactly one chat span per
+  model call. Six traces spread over `v1-70b-202612161010`: 6 of 6 pass, no duplicate chat spans, so no integration is disabled.
+- **Cut rule outcome:** the first 10 clean cases used 44.079 Neurons each; 146 cases need about 6,436 against 19,219 left of three
+  days: v1 `70b` keeps three repeats (`eval/results/cut-rule.json`). The "left" figure includes Neurons spent on the bug above.
+- **Daily runs:** `scripts/eval_daily.sh` loads the key files, finds `uv` on cron's bare PATH and holds a lock; cron runs it at
+  00:10 UTC (08:10 Malaysia, after the free allocation renews). A run that hits the day's cap stops, the case in progress is
+  asked again next day. Tested with an empty environment (`env -i`).
+- **Undo:** remove the cron line marked MASUK-WAKTU-EVAL; delete `scripts/eval_daily.sh` and `scripts/sentry_spans.py`; for the
+  model, return `OpenAIChatModel` from `workers_ai` (every tool answer then fails on Workers AI).

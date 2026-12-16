@@ -2,14 +2,51 @@
   "_about": "What the Sentry SDK sends. Prompts and answers are on, because the traces need them; visitor data is off.",
   "traces_sample_rate": 1.0,
   "data_collection": {
-    "gen_ai": { "inputs": true, "outputs": true },
+    "gen_ai": {
+      "inputs": true,
+      "outputs": true
+    },
     "user_info": false,
-    "cookies": { "mode": "off" },
-    "http_headers": { "request": { "mode": "off" }, "response": { "mode": "off" } },
+    "cookies": {
+      "mode": "off"
+    },
+    "http_headers": {
+      "request": {
+        "mode": "off"
+      },
+      "response": {
+        "mode": "off"
+      }
+    },
     "http_bodies": [],
     "stack_frame_variables": false
   },
-  "drop_span_attributes": ["user_agent.original"],
-  "ignore_paths": ["/healthz"],
-  "one_issue_per_class": ["ToolBudgetExceeded", "JakimNoRecord", "GroundingFailed", "BudgetExceeded", "QuotaReached"]
+  "drop_span_attributes": [
+    "user_agent.original"
+  ],
+  "ignore_paths": [
+    "/healthz"
+  ],
+  "one_issue_per_class": [
+    "ToolBudgetExceeded",
+    "JakimNoRecord",
+    "GroundingFailed",
+    "BudgetExceeded",
+    "QuotaReached"
+  ],
+  "api": {
+    "_about": "Read-only checks against the Sentry API (scripts/sentry_spans.py). Org and token come from SENTRY_ORG and SENTRY_AUTH_TOKEN.",
+    "base_url": "https://us.sentry.io/api/0",
+    "stats_period": "24h",
+    "required_ops": [
+      "gen_ai.invoke_agent",
+      "gen_ai.chat",
+      "gen_ai.execute_tool"
+    ],
+    "chat_fields": [
+      "gen_ai.usage.input_tokens",
+      "gen_ai.usage.output_tokens",
+      "gen_ai.request.model"
+    ]
+  }
 }
