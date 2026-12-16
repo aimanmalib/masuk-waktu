@@ -98,5 +98,7 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   and if the close names belong to more than one zone the answer is `ambiguous`: the agent asks rather than picks.
 - **Why state names and codes:** "Johor" should make the agent ask which part of Johor, and a code the user already knows should
   just work. Both come from `zones.json`, so nothing is typed by hand.
-- **Not yet:** the acceptance tests over the plan's 26 probe cities and six special cases are added where that list is available.
+- **Acceptance:** `agent/tests/test_zones_acceptance.py` checks the 26 probe cities (all exact, each expected zone backed by JAKIM's
+  text or an alias) and the six special cases. No alias had to be added. The resolver only names a zone or says why it cannot; the
+  wording the agent answers with is measured later by the evaluation.
 - **Undo:** delete the module, its tests and the `zone_hint` block in `agent.json`; nothing calls it yet.

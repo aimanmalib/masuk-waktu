@@ -1,0 +1,10 @@
+{
+  "_about": "The 26 places three open models were first asked about, with the JAKIM zone each belongs to. Fixed test data.",
+  "cities": {
+    "Kuala Lumpur": "WLY01", "Putrajaya": "WLY01", "Shah Alam": "SGR01", "Petaling Jaya": "SGR01", "Klang": "SGR03",
+    "Kuala Selangor": "SGR02", "Johor Bahru": "JHR02", "Muar": "JHR04", "Melaka": "MLK01", "Seremban": "NGS03",
+    "Kuantan": "PHG02", "Cameron Highlands": "PHG06", "Ipoh": "PRK02", "Taiping": "PRK06", "George Town": "PNG01",
+    "Alor Setar": "KDH01", "Langkawi": "KDH06", "Kangar": "PLS01", "Kota Bharu": "KTN01", "Kuala Terengganu": "TRG01",
+    "Kuching": "SWK08", "Miri": "SWK02", "Kota Kinabalu": "SBH07", "Sandakan": "SBH01", "Tawau": "SBH04", "Labuan": "WLY02"
+  }
+}
