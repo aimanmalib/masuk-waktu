@@ -101,3 +101,8 @@ def find_zone(query: str) -> ZoneResult:
     hint = agent["zone_hint"]
     near = difflib.get_close_matches(key, names, n=hint["limit"], cutoff=hint["cutoff"])
     return ZoneResult(query, "not_found", hint=[names[name][0].name for name in near])
+
+
+def zone_table() -> str:
+    """Version 2's prompt table, one zone per line, written from zones.json when the prompt is built."""
+    return "\n".join(f"{zone['code']} | {zone['state']} | {zone['text']}" for zone in data("zones"))

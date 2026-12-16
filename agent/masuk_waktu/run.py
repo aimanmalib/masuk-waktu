@@ -41,10 +41,11 @@ class Run:
             raise ToolBudgetExceeded(f"more than {limit} tool calls for one question")
         return call
 
-    def keep(self, answer: JakimAnswer) -> None:
-        """Remembers the last good JAKIM row for the answer card. Several days in one answer leave no single row to show."""
+    def keep(self, answer: JakimAnswer, day: PrayerDay | None = None) -> None:
+        """Remembers the last good JAKIM row for the answer card: `day` when the tool picked one, else the only day in
+        the answer. Several days and no pick leave no single row to show."""
         if not answer.no_record:
-            self.zone, self.day = answer.zone, answer.days[0] if len(answer.days) == 1 else None
+            self.zone, self.day = answer.zone, day or (answer.days[0] if len(answer.days) == 1 else None)
 
     def add_usage(self, input_tokens: int, output_tokens: int, neurons: float) -> None:
         self.model_calls += 1

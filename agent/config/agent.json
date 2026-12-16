@@ -10,6 +10,8 @@
   "temperature": 0,
   "max_tokens": 400,
   "max_tool_calls": 6,
+  "retries": 1,
+  "v3_payload_max_bytes": 600,
   "fuzzy_cutoff": 0.88,
   "zone_hint": { "cutoff": 0.6, "limit": 3 },
   "place_prefixes": ["bandar", "kg", "kampung"],

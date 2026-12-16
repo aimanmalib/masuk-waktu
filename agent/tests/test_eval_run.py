@@ -15,6 +15,7 @@ from pydantic_ai.models.function import FunctionModel
 from masuk_waktu.budget import Budget, BudgetExceeded
 from masuk_waktu.jakim import JakimClient
 from masuk_waktu.jakim_cache import Cache
+from masuk_waktu.tools import TOOLS
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -162,7 +163,8 @@ def test_an_agent_failure_is_scored_as_error_and_the_run_goes_on(setup, monkeypa
     assert written[0]["error"].startswith("ToolBudgetExceeded")
 
 
-def test_a_version_not_built_yet_is_passed_over(setup):
+def test_a_version_not_built_yet_is_passed_over(setup, monkeypatch):
+    monkeypatch.delitem(TOOLS, "v3")
     later = {"version": "v3", "alias": "70b", "set": "golden", "repeat": 1}
     assert asyncio.run(setup().queue([later, ITEM])) == runner.DONE
     state = json.loads((setup.raw / "state.json").read_text())

@@ -217,3 +217,27 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   asked again next day. Tested with an empty environment (`env -i`).
 - **Undo:** remove the cron line marked MASUK-WAKTU-EVAL; delete `scripts/eval_daily.sh` and `scripts/sentry_spans.py`; for the
   model, return `OpenAIChatModel` from `workers_ai` (every tool answer then fails on Workers AI).
+
+## D15. Versions 2 and 3: the zone table in the prompt, then a lookup, one day back and a grounding check (16 Dec 2026)
+
+- **Version 2** keeps version 1's tool and is told all 60 zones: `prompts/v2.md` holds a `{zones}` placeholder that `agent.py`
+  fills from `agent/data/zones.json` (`code | state | JAKIM's text`, one per line) each time the prompt is built, so the table
+  cannot drift from the data. The extra prompt tokens are part of what version 2 costs and are measured as such.
+- **Version 3** has two tools. `find_zone(place)` wraps the resolver of D9 and remembers every zone it returned as `found` in
+  `Deps.resolved`. `get_prayer_times(zone, date)` keeps the name the evaluator reads (`tool_name` in `eval/eval.json`) but takes a
+  day (`YYYY-MM-DD`) instead of a period, and answers with that one day's row (zone, date, Hijri date, HH:MM per prayer key):
+  at most `v3_payload_max_bytes` (600), tested over every zone and every day of a recorded month, against JAKIM's whole period for
+  versions 1 and 2. A code that is not one of the 60, a code `find_zone` did not return in this question, or a day outside today
+  to `date_range_days` later goes back to the model as `ModelRetry` without reaching JAKIM. JAKIM is read strictly: "no
+  record" raises `JakimNoRecord` and ends the run. The day comes from the smallest period that holds it (`today`, then `week`,
+  then `month` or `year`); a day JAKIM has not published yet goes back to the model to say so.
+- **Grounding:** version 3's output validator (`grounding.py`) reads every clock time in the answer (HH:MM or H.MM, seconds
+  allowed, dates such as 16.12.2026 ignored) and requires each to be a time from a row returned in this run; the 12-hour form of a
+  JAKIM time counts. An ungrounded answer is sent back once; the next one raises `GroundingFailed`. An answer with no time (a
+  question back, a refusal) passes. The number of tries is `retries` in `agent.json` (1), which also caps tool retries.
+- **One issue per class:** `JakimNoRecord`, `GroundingFailed` and `ToolBudgetExceeded` from version 3 are each fingerprinted by
+  class (`one_issue_per_class` in `sentry.json`) and carry the version and case tags; tests check all three.
+- **Prompt words:** the prayer keys and their Malay and English names in `prompts/v3.md` come from `jakim.json` (`{prayers}`).
+- **Service:** with version 3 built, `create_app()` now starts (it still needs the Workers AI key files).
+- **Undo:** remove `v2`/`v3` from `TOOLS` in `tools.py` (the evaluator then passes them over again) and delete `grounding.py`,
+  `prompts/v2.md`, `prompts/v3.md` and `tests/test_agent_v3.py`.

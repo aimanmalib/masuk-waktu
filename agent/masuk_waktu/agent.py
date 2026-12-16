@@ -7,17 +7,39 @@ from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
 from .budget import Budget
+from .grounding import check
 from .jakim import JakimClient
 from .models import MeteredModel, model_settings, workers_ai
 from .observability import annotate
 from .run import Run
 from .settings import config, prompt
 from .tools import TOOLS, Deps
+from .zones import zone_table
+
+# Output checks per version: version 3 refuses an answer whose times JAKIM did not give (grounding.py).
+VALIDATORS = {"v3": [check]}
+
+
+def prayer_names() -> str:
+    """"fajr (Subuh / Fajr), …": the keys version 3's tool answers with, and what users call them."""
+    prayers = config("jakim")["prayers"]
+    return ", ".join(f"{key} ({names['ms']} / {names['en']})" for key, names in prayers.items())
 
 
 def instructions(version: str, now: datetime) -> str:
-    """The version's prompt with today's date in Malaysia filled in."""
-    return prompt(config("agent")["versions"][version]["prompt"]).replace("{today}", f"{now:%A, %-d %B %Y}")
+    """The version's prompt with its placeholders filled in: today in Malaysia, and for some versions the zone
+    table (version 2) or the prayer keys (version 3), written from the data files."""
+    text = prompt(config("agent")["versions"][version]["prompt"])
+    fill = {
+        "{today}": lambda: f"{now:%A, %-d %B %Y}",
+        "{today_iso}": lambda: now.date().isoformat(),
+        "{zones}": zone_table,
+        "{prayers}": prayer_names,
+    }
+    for name, value in fill.items():
+        if name in text:
+            text = text.replace(name, value())
+    return text
 
 
 class PrayerAgent:
@@ -38,8 +60,14 @@ class PrayerAgent:
         self.jakim = jakim or JakimClient()
         self.model = model or workers_ai(self.alias)
         self.agent = Agent(
-            name=f"masuk-waktu-{version}", deps_type=Deps, tools=TOOLS[version], model_settings=model_settings()
+            name=f"masuk-waktu-{version}",
+            deps_type=Deps,
+            tools=TOOLS[version],
+            model_settings=model_settings(),
+            retries=config("agent")["retries"],
         )
+        for validator in VALIDATORS.get(version, []):
+            self.agent.output_validator(validator)
 
     async def ask(self, question: str, run: Run | None = None) -> Run:
         """Answers one question. Pass your own `run` to keep the record when this raises."""

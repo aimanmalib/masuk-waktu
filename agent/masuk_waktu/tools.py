@@ -1,14 +1,22 @@
-"""The tools each agent version may call."""
+"""The tools each agent version may call.
 
-from dataclasses import dataclass
+Versions 1 and 2 share one tool that passes JAKIM's whole answer back, "no record" included. Version 3 must name the
+place first (`find_zone`); its `get_prayer_times` takes only a zone that lookup returned and gives back one day's row.
+"""
+
+from dataclasses import dataclass, field
+from datetime import date
 from typing import Any, Literal
 
-from pydantic_ai import RunContext, Tool
+from pydantic_ai import ModelRetry, RunContext, Tool
 from pydantic_core import to_json
 
-from .jakim import JakimClient
+from .grounding import readings
+from .jakim import JakimAnswer, JakimClient, PrayerDay
 from .observability import annotate
 from .run import Run
+from .settings import config
+from .zones import find_zone as resolve
 from .zones import zones
 
 
@@ -16,6 +24,8 @@ from .zones import zones
 class Deps:
     run: Run
     jakim: JakimClient
+    resolved: set[str] = field(default_factory=set)  # zone codes find_zone returned as found
+    grounded: set[tuple[int, int]] = field(default_factory=set)  # every (hour, minute) JAKIM returned this run
 
 
 def get_prayer_times(
@@ -37,4 +47,80 @@ def get_prayer_times(
     return answer.raw
 
 
-TOOLS: dict[str, list[Tool[Deps]]] = {"v1": [Tool(get_prayer_times)]}
+def find_zone(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
+    """Find the JAKIM zone for a place in Malaysia.
+
+    Args:
+        place: The place name as the user wrote it, for example Johor Bahru
+    """
+    call = ctx.deps.run.start_tool("find_zone", {"place": place})
+    result = resolve(place)
+    if result.status == "found" and result.code:
+        ctx.deps.resolved.add(result.code)
+    reply = result.to_dict()
+    call.status, call.payload_bytes = result.status, len(to_json(reply))
+    annotate({"zone.query": place, "zone.status": result.status, "zone.code": result.code, "zone.match": result.match})
+    return reply
+
+
+def _period_answer(jakim: JakimClient, zone: str, day: date) -> tuple[JakimAnswer, PrayerDay | None]:
+    """The smallest JAKIM period holding `day`, strict: "no record" raises `JakimNoRecord`."""
+    today = jakim.now().date()
+    if day == today:
+        periods = ["today"]
+    elif day.year == today.year:
+        periods = ["week", "month" if day.month == today.month else "year"]
+    else:
+        periods = ["week"]
+    for period in periods:
+        answer = jakim.fetch(zone, period, strict=True)
+        row = next((row for row in answer.days if row.day == day), None)
+        if row:
+            return answer, row
+    return answer, None
+
+
+def day_reply(code: str, row: PrayerDay) -> dict[str, Any]:
+    """What version 3's model reads back: one zone, one day, HH:MM (`v3_payload_max_bytes` in agent.json)."""
+    return {
+        "zone": code,
+        "date": row.day.isoformat(),
+        "hijri": row.hijri,
+        "times": {key: f"{time:%H:%M}" for key, time in row.times.items()},
+    }
+
+
+def get_day_times(ctx: RunContext[Deps], zone: str, date: date) -> dict[str, Any]:
+    """Get official JAKIM prayer times for one zone on one day.
+
+    Args:
+        zone: The zone code find_zone returned
+        date: The day asked about, as YYYY-MM-DD
+    """
+    call = ctx.deps.run.start_tool("get_prayer_times", {"zone": zone, "date": date.isoformat()})
+    code = zone.strip().upper()
+    annotate({"zone.code": code, "zone.official": code in zones(), "zone.resolved_by": "find_zone"})
+    if code not in zones():
+        raise ModelRetry(f"{zone!r} is not a JAKIM zone code. Call find_zone with the place name.")
+    if code not in ctx.deps.resolved:
+        raise ModelRetry(f"Call find_zone for the place first; {code} has not been found for this question.")
+    today, reach = ctx.deps.jakim.now().date(), config("agent")["date_range_days"]
+    if not 0 <= (date - today).days <= reach:
+        raise ModelRetry(f"Ask for a date from {today.isoformat()} up to {reach} days later.")
+    answer, row = _period_answer(ctx.deps.jakim, code, date)
+    call.status = answer.status
+    if row is None:
+        raise ModelRetry(f"JAKIM has not published {date.isoformat()} yet; tell the user so and give no time.")
+    reply = day_reply(code, row)
+    call.payload_bytes = len(to_json(reply))
+    annotate({"jakim.status": call.status, "jakim.payload_bytes": call.payload_bytes})
+    ctx.deps.grounded.update(readings(row.times.values()))
+    ctx.deps.run.keep(answer, row)
+    return reply
+
+
+TOOLS: dict[str, list[Tool[Deps]]] = {
+    "v1": [Tool(get_prayer_times)],
+    "v2": [Tool(get_prayer_times)],
+    "v3": [Tool(find_zone), Tool(get_day_times, name="get_prayer_times")],
+}
