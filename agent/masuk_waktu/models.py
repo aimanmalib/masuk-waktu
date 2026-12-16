@@ -26,7 +26,23 @@ class WorkersAIProvider(OpenAIProvider):
         return config("models")["provider"]
 
 
-def workers_ai(alias: str, http_client: httpx2.AsyncClient | None = None) -> OpenAIChatModel:
+class WorkersAIChatModel(OpenAIChatModel):
+    """OpenAI Chat Completions, with the one difference Workers AI insists on.
+
+    Pydantic AI sends a tool-calling assistant turn with `content: null`, as OpenAI allows. Workers AI answers that
+    second request with HTTP 400 (code 5006, "Type mismatch of '/messages/2/content', 'string' not in 'null'"),
+    so every answer that used a tool would fail. An empty string is accepted and means the same.
+    """
+
+    async def _map_messages(self, *args: Any, **kwargs: Any) -> list[Any]:
+        messages = await super()._map_messages(*args, **kwargs)
+        for message in messages:
+            if message.get("role") == "assistant" and message.get("content") is None:
+                message["content"] = ""
+        return messages
+
+
+def workers_ai(alias: str, http_client: httpx2.AsyncClient | None = None) -> WorkersAIChatModel:
     """`workers_ai("70b")`. Account and token come from CF_ACCOUNT_ID and CF_API_TOKEN."""
     models = config("models")
     provider = WorkersAIProvider(
@@ -38,7 +54,7 @@ def workers_ai(alias: str, http_client: httpx2.AsyncClient | None = None) -> Ope
     profile = OpenAIModelProfile(
         openai_chat_supports_max_completion_tokens=False, openai_supports_strict_tool_definition=False
     )
-    return OpenAIChatModel(models["models"][alias]["id"], provider=provider, profile=profile)
+    return WorkersAIChatModel(models["models"][alias]["id"], provider=provider, profile=profile)
 
 
 def model_settings() -> ModelSettings:

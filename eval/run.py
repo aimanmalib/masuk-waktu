@@ -106,6 +106,8 @@ class Evaluator:
         return DONE
 
     async def item(self, item: dict[str, Any]) -> str:
+        # Sentry first: its Pydantic AI integration adds the invoke_agent and execute_tool hooks when an Agent is built.
+        observability.init(settings()["environment"], item["version"], **self.sentry)
         try:
             agent = PrayerAgent(item["version"], self.budget, item["alias"], self.jakim, self.model_for(item["alias"]))
         except ValueError:
@@ -114,7 +116,6 @@ class Evaluator:
         self.save()
         file = self.raw / f"{entry['file']}.jsonl"
         seen = {row["case"] for row in read_rows(file)}
-        observability.init(settings()["environment"], item["version"], **self.sentry)
         try:
             for case in cases(item["set"]):
                 if case["id"] in seen:

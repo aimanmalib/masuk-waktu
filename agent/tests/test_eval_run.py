@@ -124,6 +124,17 @@ class Allowance(Budget):
             raise BudgetExceeded("eval: used up for today")
 
 
+def test_sentry_starts_before_the_agent_is_built(setup, monkeypatch):
+    """The Pydantic AI integration adds its span hooks in Agent.__init__: an agent built before the first init
+    sends no invoke_agent or execute_tool spans, which is what the first run of each day lost."""
+    order = []
+    init, agent = runner.observability.init, runner.PrayerAgent
+    monkeypatch.setattr(runner.observability, "init", lambda *a, **k: (order.append("init"), init(*a, **k))[1])
+    monkeypatch.setattr(runner, "PrayerAgent", lambda *a, **k: (order.append("agent"), agent(*a, **k))[1])
+    asyncio.run(setup().queue([ITEM]))
+    assert order[:2] == ["init", "agent"]
+
+
 def test_a_used_up_day_pauses_and_the_next_start_carries_on_without_asking_again(setup, tmp_path):
     assert asyncio.run(setup(budget=Allowance(tmp_path / "a.sqlite", 3)).queue([ITEM])) == runner.PAUSED
     assert [row["case"] for row in rows(setup.raw)] == ["jb-maghrib-en"]

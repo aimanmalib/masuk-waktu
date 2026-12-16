@@ -69,6 +69,13 @@ def test_request_and_count(ask, outbox, budget):
     assert "secret-token" not in outbox.text()
 
 
+def test_a_tool_call_turn_goes_back_with_text_content(ask):
+    """Workers AI answers HTTP 400 (code 5006) to an assistant message whose content is null."""
+    _, sent = ask((200, completion(TOOL_CALL, (300, 20))), (200, completion({"content": "ok"}, (900, 30))))
+    turn = next(message for message in sent[1][1]["messages"] if message["role"] == "assistant")
+    assert turn["tool_calls"] and turn["content"] == ""
+
+
 def test_a_used_up_day_stops_the_run_but_a_busy_model_does_not_end_the_day(ask):
     with pytest.raises(QuotaReached):
         ask((429, USED_UP))
