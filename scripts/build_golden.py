@@ -21,7 +21,8 @@ SPEC = ROOT / "eval" / "golden_spec.json"
 GOLDEN = ROOT / "eval" / "golden.json"
 ABOUT = (
     "Golden question set, written by scripts/build_golden.py from eval/golden_spec.json; do not edit by hand. "
-    "`day` is the Malaysian calendar day the run asks about (Asia/Kuala_Lumpur); the right time is read from JAKIM "
+    "`day_offset` counts days from the Malaysian calendar day of the run (Asia/Kuala_Lumpur): 0 is today, 1 is "
+    "tomorrow; the right time is read from JAKIM "
     "for `expected_zone` on that day when the case is scored. `zone_source` says where the expected zone comes from."
 )
 
@@ -83,7 +84,8 @@ def cases(spec: dict[str, Any]) -> list[dict[str, Any]]:
         for lang in spec["languages"]:
             out.append({
                 "id": f"{slug}-{prayer}-{lang}", "lang": lang, "question": question(spec, lang, prayer, place, day, turn),
-                "place": place, "prayer": prayer, "day": day, "expected_zone": code, "zone_source": source,
+                "place": place, "prayer": prayer, "day_offset": spec["days"][day]["offset"],
+                "expected_zone": code, "zone_source": source,
             })
     return out
 
@@ -92,7 +94,8 @@ def special(spec: dict[str, Any]) -> list[dict[str, Any]]:
     """The six cases outside the 52: what the agent should do (`expect`) and, where it should answer, which zone."""
     out = []
     for case in spec["special"]:
-        row = {key: case[key] for key in ("id", "lang", "question", "expect", "prayer", "day")}
+        row = {key: case[key] for key in ("id", "lang", "question", "expect", "prayer")}
+        row["day_offset"] = spec["days"][case["day"]]["offset"]
         lookup = case["lookup"]
         sources = zone_sources(lookup) if lookup else []
         codes = sorted({source["code"] for source in sources})

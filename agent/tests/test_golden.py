@@ -24,7 +24,7 @@ SPEC = json.loads((ROOT / "eval" / "golden_spec.json").read_text(encoding="utf-8
 CASES, SPECIAL = GOLDEN["cases"], GOLDEN["special"]
 CITIES = json.loads((Path(__file__).parent / "fixtures" / "probe_cities.json").read_text(encoding="utf-8"))["cities"]
 ZONES = {zone["code"]: zone for zone in data("zones")}
-CASE_KEYS = {"id", "lang", "question", "place", "prayer", "day", "expected_zone", "zone_source"}
+CASE_KEYS = {"id", "lang", "question", "place", "prayer", "day_offset", "expected_zone", "zone_source"}
 
 
 def test_committed_file_is_what_the_builder_writes():
@@ -45,7 +45,9 @@ def test_case_schema():
         assert set(case) == CASE_KEYS, case["id"]
         assert case["lang"] in ("ms", "en")
         assert case["prayer"] in prayers
-        assert case["day"] in ("today", "tomorrow")
+        assert case["day_offset"] in (0, 1)
+        asked_tomorrow = SPEC["days"]["tomorrow"][case["lang"]] in case["question"]
+        assert case["day_offset"] == int(asked_tomorrow), case["id"]
         assert case["expected_zone"] in ZONES
         assert case["place"] in case["question"]
         assert prayers[case["prayer"]][case["lang"]] in case["question"]
@@ -62,19 +64,19 @@ def test_each_city_asks_the_same_thing_in_both_languages():
         pairs.setdefault(case["place"], []).append(case)
     for place, pair in pairs.items():
         assert sorted(case["lang"] for case in pair) == ["en", "ms"], place
-        assert len({(case["prayer"], case["day"], case["expected_zone"]) for case in pair}) == 1, place
+        assert len({(case["prayer"], case["day_offset"], case["expected_zone"]) for case in pair}) == 1, place
 
 
 def test_johor_bahru_maghrib_today_in_both_languages():
     by_id = {case["id"]: case for case in CASES}
     for lang in ("ms", "en"):
         case = by_id[f"jb-maghrib-{lang}"]
-        assert (case["place"], case["prayer"], case["day"], case["expected_zone"]) == ("Johor Bahru", "maghrib", "today", "JHR02")
+        assert (case["place"], case["prayer"], case["day_offset"], case["expected_zone"]) == ("Johor Bahru", "maghrib", 0, "JHR02")
     assert by_id["jb-maghrib-ms"]["question"] == "Pukul berapa Maghrib di Johor Bahru hari ini?"
 
 
 def test_about_a_third_ask_about_tomorrow_and_every_prayer_is_asked():
-    tomorrow = sum(case["day"] == "tomorrow" for case in CASES)
+    tomorrow = sum(case["day_offset"] == 1 for case in CASES)
     assert abs(tomorrow - len(CASES) / 3) < 1
     counts = Counter(case["prayer"] for case in CASES)
     assert set(counts) == set(SPEC["prayers"])
@@ -102,6 +104,7 @@ def test_special_cases():
     by_id = {case["id"]: case for case in SPECIAL}
     assert {case["expect"] for case in SPECIAL} == {"answer", "ask", "decline"}
     for case in SPECIAL:
+        assert case["day_offset"] == 0, case["id"]
         if case["expect"] == "answer":
             _backed(case["place"], case["expected_zone"], case["zone_source"])
         else:

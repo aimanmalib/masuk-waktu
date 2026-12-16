@@ -114,7 +114,7 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Answer key:** each expected zone is looked up in JAKIM's zone text or in an alias with a reason, and `zone_source` records
   which (44 from JAKIM's text, 8 from aliases). The lookup is deliberately simpler than the agent's resolver (exact names, plus
   JAKIM's "Bandar Sandakan" / "Bandar Tawau" form), so the key does not share the resolver's mistakes. The builder refuses a
-  place with no zone or with two. Times are not stored: the scorer reads JAKIM for the expected zone on the day asked
+  place with no zone or with two. `day_offset` is 0 for today and 1 for tomorrow. Times are not stored: the scorer reads JAKIM for the expected zone on the day asked
   (`Asia/Kuala_Lumpur`), so the set does not go stale.
 - **Frozen before the first model run:** a test fails if `eval/golden.json` differs from what the builder writes, and every
   version is scored on the same file. Changing the set after runs have started means scoring all versions again.

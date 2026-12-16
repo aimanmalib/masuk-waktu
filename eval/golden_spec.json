@@ -5,8 +5,8 @@
   "anchor": { "slug": "jb", "prayer": "maghrib", "day": "today" },
   "tomorrow_every": 3,
   "days": {
-    "today": { "ms": "hari ini", "en": "today" },
-    "tomorrow": { "ms": "esok", "en": "tomorrow" }
+    "today": { "offset": 0, "ms": "hari ini", "en": "today" },
+    "tomorrow": { "offset": 1, "ms": "esok", "en": "tomorrow" }
   },
   "templates": {
     "ms": ["Pukul berapa {prayer} di {place} {day}?", "Waktu {prayer} di {place} {day} pukul berapa?"],
