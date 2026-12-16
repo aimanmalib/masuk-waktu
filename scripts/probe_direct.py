@@ -18,7 +18,7 @@ from typing import Any
 
 import httpx
 
-from masuk_waktu.budget import Budget, BudgetExceeded
+from masuk_waktu.budget import Budget, BudgetExceeded, QuotaReached, is_quota_error
 from masuk_waktu.jakim import JakimClient, JakimError
 from masuk_waktu.settings import config
 
@@ -26,10 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "eval" / "probe_spec.json"
 GOLDEN = ROOT / "eval" / "golden.json"
 OUT_DIR = ROOT / "eval" / "probe"
-
-
-class QuotaReached(Exception):
-    """Cloudflare says the free allocation is used up."""
 
 
 class Prober:
@@ -53,7 +49,7 @@ class Prober:
         except httpx.HTTPError as error:
             return row | {"error": type(error).__name__}
         row["latency_ms"] = round((time.monotonic() - started) * 1000)
-        if response.status_code == 429:
+        if response.status_code == 429 and is_quota_error(response.text):
             raise QuotaReached(response.text[:300])
         if response.status_code != 200:
             return row | {"error": f"HTTP {response.status_code}", "detail": response.text[:300]}
@@ -129,7 +125,7 @@ def main() -> int:
             out.flush()
         try:
             run(prober, golden, write)
-        except (BudgetExceeded, QuotaReached) as stop:
+        except BudgetExceeded as stop:
             print(f"stopped early: {stop}", file=sys.stderr)
             return 1
     print(f"{path.relative_to(ROOT)}: {prober.budget.spent():.1f} of {prober.budget.cap:.0f} Neurons used today")

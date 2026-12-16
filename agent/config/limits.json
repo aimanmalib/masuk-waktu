@@ -2,6 +2,14 @@
   "_about": "Daily Neuron caps per environment (UTC day) and the web rate limit. The caps must stay under the free allocation.",
   "free_neurons_per_day": 10000,
   "daily_neurons": { "eval": 7200, "demo": 1800, "dev": 500 },
+  "chars_per_token": 3,
+  "quota_error": {
+    "_about": "Workers AI answers HTTP 429 for both a used-up day (3036) and a busy model (3040).",
+    "source": "https://developers.cloudflare.com/workers-ai/platform/errors/",
+    "codes": ["3036"],
+    "phrases": ["daily free allocation"]
+  },
+  "max_question_chars": 300,
   "ledger_path_env": "MASUK_WAKTU_LEDGER",
   "ledger_path_default": "~/masuk-waktu-data/neurons.sqlite",
   "rate_limit": { "requests": 10, "window_minutes": 10 }

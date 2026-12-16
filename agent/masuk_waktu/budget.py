@@ -11,6 +11,7 @@ from collections.abc import Callable
 from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from .settings import config
 
@@ -29,6 +30,23 @@ CREATE TABLE IF NOT EXISTS calls (
 
 class BudgetExceeded(Exception):
     """This environment has used its Neurons for the UTC day. Continue tomorrow."""
+
+
+class QuotaReached(BudgetExceeded):
+    """Cloudflare itself says the account's free allocation is used up. Continue tomorrow."""
+
+
+def is_quota_error(body: Any) -> bool:
+    """True when an error body says the daily allocation is gone, not that the model is busy for a moment.
+
+    Workers AI answers HTTP 429 for both; only the code or the wording (`quota_error` in limits.json) tells them apart.
+    """
+    rule = config("limits")["quota_error"]
+    if isinstance(body, dict):
+        return str(body.get("code")) in rule["codes"] or any(is_quota_error(value) for value in body.values())
+    if isinstance(body, list):
+        return any(is_quota_error(value) for value in body)
+    return isinstance(body, str) and any(phrase in body.lower() for phrase in rule["phrases"])
 
 
 def neurons(alias: str, input_tokens: int, output_tokens: int) -> float:

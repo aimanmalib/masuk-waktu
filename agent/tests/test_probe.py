@@ -7,7 +7,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from masuk_waktu.budget import Budget, BudgetExceeded
+from masuk_waktu.budget import Budget, BudgetExceeded, QuotaReached
 from masuk_waktu.jakim import JakimClient
 from masuk_waktu.jakim_cache import Cache
 
@@ -55,8 +55,11 @@ def test_unreadable_arguments_are_an_error_not_a_zone(tmp_path):
 
 def test_a_failed_request_is_a_row_and_a_quota_answer_stops_the_run(tmp_path):
     assert prober(tmp_path, {}, status=500).plain("8b")["error"] == "HTTP 500"
-    with pytest.raises(probe_direct.QuotaReached):
-        prober(tmp_path, {}, status=429).plain("8b")
+    busy = {"errors": [{"code": 3040, "message": "Capacity temporarily exceeded, please try again."}]}
+    assert prober(tmp_path, busy, status=429).plain("8b")["error"] == "HTTP 429"
+    used_up = {"errors": [{"code": 3036, "message": "You have used up your daily free allocation of 10,000 neurons."}]}
+    with pytest.raises(QuotaReached):
+        prober(tmp_path, used_up, status=429).plain("8b")
 
 
 def test_no_request_is_sent_once_the_cap_is_reached(tmp_path):
