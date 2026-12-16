@@ -4,6 +4,7 @@
 #   ./deploy/deploy.sh vX.Y.Z      build -> start -> verify; a failed verify rolls back by itself
 #   ./deploy/deploy.sh --status    what is recorded, what is running, what answers
 #   ./deploy/deploy.sh --rollback  back to the previous tag
+#   ./deploy/deploy.sh --print-route   the Traefik file this site would get (stdout; used by the tests)
 #
 # Site values live in deploy/site.env (copy site.env.example). Assumed on the host, all overridable by env:
 #   BUILD_BIN   image builder that takes `docker build` arguments   (default ~/bin/bina-imej.sh, else docker build)
@@ -11,12 +12,15 @@
 #   PROXY_DIR   its dynamic-config folder                           (default /traefik/dynamic)
 #   NOTIFY_BIN  `<bin> "<message>" <info|warn|critical>`, optional  (default ~/bin/notify.sh)
 #   META_BIN    share-card / favicon checker, optional, warns only  (default ~/bin/meta-awam)
+# BASIC_AUTH_ENV in site.env (optional) = private file with BASIC_USER, BASIC_PASS, BASIC_HTPASSWD. It is PARSED, never
+# sourced: an apr1 hash is full of `$`. The checks below then log in; the password never reaches argv or the log.
 main() {
   set -euo pipefail
   local ROOT; ROOT=$(cd "$(dirname "$0")/.." && pwd)
-  [ -f "$ROOT/deploy/site.env" ] || { echo "deploy/site.env missing: copy deploy/site.env.example" >&2; return 2; }
-  # shellcheck disable=SC1091
-  . "$ROOT/deploy/site.env"
+  local SITE_ENV=${SITE_ENV:-$ROOT/deploy/site.env}
+  [ -f "$SITE_ENV" ] || { echo "deploy/site.env missing: copy deploy/site.env.example" >&2; return 2; }
+  # shellcheck disable=SC1090
+  . "$SITE_ENV"
   : "${SITE_ID:?site.env: SITE_ID}" "${SITE_URL:?site.env: SITE_URL}"
   export SITE_ID
   local COMPOSE="$ROOT/deploy/compose.yaml" CUR="$ROOT/deploy/CURRENT_TAG" PREV="$ROOT/deploy/PREVIOUS_TAG"
@@ -26,12 +30,22 @@ main() {
   local NOTIFY_BIN=${NOTIFY_BIN:-$HOME/bin/notify.sh} META_BIN=${META_BIN:-$HOME/bin/meta-awam}
   local MIN_FREE_GB=5 HEALTH_TRIES=45 HTTP_TRIES=6 HTTP_WAIT=10 UA='Mozilla/5.0 (deploy-check)'
   HOST=${HOST%%/*}
+  local AUTH_USER='' AUTH_PASS='' AUTH_HASH=''
+  if [ -n "${BASIC_AUTH_ENV:-}" ]; then
+    [ -r "$BASIC_AUTH_ENV" ] || { echo "BASIC_AUTH_ENV=$BASIC_AUTH_ENV is not readable" >&2; return 2; }
+    AUTH_USER=$(sed -n 's/^BASIC_USER=//p' "$BASIC_AUTH_ENV"); AUTH_PASS=$(sed -n 's/^BASIC_PASS=//p' "$BASIC_AUTH_ENV")
+    AUTH_HASH=$(sed -n 's/^BASIC_HTPASSWD=//p' "$BASIC_AUTH_ENV")
+    [ -n "$AUTH_USER" ] && [ -n "$AUTH_PASS" ] && [ -n "$AUTH_HASH" ] || { echo "$BASIC_AUTH_ENV needs BASIC_USER, BASIC_PASS, BASIC_HTPASSWD" >&2; return 2; }
+  fi
 
   say()    { printf '\033[1m> %s\033[0m\n' "$*"; }
   warn()   { printf '\033[31mx %s\033[0m\n' "$*" >&2; }
   notify() { [ -x "$NOTIFY_BIN" ] && "$NOTIFY_BIN" "$SITE_ID ($HOST): $1" "${2:-info}" >/dev/null 2>&1 || true; }
   up()     { IMAGE_TAG="$1" docker compose -f "$COMPOSE" up -d --force-recreate >/dev/null 2>&1; }
-  code()   { curl -s -o /dev/null -w '%{http_code}' -m 20 -A "$UA" "$1" || true; }
+  # curl with the site login (when there is one) passed as a config on stdin, so it stays out of `ps`.
+  get()    { if [ -n "$AUTH_USER" ]; then printf 'user = "%s:%s"\n' "$AUTH_USER" "$AUTH_PASS" | curl -K - "$@"; else curl "$@"; fi; }
+  code()   { get -s -o /dev/null -w '%{http_code}' -m 20 -A "$UA" "$1" || true; }
+  anon()   { curl -s -o /dev/null -w '%{http_code}' -m 20 -A "$UA" "$1" || true; }
 
   # Image cleaners delete images that no container uses, which silently breaks --rollback.
   # A STOPPED container (no network, no restart) keeps the previous image alive.
@@ -62,14 +76,25 @@ main() {
 
   # Checks that warn and never roll back: compression, share card, favicon.
   after() {
-    curl -s -o /dev/null -D - -m 20 -A "$UA" -H 'Accept-Encoding: gzip, br' "$SITE/" | grep -qi '^content-encoding' \
+    get -s -o /dev/null -D - -m 20 -A "$UA" -H 'Accept-Encoding: gzip, br' "$SITE/" | grep -qi '^content-encoding' \
       || warn "/ is NOT compressed: the compress middleware is missing from the route"
-    if [ -x "$META_BIN" ]; then "$META_BIN" "$SITE/" || warn "share card / favicon check failed (site stays up)"; fi
+    if [ -n "$AUTH_USER" ]; then
+      [ "$(anon "$SITE/")" = 401 ] || warn "/ does not ask for a login although BASIC_AUTH_ENV is set"
+      say "behind basic auth: share-card check waits for the public launch"
+    elif [ -x "$META_BIN" ]; then "$META_BIN" "$SITE/" || warn "share card / favicon check failed (site stays up)"; fi
+  }
+
+  render_route() {
+    local mw="$RID-compress" drop='/#auth$/d'
+    if [ -n "$AUTH_USER" ]; then mw="$RID-auth, $RID-compress"; drop='s/ #auth$//'; fi
+    # apr1 hashes use [./0-9A-Za-z$] only, so `|` is a safe sed delimiter for them.
+    sed -e "$drop" -e "s/__HOST__/$HOST/g" -e "s/__CTR__/$CTR/g" -e "s/__RID__/$RID/g" -e "s/__MW__/$mw/g" \
+      -e "s|__USERS__|$AUTH_HASH|g" "$ROOT/deploy/route.traefik.tmpl.yaml"
   }
 
   ensure_route() {
     local tmp; tmp=$(mktemp)
-    sed -e "s/__HOST__/$HOST/g" -e "s/__CTR__/$CTR/g" -e "s/__RID__/$RID/g" "$ROOT/deploy/route.traefik.tmpl.yaml" > "$tmp"
+    render_route > "$tmp"
     if ! docker exec "$PROXY_CTR" cat "$PROXY_DIR/$RID.yaml" 2>/dev/null | cmp -s - "$tmp"; then
       docker cp "$tmp" "$PROXY_CTR:$PROXY_DIR/$RID.yaml" && say "route $RID.yaml copied to $PROXY_CTR"
     fi
@@ -77,11 +102,12 @@ main() {
   }
 
   case "${1:-}" in
+    --print-route) render_route; return 0 ;;
     --status)
       echo "site     : $SITE"
       echo "recorded : $(cat "$CUR" 2>/dev/null || echo -)   previous: $(cat "$PREV" 2>/dev/null || echo -)"
       echo "running  : $(docker inspect -f '{{.Config.Image}} ({{.State.Health.Status}})' "$CTR" 2>/dev/null || echo none)"
-      echo "answers  : $(code "$SITE/")"
+      echo "answers  : $(code "$SITE/")$([ -n "$AUTH_USER" ] && echo " (logged in; without login: $(anon "$SITE/"))")"
       tail -5 "$HIST" 2>/dev/null || true
       return 0 ;;
     --rollback)

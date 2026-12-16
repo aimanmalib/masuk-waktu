@@ -1,9 +1,11 @@
 # <SITE_ID>-web, reached by the Traefik proxy BY NAME on the external `coolify` network. No published ports.
 #   ./deploy/deploy.sh vX.Y.Z   (the normal path: build, start, verify, roll back)
+# The service key is prefixed with the project name on purpose: on a shared Docker network every service
+# key becomes a network-wide DNS alias, and a bare `web` would answer for other projects' `web` too.
 name: ${SITE_ID:?set SITE_ID}
 
 services:
-  web:
+  masuk-waktu-web:
     image: ${SITE_ID}-web:${IMAGE_TAG:?set IMAGE_TAG}
     container_name: ${SITE_ID}-web
     restart: unless-stopped
@@ -11,6 +13,10 @@ services:
     read_only: true
     tmpfs: [/tmp, /app/.next/cache]
     security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 512m
+    labels:
+      entri: ${ENTRY_LABEL:-2026-join-the-sentry-agent-tracing-challenge-3-000-in}
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
