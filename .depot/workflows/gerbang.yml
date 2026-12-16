@@ -1,8 +1,4 @@
-# stack=npm → .depot/workflows/gerbang.yml
-# Gerbang masuk-waktu di Depot CI (mesin jauh) — dipanggil oleh ~/bin/gerbang-depot.sh (autopilot gerbang_jauh / deploy), bukan push/PR.
-# Dijana `~/bin/depot-workflow.sh` dari ~/ops/depot/templat/gerbang-npm.yml (stack: Node + npm, package-lock.json).
-# Tiada rahsia: nilai sintetik dalam `env`; pelari Depot TIADA /etc/machine-id.
-# + .depot/jana.conf (runner/env/alat/langkah) — sunting conf itu, kemudian `depot-workflow.sh --paksa`; jangan sunting fail ini.
+# CI gate for Masuk Waktu on Depot runners (workflow_dispatch only). No secrets: synthetic values in env.
 name: gerbang
 on: workflow_dispatch
 jobs:

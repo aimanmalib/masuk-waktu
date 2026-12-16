@@ -1,0 +1,38 @@
+# Development
+
+## Run the web app
+
+```bash
+npm ci
+npm run build
+npm run start        # http://localhost:3000
+```
+
+Node 22 or newer. `npm run dev` for development.
+
+## Change it without touching code
+
+| What | Where |
+|---|---|
+| Name, event, URL, links to video and source, accent colour, corner radius, languages | `kit.config.json` |
+| Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
+| The recorded run on the home page, example questions, agent versions, the build-status table | `data/demo.json` |
+| Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
+
+The design rules are in [DESIGN.md](../DESIGN.md).
+
+## Tests
+
+```bash
+bash scripts/gate.sh # the single gate: static tests + production build (agent tests join it later)
+npm test             # no colour or size outside tokens, same keys in every language, motion rules
+npm run e2e          # judge path + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
+```
+
+The e2e suite walks `/` → `/try` → `/stage`, the stage replay, the language switch and reduced motion. The floor checks
+every page at 320 px and in both languages: no horizontal overflow, every tappable thing at least 44 px, clean console.
+
+## Deploy
+
+`Dockerfile` builds a standalone image. `deploy/` holds a compose file, a Traefik route with compression, and
+`deploy.sh` (build, start, verify, roll back). Copy `deploy/site.env.example` to `deploy/site.env` first.

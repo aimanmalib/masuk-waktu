@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "{name}: setiap span hijau, waktu solat tetap salah",
+    "description": "{name} ialah ejen dwibahasa kecil yang menjawab soalan waktu solat bagi tempat di Malaysia daripada data awam e-Solat JAKIM, dijejak sepenuhnya dengan Sentry."
+  },
+  "notice": {
+    "text": "Kerja dalam proses untuk {event}. Jawapan yang dipapar ialah probe yang dirakam.",
+    "slides": "Slaid",
+    "video": "Video demo",
+    "source": "Kod sumber"
+  },
+  "nav": {
+    "home": "Laman utama {name}",
+    "language": "Bahasa",
+    "skip": "Langkau ke kandungan"
+  },
+  "hero": {
+    "title": "Setiap span hijau. Waktu solat tetap salah.",
+    "lead": "Saya bertanya waktu Maghrib di Johor Bahru kepada ejen AI. Ia memilih kod zon yang sah untuk dua buah pulau, setiap panggilan alat berjaya, dan jawapannya {minutes} minit terlalu awal.",
+    "primary": "Tanya ejen",
+    "secondary": "Tonton tiga ejen",
+    "how": "Cara ia mendapat tempat yang betul: nama tempat dipadankan dengan salah satu daripada 60 zon JAKIM melalui jadual carian sebelum model melihatnya, dan jawapan mesti memetik waktu yang dipulangkan alat.",
+    "proofTry": "Tanpa log masuk. Waktu daripada e-Solat JAKIM.",
+    "replay": "Main semula",
+    "frameLabel": "Larian ejen yang dirakam: empat span berjaya, kemudian jawapan {answer} untuk {place} sedangkan JAKIM memberi {truth}."
+  },
+  "probe": {
+    "question": "Pukul berapa Maghrib di Johor Bahru hari ini?",
+    "agentSaid": "Jawapan ejen",
+    "zone": "Zon {zone}: {zoneName}",
+    "truth": "JAKIM untuk {place} ({zone})",
+    "early": "{minutes} minit awal",
+    "measured": "Dirakam pada {date} dengan data e-Solat JAKIM.",
+    "spansTitle": "Apa yang Sentry nampak",
+    "allOk": "Setiap span selesai tanpa ralat."
+  },
+  "spans": {
+    "invoke": "Larian ejen bermula",
+    "pick": "Model memilih kod zon",
+    "tool": "Alat memulangkan waktu JHR01",
+    "answer": "Model menulis jawapan"
+  },
+  "steps": {
+    "progress": "Span dalam larian ini",
+    "state": {
+      "done": "selesai",
+      "active": "sedang berjalan",
+      "pending": "belum bermula",
+      "failed": "ralat"
+    }
+  },
+  "examples": {
+    "title": "Soalan yang akan dijawab",
+    "jbMaghrib": "Pukul berapa Maghrib di Johor Bahru hari ini?",
+    "kuchingSubuh": "When is Subuh in Kuching today?",
+    "klIsyakTomorrow": "Isyak di Kuala Lumpur esok pukul berapa?",
+    "langkawiAsar": "What time is Asar in Langkawi?"
+  },
+  "try": {
+    "title": "Tanya waktu solat",
+    "lead": "Ejen sebenar dibuka di halaman ini sebaik sahaja versi 3 lulus set ujian yang sama dengan dua versi lain. Ia menjawab dalam bahasa Melayu atau Inggeris, ikut bahasa soalan anda.",
+    "closed": "Belum dibuka",
+    "closedLead": "Sementara itu, larian yang dirakam di pentas menunjukkan apa yang salah tanpanya.",
+    "stage": "Tonton tiga ejen"
+  },
+  "stage": {
+    "title": "Satu soalan, tiga ejen",
+    "label": "Larian yang dirakam. Jawapan v1 dan v2 sengaja salah; jangan gunakannya untuk solat.",
+    "lead": "Soalan yang sama dihantar kepada tiga versi ejen. Setiap langkah ialah satu span, seperti yang dirakam Sentry.",
+    "play": "Main",
+    "next": "Span seterusnya",
+    "again": "Mula semula",
+    "captionIdle": "Tekan Main untuk memainkan semula larian ejen pertama.",
+    "captionRunning": "Span {step} daripada {total}.",
+    "captionDone": "Semua span selesai. Jawapannya untuk tempat yang salah.",
+    "pending": "Belum dirakam",
+    "pendingLead": "Dirakam apabila versi ini dijalankan atas set ujian.",
+    "v1": "v1: naif",
+    "v1Lead": "Model memilih kod zon sendiri.",
+    "v2": "v2: jadual zon dalam prompt",
+    "v2Lead": "Kesemua 60 zon ditampal ke dalam prompt.",
+    "v3": "v3: carian zon dan semakan",
+    "v3Lead": "Kod mencari zon; jawapan disemak dengan output alat."
+  },
+  "how": {
+    "title": "Cara ia berfungsi",
+    "lead": "Empat langkah, setiap satu span yang boleh dibuka dalam Sentry.",
+    "find": "Cari zon",
+    "findBody": "Nama tempat dalam soalan anda dipadankan dengan salah satu daripada 60 zon waktu solat JAKIM. Jika satu nama ada dua zon, ia bertanya anda yang mana.",
+    "fetch": "Ambil waktu",
+    "fetchBody": "Satu panggilan ke e-Solat JAKIM untuk zon dan hari itu, disimpan dalam cache supaya JAKIM ditanya sekali sahaja.",
+    "answer": "Jawab dalam bahasa anda",
+    "answerBody": "Model menulis satu ayat dalam bahasa Melayu atau Inggeris dengan waktu, zon dan sumbernya.",
+    "check": "Semak sebelum dipapar",
+    "checkBody": "Jika waktu dalam ayat itu bukan waktu yang dipulangkan JAKIM, jawapan ditolak dan larian ditanda sebagai ralat."
+  },
+  "about": {
+    "title": "Privasi dan had",
+    "privacy": "Soalan anda dan jawapan ejen dihantar ke Sentry untuk penjejakan. Tiada akaun, tiada kuki penjejak, dan alamat IP tidak disimpan.",
+    "disclaimer": "Waktu diambil daripada e-Solat JAKIM bagi zon yang dipaparkan. {name} tidak mengeluarkan hukum; rujuk masjid berdekatan atau JAKIM jika ragu-ragu.",
+    "data": "{name} menggunakan data awam e-Solat JAKIM. Ia bukan perkhidmatan rasmi JAKIM."
+  },
+  "build": {
+    "title": "Apa yang benar dalam binaan ini",
+    "lead": "Had yang jujur, supaya anda tahu apa yang anda lihat.",
+    "part": "Bahagian",
+    "state": "Keadaan",
+    "note": "Nota",
+    "works": "Berfungsi",
+    "scripted": "Dirakam",
+    "notBuilt": "Belum dibina",
+    "site": "Laman ini",
+    "siteNote": "Halaman dan kedua-dua bahasa.",
+    "probe": "Jawapan Johor Bahru",
+    "probeNote": "Probe yang dirakam sebelum binaan: waktu JAKIM sebenar, dimainkan semula di sini.",
+    "agent": "Ejen (v1, v2, v3)",
+    "agentNote": "Dibina seterusnya, kemudian diukur atas satu set emas.",
+    "tracing": "Penjejakan Sentry",
+    "tracingNote": "Panggilan model, panggilan alat dan token, sebaik ejen berjalan.",
+    "eval": "Ukuran",
+    "evalNote": "Ketepatan, token dan kos setiap versi, dijana daripada fail keputusan."
+  },
+  "footer": {
+    "built": "Dibina untuk {event}.",
+    "limits": "Menggunakan data awam e-Solat JAKIM; bukan perkhidmatan rasmi JAKIM.",
+    "source": "Kod sumber"
+  },
+  "dev": {
+    "title": "Galeri komponen",
+    "lead": "Setiap komponen dalam setiap keadaan. Bina skrin baharu daripadanya.",
+    "buttons": "Butang",
+    "stepper": "Langkah span",
+    "card": "Kad jawapan",
+    "frames": "Bingkai peranti",
+    "toasts": "Toast",
+    "toastOk": "Papar toast berjaya",
+    "toastFail": "Papar toast ralat",
+    "toastOkText": "Disalin",
+    "toastFailText": "Tidak dapat menyalin",
+    "tokens": "Token"
+  },
+  "notFound": {
+    "title": "Halaman ini tidak wujud.",
+    "lead": "Pautan itu mungkin lama atau tersalah taip.",
+    "home": "Pergi ke permulaan"
+  }
+}

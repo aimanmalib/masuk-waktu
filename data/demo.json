@@ -1,0 +1,93 @@
+{
+  "probe": {
+    "measuredOn": "2026-12-13",
+    "place": "Johor Bahru",
+    "prayer": "maghrib",
+    "answer": {
+      "zone": "JHR01",
+      "zoneName": "Pulau Aur dan Pulau Pemanggil",
+      "time": "18:57"
+    },
+    "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:01"
+    },
+    "spans": [
+      {
+        "id": "invoke",
+        "op": "invoke_agent",
+        "ms": 700
+      },
+      {
+        "id": "pick",
+        "op": "chat",
+        "ms": 1300
+      },
+      {
+        "id": "tool",
+        "op": "execute_tool get_prayer_times(zone=\"JHR01\")",
+        "ms": 1100
+      },
+      {
+        "id": "answer",
+        "op": "chat",
+        "ms": 900
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "jbMaghrib",
+      "lang": "ms"
+    },
+    {
+      "id": "kuchingSubuh",
+      "lang": "en"
+    },
+    {
+      "id": "klIsyakTomorrow",
+      "lang": "ms"
+    },
+    {
+      "id": "langkawiAsar",
+      "lang": "en"
+    }
+  ],
+  "versions": [
+    {
+      "id": "v1",
+      "state": "recorded"
+    },
+    {
+      "id": "v2",
+      "state": "pending"
+    },
+    {
+      "id": "v3",
+      "state": "pending"
+    }
+  ],
+  "build": [
+    {
+      "id": "site",
+      "state": "works"
+    },
+    {
+      "id": "probe",
+      "state": "scripted"
+    },
+    {
+      "id": "agent",
+      "state": "notBuilt"
+    },
+    {
+      "id": "tracing",
+      "state": "notBuilt"
+    },
+    {
+      "id": "eval",
+      "state": "notBuilt"
+    }
+  ]
+}

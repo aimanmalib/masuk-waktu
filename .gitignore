@@ -14,3 +14,14 @@ __pycache__/
 .venv/
 /video/*.mp4
 /video/mentah/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/HISTORY.log
+deploy/.deploy.lock
+deploy/site.env
+shots/

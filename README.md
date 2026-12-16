@@ -10,7 +10,8 @@ Built for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-
 
 ## Status
 
-Work in progress. The first commit was made after the Entry Period began (9 December 2026).
+Work in progress. The first commit was made after the Entry Period began (9 December 2026). The site skeleton is up;
+the agent comes next. How to run and test it: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Decisions: [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
 ## Licence
 

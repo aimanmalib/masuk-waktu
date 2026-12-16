@@ -1,0 +1,17 @@
+{
+  "name": "Masuk Waktu",
+  "slug": "masuk-waktu",
+  "url": "https://masuk-waktu.sasateguh.com",
+  "repo": "https://github.com/aimanmalib/masuk-waktu",
+  "slides": "",
+  "video": "",
+  "event": "Sentry Agent Tracing Challenge",
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "ms"
+  ],
+  "theme": "light",
+  "accent": "",
+  "radius": 14
+}

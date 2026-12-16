@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "{name}: every span was green, the prayer time was wrong",
+    "description": "{name} is a small bilingual agent that answers prayer-time questions for places in Malaysia from JAKIM's public e-Solat data, traced end to end with Sentry."
+  },
+  "notice": {
+    "text": "Work in progress for the {event}. The answer shown is a recorded probe.",
+    "slides": "Slides",
+    "video": "Demo video",
+    "source": "Source code"
+  },
+  "nav": {
+    "home": "{name} home",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "Every span was green. The prayer time was wrong.",
+    "lead": "I asked an AI agent for Maghrib in Johor Bahru. It picked a real zone code for two islands, every tool call succeeded, and the answer was {minutes} minutes early.",
+    "primary": "Ask the agent",
+    "secondary": "Watch three agents",
+    "how": "How it gets the place right: the town is matched to one of JAKIM's 60 zones by a lookup table before any model sees it, and the answer must quote the time the tool returned.",
+    "proofTry": "No sign-in. Times come from JAKIM e-Solat.",
+    "replay": "Play again",
+    "frameLabel": "A recorded agent run: four successful spans, then an answer of {answer} for {place} when JAKIM gives {truth}."
+  },
+  "probe": {
+    "question": "What time is Maghrib in Johor Bahru today?",
+    "agentSaid": "The agent said",
+    "zone": "Zone {zone}: {zoneName}",
+    "truth": "JAKIM for {place} ({zone})",
+    "early": "{minutes} min early",
+    "measured": "Recorded on {date} with JAKIM e-Solat data.",
+    "spansTitle": "What Sentry saw",
+    "allOk": "Every span finished without an error."
+  },
+  "spans": {
+    "invoke": "Agent run starts",
+    "pick": "Model picks a zone code",
+    "tool": "Tool returns times for JHR01",
+    "answer": "Model writes the answer"
+  },
+  "steps": {
+    "progress": "Spans in this run",
+    "state": {
+      "done": "finished",
+      "active": "running",
+      "pending": "not started",
+      "failed": "error"
+    }
+  },
+  "examples": {
+    "title": "Questions it will answer",
+    "jbMaghrib": "Pukul berapa Maghrib di Johor Bahru hari ini?",
+    "kuchingSubuh": "When is Subuh in Kuching today?",
+    "klIsyakTomorrow": "Isyak di Kuala Lumpur esok pukul berapa?",
+    "langkawiAsar": "What time is Asar in Langkawi?"
+  },
+  "try": {
+    "title": "Ask about a prayer time",
+    "lead": "The live agent opens on this page once version 3 passes the same test set as the other two. It answers in Malay or English, whichever you ask in.",
+    "closed": "Not open yet",
+    "closedLead": "Until then, the recorded run on the stage shows what goes wrong without it.",
+    "stage": "Watch three agents"
+  },
+  "stage": {
+    "title": "One question, three agents",
+    "label": "Recorded runs. The v1 and v2 answers are wrong on purpose; do not use them for prayer.",
+    "lead": "The same question goes to three versions of the agent. Each step is one span, as Sentry recorded it.",
+    "play": "Play",
+    "next": "Next span",
+    "again": "Start over",
+    "captionIdle": "Press Play to replay the first agent's run.",
+    "captionRunning": "Span {step} of {total}.",
+    "captionDone": "All spans finished. The answer is for the wrong place.",
+    "pending": "Not recorded yet",
+    "pendingLead": "Recorded when this version runs on the test set.",
+    "v1": "v1: naive",
+    "v1Lead": "The model chooses the zone code itself.",
+    "v2": "v2: zone table in the prompt",
+    "v2Lead": "All 60 zones are pasted into the prompt.",
+    "v3": "v3: zone lookup and checks",
+    "v3Lead": "Code finds the zone; the answer is checked against the tool."
+  },
+  "how": {
+    "title": "How it works",
+    "lead": "Four steps, each one a span you can open in Sentry.",
+    "find": "Find the zone",
+    "findBody": "The town in your question is matched to one of JAKIM's 60 prayer-time zones. Two zones for one name means it asks you which.",
+    "fetch": "Fetch the times",
+    "fetchBody": "One call to JAKIM e-Solat for that zone and day, cached so JAKIM is asked at most once.",
+    "answer": "Answer in your language",
+    "answerBody": "The model writes one sentence in Malay or English with the time, the zone and the source.",
+    "check": "Check before showing",
+    "checkBody": "If the time in the sentence is not the time JAKIM returned, the answer is rejected and the run is marked as an error."
+  },
+  "about": {
+    "title": "Privacy and limits",
+    "privacy": "Your question and the agent's answer are sent to Sentry for tracing. No account, no tracking cookies, and IP addresses are not stored.",
+    "disclaimer": "Times come from JAKIM e-Solat for the zone shown. {name} does not issue religious rulings; check with your local mosque or JAKIM if unsure.",
+    "data": "{name} uses JAKIM's public e-Solat data. It is not an official JAKIM service."
+  },
+  "build": {
+    "title": "What is real in this build",
+    "lead": "Honest limits, so you know what you are looking at.",
+    "part": "Part",
+    "state": "State",
+    "note": "Note",
+    "works": "Works",
+    "scripted": "Recorded",
+    "notBuilt": "Not built yet",
+    "site": "This site",
+    "siteNote": "Pages and both languages.",
+    "probe": "The Johor Bahru answer",
+    "probeNote": "A probe recorded before the build: real JAKIM times, replayed here.",
+    "agent": "The agent (v1, v2, v3)",
+    "agentNote": "Built next, then measured on one golden set.",
+    "tracing": "Sentry tracing",
+    "tracingNote": "Model calls, tool calls and tokens, once the agent runs.",
+    "eval": "Measurements",
+    "evalNote": "Accuracy, tokens and cost per version, generated from the result files."
+  },
+  "footer": {
+    "built": "Built for the {event}.",
+    "limits": "Uses JAKIM's public e-Solat data; not an official JAKIM service.",
+    "source": "Source code"
+  },
+  "dev": {
+    "title": "Component gallery",
+    "lead": "Every component in every state. Build new screens from these.",
+    "buttons": "Buttons",
+    "stepper": "Span stepper",
+    "card": "Answer card",
+    "frames": "Device frames",
+    "toasts": "Toasts",
+    "toastOk": "Show success toast",
+    "toastFail": "Show error toast",
+    "toastOkText": "Copied",
+    "toastFailText": "Could not copy",
+    "tokens": "Tokens"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "lead": "The link may be old, or mistyped.",
+    "home": "Go to the start"
+  }
+}
