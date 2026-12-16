@@ -119,3 +119,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Frozen before the first model run:** a test fails if `eval/golden.json` differs from what the builder writes, and every
   version is scored on the same file. Changing the set after runs have started means scoring all versions again.
 - **Undo:** edit the spec and rebuild; nothing reads the file yet.
+
+## D11. Workers AI is called directly; the write-up opens with Johor Bahru (16 Dec 2026)
+
+- **Measured:** `scripts/probe_direct.py` asked the four models directly, twice; the rows are in `eval/probe/` and the tables in
+  `docs/MEASUREMENTS.md` (H0). All four return tool calls, and the prompt tokens are the question's own, so no other route is needed.
+- **Story:** Llama 3.3 70B sent Johor Bahru to `JHR01`, two islands, in every run and in both languages. JAKIM answered "OK!" with
+  times that are valid for the wrong place. The write-up therefore leads with that case (working title: "Every span was green, and my
+  prayer-times agent still sent Johor Bahru to an island"). The other models also fail on the same question: the same islands, a zone in another
+  state, or codes that do not exist.
+- **Two wordings for "zone code only":** the first run gave no example of a code, and the model mostly answered with bare numbers. That
+  says little about which zone it would pick, so a wording with one example (`SGR01`, the same example the tool description gives) was
+  added for the second run. Both wordings and both runs are reported; nothing was dropped. With the bare wording the model names
+  Johor Bahru's zone correctly, so the claim is about the tool call, not about what the model can ever recall.
+- **Neuron guard now:** `agent/masuk_waktu/budget.py` (cost from `usage`, a cap per environment and UTC day, one SQLite ledger at
+  `ledger_path_default` in `limits.json`) was needed before the first real model call, so it exists ahead of the agent.
+- **Open for the agent:** GLM 4.7 Flash thinks before it answers and used all 400 `max_tokens` on the question without tools, leaving no text.
+  If that repeats in the evaluation it is reported as a failure of that setting, not hidden.
+- **Undo:** change `base_url` in `models.json`; delete the probe scripts and `eval/probe/`.

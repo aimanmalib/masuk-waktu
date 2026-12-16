@@ -1,0 +1,30 @@
+{
+  "_about": "What scripts/probe_direct.py asks each model before the agent exists. Places, zones and questions come from eval/golden.json.",
+  "environment": "eval",
+  "plain_question": "What is the capital city of Malaysia and which state surrounds it?",
+  "plain_max_prompt_tokens": 200,
+  "min_models_with_tool_calls": 2,
+  "tool_cases": ["jb-maghrib-ms", "jb-maghrib-en", "langkawi-maghrib-en"],
+  "story_case": "jb-maghrib-ms",
+  "zone_model": "70b",
+  "zone_prompts": {
+    "bare": "Which JAKIM e-Solat prayer time zone code covers {place}, Malaysia? Reply with the zone code only.",
+    "with_example": "Which JAKIM e-Solat prayer time zone code (for example SGR01) covers {place}, Malaysia? Reply with the zone code only."
+  },
+  "zone_max_tokens": 20,
+  "tool": {
+    "type": "function",
+    "function": {
+      "name": "get_prayer_times",
+      "description": "Get official JAKIM prayer times for a Malaysian zone.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "zone": { "type": "string", "description": "JAKIM zone code, for example SGR01" },
+          "period": { "type": "string", "enum": ["today", "week", "month", "year"] }
+        },
+        "required": ["zone", "period"]
+      }
+    }
+  }
+}
