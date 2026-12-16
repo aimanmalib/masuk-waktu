@@ -1,0 +1,29 @@
+{
+  "_about": "Workers AI models and their Neuron rates per million tokens, read from pricing_source on pricing_read.",
+  "base_url": "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1",
+  "pricing_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "pricing_read": "2026-12-16",
+  "usd_per_1000_neurons": 0.011,
+  "models": {
+    "70b": {
+      "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "neurons_per_m_input": 26668,
+      "neurons_per_m_output": 204805
+    },
+    "8b": {
+      "id": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "neurons_per_m_input": 4119,
+      "neurons_per_m_output": 34868
+    },
+    "mistral": {
+      "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "neurons_per_m_input": 31876,
+      "neurons_per_m_output": 50488
+    },
+    "glm": {
+      "id": "@cf/zai-org/glm-4.7-flash",
+      "neurons_per_m_input": 5500,
+      "neurons_per_m_output": 36400
+    }
+  }
+}

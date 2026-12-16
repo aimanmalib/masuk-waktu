@@ -1,0 +1,17 @@
+{
+  "_about": "How each agent version is built. Changing a value here needs no code change.",
+  "release_prefix": "masuk-waktu@",
+  "versions": {
+    "v1": { "release": "1.0.0", "prompt": "v1.md", "model": "70b" },
+    "v2": { "release": "2.0.0", "prompt": "v2.md", "model": "70b" },
+    "v3": { "release": "3.0.0", "prompt": "v3.md", "model": "70b" }
+  },
+  "demo": { "version": "v3", "model": "70b" },
+  "temperature": 0,
+  "max_tokens": 400,
+  "max_tool_calls": 6,
+  "fuzzy_cutoff": 0.88,
+  "place_prefixes": ["bandar", "kg", "kampung"],
+  "date_range_days": 31,
+  "conversation": { "ttl_minutes": 30, "max_turns": 6 }
+}

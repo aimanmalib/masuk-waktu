@@ -1,0 +1,28 @@
+[project]
+name = "masuk-waktu"
+version = "0.1.0"
+description = "Bilingual prayer-time agent over JAKIM e-Solat, traced with Sentry"
+requires-python = "==3.12.*"
+license = "MIT"
+dependencies = [
+    "fastapi==0.168.1",
+    "httpx==0.29.0",
+    "pydantic-ai-slim[openai]==2.81.0",
+    "sentry-sdk==3.1.0",
+    "uvicorn==0.57.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "masuk_waktu"
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

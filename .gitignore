@@ -12,6 +12,7 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
 /video/*.mp4
 /video/mentah/
 out/

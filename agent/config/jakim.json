@@ -1,0 +1,30 @@
+{
+  "_about": "JAKIM e-Solat: where to read, how politely, how long to keep it, and what the prayers are called.",
+  "url": "https://www.e-solat.gov.my/index.php",
+  "route": "esolatApi/TakwimSolat",
+  "periods": ["today", "week", "month", "year"],
+  "user_agent": "masuk-waktu/1.0",
+  "min_interval_seconds": 1.0,
+  "timeout_seconds": 30,
+  "status_ok": "OK!",
+  "status_no_record": "NO_RECORD!",
+  "timezone": "Asia/Kuala_Lumpur",
+  "cache_valid_until": { "today": "end_of_day", "week": "end_of_day", "month": "end_of_month", "year": "end_of_day" },
+  "prayers": {
+    "imsak": { "ms": "Imsak", "en": "Imsak" },
+    "fajr": { "ms": "Subuh", "en": "Fajr" },
+    "syuruk": { "ms": "Syuruk", "en": "Sunrise" },
+    "dhuhr": { "ms": "Zohor", "en": "Dhuhr" },
+    "asr": { "ms": "Asar", "en": "Asr" },
+    "maghrib": { "ms": "Maghrib", "en": "Maghrib" },
+    "isha": { "ms": "Isyak", "en": "Isha" }
+  },
+  "zones_page": {
+    "url": "https://www.e-solat.gov.my/index.php?siteId=24&pageId=24",
+    "expected_zones": 60,
+    "part_qualifiers": ["Timur", "Barat", "Atas", "Bawah"],
+    "drop_qualifiers": ["Daerah Kecil"],
+    "whole_state_prefix": "Seluruh Negeri",
+    "not_a_place": ["Zon Khas"]
+  }
+}

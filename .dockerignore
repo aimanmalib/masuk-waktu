@@ -14,7 +14,8 @@ shots
 eval/
 docs/
 video/
-.venv
+**/.venv
+**/.pytest_cache
 **/__pycache__
 deploy/CURRENT_TAG
 deploy/PREVIOUS_TAG
