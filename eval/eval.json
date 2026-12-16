@@ -2,6 +2,7 @@
   "_about": "Settings for eval/run.py, eval/judge.py and eval/score.py. Change a value here; no code change.",
   "environment": "eval",
   "golden": "eval/golden.json",
+  "conversations": "eval/conversations.json",
   "queue": "eval/queue.json",
   "raw_dir": "eval/raw",
   "results_dir": "eval/results",

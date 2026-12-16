@@ -15,6 +15,7 @@ from sentry_sdk.ai import set_conversation_id
 from . import observability
 from .agent import PrayerAgent
 from .budget import Budget, BudgetExceeded
+from .conversations import Conversations
 from .run import Run
 from .settings import config
 from .zones import zones
@@ -58,6 +59,7 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
         environment, demo = os.environ.get("MASUK_WAKTU_ENV", "dev"), config("agent")["demo"]
         observability.init(environment, demo["version"])
         agent = PrayerAgent(demo["version"], Budget(environment), alias=demo["model"])
+    conversations = Conversations()
     app = FastAPI(title="Masuk Waktu agent", docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.get("/healthz")
@@ -73,7 +75,7 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
             with observability.traced_run(agent.version, agent.alias, {"ui.lang": body.lang}) as trace:
                 reply["trace_id"] = trace.id
                 set_conversation_id(conversation)
-                await agent.ask(body.question, run)
+                await agent.ask(body.question, run, conversations.get(conversation))
         except BudgetExceeded:
             return JSONResponse(reply | {"error": "budget"}, 503)
         except Exception:  # traced_run has sent it to Sentry; the visitor gets a reason code and the trace id

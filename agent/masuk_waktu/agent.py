@@ -7,6 +7,7 @@ from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
 from .budget import Budget
+from .conversations import Conversation
 from .grounding import check
 from .jakim import JakimClient
 from .models import MeteredModel, model_settings, workers_ai
@@ -69,18 +70,22 @@ class PrayerAgent:
         for validator in VALIDATORS.get(version, []):
             self.agent.output_validator(validator)
 
-    async def ask(self, question: str, run: Run | None = None) -> Run:
-        """Answers one question. Pass your own `run` to keep the record when this raises."""
+    async def ask(self, question: str, run: Run | None = None, conversation: Conversation | None = None) -> Run:
+        """Answers one question. Pass your own `run` to keep the record when this raises. With a `conversation` the
+        model sees its earlier turns and may reuse the zones found in them; a failed turn is not added to it."""
         run = run or Run()
         started = time.monotonic()
         try:
             result = await self.agent.run(
                 question,
-                deps=Deps(run, self.jakim),
+                deps=Deps(run, self.jakim, conversation.resolved if conversation else set()),
                 model=MeteredModel(self.model, self.alias, self.budget, run),
                 instructions=instructions(self.version, self.jakim.now()),
+                message_history=conversation.history() if conversation else None,
             )
             run.answer = result.output
+            if conversation is not None:
+                conversation.add(result.new_messages(), time.monotonic())
         finally:
             run.latency_ms = round((time.monotonic() - started) * 1000)
             annotate({

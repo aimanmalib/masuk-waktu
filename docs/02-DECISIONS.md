@@ -241,3 +241,24 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Service:** with version 3 built, `create_app()` now starts (it still needs the Workers AI key files).
 - **Undo:** remove `v2`/`v3` from `TOOLS` in `tools.py` (the evaluator then passes them over again) and delete `grounding.py`,
   `prompts/v2.md`, `prompts/v3.md` and `tests/test_agent_v3.py`.
+
+## D16. Conversations: earlier turns and found zones per conversation id, and ten scripted conversations for H6 (16 Dec 2026)
+
+- **What is remembered:** `agent/masuk_waktu/conversations.py` keeps, per `conversation_id`, each turn's own messages and the zones
+  `find_zone` found in any turn. `PrayerAgent.ask(question, run, conversation)` passes the latest turns as `message_history` and
+  the found zones as `Deps.resolved`, so a follow-up ("Esok?", "Tomorrow?") reads the zone from the conversation and version 3 may
+  call `get_prayer_times` for it without looking the place up again. Grounding stays per question: each answer's times must come
+  from rows returned in that turn.
+- **Limits** live in `agent.json` (`conversation`): a conversation idle for more than `ttl_minutes` (30) is forgotten and the
+  same id starts afresh; the model is shown at most `max_turns` (6) latest turns, whole, so a tool result never loses its call.
+  A turn that fails is not added. The store is in memory in the agent process: one container, and a restart forgetting open
+  conversations costs a visitor one repeated place name, so no database.
+- **Service:** `/ask` uses the conversation of the id sent (a new id when none) and still sets it with `set_conversation_id`.
+- **H6 set:** `eval/conversations.json` holds 10 conversations of 3 turns (5 Malay, 5 English): place and prayer, then the next
+  day, then another prayer today. Only the first turn names the place. Each names a golden case (`place_case`) whose place and
+  expected zone it uses, so no zone is typed twice. The runner asks a queue item with `"set": "conversations"` as one conversation
+  per entry, judges every turn as a case (`<conversation>-t<n>`, same classes), tags each with `eval.conversation` and the
+  conversation id Sentry shows, and writes a conversation's rows together: one stopped halfway is asked again from its first turn.
+  Queue items for it are added with the version 2 and 3 runs.
+- **Undo:** drop the `conversation` argument in `agent.py` and `api.py`, and delete `conversations.py`, `eval/conversations.json`,
+  `units()` in `eval/run.py` and the two conversation test files.

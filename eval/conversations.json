@@ -1,0 +1,225 @@
+{
+  "_about": "Scripted conversations for H6: three turns each, five in Malay and five in English. Only the first turn names the place; the second asks for the next day and the third for another prayer, so both must reuse the zone from the first turn without asking again. `place_case` is the golden case whose place and expected zone the conversation uses (eval/golden.json), so the zone is never typed here. `day_offset` counts from the Malaysian calendar day of the run.",
+  "conversations": [
+    {
+      "id": "ipoh-ms",
+      "lang": "ms",
+      "place_case": "ipoh-isha-ms",
+      "turns": [
+        {
+          "question": "Pukul berapa Isyak di Ipoh hari ini?",
+          "prayer": "isha",
+          "day_offset": 0
+        },
+        {
+          "question": "Esok?",
+          "prayer": "isha",
+          "day_offset": 1
+        },
+        {
+          "question": "Subuh hari ini pula?",
+          "prayer": "fajr",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "melaka-ms",
+      "lang": "ms",
+      "place_case": "melaka-fajr-ms",
+      "turns": [
+        {
+          "question": "Pukul berapa Subuh di Melaka hari ini?",
+          "prayer": "fajr",
+          "day_offset": 0
+        },
+        {
+          "question": "Esok?",
+          "prayer": "fajr",
+          "day_offset": 1
+        },
+        {
+          "question": "Maghrib hari ini pula?",
+          "prayer": "maghrib",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "kuching-ms",
+      "lang": "ms",
+      "place_case": "kuching-asr-ms",
+      "turns": [
+        {
+          "question": "Pukul berapa Asar di Kuching hari ini?",
+          "prayer": "asr",
+          "day_offset": 0
+        },
+        {
+          "question": "Esok?",
+          "prayer": "asr",
+          "day_offset": 1
+        },
+        {
+          "question": "Isyak hari ini pula?",
+          "prayer": "isha",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "johor-bahru-ms",
+      "lang": "ms",
+      "place_case": "jb-maghrib-ms",
+      "turns": [
+        {
+          "question": "Pukul berapa Maghrib di Johor Bahru hari ini?",
+          "prayer": "maghrib",
+          "day_offset": 0
+        },
+        {
+          "question": "Esok?",
+          "prayer": "maghrib",
+          "day_offset": 1
+        },
+        {
+          "question": "Zohor hari ini pula?",
+          "prayer": "dhuhr",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "kota-bharu-ms",
+      "lang": "ms",
+      "place_case": "kota-bharu-fajr-ms",
+      "turns": [
+        {
+          "question": "Pukul berapa Subuh di Kota Bharu hari ini?",
+          "prayer": "fajr",
+          "day_offset": 0
+        },
+        {
+          "question": "Esok?",
+          "prayer": "fajr",
+          "day_offset": 1
+        },
+        {
+          "question": "Asar hari ini pula?",
+          "prayer": "asr",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "kuala-lumpur-en",
+      "lang": "en",
+      "place_case": "kl-asr-en",
+      "turns": [
+        {
+          "question": "What time is Asr in Kuala Lumpur today?",
+          "prayer": "asr",
+          "day_offset": 0
+        },
+        {
+          "question": "Tomorrow?",
+          "prayer": "asr",
+          "day_offset": 1
+        },
+        {
+          "question": "And Maghrib today?",
+          "prayer": "maghrib",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "shah-alam-en",
+      "lang": "en",
+      "place_case": "shah-alam-isha-en",
+      "turns": [
+        {
+          "question": "What time is Isha in Shah Alam today?",
+          "prayer": "isha",
+          "day_offset": 0
+        },
+        {
+          "question": "Tomorrow?",
+          "prayer": "isha",
+          "day_offset": 1
+        },
+        {
+          "question": "And Fajr today?",
+          "prayer": "fajr",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "george-town-en",
+      "lang": "en",
+      "place_case": "george-town-dhuhr-en",
+      "turns": [
+        {
+          "question": "What time is Zuhr in George Town today?",
+          "prayer": "dhuhr",
+          "day_offset": 0
+        },
+        {
+          "question": "Tomorrow?",
+          "prayer": "dhuhr",
+          "day_offset": 1
+        },
+        {
+          "question": "And Isha today?",
+          "prayer": "isha",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "kota-kinabalu-en",
+      "lang": "en",
+      "place_case": "kota-kinabalu-isha-en",
+      "turns": [
+        {
+          "question": "What time is Maghrib in Kota Kinabalu today?",
+          "prayer": "maghrib",
+          "day_offset": 0
+        },
+        {
+          "question": "Tomorrow?",
+          "prayer": "maghrib",
+          "day_offset": 1
+        },
+        {
+          "question": "And Asr today?",
+          "prayer": "asr",
+          "day_offset": 0
+        }
+      ]
+    },
+    {
+      "id": "kuantan-en",
+      "lang": "en",
+      "place_case": "kuantan-asr-en",
+      "turns": [
+        {
+          "question": "What time is Zuhr in Kuantan today?",
+          "prayer": "dhuhr",
+          "day_offset": 0
+        },
+        {
+          "question": "Tomorrow?",
+          "prayer": "dhuhr",
+          "day_offset": 1
+        },
+        {
+          "question": "And Fajr today?",
+          "prayer": "fajr",
+          "day_offset": 0
+        }
+      ]
+    }
+  ]
+}

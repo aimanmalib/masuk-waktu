@@ -3,6 +3,8 @@
     uv run --project agent python -m eval.run              # work down eval/queue.json
     uv run --project agent python -m eval.run --promote    # copy finished runs from eval/raw to eval/results
 
+A queue item's `set` is "golden", "special" or "conversations" (H6: eval/conversations.json, every turn judged).
+
 Runs are written to eval/raw (not tracked) one line per case as soon as it is judged, so a stopped run loses nothing.
 A used-up Neuron day (our cap or Cloudflare's) or an unreadable JAKIM stops the queue; the next start carries on.
 Finished runs are copied to eval/results, which only ever grows, and committed from there.
@@ -22,10 +24,12 @@ from typing import Any
 
 import sentry_sdk
 from pydantic_ai.models import Model
+from sentry_sdk.ai import set_conversation_id
 
 from masuk_waktu import observability
 from masuk_waktu.agent import PrayerAgent
 from masuk_waktu.budget import Budget, BudgetExceeded
+from masuk_waktu.conversations import Conversation
 from masuk_waktu.jakim import JakimClient, JakimError
 from masuk_waktu.run import Run
 
@@ -39,6 +43,23 @@ def cases(name: str) -> list[dict[str, Any]]:
     """`cases("golden")` is the 52 main cases; `cases("special")` the six reported apart."""
     golden = json.loads(path("golden").read_text(encoding="utf-8"))
     return golden["cases" if name == "golden" else name]
+
+
+def units(name: str) -> list[tuple[str | None, list[dict[str, Any]]]]:
+    """What is asked together: each golden or special case alone, or the turns of one scripted conversation. A turn
+    is a case like any other; its place and expected zone come from the golden case the conversation names."""
+    if name != "conversations":
+        return [(None, [case]) for case in cases(name)]
+    golden = {case["id"]: case for case in cases("golden")}
+    talks = json.loads(path("conversations").read_text(encoding="utf-8"))["conversations"]
+    return [
+        (talk["id"], [
+            turn | {"id": f"{talk['id']}-t{number}", "lang": talk["lang"], "place": golden[talk["place_case"]]["place"],
+                    "expected_zone": golden[talk["place_case"]]["expected_zone"]}
+            for number, turn in enumerate(talk["turns"], 1)
+        ])
+        for talk in talks
+    ]
 
 
 def key(item: dict[str, Any]) -> str:
@@ -117,16 +138,18 @@ class Evaluator:
         file = self.raw / f"{entry['file']}.jsonl"
         seen = {row["case"] for row in read_rows(file)}
         try:
-            for case in cases(item["set"]):
-                if case["id"] in seen:
+            for talk, unit in units(item["set"]):
+                if all(case["id"] in seen for case in unit):
                     continue
+                # A conversation stopped halfway is asked again from its first turn, so its rows are written together.
+                conversation = (f"{entry['file']}-{talk}", Conversation()) if talk else None
                 try:
-                    row = await self.case(agent, item, entry["file"], case)
+                    found = [await self.case(agent, item, entry["file"], case, conversation) for case in unit]
                 except (BudgetExceeded, JakimError) as stop:
                     print(f"stopped, carry on later: {stop}", file=sys.stderr)
                     return PAUSED
                 with file.open("a", encoding="utf-8") as out:
-                    out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    out.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in found)
                 self.cut_rule(item, file)
             entry["status"] = DONE
             self.save()
@@ -134,18 +157,25 @@ class Evaluator:
         finally:
             sentry_sdk.flush()
 
-    async def case(self, agent: PrayerAgent, item: dict[str, Any], stem: str, case: dict[str, Any]) -> dict[str, Any]:
-        """Asks one question and judges it. JAKIM's truth is read first, so a JAKIM outage costs no Neurons."""
+    async def case(
+        self, agent: PrayerAgent, item: dict[str, Any], stem: str, case: dict[str, Any],
+        conversation: tuple[str, Conversation] | None = None,
+    ) -> dict[str, Any]:
+        """Asks one question and judges it. JAKIM's truth is read first, so a JAKIM outage costs no Neurons.
+        `conversation` (its id and what it remembers) makes the question a turn of that conversation."""
         today = self.jakim.now().date()
         right = None
         if case.get("expect", "answer") == "answer":
             right = truth(case, self.jakim.fetch(case["expected_zone"], settings()["truth_period"]), today)
         run, error = Run(), None
         asked_at = datetime.fromtimestamp(self.clock(), UTC).isoformat(timespec="seconds")
-        tags = {"eval.case": case["id"], "eval.lang": case["lang"], "expected.zone": case.get("expected_zone")}
+        tags = {"eval.case": case["id"], "eval.lang": case["lang"], "expected.zone": case.get("expected_zone"),
+                "eval.conversation": conversation[0] if conversation else None}
         with observability.traced_run(item["version"], agent.alias, tags) as trace:
+            if conversation:
+                set_conversation_id(conversation[0])
             try:
-                await agent.ask(case["question"], run)
+                await agent.ask(case["question"], run, conversation[1] if conversation else None)
             except BudgetExceeded:
                 raise
             except Exception as failure:  # any other failure is the agent's, and is scored
@@ -157,7 +187,7 @@ class Evaluator:
         expected = {"expect": case.get("expect", "answer"), "zone": case.get("expected_zone"), "prayer": case["prayer"]}
         if right:
             expected |= {"date": right.day.isoformat(), "time": right.time}
-        return {
+        return ({"conversation": conversation[0]} if conversation else {}) | {
             "run": stem, "case": case["id"], "set": item["set"], "version": item["version"], "alias": agent.alias,
             "repeat": item["repeat"], "lang": case["lang"], "question": case["question"], "asked_at": asked_at,
             "trace_id": trace_id, "answer": run.answer,
