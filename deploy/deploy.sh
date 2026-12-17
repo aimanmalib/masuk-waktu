@@ -15,7 +15,7 @@
 # BASIC_AUTH_ENV in site.env (optional) = private file with BASIC_USER, BASIC_PASS, BASIC_HTPASSWD. It is PARSED, never
 # sourced: an apr1 hash is full of `$`. The checks below then log in; the password never reaches argv or the log.
 # The agent image (<SITE_ID>-agent, built from agent/) runs next to the web image with the same tag. KEYS_DIR holds its
-# private key files (sentry.env, cloudflare.env, mode 600; default ~/.config/<SITE_ID>), DATA_DIR its cache (default ~/<SITE_ID>-data).
+# private key files (sentry.env, cloudflare.env, mode 600; default $XDG_CONFIG_HOME/<SITE_ID>), DATA_DIR its cache (default $HOME/<SITE_ID>-data).
 main() {
   set -euo pipefail
   local ROOT; ROOT=$(cd "$(dirname "$0")/.." && pwd)
