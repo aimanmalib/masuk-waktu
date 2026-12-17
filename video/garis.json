@@ -1,0 +1,13 @@
+{
+ "_nota": "Made by the video kit's init step. The voice id is the narrator's voice; do not change it.",
+ "video": {
+  "nama": "masuk-waktu",
+  "awalan_filedrop": "masuk-waktu-",
+  "suara": {
+   "id": "Ote1SdIQw1HEueVQdGnX",
+   "model": "eleven_v3",
+   "bahasa": "en"
+  }
+ },
+ "suara": {}
+}

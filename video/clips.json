@@ -1,0 +1,11 @@
+{
+ "_about": "What video/record.mjs takes from the running site. Waits are in milliseconds; questions are asked live, in this order, in one conversation.",
+ "stills": {
+  "home": { "settle_ms": 9000 },
+  "stage": { "settle_ms": 16000 },
+  "try": {
+   "questions": ["What time is Maghrib in Johor Bahru today?", "And tomorrow?"],
+   "answer_ms": 60000
+  }
+ }
+}

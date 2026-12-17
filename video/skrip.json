@@ -1,0 +1,55 @@
+{
+ "_about": "The narration. sari = the caption burned into the picture, baca = what the voice reads when numbers or codes need spelling out, gambar = what the picture shows (docs/submission/VIDEO-SCRIPT.md). Every number traces to docs/MEASUREMENTS.md, data/stage.json or video/assets/record.json.",
+ "baris": [
+  {
+   "id": "hook",
+   "sari": "I asked my prayer-times agent for Maghrib in Johor Bahru. It said 18:58. JAKIM says 19:03.",
+   "baca": "I asked my prayer-times agent for Maghrib in Johor Bahru. It said eighteen fifty-eight. JAKIM says nineteen oh three.",
+   "gambar": "The live home page: the recorded v1 answer, 18:58 for zone JHR01, beside JAKIM's 19:03 for Johor Bahru (JHR02), stamped 5 min early."
+  },
+  {
+   "id": "trace",
+   "sari": "In Sentry, every span of that run is green. The model call, the tool call, the answer.",
+   "gambar": "The stage, version 1: three spans, each ticked with status ok, with its model, time and tokens."
+  },
+  {
+   "id": "zone",
+   "sari": "But the tool span shows the zone the model picked: JHR01. A real code, for two islands off the coast. Valid code, wrong place, and no error anywhere.",
+   "baca": "But the tool span shows the zone the model picked: J H R zero one. A real code, for two islands off the coast. Valid code, wrong place, and no error anywhere.",
+   "gambar": "Close on the tool span get_prayer_times(zone=\"JHR01\"), then the answer card: Zone JHR01, Pulau Aur dan Pulau Pemanggil."
+  },
+  {
+   "id": "golden",
+   "sari": "On 52 golden questions, asked three times, version 1 was right 34 times out of 156. 82 of the misses were a real zone in the wrong place.",
+   "baca": "On fifty-two golden questions, asked three times, version one was right thirty-four times out of a hundred and fifty-six. Eighty-two of the misses were a real zone in the wrong place.",
+   "gambar": "A count runs up to 34/156 (21.8 %), version 1 on 70b; then one square per answer: 34 right, 82 a real zone in the wrong place, 40 no such zone."
+  },
+  {
+   "id": "fix",
+   "sari": "Version 3 takes the choice away from the model. A find-zone tool matches the town against JAKIM's own zone list.",
+   "baca": "Version three takes the choice away from the model. A find-zone tool matches the town against JAKIM's own zone list.",
+   "gambar": "The live /try page, asked now: the answer card says Maghrib 19:03, Zone JHR02: Johor Bahru, Kota Tinggi, Mersing, Kulai."
+  },
+  {
+   "id": "check",
+   "sari": "The time tool only takes a zone that was found, and the answer must quote the time the tool returned. Now the trace reads JHR02.",
+   "baca": "The time tool only takes a zone that was found, and the answer must quote the time the tool returned. Now the trace reads J H R zero two.",
+   "gambar": "What happened for that live run: find_zone(place=\"Johor Bahru\") found, then get_prayer_times(zone=\"JHR02\"), then the answer, with its trace ID."
+  },
+  {
+   "id": "pulled",
+   "sari": "Every run is scored by a script, and every trace is read back from Sentry. The tokens matched on every one.",
+   "gambar": "The measurements: traces in Sentry 156/156 and 52/52 per model, tokens Sentry / file equal in every row."
+  },
+  {
+   "id": "live",
+   "sari": "Ask a follow-up, and it keeps the place. Try it in Malay or English.",
+   "gambar": "The live /try page: And tomorrow? answered for Johor Bahru, 19:04, zone JHR02, with no zone lookup in its trace."
+  },
+  {
+   "id": "close",
+   "sari": "Masuk Waktu. Traced end to end with Sentry.",
+   "gambar": "Closing card: Masuk Waktu, masuk-waktu.sasateguh.com, Built with Llama."
+  }
+ ]
+}

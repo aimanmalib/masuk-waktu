@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Source of the demo film. video/index.html is generated from this by the video kit's build step; numbers come from
+     video/filem.json "teks" (written by video/facts.mjs), pictures from video/assets (taken by video/record.mjs). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+
+:root { --aksen: #e8c547; --dakwat: #f4f1ea; --fon-mono: ui-monospace, monospace; --fon-paparan: system-ui, sans-serif; --fon-teks: system-ui, sans-serif; --garis: rgba(244,241,234,.22); --latar: #0f1216; --lembut: rgba(244,241,234,.68); }
+</style>
+    <style>
+      @font-face { font-family: Figtree; font-weight: 300 900; src: url("assets/figtree-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/geist-mono-latin.woff2") format("woff2"); }
+      :root { --bg: #fffcf6; --ink: #181818; --soft: #5b5954; --line: #e3e1db; --accent: #ff2f00; --sans: Figtree, sans-serif; --mono: "Geist Mono", monospace; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+
+      /* A browser window around the real site: the URL bar names the live address. */
+      .win { position: absolute; border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--bg); }
+      .win .bar { height: 56px; border-bottom: 3px solid var(--ink); display: flex; align-items: center; padding: 0 24px; gap: 16px; font: 500 24px/1 var(--mono); color: var(--soft); }
+      .win .bar i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink); }
+      .win .view { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+      .win .view img { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+      .win.big { left: 240px; top: 40px; width: 1440px; height: 866px; }
+      .win.side { left: 800px; top: 56px; width: 1020px; height: 860px; }
+
+      .say { position: absolute; left: 100px; top: 150px; width: 640px; }
+      .say h2 { font: 800 88px/0.98 var(--sans); letter-spacing: -0.035em; }
+      .say p { margin-top: 32px; font: 500 34px/1.3 var(--sans); color: var(--soft); }
+      .say code { display: block; margin-top: 28px; font: 500 26px/1.35 var(--mono); color: var(--ink); word-break: break-all; }
+
+      /* Golden set: one square per answer, in the order right, wrong place, no such zone. */
+      .count { position: absolute; left: 100px; top: 120px; }
+      .count .big { font: 700 220px/0.9 var(--mono); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+      .count .big small { font-size: 120px; color: var(--soft); }
+      .nowrap { white-space: nowrap; }
+      .count p { margin-top: 28px; font: 600 40px/1.25 var(--sans); max-width: 720px; }
+      .ticks { position: absolute; left: 960px; top: 120px; width: 860px; display: grid; grid-template-columns: repeat(13, 1fr); gap: 12px; }
+      .ticks b { aspect-ratio: 1; border-radius: 8px; border: 3px solid var(--ink); }
+      .ticks b.right { background: var(--ink); }
+      .ticks b.wrong { background: var(--accent); border-color: var(--accent); }
+      .key { position: absolute; left: 100px; top: 640px; display: flex; flex-direction: column; gap: 18px; font: 500 34px/1.2 var(--sans); }
+      .key span { display: flex; align-items: center; gap: 18px; }
+      .key span b { width: 34px; height: 34px; border-radius: 7px; border: 3px solid var(--ink); }
+      .key span:nth-child(1) b { background: var(--ink); }
+      .key span:nth-child(2) b { background: var(--accent); border-color: var(--accent); }
+
+      /* Read back from Sentry: the measured rows, set as a table. */
+      .pulled { position: absolute; left: 100px; top: 110px; right: 100px; }
+      .pulled h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
+      .pulled p { margin-top: 20px; font: 500 34px/1.3 var(--sans); color: var(--soft); max-width: 1300px; }
+      .pulled table { margin-top: 56px; width: 100%; border-collapse: collapse; }
+      .pulled th { text-align: left; font: 600 28px/1.2 var(--sans); color: var(--soft); padding: 0 0 18px; border-bottom: 3px solid var(--ink); }
+      .pulled td { font: 500 48px/1 var(--mono); padding: 26px 0; border-bottom: 2px solid var(--line); font-variant-numeric: tabular-nums; }
+
+      /* Close: the mark's sun goes down to its horizon. */
+      .close { display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
+      .mark { width: 220px; height: 220px; position: relative; margin-bottom: 56px; }
+      .mark .sun { position: absolute; left: 47px; top: 12px; width: 126px; height: 126px; border-radius: 50%; background: var(--accent); }
+      .mark .sea { position: absolute; left: 0; right: 0; top: 160px; bottom: 0; background: var(--bg); }
+      .mark .line { position: absolute; left: 10px; right: 10px; top: 160px; height: 28px; border-radius: 14px; background: var(--ink); }
+      .close h1 { font: 800 200px/0.9 var(--sans); letter-spacing: -0.045em; }
+      .close .url { margin-top: 40px; font: 600 52px/1 var(--mono); }
+      .close .credit { margin-top: 36px; font: 500 30px/1.3 var(--sans); color: var(--soft); }
+
+      .cap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 34px/1.25 var(--sans); color: var(--bg); background: var(--ink); padding: 8px 24px 10px; border-radius: 999px; max-width: 1500px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="74" data-width="1920" data-height="1080">
+      <div id="s-hook" class="clip scene" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics">
+        <div class="win big"><div class="bar"><i></i>masuk-waktu.sasateguh.com</div><div class="view"><img id="img-home" src="assets/home.png" alt="" /></div></div>
+      </div>
+
+      <div id="s-trace" class="clip scene" data-start="8" data-duration="17.2" data-track-index="1" data-track-kind="graphics">
+        <div class="say" id="say-trace"><h2>Every span: ok.</h2><p>Model call, tool call, answer. No error, no exception.</p></div>
+        <div class="say" id="say-zone"><h2>JHR01 is two islands.</h2><p>A real zone code, for the wrong place.</p></div>
+        <div class="win side"><div class="bar"><i></i>masuk-waktu.sasateguh.com/stage</div><div class="view"><img id="img-stage" src="assets/stage.png" alt="" /></div></div>
+      </div>
+
+      <div id="s-golden" class="clip scene" data-start="25.2" data-duration="11.8" data-track-index="1" data-track-kind="graphics">
+        <div class="count"><div class="big"><span id="g-right">34</span><small>/156</small></div><p>right answers from version 1 on 70b, all 52 golden questions three times <span class="nowrap">(21.8 %)</span></p></div>
+        <div class="ticks" id="ticks" data-right="34" data-wrong="82" data-invalid="40" data-all="156"></div>
+        <div class="key"><span><b></b>34 right</span><span><b></b>82 a real zone, the wrong place</span><span><b></b>40 no such zone</span></div>
+      </div>
+
+      <div id="s-fix" class="clip scene" data-start="37" data-duration="17" data-track-index="1" data-track-kind="graphics">
+        <div class="say" id="say-fix"><h2>Code finds the zone.</h2><p>find_zone matches the town against JAKIM's own list of 60 zones.</p></div>
+        <div class="say" id="say-check"><h2>The answer must quote the tool.</h2><p>Asked live, version 3 traced:</p><code>zone JHR02<br />trace b56bc08eee0a40fca490b0d98813a7c1</code></div>
+        <div class="win side"><div class="bar"><i></i>masuk-waktu.sasateguh.com/try</div><div class="view"><img id="img-try1" src="assets/try-1.png" alt="" /></div></div>
+      </div>
+
+      <div id="s-pulled" class="clip scene" data-start="54" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
+        <div class="pulled">
+          <h2>Read back from Sentry.</h2>
+          <p>Each version 1 trace, fetched from the Sentry API and compared with the run's own result file.</p>
+          <table>
+            <tr><th>Model</th><th>Traces found</th><th>Tokens in, Sentry / file</th><th>Tokens out, Sentry / file</th></tr>
+            <tr class="row"><td>70b</td><td>156/156</td><td>946 / 946</td><td>47 / 47</td></tr>
+            <tr class="row"><td>8b</td><td>52/52</td><td>946 / 946</td><td>50 / 50</td></tr>
+            <tr class="row"><td>glm</td><td>52/52</td><td>1,213 / 1,213</td><td>488 / 488</td></tr>
+            <tr class="row"><td>mistral</td><td>52/52</td><td>752 / 752</td><td>53 / 53</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="s-live" class="clip scene" data-start="62.4" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+        <div class="say" id="say-live"><h2>It keeps the place.</h2><p>Ask in Malay or English, then just ask “And tomorrow?”</p></div>
+        <div class="win side"><div class="bar"><i></i>masuk-waktu.sasateguh.com/try</div><div class="view"><img id="img-try2" src="assets/try-2.png" alt="" /></div></div>
+      </div>
+
+      <div id="s-close" class="clip scene close" data-start="68.2" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+        <div class="mark"><div class="sun" id="sun"></div><div class="sea"></div><div class="line"></div></div>
+        <h1 id="close-title">Masuk Waktu</h1>
+        <div class="url" id="close-url">masuk-waktu.sasateguh.com</div>
+        <div class="credit">Built with Llama. Times from JAKIM e-Solat; not an official JAKIM service.</div>
+      </div>
+
+      <div id="captions" data-track-kind="captions">
+        <div id="cap-hook-0" class="clip cap" data-start="0.35" data-duration="2.51" data-track-index="30"><span>I asked my prayer-times agent for Maghrib in</span></div>
+        <div id="cap-hook-1" class="clip cap" data-start="2.87" data-duration="0.95" data-track-index="30"><span>Johor Bahru.</span></div>
+        <div id="cap-hook-2" class="clip cap" data-start="3.83" data-duration="1.77" data-track-index="30"><span>It said 18:58.</span></div>
+        <div id="cap-hook-3" class="clip cap" data-start="5.61" data-duration="1.76" data-track-index="30"><span>JAKIM says 19:03.</span></div>
+        <div id="cap-trace-0" class="clip cap" data-start="8.15" data-duration="2.18" data-track-index="30"><span>In Sentry, every span of that run is</span></div>
+        <div id="cap-trace-1" class="clip cap" data-start="10.34" data-duration="0.60" data-track-index="30"><span>green.</span></div>
+        <div id="cap-trace-2" class="clip cap" data-start="10.60" data-duration="0.90" data-track-index="30"><span>The model call,</span></div>
+        <div id="cap-trace-3" class="clip cap" data-start="11.51" data-duration="0.95" data-track-index="30"><span>the tool call,</span></div>
+        <div id="cap-trace-4" class="clip cap" data-start="12.47" data-duration="1.66" data-track-index="30"><span>the answer.</span></div>
+        <div id="cap-zone-0" class="clip cap" data-start="14.75" data-duration="1.87" data-track-index="30"><span>But the tool span shows the zone the</span></div>
+        <div id="cap-zone-1" class="clip cap" data-start="16.63" data-duration="1.35" data-track-index="30"><span>model picked: JHR01.</span></div>
+        <div id="cap-zone-2" class="clip cap" data-start="17.99" data-duration="0.87" data-track-index="30"><span>A real code,</span></div>
+        <div id="cap-zone-3" class="clip cap" data-start="18.87" data-duration="1.69" data-track-index="30"><span>for two islands off the coast.</span></div>
+        <div id="cap-zone-4" class="clip cap" data-start="20.57" data-duration="2.00" data-track-index="30"><span>Valid code, wrong place,</span></div>
+        <div id="cap-zone-5" class="clip cap" data-start="22.58" data-duration="2.31" data-track-index="30"><span>and no error anywhere.</span></div>
+        <div id="cap-golden-0" class="clip cap" data-start="25.55" data-duration="2.26" data-track-index="30"><span>On 52 golden questions,</span></div>
+        <div id="cap-golden-1" class="clip cap" data-start="27.82" data-duration="1.54" data-track-index="30"><span>asked three times,</span></div>
+        <div id="cap-golden-2" class="clip cap" data-start="29.37" data-duration="2.29" data-track-index="30"><span>version 1 was right 34 times out of</span></div>
+        <div id="cap-golden-3" class="clip cap" data-start="31.67" data-duration="0.60" data-track-index="30"><span>156.</span></div>
+        <div id="cap-golden-4" class="clip cap" data-start="31.82" data-duration="3.00" data-track-index="30"><span>82 of the misses were a real zone</span></div>
+        <div id="cap-golden-5" class="clip cap" data-start="34.83" data-duration="1.74" data-track-index="30"><span>in the wrong place.</span></div>
+        <div id="cap-fix-0" class="clip cap" data-start="37.35" data-duration="1.93" data-track-index="30"><span>Version 3 takes the choice away from the</span></div>
+        <div id="cap-fix-1" class="clip cap" data-start="39.29" data-duration="0.60" data-track-index="30"><span>model.</span></div>
+        <div id="cap-fix-2" class="clip cap" data-start="39.40" data-duration="3.68" data-track-index="30"><span>A find-zone tool matches the town against JAKIM's</span></div>
+        <div id="cap-fix-3" class="clip cap" data-start="43.09" data-duration="1.36" data-track-index="30"><span>own zone list.</span></div>
+        <div id="cap-check-0" class="clip cap" data-start="44.95" data-duration="1.65" data-track-index="30"><span>The time tool only takes a zone that</span></div>
+        <div id="cap-check-1" class="clip cap" data-start="46.61" data-duration="2.21" data-track-index="30"><span>was found, and the answer must quote the</span></div>
+        <div id="cap-check-2" class="clip cap" data-start="48.83" data-duration="1.38" data-track-index="30"><span>time the tool returned.</span></div>
+        <div id="cap-check-3" class="clip cap" data-start="50.22" data-duration="3.11" data-track-index="30"><span>Now the trace reads JHR02.</span></div>
+        <div id="cap-pulled-0" class="clip cap" data-start="54.15" data-duration="1.50" data-track-index="30"><span>Every run is scored by a script,</span></div>
+        <div id="cap-pulled-1" class="clip cap" data-start="55.66" data-duration="2.56" data-track-index="30"><span>and every trace is read back from Sentry.</span></div>
+        <div id="cap-pulled-2" class="clip cap" data-start="58.23" data-duration="3.18" data-track-index="30"><span>The tokens matched on every one.</span></div>
+        <div id="cap-live-0" class="clip cap" data-start="62.55" data-duration="0.97" data-track-index="30"><span>Ask a follow-up,</span></div>
+        <div id="cap-live-1" class="clip cap" data-start="63.53" data-duration="1.27" data-track-index="30"><span>and it keeps the place.</span></div>
+        <div id="cap-live-2" class="clip cap" data-start="64.81" data-duration="2.04" data-track-index="30"><span>Try it in Malay or English.</span></div>
+        <div id="cap-close-0" class="clip cap" data-start="68.55" data-duration="0.92" data-track-index="30"><span>Masuk Waktu.</span></div>
+        <div id="cap-close-1" class="clip cap" data-start="69.48" data-duration="2.17" data-track-index="30"><span>Traced end to end with Sentry.</span></div>
+      </div>
+      <audio id="vo-hook" class="clip" src="work/suara/hook.mp3" data-start="0.40" data-duration="6.77" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-trace" class="clip" src="work/suara/trace.mp3" data-start="8.20" data-duration="5.72" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-zone" class="clip" src="work/suara/zone.mp3" data-start="14.80" data-duration="9.87" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-golden" class="clip" src="work/suara/golden.mp3" data-start="25.60" data-duration="10.76" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-fix" class="clip" src="work/suara/fix.mp3" data-start="37.40" data-duration="6.84" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-check" class="clip" src="work/suara/check.mp3" data-start="45.00" data-duration="8.12" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-pulled" class="clip" src="work/suara/pulled.mp3" data-start="54.20" data-duration="7.00" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-live" class="clip" src="work/suara/live.mp3" data-start="62.60" data-duration="4.05" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-close" class="clip" src="work/suara/close.mp3" data-start="68.60" data-duration="2.85" data-volume="1" data-track-index="20"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // A view of a 1920-wide screenshot inside a window: top-left corner (x, y) in screenshot pixels, zoom 1 = full width.
+      const view = (sel, x, y, zoom) => {
+        const s = (document.querySelector(sel).parentElement.clientWidth / 1920) * zoom;
+        return { x: -x * s, y: -y * s, scale: s };
+      };
+      const pan = (sel, from, to, at, dur) => tl.fromTo(sel, view(sel, ...from), { ...view(sel, ...to), duration: dur, ease: "power2.inOut" }, at);
+      const swap = (out, inn, at) => {
+        tl.to(out, { opacity: 0, y: -24, duration: 0.3, ease: "power2.in" }, at);
+        tl.fromTo(inn, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at + 0.3);
+      };
+
+      // Hook: the first frame is the product's own wrong answer; then closer on the card.
+      tl.set("#img-home", view("#img-home", 0, 0, 1), 0);
+      pan("#img-home", [0, 0, 1], [880, 210, 1.85], 2.2, 3.2);
+
+      // v1 on the stage: the green spans, then the tool span and the zone it names.
+      tl.set("#say-zone", { opacity: 0 }, 8);
+      pan("#img-stage", [0, 560, 1], [20, 930, 1.55], 8.4, 3.4);
+      pan("#img-stage", [20, 930, 1.55], [40, 1110, 2.5], 15.0, 2.6);
+      swap("#say-trace", "#say-zone", 14.9);
+      pan("#img-stage", [40, 1110, 2.5], [40, 1380, 2.5], 20.0, 2.4);
+
+      // Golden set: the count runs up, then one square per answer.
+      tl.from("#g-right", { textContent: 0, snap: { textContent: 1 }, duration: 1.6, ease: "power1.out" }, 25.6);
+      const ticks = document.getElementById("ticks");
+      const d = ticks.dataset;
+      const kinds = [["right", +d.right], ["wrong", +d.wrong], ["invalid", +d.invalid]];
+      kinds.forEach(([k, n]) => { for (let i = 0; i < n; i++) ticks.insertAdjacentHTML("beforeend", `<b class="${k}"></b>`); });
+      tl.from("#ticks b", { scale: 0, duration: 0.25, ease: "back.out(2)", stagger: 4.5 / +d.all }, 26.4);
+      tl.from(".key span", { opacity: 0, x: -24, duration: 0.4, stagger: 1.6, ease: "expo.out" }, 29.0);
+
+      // v3, asked live: the answer card, then what happened under it.
+      tl.set("#say-check", { opacity: 0 }, 37);
+      pan("#img-try1", [0, 300, 1.2], [0, 430, 1.5], 37.2, 3.0);
+      swap("#say-fix", "#say-check", 44.8);
+      pan("#img-try1", [0, 430, 1.5], [0, 1170, 1.5], 45.0, 3.2);
+
+      // Read back from Sentry: one row at a time.
+      tl.from("#s-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 55.6);
+
+      // Follow-up: the second turn, same zone.
+      pan("#img-try2", [0, 1150, 1.5], [0, 1380, 1.5], 62.6, 3.6);
+
+      // Close: the sun goes down to the line; the name and address follow.
+      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 68.6);
+      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 68.4);
+      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 69.2);
+
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

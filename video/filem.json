@@ -1,0 +1,80 @@
+{
+ "_about": "Values of the film that change without touching code: length, the second each voice line starts, caption length, which measured rows it shows, and the {{key}} texts. The numbers are written by video/facts.mjs from docs/MEASUREMENTS.md and video/assets/record.json; do not type them here.",
+ "tempoh": 74,
+ "sari": {
+  "maks_perkataan": 8,
+  "tanpa": []
+ },
+ "suara": [
+  {
+   "id": "hook",
+   "mula": 0.4
+  },
+  {
+   "id": "trace",
+   "mula": 8.2
+  },
+  {
+   "id": "zone",
+   "mula": 14.8
+  },
+  {
+   "id": "golden",
+   "mula": 25.6
+  },
+  {
+   "id": "fix",
+   "mula": 37.4
+  },
+  {
+   "id": "check",
+   "mula": 45
+  },
+  {
+   "id": "pulled",
+   "mula": 54.2
+  },
+  {
+   "id": "live",
+   "mula": 62.6
+  },
+  {
+   "id": "close",
+   "mula": 68.6
+  }
+ ],
+ "angka": {
+  "version": "v1",
+  "model": "70b",
+  "rows": 4
+ },
+ "teks": {
+  "url": "masuk-waktu.sasateguh.com",
+  "tajuk": "Masuk Waktu",
+  "credit": "Built with Llama. Times from JAKIM e-Solat; not an official JAKIM service.",
+  "g_model": "70b",
+  "g_answers": "156",
+  "g_right": "34",
+  "g_pct": "21.8 %",
+  "g_wrong": "82",
+  "g_invalid": "40",
+  "r1_model": "70b",
+  "r1_traces": "156/156",
+  "r1_in": "946 / 946",
+  "r1_out": "47 / 47",
+  "r2_model": "8b",
+  "r2_traces": "52/52",
+  "r2_in": "946 / 946",
+  "r2_out": "50 / 50",
+  "r3_model": "glm",
+  "r3_traces": "52/52",
+  "r3_in": "1,213 / 1,213",
+  "r3_out": "488 / 488",
+  "r4_model": "mistral",
+  "r4_traces": "52/52",
+  "r4_in": "752 / 752",
+  "r4_out": "53 / 53",
+  "live_trace": "b56bc08eee0a40fca490b0d98813a7c1",
+  "live_zone": "JHR02"
+ }
+}

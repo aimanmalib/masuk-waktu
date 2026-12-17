@@ -402,3 +402,23 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   reference.
 - **Undo:** restore the earlier README; delete `deploy/compose.local.yaml`, `.github/`, the community files, the two
   scripts, `docs/images/` and the logo line in `scripts/tokens.mjs`.
+
+## D23. Demo film (17 Dec 2026)
+
+- **What it shows:** 74 seconds, 1920 × 1080, nine narrated lines with the words burned in as captions, no music
+  (`docs/submission/VIDEO-SCRIPT.md`). The first frame is the product's own wrong answer: 18:58 for JHR01 beside JAKIM's
+  19:03 for Johor Bahru.
+- **Pictures are stills of the running site, panned and zoomed,** not a screen recording. `video/record.mjs` opens the
+  home page, plays the stage and asks `/try` live (the deployed version 3), then a follow-up; it writes what it saw to
+  `video/assets/record.json`. A still at 1.5× scale stays sharp when zoomed to a single span; a recording of the same
+  page at 1080p does not.
+- **Numbers are read, not typed.** `video/facts.mjs` writes the golden-set count and the Sentry read-back rows from
+  `docs/MEASUREMENTS.md`, and the live zone and trace id from `record.json`, into `video/filem.json`.
+  `tests/video.test.mjs` fails when they drift, when a number in the narration has no source file, or when a line is
+  missing from VIDEO-SCRIPT.md.
+- **Version 2 and 3 golden-set numbers are not in this cut:** their runs are still going. The narration says only what
+  is measured now (version 1's 34 of 156, version 3 answering Johor Bahru live). When the runs land, the film gets a
+  scene with them and is rendered again.
+- **Render** runs off the build host (Hyperframes in a sandbox), then the video kit sets loudness and writes
+  `video/JANA.json`. `video/demo.mp4` is not committed (size); its hash is in `JANA.json`.
+- **Undo:** delete `video/`, `tests/video.test.mjs`, `docs/submission/VIDEO-SCRIPT.md` and `YOUTUBE.md`.

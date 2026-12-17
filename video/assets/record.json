@@ -1,0 +1,20 @@
+{
+ "base": "https://masuk-waktu.sasateguh.com",
+ "at": "2026-12-17T11:17:46.887Z",
+ "stills": {
+  "try-1": {
+   "question": "What time is Maghrib in Johor Bahru today?",
+   "state": "answer",
+   "answer": "The time for Maghrib in Johor Bahru today is 19:03.",
+   "zone": "JHR02",
+   "traceId": "b56bc08eee0a40fca490b0d98813a7c1"
+  },
+  "try-2": {
+   "question": "And tomorrow?",
+   "state": "answer",
+   "answer": "The time for Maghrib in Johor Bahru tomorrow is 19:04.",
+   "zone": "JHR02",
+   "traceId": "7cdaace13a354d09a6baab966ed186a6"
+  }
+ }
+}
