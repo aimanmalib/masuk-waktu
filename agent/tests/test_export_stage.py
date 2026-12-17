@@ -1,0 +1,80 @@
+"""The stage export: which run is replayed, pending versions, spans read back from Sentry, and the fallback."""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from eval import export_stage  # noqa: E402
+from eval.export_stage import build, pace, picked, spec, stage_alias, steps_from_result, trimmed  # noqa: E402
+
+
+def row(run: str, version: str = "v1", case: str = "jb-maghrib-en", zone: str = "JHR01", correct: bool = False):
+    alias = stage_alias(version)
+    return {
+        "run": run, "case": case, "set": "golden", "version": version, "alias": alias, "repeat": 1, "lang": "en",
+        "question": "q", "asked_at": "2026-12-16T10:00:00+00:00", "trace_id": f"t-{run}", "answer": "Maghrib is at 18:58.",
+        "tool_calls": [{"name": "get_prayer_times", "arguments": {"zone": zone, "period": "today"}, "status": "OK!",
+                        "bytes": 371}],
+        "expected": {"expect": "answer", "zone": "JHR02", "prayer": "maghrib", "date": "2026-12-16", "time": "19:03"},
+        "correct": correct, "failure": "ok" if correct else "wrong_zone_valid", "error": None, "input_tokens": 940,
+        "output_tokens": 50, "neurons": 40.0, "model_calls": 2, "latency_ms": 2000,
+    }
+
+
+def runs(*rows):
+    return {f"{r['run']}.jsonl": [r] for r in rows}
+
+
+def test_the_newest_run_of_the_stage_model_is_replayed():
+    alias = stage_alias("v1")
+    old, new = row(f"v1-{alias}-202612160000"), row(f"v1-{alias}-202612170000")
+    other = {**row(f"v1-zz-202612180000"), "alias": "zz"}
+    assert picked(runs(old, new, other), "v1", "jb-maghrib-en")["run"] == new["run"]
+    assert picked(runs(old), "v2", "jb-maghrib-en") is None
+
+
+def test_a_version_without_a_run_is_pending_and_never_filled_in(tmp_path):
+    out = build(runs(row(f"v1-{stage_alias('v1')}-202612160000")), tmp_path)
+    case = out["cases"][0]
+    assert case["truth"] == {"zone": "JHR02", "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+                             "time": "19:03", "date": "2026-12-16"}
+    v1, *rest = case["runs"]
+    assert v1["zone"] == "JHR01" and v1["zoneName"] == "Pulau Aur dan Pulau Pemanggil" and v1["answerTime"] == "18:58"
+    assert v1["source"] == "result"
+    assert all(r == {"version": r["version"], "alias": stage_alias(r["version"]), "pending": True} for r in rest)
+    assert [t.get("pending", False) for t in out["table"]] == [False, True, True]
+    assert out["table"][0]["accuracy"] == 0.0
+
+
+def test_spans_from_sentry_become_steps_and_http_spans_are_dropped(tmp_path):
+    first = row(f"v1-{stage_alias('v1')}-202612160000")
+    spans = [
+        {"span.op": "gen_ai.chat", "span.status": "ok", "span.duration": 1500.04, "precise.start_ts": 1.0,
+         "gen_ai.usage.input_tokens": 366, "gen_ai.usage.output_tokens": 33, "gen_ai.request.model": "m"},
+        {"span.op": "gen_ai.execute_tool", "span.status": "ok", "span.duration": 1.5, "precise.start_ts": 2.0,
+         "gen_ai.tool.name": "get_prayer_times", "gen_ai.tool.input": '{"zone": "JHR01"}', "gen_ai.tool.output": "abc"},
+    ]
+    (tmp_path / f"{first['trace_id']}.json").write_text(json.dumps({"spans": [trimmed(s) for s in spans]}))
+    steps = build(runs(first), tmp_path)["cases"][0]["runs"][0]["steps"]
+    assert [s["kind"] for s in steps] == ["chat", "tool"]
+    assert steps[0]["ms"] == 1500.0 and steps[0]["tokensIn"] == 366
+    assert steps[1]["args"] == {"zone": "JHR01"} and steps[1]["bytes"] == 3
+    assert steps[1]["paceMs"] == spec()["replay"]["min_ms"]
+    assert "description" not in trimmed(spans[0])
+
+
+def test_without_a_trace_the_steps_come_from_the_result_file():
+    steps = steps_from_result(row("x"))
+    assert [s["kind"] for s in steps] == ["chat", "tool", "chat"]
+    assert steps[1]["bytes"] == 371 and steps[0]["ms"] is None
+
+
+def test_replay_pace_is_clamped():
+    replay = spec()["replay"]
+    assert pace(None) == replay["min_ms"] and pace(10**6) == replay["max_ms"]
+
+
+def test_the_committed_stage_file_is_what_the_export_writes():
+    assert export_stage.main(["--check"]) == 0

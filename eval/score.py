@@ -104,6 +104,26 @@ def summary(name: str, rows: list[dict[str, Any]], size: int) -> list[Any]:
     ]
 
 
+def by_version(runs: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Golden runs pooled by version and model: the per-version numbers MEASUREMENTS and the stage both show."""
+    pooled: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for rows in runs.values():
+        if rows and rows[0]["set"] == "golden":
+            pooled[rows[0]["version"], rows[0]["alias"]] += rows
+    usd_rate = config("models")["usd_per_1000_neurons"]
+    found = []
+    for (version, alias), rows in pooled.items():
+        right, neurons = sum(row["correct"] for row in rows), sum(row["neurons"] for row in rows) / len(rows)
+        found.append({
+            "version": version, "alias": alias, "answers": len(rows), "right": right,
+            "accuracy": round(100 * right / len(rows), 1), "failures": failures(rows),
+            "median_tokens": statistics.median(row["input_tokens"] + row["output_tokens"] for row in rows),
+            "neurons_per_answer": round(neurons, 1), "usd_per_1000": round(neurons * usd_rate, 2),
+            "p95_s": round(percentile([row["latency_ms"] / 1000 for row in rows], 0.95), 1),
+        })
+    return found
+
+
 def golden_size(name: str) -> int:
     """Cases in a full run of the set; for conversations, every turn of every conversation."""
     if name == "conversations":
@@ -145,14 +165,13 @@ def render(runs: dict[str, list[dict[str, Any]]], cut: dict[str, Any] | None) ->
     if by_set.get("golden"):
         lines += ["### Golden set (52 cases)", "",
                   *table(head, [summary(name, rows, golden_size("golden")) for name, rows in by_set["golden"]]), ""]
-        totals: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
-        for _, rows in by_set["golden"]:
-            totals[rows[0]["version"], rows[0]["alias"]] += rows
         lines += ["By version and model, all repeats together:", "",
-                  *table(["Version", "Model", "Answers", "Right", "Failures"], [
-                      [version, alias, len(rows), f"{sum(r['correct'] for r in rows)} "
-                       f"({100 * sum(r['correct'] for r in rows) / len(rows):.1f} %)", failures(rows)]
-                      for (version, alias), rows in totals.items()]), ""]
+                  *table(["Version", "Model", "Answers", "Right", "Failures", "Median tokens per answer",
+                          "Neurons per answer", "USD per 1,000 answers", "Seconds p95"], [
+                      [row["version"], row["alias"], row["answers"], f"{row['right']} ({row['accuracy']:.1f} %)",
+                       row["failures"], number(row["median_tokens"]), number(row["neurons_per_answer"], 1),
+                       f"${row['usd_per_1000']:.2f}", f"{row['p95_s']:.1f}"]
+                      for row in by_version(runs)]), ""]
     if by_set.get("conversations"):
         lines += ["### Conversations (H6)", "",
                   "Each conversation names a place once, then asks for the next day and for another prayer today. "

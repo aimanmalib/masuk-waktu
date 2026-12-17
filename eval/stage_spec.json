@@ -1,0 +1,14 @@
+{
+  "_about": "What eval/export_stage.py puts on /stage. The model for each version comes from agent/config/agent.json (v3 = the demo model). Change a value here; no code change.",
+  "cases": ["jb-maghrib-en", "jb-maghrib-ms"],
+  "versions": ["v1", "v2", "v3"],
+  "traces_dir": "eval/traces",
+  "out": "data/stage.json",
+  "stats_period": "30d",
+  "keep_ops": ["gen_ai.chat", "gen_ai.execute_tool"],
+  "replay": {
+    "_about": "Replay pace on screen: each step plays for its real duration, clamped to this range, so a 2 ms cache hit is still visible.",
+    "min_ms": 700,
+    "max_ms": 2200
+  }
+}

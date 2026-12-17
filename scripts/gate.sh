@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."
 (cd agent && uv run --locked pytest -q)
 # Result files well formed, and docs/MEASUREMENTS.md exactly what eval/score.py writes from them.
 uv run --locked --project agent python -m eval.score --check
+# data/stage.json (the /stage replay) exactly what eval/export_stage.py writes from the result and trace files.
+uv run --locked --project agent python -m eval.export_stage --check
 
 [ -d node_modules ] || npm ci --no-audit --no-fund
 npm test

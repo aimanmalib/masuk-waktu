@@ -79,12 +79,12 @@ A case is right when a time in the answer is JAKIM's time for the prayer and day
 
 By version and model, all repeats together:
 
-| Version | Model | Answers | Right | Failures |
-| --- | --- | --- | --- | --- |
-| v1 | 70b | 156 | 34 (21.8 %) | wrong_zone_valid 82, invalid_zone 40 |
-| v1 | 8b | 52 | 6 (11.5 %) | wrong_zone_valid 18, invalid_zone 22, error 6 |
-| v1 | glm | 52 | 9 (17.3 %) | wrong_zone_valid 17, invalid_zone 4, wrong_prayer 1, error 21 |
-| v1 | mistral | 52 | 12 (23.1 %) | wrong_zone_valid 19, invalid_zone 21 |
+| Version | Model | Answers | Right | Failures | Median tokens per answer | Neurons per answer | USD per 1,000 answers | Seconds p95 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | 70b | 156 | 34 (21.8 %) | wrong_zone_valid 82, invalid_zone 40 | 992 | 44.8 | $0.49 | 10.1 |
+| v1 | 8b | 52 | 6 (11.5 %) | wrong_zone_valid 18, invalid_zone 22, error 6 | 992 | 12.9 | $0.14 | 6.2 |
+| v1 | glm | 52 | 9 (17.3 %) | wrong_zone_valid 17, invalid_zone 4, wrong_prayer 1, error 21 | 1,819 | 36.2 | $0.40 | 26.1 |
+| v1 | mistral | 52 | 12 (23.1 %) | wrong_zone_valid 19, invalid_zone 21 | 800 | 25.0 | $0.27 | 2.7 |
 
 **Cut rule (PRD 4.5):** the first 10 cases of `v1-70b-202612161006` used 44.079 Neurons each on average; 146 cases left need about 6,436, and 19,219 were left of 3 days at 7,200 a day: kept at 3 repeats.
 <!-- EVAL:end -->
