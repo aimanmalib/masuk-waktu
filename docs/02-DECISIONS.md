@@ -440,3 +440,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   1,400 once no placeholder is left. The prose-number helper moved to `tests/lib/prose.mjs` and the README test uses it too.
 - **Not published here:** the post goes to DEV as a draft through the submission lane, not from this repository.
 - **Undo:** delete `docs/submission/POST.md` and `tests/post.test.mjs`; move the helper back into `tests/readme.test.mjs`.
+
+## D25. Release tags for the deploys, and the gate under macOS bash 3.2 (17 Dec 2026)
+
+- **Why:** a pre-submission check found two gaps a reader can hit. `CHANGELOG.md` names deploy versions v0.1.0, v0.1.1
+  and v0.2.0, but no git tag pointed at them. The README tells readers to run `bash scripts/gate.sh`, but CI only ran it
+  on Linux; macOS still ships bash 3.2 as `/bin/bash`, where `set -u` with empty arrays and newer syntax break.
+- **Tags:** annotated tags at the deployed commits. v0.1.1 and v0.2.0 come from the `git.sha` label on the deployed
+  images (ddcb683, 664fbce). The v0.1.0 image is gone; its tag sits on b5aedf5, the last commit before the deploy time in
+  `deploy/HISTORY.log`. Later deploys are tagged when they are made; v1.0.0 is tagged from a clean clone before submission.
+- **CI:** a `gate-bash32` job on `macos-15` checks that `/bin/bash` is 3.2 and runs `scripts/gate.sh` with it. Like the
+  other jobs it is skipped while the repository is private. `tests/ci.test.mjs` holds it: every script the README tells
+  readers to run must appear as `/bin/bash <script>` in the macOS job, and every job carries the private-repository guard.
+- **Undo:** delete the job and the test; tags can stay, they only name commits.

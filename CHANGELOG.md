@@ -8,6 +8,7 @@ releases and are described in the [README](README.md#how-it-works).
 - Every evaluation trace is read back from the Sentry API and compared with its result file (`eval/sentry_pull.py`).
 - README with a two-minute judge path, how it works, measurements, limits and a local `docker compose` setup.
 - Community files, issue and pull request templates, and a CI workflow.
+- CI also runs the gate on macOS under its bash 3.2; deploy versions below are git tags.
 
 ## v0.2.0 (2026-12-17)
 

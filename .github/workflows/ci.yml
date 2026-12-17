@@ -25,6 +25,28 @@ jobs:
         with:
           version: "0.12.5"
       - run: bash scripts/gate.sh
+  gate-bash32:
+    # The README tells judges to run scripts/gate.sh. macOS still ships bash 3.2 as /bin/bash, where `set -u` and
+    # empty arrays fail; this job runs the same gate under that shell.
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+      - name: Check the shell is bash 3.2
+        run: /bin/bash -c 'echo "$BASH_VERSION"; [ "${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}" = 3.2 ]'
+      - name: Gate under bash 3.2
+        run: /bin/bash scripts/gate.sh
   e2e:
     if: ${{ !github.event.repository.private }}
     needs: gate
