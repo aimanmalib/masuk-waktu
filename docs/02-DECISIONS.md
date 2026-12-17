@@ -326,3 +326,33 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   with Llama", privacy, disclaimer) and example chips that open `/try?question=…`.
 - **Undo:** restore `data/demo.json` `probe`/`versions`/`build`, `components/kit/build-status.tsx` and the old
   `components/product/stage.tsx`; delete `eval/export_stage.py`, `eval/stage_spec.json`, `eval/traces/`, `lib/stage.ts`.
+
+## D20. The agent deployed next to the web app, one issue alert and one dashboard in Sentry (17 Dec 2026)
+
+- **Two containers, one tag:** `deploy.sh vX.Y.Z` builds `masuk-waktu-web` and `masuk-waktu-agent` from the same commit
+  and starts both; `--rollback` returns both. A tag from before the agent (v0.1.x) brings the web container back alone.
+  The agent image is `python:3.12-slim` with the locked dependencies only (no dev group, no GPU libraries), runs as the
+  host user so it can write the shared cache, read-only root, 0.5 CPU / 512 MB, one uvicorn worker.
+- **Not exposed:** the agent is on the project network `masuk-waktu-net` only; the web container is on that network and
+  the proxy network. No published port. The browser reaches the agent only through `/api/ask`.
+- **Keys at run time:** `env_file` from the private key folder (mode 600, checked by `deploy.sh` before building).
+  Nothing secret is in either image.
+- **Shared Neuron ledger:** the agent's `DATA_DIR` is the same folder the daily evaluation uses, so the demo and the
+  evaluation draw on one per-day ledger with their own caps (`limits.json`: demo 1,800, eval 7,200).
+- **Deploy check:** `/api/healthz` (web) asks the agent's `/healthz`; `deploy.sh` treats the release as live only when it
+  answers 200. It returns the agent's release and model, never its address.
+- **Issue alert:** a Sentry workflow (the API that replaced project alert rules for this org: `/projects/…/rules/`
+  answers 404) on the project's issue-stream detector: a new issue (`first_seen_event`) in environment `demo` sends
+  an e-mail to the issue owners, falling through to active members (the account's only member). Workflow id `6527581`.
+- **Dashboard "Masuk Waktu by release":** id `11120195`, spans dataset, 14 days, four tables: answers by release split
+  by `eval.correct` (a count per value, which shows the rate; the attribute is a boolean on the run's root span),
+  average `gen_ai.usage.input_tokens` per `gen_ai.chat` span, p95 duration of `gen_ai.invoke_agent`, and tool spans
+  whose status is not ok, by `gen_ai.tool.name`. Each query was run against the events API before the dashboard was
+  created. Both are made by `scripts/sentry_setup.py`, which finds them by name, so it can be run again safely.
+- **Organization settings:** "Prevent Storing of IP Addresses" is on (`scrubIPAddresses: true`, read through the API);
+  the default data scrubbing settings are unchanged.
+- **Share card:** `public/og.png` and `app/apple-icon.png` still came from the starter kit's sample product. They are now
+  rendered from `/share-card` by `npm run og`, which also writes the write-up cover `public/post/cover.png`
+  (1,000 × 420), so `/post/` serves a file while the rest of the site is still behind the login.
+- **Undo:** `bash deploy/deploy.sh --rollback` (back to v0.1.1, web only); delete workflow `6527581` and dashboard
+  `11120195` in Sentry.

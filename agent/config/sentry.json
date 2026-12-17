@@ -48,5 +48,69 @@
       "gen_ai.usage.output_tokens",
       "gen_ai.request.model"
     ]
+  },
+  "setup": {
+    "_about": "The one issue alert and the one dashboard scripts/sentry_setup.py creates (PRD 4.4). Found by name, so running it again changes nothing.",
+    "alert": {
+      "name": "Masuk Waktu: new issue in demo",
+      "environment": "demo",
+      "detector_type": "issue_stream",
+      "trigger": "first_seen_event",
+      "email": {
+        "targetType": "issue_owners",
+        "fallthroughType": "ActiveMembers"
+      }
+    },
+    "dashboard": {
+      "title": "Masuk Waktu by release",
+      "period": "14d",
+      "widgets": [
+        {
+          "title": "Answers judged correct, by release",
+          "display": "table",
+          "conditions": "span.op:function has:eval.failure",
+          "columns": [
+            "release",
+            "tags[eval.correct,boolean]"
+          ],
+          "aggregates": [
+            "count()"
+          ]
+        },
+        {
+          "title": "Average input tokens per model call, by release",
+          "display": "table",
+          "conditions": "span.op:gen_ai.chat",
+          "columns": [
+            "release"
+          ],
+          "aggregates": [
+            "avg(gen_ai.usage.input_tokens)"
+          ]
+        },
+        {
+          "title": "p95 invoke_agent duration, by release",
+          "display": "table",
+          "conditions": "span.op:gen_ai.invoke_agent",
+          "columns": [
+            "release"
+          ],
+          "aggregates": [
+            "p95(span.duration)"
+          ]
+        },
+        {
+          "title": "Tool spans with an error, by tool",
+          "display": "table",
+          "conditions": "span.op:gen_ai.execute_tool !span.status:ok",
+          "columns": [
+            "gen_ai.tool.name"
+          ],
+          "aggregates": [
+            "count()"
+          ]
+        }
+      ]
+    }
   }
 }

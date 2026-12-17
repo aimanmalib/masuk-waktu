@@ -55,3 +55,15 @@ every page at 320 px and in both languages: no horizontal overflow, every tappab
 
 `Dockerfile` builds a standalone image. `deploy/` holds a compose file, a Traefik route with compression, and
 `deploy.sh` (build, start, verify, roll back). Copy `deploy/site.env.example` to `deploy/site.env` first.
+
+Two images share one tag: `masuk-waktu-web` (the root `Dockerfile`) and `masuk-waktu-agent` (`agent/Dockerfile`, one
+uvicorn worker). Only the web container is on the proxy network; the agent sits on the project network
+(`masuk-waktu-net`) and reads its keys at run time from `KEYS_DIR/sentry.env` and `KEYS_DIR/cloudflare.env` (mode 600,
+never in the image). `DATA_DIR` holds the JAKIM cache and the Neuron ledger, shared with the daily evaluation. After a
+deploy, `/api/healthz` must answer 200, which it does only when the web container reaches the agent.
+
+End-to-end tests against the deployed site instead of a local build and stub agent:
+`E2E_BASE_URL=https://… E2E_USER=… E2E_PASS=… npx playwright test judge-path floor` (the real agent answers).
+
+The Sentry issue alert and the "Masuk Waktu by release" dashboard are created by `scripts/sentry_setup.py --apply`
+(found by name, so a second run changes nothing).

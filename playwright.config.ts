@@ -6,19 +6,24 @@ const PORT = Number(process.env.E2E_PORT ?? 4317);
 const BASE = `http://127.0.0.1:${PORT}`;
 // /try talks to a stub agent that serves the fixtures in tests/fixtures/ask (the agent's tests check their shape).
 const AGENT_PORT = PORT + 1;
+// E2E_BASE_URL = the deployed site instead (the real agent answers; the site login comes from E2E_USER / E2E_PASS):
+//   E2E_BASE_URL=https://… npx playwright test judge-path floor
+const LIVE = process.env.E2E_BASE_URL;
+const login = process.env.E2E_USER ? { username: process.env.E2E_USER, password: process.env.E2E_PASS ?? "" } : undefined;
 
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 90_000,
-  expect: { timeout: 20_000 },
+  // a real model answer takes longer than the stub's
+  expect: { timeout: LIVE ? 45_000 : 20_000 },
   workers: 1,
   reporter: [["list"]],
-  use: { baseURL: BASE, trace: "retain-on-failure" },
+  use: { baseURL: LIVE ?? BASE, httpCredentials: LIVE ? login : undefined, trace: "retain-on-failure" },
   projects: [
     { name: "webkit-iphone13", use: { ...devices["iPhone 13"] } },
     { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: [
+  webServer: LIVE ? [] : [
     {
       command: `node tests/e2e/agent-stub.mjs ${AGENT_PORT}`,
       url: `http://127.0.0.1:${AGENT_PORT}/healthz`,
