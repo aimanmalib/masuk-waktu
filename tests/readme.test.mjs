@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { notIn, proseNumbers } from "./lib/prose.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const readme = readFileSync(join(root, "README.md"), "utf8");
@@ -13,24 +14,10 @@ const measurements = readFileSync(join(root, "docs", "MEASUREMENTS.md"), "utf8")
 const NOT_MEASURED = new Set(["2"]);
 const IMAGE_MAX_BYTES = 1_000_000;
 
-/** Prose only: no code blocks, inline code, link targets, HTML attributes, or version-like names (Llama 3.3 70B, @1.0.0). */
-export function proseNumbers(text) {
-  const prose = text
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`[^`]*`/g, " ")
-    .replace(/\]\([^)]*\)/g, "]")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/^\s*\d+\.\s/gm, " ")
-    .replace(/\b(?:Llama|Small|GLM|OFL|Python|Node|version)\s+\d+(?:\.\d+)*/g, " ");
-  const found = [];
-  for (const m of prose.matchAll(/(?<![\w.@])\d[\d,]*(?:\.\d+)?(?![\w.]*\d)(?![A-Za-z])/g)) found.push(m[0].replace(/,$/, ""));
-  return found;
-}
-
 test("every measured number in the README prose is in docs/MEASUREMENTS.md", () => {
   const numbers = proseNumbers(readme).filter((n) => !NOT_MEASURED.has(n));
   assert.ok(numbers.length >= 5, `expected measured numbers in the README, found ${numbers.join(" ")}`);
-  const missing = numbers.filter((n) => !new RegExp(`(?<![\\d.])${n.replace(/\./g, "\\.")}(?![\\d])`).test(measurements));
+  const missing = notIn(numbers, measurements);
   assert.deepEqual(missing, [], `README numbers not in docs/MEASUREMENTS.md: ${missing.join(", ")}`);
 });
 

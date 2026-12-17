@@ -422,3 +422,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Render** runs off the build host (Hyperframes in a sandbox), then the video kit sets loudness and writes
   `video/JANA.json`. `video/demo.mp4` is not committed (size); its hash is in `JANA.json`.
 - **Undo:** delete `video/`, `tests/video.test.mjs`, `docs/submission/VIDEO-SCRIPT.md` and `YOUTUBE.md`.
+
+## D24. The DEV write-up, drafted before the version 2 and 3 numbers (17 Dec 2026)
+
+- **Why now:** the version 3 runs finish around 19 Dec; writing the post then would leave the story, the trace walk-through
+  and the template order to the last week. `docs/submission/POST.md` is written now with version 1's measured numbers, and
+  every place that waits for a later run is a `<<TBD …>>` placeholder, so nothing is guessed.
+- **Title:** option A, "Every span was green, and my prayer-times agent still sent Johor Bahru to an island", because H0
+  repeated Johor Bahru → JHR01 on Llama 3.3 70B (D11).
+- **Shape:** the template's seven sections in its order, then Credits; `published: false`; tags `devchallenge,
+  sentrychallenge, ai, python`; images only from the site's `/post/` folder, at most twelve (hero plus the ten shots of
+  `SHOTS.md`). Other entries are acknowledged without names; the difference claimed is the outside answer key as a trace
+  tag, not novelty.
+- **Held by a test:** `tests/post.test.mjs` checks the sections and their order, the front matter, that every number in
+  the prose is in `docs/MEASUREMENTS.md` (Malaysia's 60 zones is the one exception, a fact of the data), that every trace
+  id is in a committed result file, the image count and source, and the length: never over 1,900 words, and at least
+  1,400 once no placeholder is left. The prose-number helper moved to `tests/lib/prose.mjs` and the README test uses it too.
+- **Not published here:** the post goes to DEV as a draft through the submission lane, not from this repository.
+- **Undo:** delete `docs/submission/POST.md` and `tests/post.test.mjs`; move the helper back into `tests/readme.test.mjs`.

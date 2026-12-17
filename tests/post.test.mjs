@@ -1,0 +1,90 @@
+// The DEV write-up (docs/submission/POST.md): the official template's sections in order, every measured number in
+// docs/MEASUREMENTS.md, every trace id in a committed result file, images within the limit and from /post/.
+// Placeholders `<<TBD …>>` mark what waits for the version 2 and 3 runs; the length limit applies once none is left.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { notIn, proseNumbers } from "./lib/prose.mjs";
+
+const root = join(fileURLToPath(import.meta.url), "..", "..");
+const read = (...p) => readFileSync(join(root, ...p), "utf8");
+const post = read("docs", "submission", "POST.md");
+const measurements = read("docs", "MEASUREMENTS.md");
+const shots = read("docs", "submission", "SHOTS.md");
+const results = readdirSync(join(root, "eval", "results")).filter((f) => f.endsWith(".jsonl")).map((f) => read("eval", "results", f)).join("");
+
+// The template's sections (contest page, prefilled post), then our credits.
+const SECTIONS = ["What I Built", "Demo", "Code", "How I Traced My Agent with Sentry", "What the Traces Showed",
+  "Traces and Screenshots", "Bonus", "Credits"];
+const TAGS = "devchallenge, sentrychallenge, ai, python";
+// Facts of the data, not measurements: Malaysia's zone count.
+const NOT_MEASURED = new Set(["60"]);
+const WORDS = [1400, 1900];
+const IMAGES_MAX = 12;
+const SITE = "https://masuk-waktu.sasateguh.com/post/";
+
+const [, frontMatter, body] = post.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+const placeholders = (post.match(/<<TBD/g) ?? []).length;
+
+export function words(markdown) {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\{%[^%]*%\}/g, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/https?:\/\/\S+/g, " ");
+  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
+test("front matter: unpublished, the challenge tags, a cover from /post/", () => {
+  assert.ok(frontMatter, "POST.md starts with front matter");
+  assert.match(frontMatter, /^title: \S.+$/m);
+  assert.match(frontMatter, /^published: false$/m);
+  assert.match(frontMatter, new RegExp(`^tags: ${TAGS}$`, "m"));
+  assert.match(frontMatter, new RegExp(`^cover_image: ${SITE}\\S+$`, "m"));
+});
+
+test("the template's sections, in order, and nothing else at that level", () => {
+  assert.deepEqual([...body.matchAll(/^## (.+)$/gm)].map((m) => m[1]), SECTIONS);
+});
+
+test("every measured number in the prose is in docs/MEASUREMENTS.md", () => {
+  const numbers = proseNumbers(body).filter((n) => !NOT_MEASURED.has(n));
+  assert.ok(numbers.length >= 20, `expected measured numbers, found ${numbers.join(" ")}`);
+  assert.deepEqual(notIn(numbers, measurements), []);
+});
+
+test("every trace id is in a committed result file", () => {
+  const ids = new Set(post.match(/\b[0-9a-f]{32}\b/g) ?? []);
+  assert.ok(ids.size > 0);
+  assert.deepEqual([...ids].filter((id) => !results.includes(`"trace_id": "${id}"`)), []);
+});
+
+test("images: at most twelve, all from /post/, each already there or on the screenshot list", () => {
+  const images = [...body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(images.length > 0 && images.length <= IMAGES_MAX, `${images.length} images`);
+  assert.deepEqual(images.filter((src) => !src.startsWith(SITE)), []);
+  const unknown = images.map((src) => src.slice(SITE.length))
+    .filter((name) => !existsSync(join(root, "public", "post", name)) && !shots.includes(`\`${name}\``));
+  assert.deepEqual(unknown, []);
+  if (placeholders === 0) {
+    assert.deepEqual(images.map((src) => src.slice(SITE.length)).filter((n) => !existsSync(join(root, "public", "post", n))), []);
+  }
+});
+
+test("length: within the gallery's range once no placeholder is left, never over it", () => {
+  const count = words(body);
+  assert.ok(count <= WORDS[1], `${count} words, over ${WORDS[1]}`);
+  if (placeholders === 0) assert.ok(count >= WORDS[0], `${count} words, under ${WORDS[0]}`);
+});
+
+test("the wording the project promised about JAKIM is there", () => {
+  assert.match(post, /JAKIM's public e-Solat data/);
+  assert.match(post, /not an official JAKIM service and is not endorsed by JAKIM/);
+});
+
+test("word count skips code, images, embeds and link targets", () => {
+  assert.equal(words("Two words\n```\nnot these\n```\n![alt](x.png) {% youtube abc %} [link](https://a.b/c)"), 3);
+});
