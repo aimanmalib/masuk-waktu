@@ -8,6 +8,8 @@ cd "$(dirname "$0")/.."
 uv run --locked --project agent python -m eval.score --check
 # data/stage.json (the /stage replay) exactly what eval/export_stage.py writes from the result and trace files.
 uv run --locked --project agent python -m eval.export_stage --check
+# The H5 section (Sentry spans read back and compared with the result files) matches the committed eval/sentry files.
+uv run --locked --project agent python -m eval.sentry_pull --check
 
 [ -d node_modules ] || npm ci --no-audit --no-fund
 npm test
