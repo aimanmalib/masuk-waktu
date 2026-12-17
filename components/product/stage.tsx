@@ -1,76 +1,91 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { cn } from "cn";
-import { demo } from "@/lib/config";
-import { useRun } from "@/lib/run";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Phase, RunAction } from "@/lib/run";
+import { stage } from "@/lib/stage";
 import { useT } from "@/components/kit/providers";
-import { Stepper } from "@/components/kit/stepper";
+import { Segmented } from "@/components/kit/segmented";
 import { Button } from "@/components/ui/button";
-import { ProbeCard, useSpanSteps } from "@/components/product/probe";
+import { StageColumn, type Command } from "@/components/product/stage-column";
+import { StageTable } from "@/components/product/stage-table";
 
 /**
- * One question, three agents. Each column is one version; a column plays a RECORDED run span by span.
- * Until a version has been measured on the golden set its column says so instead of showing anything made up.
+ * One question, three agents. Each column replays a RECORDED run of one version, span by span, at the pace Sentry
+ * measured. The Play button starts all three at once, so the fastest finished answer is not always the right one.
+ * A version with no run yet says so instead of showing anything made up.
  */
 export function Stage() {
-  const { t } = useT();
-  const { state, dispatch } = useRun();
-  const steps = useSpanSteps();
-  const total = demo.probe.spans.length;
+  const { t, locale } = useT();
+  const [caseId, setCaseId] = useState(() => (stage.cases.find((c) => c.lang === locale) ?? stage.cases[0]).id);
+  const c = stage.cases.find((x) => x.id === caseId) ?? stage.cases[0];
+  const [command, setCommand] = useState<Command>({ type: "reset", n: 0 });
+  const [phases, setPhases] = useState<Record<string, Phase>>({});
+  // auto: Play was pressed and not interrupted by Next or Start over; Play stays usable during a walk by hand.
+  const [auto, setAuto] = useState(false);
+  const send = (type: RunAction["type"]) => {
+    setAuto(type === "play");
+    setCommand((prev) => ({ type, n: prev.n + 1 }));
+  };
+  const onPhase = useCallback((version: string, phase: Phase) => setPhases((p) => (p[version] === phase ? p : { ...p, [version]: phase })), []);
+
+  const recorded = c.runs.filter((r) => !r.pending).map((r) => r.version);
+  const states = recorded.map((v) => phases[v] ?? "idle");
+  const phase: Phase = states.every((s) => s === "done") ? "done" : states.some((s) => s !== "idle") ? "running" : "idle";
+  const wrong = c.runs.filter((r) => !r.pending && !r.correct).length;
   const caption =
-    state.phase === "idle"
+    phase === "idle"
       ? t("stage.captionIdle")
-      : state.phase === "done"
-        ? t("stage.captionDone")
-        : t("stage.captionRunning", { step: state.step + 1, total });
+      : phase === "done"
+        ? t("stage.captionDone", { wrong, count: recorded.length })
+        : t("stage.captionRunning");
 
   // Focus follows the replay for keyboard users: the caption is the live region, the buttons keep focus.
   const captionRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (state.phase === "done") captionRef.current?.focus();
-  }, [state.phase]);
+    if (phase === "done") captionRef.current?.focus();
+  }, [phase]);
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => dispatch({ type: "play" })} disabled={state.phase === "running" && state.auto}>
-          {t("stage.play")}
-        </Button>
-        <Button variant="outline" onClick={() => dispatch({ type: "next" })}>
-          {t("stage.next")}
-        </Button>
-        {state.phase !== "idle" && (
-          <Button variant="ghost" onClick={() => dispatch({ type: "reset" })}>
-            {t("stage.again")}
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <Segmented
+          legend={t("stage.question")}
+          name="stage-case"
+          value={c.id}
+          options={stage.cases.map((x) => ({ value: x.id, label: t(`stage.lang.${x.lang}`) }))}
+          onChange={(id) => {
+            setCaseId(id);
+            send("reset");
+          }}
+        />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button onClick={() => send("play")} disabled={phase === "running" && auto}>
+            {t("stage.play")}
           </Button>
-        )}
+          <Button variant="outline" onClick={() => send("next")}>
+            {t("stage.next")}
+          </Button>
+          {phase !== "idle" && (
+            <Button variant="ghost" onClick={() => send("reset")}>
+              {t("stage.again")}
+            </Button>
+          )}
+        </div>
       </div>
-      <p ref={captionRef} tabIndex={-1} aria-live="polite" data-testid="caption" className="mt-4 min-h-touch text-lg font-semibold outline-none">
+      <blockquote className="mt-8 max-w-prose text-xl font-semibold tracking-display sm:text-3xl" lang={c.lang} data-testid="stage-question">
+        “{c.question}”
+      </blockquote>
+      <p ref={captionRef} tabIndex={-1} aria-live="polite" data-testid="caption" className="mt-3 min-h-touch text-lg outline-none">
         {caption}
       </p>
 
       <div className="mt-6 grid gap-x-8 gap-y-10 lg:grid-cols-3">
-        {demo.versions.map((v) => (
-          <section key={v.id} data-version={v.id} className="min-w-0 border-t-2 border-foreground pt-4">
-            <h2 className="text-xl font-semibold">{t(`stage.${v.id}`)}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t(`stage.${v.id}Lead`)}</p>
-            {v.state === "recorded" ? (
-              <div className="mt-6" data-phase={state.phase}>
-                <Stepper steps={steps} active={state.step} runId={state.runId} layout="list" />
-                <div className={cn("mt-2 rounded-xl border border-foreground p-4", state.phase === "idle" && "opacity-60")}>
-                  <ProbeCard run={state} compact />
-                </div>
-              </div>
-            ) : (
-              <div className="mt-6 rounded-xl border border-dashed border-input p-4">
-                <p className="font-semibold">{t("stage.pending")}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{t("stage.pendingLead")}</p>
-              </div>
-            )}
-          </section>
+        {c.runs.map((run) => (
+          <StageColumn key={`${c.id}-${run.version}`} c={c} run={run} command={command} onPhase={onPhase} />
         ))}
       </div>
+
+      <StageTable />
     </div>
   );
 }

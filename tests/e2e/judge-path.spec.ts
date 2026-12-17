@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { config, demo, en, fill, ms, ownVisitor, watch } from "./helpers";
+import { config, demo, en, fill, ms, ownVisitor, probe, stage, watch } from "./helpers";
 
 // The path a judge takes in their first two minutes. If this file is green on both engines, the entry can be judged.
-const probe = demo.probe;
 const frameLabel = fill(en.hero.frameLabel, { answer: probe.answer.time, place: probe.place, truth: probe.truth.time });
 
 test("first screen: one sentence names the problem, one primary action, the recorded run in a frame", async ({ page }) => {
@@ -28,6 +27,23 @@ test("first screen: one sentence names the problem, one primary action, the reco
   // privacy and the no-ruling disclaimer are on the page from day one
   await expect(page.getByText(en.about.privacy)).toBeVisible();
   await expect(page.getByText(fill(en.about.disclaimer))).toBeVisible();
+  // example chips open the live agent with the question asked; About names the model family and the honest limits
+  for (const q of demo.examples) {
+    const chip = page.getByTestId("home-examples").locator(`li[lang=${q.lang}]`).getByRole("link", { name: en.examples[q.id] });
+    await expect(chip).toHaveAttribute("href", `/try?question=${encodeURIComponent(en.examples[q.id])}`);
+  }
+  await expect(page.getByTestId("llama")).toHaveText(en.about.llama);
+  await expect(page.getByTestId("limits").locator("li").first()).toHaveText(en.about.limits[demo.limits[0]]);
+  log.expectClean();
+});
+
+test("a home example chip asks the live agent", async ({ page }) => {
+  const log = watch(page);
+  await ownVisitor(page);
+  await page.goto("/");
+  await page.getByTestId("home-examples").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/try/);
+  await expect(page.getByTestId("answer-card")).toBeVisible();
   log.expectClean();
 });
 
@@ -50,27 +66,49 @@ test("judge path: home, try, stage", async ({ page }) => {
   log.expectClean();
 });
 
-test("stage: one recorded run, walked by hand then played, the other versions say they are not recorded", async ({ page }) => {
+test("stage: recorded runs walked by hand then played, with real span numbers; unrecorded versions say so", async ({ page }) => {
   const log = watch(page);
   await page.goto("/stage");
+  const c = stage.cases[0];
+  const recorded = c.runs.filter((r: { pending?: boolean }) => !r.pending);
   const caption = page.getByTestId("caption");
   await expect(caption).toHaveText(en.stage.captionIdle);
+  await expect(page.getByTestId("stage-question")).toContainText(c.question);
 
   await page.getByRole("button", { name: en.stage.next }).click();
-  await expect(page.locator(`[data-version=v1] [data-step=${probe.spans[0].id}][data-state=active]`)).toBeVisible();
-  await expect(caption).toHaveText(fill(en.stage.captionRunning, { step: 1, total: probe.spans.length }));
+  const first = recorded[0];
+  await expect(page.locator(`[data-version=${first.version}] [data-step="0"][data-state=active]`)).toBeVisible();
+  await expect(caption).toHaveText(en.stage.captionRunning);
+  // the first step shows the tokens Sentry recorded for that model call
+  if (first.steps[0].tokensIn !== null) {
+    await expect(page.locator(`[data-version=${first.version}] [data-step="0"] [data-meta]`)).toContainText(String(first.steps[0].tokensIn));
+  }
 
   await page.getByRole("button", { name: en.stage.play }).click();
-  await expect(page.locator("[data-version=v1] [data-phase=done]")).toBeVisible();
-  await expect(page.locator("[data-version=v1] [data-state=done]")).toHaveCount(probe.spans.length);
-  await expect(page.locator("[data-version=v1] [data-outcome=wrong] [data-stamp]")).toBeVisible();
-  await expect(caption).toHaveText(en.stage.captionDone);
+  for (const run of recorded) {
+    const col = page.locator(`[data-version=${run.version}]`);
+    await expect(col.locator("[data-phase=done]")).toBeVisible();
+    await expect(col.locator("[data-step][data-state=done]")).toHaveCount(run.steps.length);
+    await expect(col.locator(`[data-outcome=${run.correct ? "right" : "wrong"}] [data-stamp]`)).toBeVisible();
+    await expect(col.getByTestId("trace-id")).toHaveText(run.traceId);
+  }
+  const wrong = recorded.filter((r: { correct: boolean }) => !r.correct).length;
+  await expect(caption).toHaveText(fill(en.stage.captionDone, { wrong, count: recorded.length }));
 
-  for (const v of demo.versions.filter((x: { state: string }) => x.state === "pending")) {
-    await expect(page.locator(`[data-version=${v.id}]`)).toContainText(en.stage.pending);
+  for (const run of c.runs.filter((r: { pending?: boolean }) => r.pending)) {
+    await expect(page.locator(`section[data-version=${run.version}]`)).toContainText(en.stage.pending);
+  }
+  // the table has one row per version; a version still running says so
+  for (const row of stage.table) {
+    const tr = page.getByTestId("stage-table").locator(`tr[data-version=${row.version}]`);
+    await expect(tr).toContainText(row.pending ? en.stage.table.pending : `${row.right}/${row.answers}`);
   }
   await page.getByRole("button", { name: en.stage.again }).click();
   await expect(caption).toHaveText(en.stage.captionIdle);
+
+  // the other language's question replays its own recorded run
+  await page.getByText(en.stage.lang[stage.cases[1].lang], { exact: true }).click();
+  await expect(page.getByTestId("stage-question")).toContainText(stage.cases[1].question);
   log.expectClean();
 });
 

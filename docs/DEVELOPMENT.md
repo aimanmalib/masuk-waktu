@@ -16,7 +16,8 @@ Node 22 or newer. `npm run dev` for development.
 |---|---|
 | Name, event, URL, links to video and source, accent colour, corner radius, languages | `kit.config.json` |
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
-| The recorded run on the home page, example questions, agent versions, the build-status table | `data/demo.json` |
+| Example questions, the honest-limits list | `data/demo.json` |
+| Which recorded runs the stage and home page replay, replay pace | `eval/stage_spec.json` → `python -m eval.export_stage [--pull]` writes `data/stage.json` |
 | Agent versions, model, tool-call cap, conversation length | `agent/config/agent.json` |
 | Workers AI model ids and Neuron rates | `agent/config/models.json` |
 | Daily Neuron caps, question length, web rate limit | `agent/config/limits.json` |

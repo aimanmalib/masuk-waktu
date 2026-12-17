@@ -5,7 +5,7 @@ import { Check, X } from "lucide-react";
 import { cn } from "cn";
 import { useT } from "@/components/kit/providers";
 
-export type StepperStep = { id: string; label: string; detail?: string; ms: number };
+export type StepperStep = { id: string; label: string; detail?: string; meta?: string[]; ms: number };
 type StepState = "done" | "active" | "pending" | "failed";
 
 /**
@@ -66,6 +66,13 @@ export function Stepper({
                 <span className="sr-only">, {t(`steps.state.${state}`)}</span>
               </p>
               {!rail && step.detail && <p className="mt-0.5 text-sm wrap-anywhere text-muted-foreground">{step.detail}</p>}
+              {!rail && step.meta && (
+                <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs tabular-nums" data-meta>
+                  {step.meta.map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </p>
+              )}
             </div>
           </li>
         );

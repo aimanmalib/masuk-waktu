@@ -49,9 +49,9 @@ export function Gallery() {
           <Button variant="outline">{t("stage.next")}</Button>
           <Button variant="ghost">{t("stage.again")}</Button>
           <Button disabled>{t("stage.play")}</Button>
-          <Badge>{t("build.works")}</Badge>
-          <Badge variant="secondary">{t("build.scripted")}</Badge>
-          <Badge variant="outline">{t("build.notBuilt")}</Badge>
+          <Badge>{t("stage.statusOk")}</Badge>
+          <Badge variant="secondary">{t("stage.table.pending")}</Badge>
+          <Badge variant="outline">{t("stage.pending")}</Badge>
         </div>
       </Block>
 

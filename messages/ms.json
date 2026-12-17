@@ -4,7 +4,7 @@
     "description": "{name} ialah ejen dwibahasa kecil yang menjawab soalan waktu solat bagi tempat di Malaysia daripada data awam e-Solat JAKIM, dijejak sepenuhnya dengan Sentry."
   },
   "notice": {
-    "text": "Kerja dalam proses untuk {event}. Jawapan yang dipapar ialah probe yang dirakam.",
+    "text": "Penyertaan untuk {event}. Ejen langsung ialah versi 3; pentas memainkan semula larian yang dirakam.",
     "slides": "Slaid",
     "video": "Video demo",
     "source": "Kod sumber"
@@ -30,14 +30,13 @@
     "zone": "Zon {zone}: {zoneName}",
     "truth": "JAKIM untuk {place} ({zone})",
     "early": "{minutes} minit awal",
-    "measured": "Dirakam pada {date} dengan data e-Solat JAKIM.",
+    "measured": "Dirakam pada {date} dalam larian set emas, dengan data JAKIM e-Solat. Pentas memaparkan tempoh setiap span yang diukur.",
     "spansTitle": "Apa yang Sentry nampak",
     "allOk": "Setiap span selesai tanpa ralat."
   },
   "spans": {
-    "invoke": "Larian ejen bermula",
     "pick": "Model memilih kod zon",
-    "tool": "Alat memulangkan waktu JHR01",
+    "tool": "Alat membaca waktu JAKIM",
     "answer": "Model menulis jawapan"
   },
   "steps": {
@@ -96,21 +95,54 @@
   "stage": {
     "title": "Satu soalan, tiga ejen",
     "label": "Larian yang dirakam. Jawapan v1 dan v2 sengaja salah; jangan gunakannya untuk solat.",
-    "lead": "Soalan yang sama dihantar kepada tiga versi ejen. Setiap langkah ialah satu span, seperti yang dirakam Sentry.",
+    "lead": "Soalan set emas yang sama dihantar kepada setiap versi ejen. Setiap langkah ialah satu span, dengan tempoh, token dan bait yang direkod Sentry.",
     "play": "Main",
     "next": "Span seterusnya",
     "again": "Mula semula",
-    "captionIdle": "Tekan Main untuk memainkan semula larian ejen pertama.",
-    "captionRunning": "Span {step} daripada {total}.",
-    "captionDone": "Semua span selesai. Jawapannya untuk tempat yang salah.",
     "pending": "Belum dirakam",
-    "pendingLead": "Dirakam apabila versi ini dijalankan atas set ujian.",
     "v1": "v1: naif",
     "v1Lead": "Model memilih kod zon sendiri.",
     "v2": "v2: jadual zon dalam prompt",
     "v2Lead": "Kesemua 60 zon ditampal ke dalam prompt.",
     "v3": "v3: carian zon dan semakan",
-    "v3Lead": "Kod mencari zon; jawapan disemak dengan output alat."
+    "v3Lead": "Kod mencari zon; jawapan disemak dengan output alat.",
+    "question": "Soalan",
+    "lang": {
+      "en": "Inggeris",
+      "ms": "Bahasa Melayu"
+    },
+    "captionIdle": "Tekan Main untuk memainkan semula larian yang dirakam pada kelajuan asalnya. Setiap span selesai dengan status ok.",
+    "captionRunning": "Memainkan semula span.",
+    "captionDone": "Setiap span ok. Jawapan untuk tempat yang salah: {wrong} daripada {count}.",
+    "pendingLead": "Larian set emas versi ini pada {model} masih berjalan. Lajur ini diisi dari fail keputusan apabila ia selesai.",
+    "step": {
+      "pick": "Panggilan model: pilih zon",
+      "answer": "Panggilan model: tulis jawapan"
+    },
+    "tool": {
+      "get_prayer_times": "Alat membaca waktu JAKIM",
+      "find_zone": "Alat mencari zon"
+    },
+    "ms": "{ms} ms",
+    "statusOk": "status ok",
+    "statusError": "status ralat",
+    "noTime": "Tiada waktu",
+    "right": "Sama dengan JAKIM",
+    "late": "{minutes} min lewat",
+    "wrong": "Jawapan salah",
+    "table": {
+      "title": "Kesemua 52 soalan set emas, mengikut versi",
+      "lead": "Digabung merentas setiap ulangan. Angka yang sama seperti halaman ukuran dalam repositori, dijana dari fail keputusan. USD ialah kos Neurons pada pelan berbayar; larian ini memakai peruntukan percuma.",
+      "version": "Versi",
+      "model": "Model",
+      "right": "Betul",
+      "tokens": "Median token setiap jawapan",
+      "neurons": "Neurons setiap jawapan",
+      "usd": "USD setiap 1,000 jawapan",
+      "p95": "Saat, p95",
+      "pending": "Larian sedang berjalan",
+      "rightValue": "{right}/{answers} ({pct} %)"
+    }
   },
   "how": {
     "title": "Cara ia berfungsi",
@@ -125,35 +157,25 @@
     "checkBody": "Jika waktu dalam ayat itu bukan waktu yang dipulangkan JAKIM, jawapan ditolak dan larian ditanda sebagai ralat."
   },
   "about": {
-    "title": "Privasi dan had",
+    "title": "Perihal",
     "privacy": "Soalan anda dan jawapan ejen dihantar ke Sentry untuk penjejakan. Tiada akaun, tiada kuki penjejak, dan alamat IP tidak disimpan.",
     "disclaimer": "Waktu diambil daripada e-Solat JAKIM bagi zon yang dipaparkan. {name} tidak mengeluarkan hukum; rujuk masjid berdekatan atau JAKIM jika ragu-ragu.",
-    "data": "{name} menggunakan data awam e-Solat JAKIM. Ia bukan perkhidmatan rasmi JAKIM."
-  },
-  "build": {
-    "title": "Apa yang benar dalam binaan ini",
-    "lead": "Had yang jujur, supaya anda tahu apa yang anda lihat.",
-    "part": "Bahagian",
-    "state": "Keadaan",
-    "note": "Nota",
-    "works": "Berfungsi",
-    "scripted": "Dirakam",
-    "notBuilt": "Belum dibina",
-    "site": "Laman ini",
-    "siteNote": "Halaman dan kedua-dua bahasa.",
-    "probe": "Jawapan Johor Bahru",
-    "probeNote": "Probe yang dirakam sebelum binaan: waktu JAKIM sebenar, dimainkan semula di sini.",
-    "agent": "Ejen (v1, v2, v3)",
-    "agentNote": "Dibina seterusnya, kemudian diukur atas satu set emas.",
-    "tracing": "Penjejakan Sentry",
-    "tracingNote": "Panggilan model, panggilan alat dan token, sebaik ejen berjalan.",
-    "eval": "Ukuran",
-    "evalNote": "Ketepatan, token dan kos setiap versi, dijana daripada fail keputusan."
+    "data": "{name} menggunakan data awam e-Solat JAKIM. Ia bukan perkhidmatan rasmi JAKIM.",
+    "limitsTitle": "Had yang jujur",
+    "llama": "Dibina dengan Llama: ejen ini menjalankan model Llama 3 Meta di Cloudflare Workers AI.",
+    "limits": {
+      "zones": "Hanya tempat di Malaysia, dipadankan dengan salah satu daripada 60 zon waktu solat JAKIM. Tempat di luarnya akan ditanya semula, bukan diteka.",
+      "days": "Hanya hari yang JAKIM terbitkan: hari ini, esok dan tarikh berhampiran.",
+      "allowance": "Ejen langsung memakai peruntukan model percuma harian. Apabila habis, ejen memaklumkannya sehingga 8:00 pagi waktu Malaysia.",
+      "recorded": "Jawapan v1 dan v2 di pentas ialah kegagalan yang dirakam, disimpan dengan sengaja. Hanya versi 3 menjawab secara langsung.",
+      "partial": "Beberapa larian set emas masih berjalan, jadi sebahagian jadual di pentas menyatakannya."
+    }
   },
   "footer": {
     "built": "Dibina untuk {event}.",
     "limits": "Menggunakan data awam e-Solat JAKIM; bukan perkhidmatan rasmi JAKIM.",
-    "source": "Kod sumber"
+    "source": "Kod sumber",
+    "llama": "Dibina dengan Llama."
   },
   "dev": {
     "title": "Galeri komponen",
@@ -173,5 +195,10 @@
     "title": "Halaman ini tidak wujud.",
     "lead": "Pautan itu mungkin lama atau tersalah taip.",
     "home": "Pergi ke permulaan"
+  },
+  "home": {
+    "examples": "Tanya salah satu ini",
+    "examplesLead": "Setiap satu membuka ejen langsung dengan soalan itu sudah ditanya.",
+    "source": "Baca kod"
   }
 }

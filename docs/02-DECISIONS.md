@@ -303,3 +303,26 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   fixture's shape drifts from what the agent sends (built with `FunctionModel`, no network).
 - **Undo:** restore the closed `/try` page, delete `app/api/ask`, the three `lib` files, `components/product/{ask,answer-card,happened}.tsx`,
   the stub and fixtures; `steps` in `run.py` can stay (nothing else reads it).
+
+## D19. The stage replays real recorded runs, with the spans Sentry stored (17 Dec 2026)
+
+- **Source:** `eval/export_stage.py` writes `data/stage.json` from the committed result files. For each stage case
+  (`eval/stage_spec.json`: `jb-maghrib-en`, `jb-maghrib-ms`) and each version it takes the newest golden run of that
+  version's model (`agent/config/agent.json`; v3 is shown with the demo model). A version with no finished run is written
+  as pending and its column says so; nothing is filled in by hand. The gate runs `--check`, so the file cannot drift.
+- **Per-span numbers:** `--pull` reads each replayed trace once from the Sentry API (spans dataset, read-only) into
+  `eval/traces/<trace id>.json`: only `gen_ai.chat` and `gen_ai.execute_tool` spans, with duration, tokens, model, tool
+  input and output. The `http.client` spans are dropped (their URLs carry the Workers AI account id). The export itself
+  reads only committed files, so it runs offline in CI. Without a trace file the steps come from the result row (tool
+  calls and bytes, no timing).
+- **Replay pace:** each step plays for its measured duration clamped to `replay.min_ms`–`max_ms`, so a 1.5 ms cache hit
+  is still visible; the measured value is printed next to it.
+- **Status as words:** a span shows `status ok` / `status error` as text from Sentry rather than a green/red colour, which
+  the palette (one accent) has no token for, and which a colour-blind visitor could not read anyway.
+- **Table:** `eval/score.py` `by_version()` pools golden runs per version and model; the "By version and model" table in
+  MEASUREMENTS and the stage table are both printed from it, so the page and the measurements page never disagree.
+- **Home page:** the hero replays the same recorded v1 run (newest `jb-maghrib-en`), replacing the 13 Dec probe; the
+  build-status table is replaced by an About section (four steps, honest limits from `data/demo.json` `limits`, "Built
+  with Llama", privacy, disclaimer) and example chips that open `/try?question=…`.
+- **Undo:** restore `data/demo.json` `probe`/`versions`/`build`, `components/kit/build-status.tsx` and the old
+  `components/product/stage.tsx`; delete `eval/export_stage.py`, `eval/stage_spec.json`, `eval/traces/`, `lib/stage.ts`.

@@ -7,6 +7,17 @@ export const en = read("messages/en.json");
 export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
 export const demo = read("data/demo.json");
+export const stage = read("data/stage.json");
+
+/** The run the home page replays: the first stage case, its first recorded version (lib/config.ts does the same). */
+const heroCase = stage.cases[0];
+const heroRun = heroCase.runs.find((r: { pending?: boolean }) => !r.pending);
+export const probe = {
+  place: heroCase.place,
+  answer: { time: heroRun.answerTime },
+  truth: heroCase.truth,
+  spans: heroRun.steps,
+};
 
 /** Fill `{name}`-style placeholders the way lib/i18n.ts does. */
 export const fill = (text: string, vars: Record<string, string | number> = {}) => {
