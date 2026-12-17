@@ -1,0 +1,25 @@
+name: Wrong zone or wrong time
+description: The agent answered for the wrong place or with a time that is not JAKIM's.
+labels: [wrong-answer]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Your question, exactly as asked
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: The agent's answer, including the zone it showed
+    validations:
+      required: true
+  - type: input
+    id: jakim
+    attributes:
+      label: JAKIM's zone and time for that place and day
+      description: From e-solat.gov.my, if you checked.
+  - type: input
+    id: when
+    attributes:
+      label: When you asked (date and time, Malaysia time)

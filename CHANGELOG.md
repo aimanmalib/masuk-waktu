@@ -1,0 +1,25 @@
+# Changelog
+
+Notable changes to Masuk Waktu. Versions are deploy tags of the hosted demo; the agent versions (v1, v2, v3) are Sentry
+releases and are described in the [README](README.md#how-it-works).
+
+## Unreleased
+
+- Every evaluation trace is read back from the Sentry API and compared with its result file (`eval/sentry_pull.py`).
+- README with a two-minute judge path, how it works, measurements, limits and a local `docker compose` setup.
+- Community files, issue and pull request templates, and a CI workflow.
+
+## v0.2.0 (2026-12-17)
+
+- The agent (version 3) runs next to the web app; `/try` asks it live, with per-step numbers.
+- `/stage` replays recorded runs of all three versions with the spans Sentry stored.
+- One Sentry issue alert for new demo issues and the "Masuk Waktu by release" dashboard, made by `scripts/sentry_setup.py`.
+- Share card and write-up cover rendered from the site itself.
+
+## v0.1.1 (2026-12-16)
+
+- Site skeleton on the starter kit, deployed as a private preview.
+
+## v0.1.0 (2026-12-16)
+
+- First deploy of the skeleton.

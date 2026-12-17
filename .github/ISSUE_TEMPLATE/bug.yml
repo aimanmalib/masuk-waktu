@@ -1,0 +1,17 @@
+name: Bug
+description: Something in the site, the agent or the evaluator does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Page or command, browser or OS, and anything you typed.
+    validations:
+      required: true
