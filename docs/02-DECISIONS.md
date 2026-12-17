@@ -380,3 +380,25 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   `JakimNoRecord` issue, the scripted conversations, the alert e-mail) does not exist yet. A test checks every trace id in
   the list is in a committed result file.
 - **Undo:** delete `eval/sentry/`, the H5 section and the gate line; nothing else reads them.
+
+## D22. README, community files and public CI (17 Dec 2026)
+
+- **English only.** The event's rules make non-English submissions ineligible for prizes, so the README, the community
+  files and the templates are English. The product stays bilingual: the site has a Malay toggle and `messages/ms.json`.
+- **Header:** the logo is the product's own mark, written by `npm run tokens` next to the favicon so the two cannot drift.
+  The credit line names the author only.
+- **Pictures are the real site.** `scripts/readme_media.mjs` captures the deployed home page (stills and the frames of its
+  demo) and the stage on an iPhone 13 in WebKit; `scripts/frames_to_gif.py` makes the GIF from frames named by capture
+  time, so its timing is real. The stage GIF was dropped: with versions 2 and 3 still running it would mostly show
+  "Not recorded yet". Re-run both scripts after the version 2 and 3 runs land to refresh the stage still.
+- **Numbers are checked.** `tests/readme.test.mjs` fails when a number in the README prose is missing from
+  `docs/MEASUREMENTS.md`, or when a file the README points to does not exist. Model names and versions are skipped.
+- **Run it yourself:** `deploy/compose.local.yaml` builds both images from the checkout, reads `.env`, publishes the web
+  app on `127.0.0.1:3000` only and keeps the agent's cache in a tmpfs. The hosted compose file is unchanged. Checked with
+  `docker compose config`; not started on the build host, which allows no published ports.
+- **Public CI** (`.github/workflows/ci.yml`): `scripts/gate.sh`, then the e2e suite with Playwright's Chromium and WebKit.
+  Every job has `if: !github.event.repository.private`, so nothing runs while the repository is private. No secrets.
+- **Security reports** go through GitHub's private reporting; the code of conduct adopts Contributor Covenant 2.1 by
+  reference.
+- **Undo:** restore the earlier README; delete `deploy/compose.local.yaml`, `.github/`, the community files, the two
+  scripts, `docs/images/` and the logo line in `scripts/tokens.mjs`.

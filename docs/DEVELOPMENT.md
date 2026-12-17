@@ -67,3 +67,10 @@ End-to-end tests against the deployed site instead of a local build and stub age
 
 The Sentry issue alert and the "Masuk Waktu by release" dashboard are created by `scripts/sentry_setup.py --apply`
 (found by name, so a second run changes nothing).
+
+## README pictures
+
+`docs/images/logo.svg` is written by `npm run tokens` (the same mark as the favicon). The GIF and the two screenshots come
+from the running site, never drawn: `node scripts/readme_media.mjs <base-url> <out-dir>` (set `E2E_USER`/`E2E_PASS` for a
+site behind basic auth), then `python3 scripts/frames_to_gif.py <out-dir>/frames docs/images/demo.gif 800` (needs Pillow).
+`tests/readme.test.mjs` fails when a number in the README prose is not in `docs/MEASUREMENTS.md`, or a file it points to is missing.

@@ -2,7 +2,7 @@
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
 // Code reads tokens; code does not store values. One theme is emitted (kit.config.json "theme").
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -10,6 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const out = join(root, "app", "tokens.css");
 const iconOut = join(root, "app", "icon.svg");
+const logoOut = join(root, "docs", "images", "logo.svg"); // the same mark, where the README header points
 
 const VIEW_MIN = 390; // iPhone 13 CSS width: phone sizes apply at and below this
 const VIEW_MAX = 1440; // desktop sizes apply at and above this
@@ -108,15 +109,17 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const { css, icon, checks } = build(read("design/tokens.json"), read("kit.config.json"));
   if (process.argv.includes("--check")) {
-    const same = [[out, css], [iconOut, icon]].every(([file, text]) => existsSync(file) && readFileSync(file, "utf8") === text);
+    const same = [[out, css], [iconOut, icon], [logoOut, icon]].every(([file, text]) => existsSync(file) && readFileSync(file, "utf8") === text);
     if (!same) {
-      console.error("app/tokens.css or app/icon.svg is stale. Run: npm run tokens");
+      console.error("app/tokens.css, app/icon.svg or docs/images/logo.svg is stale. Run: npm run tokens");
       process.exit(1);
     }
   } else {
     writeFileSync(out, css);
     writeFileSync(iconOut, icon);
+    mkdirSync(dirname(logoOut), { recursive: true });
+    writeFileSync(logoOut, icon);
     for (const [name, v, min] of checks) console.log(`${v.toFixed(2)}:1  (floor ${min})  ${name}`);
-    console.log("wrote app/tokens.css and app/icon.svg");
+    console.log("wrote app/tokens.css, app/icon.svg and docs/images/logo.svg");
   }
 }

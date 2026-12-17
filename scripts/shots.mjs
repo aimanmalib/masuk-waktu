@@ -2,10 +2,11 @@
 //   node scripts/shots.mjs <base-url> <out-dir> [prefix]
 // Start the app first (npm run build && npm run start). Shots are viewport-sized on purpose: the first screen is the pitch.
 import { chromium, webkit, devices } from "@playwright/test";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [base = "http://127.0.0.1:3000", out = "shots", prefix = "shot"] = process.argv.slice(2);
+const PLAY = JSON.parse(readFileSync(new URL("../messages/en.json", import.meta.url), "utf8")).stage.play;
 mkdirSync(out, { recursive: true });
 
 const SETTLE_MS = 9000; // one full run of the hero / stage demo (see data/demo.json step timings) plus the stamp
@@ -25,7 +26,7 @@ for (const target of targets) {
   for (const p of pages) {
     const page = await context.newPage();
     await page.goto(base + p.path, { waitUntil: "networkidle" });
-    if (p.play) await page.locator("button:has(svg.lucide-play)").click();
+    if (p.play) await page.getByRole("button", { name: PLAY, exact: true }).click();
     await page.waitForTimeout(p.wait);
     const file = join(out, `${prefix}-${p.name}-${target.name}.png`);
     await page.screenshot({ path: file });

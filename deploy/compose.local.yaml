@@ -1,0 +1,23 @@
+# Run Masuk Waktu on your own machine with your own keys: the web app and the agent, built from this checkout.
+#   cp .env.example .env   # fill in CF_ACCOUNT_ID, CF_API_TOKEN and (optional) SENTRY_DSN
+#   docker compose -f deploy/compose.local.yaml up --build
+#   open http://localhost:3000
+# The hosted demo uses deploy/compose.yaml instead (proxy network, no published port, keys in private files).
+name: masuk-waktu-local
+
+services:
+  masuk-waktu-web:
+    build: { context: .. }
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      AGENT_URL: http://masuk-waktu-agent:8000
+    depends_on: [masuk-waktu-agent]
+
+  masuk-waktu-agent:
+    build: { context: ../agent }
+    env_file: [../.env]
+    # JAKIM cache and Neuron ledger; gone when the container stops. These two win over the same names in .env.
+    environment:
+      MASUK_WAKTU_CACHE: /data/cache.sqlite
+      MASUK_WAKTU_LEDGER: /data/neurons.sqlite
+    tmpfs: ["/data:uid=1000,gid=1000"]

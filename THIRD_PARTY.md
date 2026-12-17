@@ -53,5 +53,5 @@ Direct dependencies only; `agent/uv.lock` pins the full tree.
 This repository started from our own starter kit (`mula/app` at kit commit `11799f28398b2f0e8bb349bbae3a26566248f57b`, copied 2026-12-16): design tokens, `components/kit`, the test floor, the deploy template and a sample product (`components/product`, `messages/`, `data/demo.json`).
 Replaced during the event: the sample product (`components/product/*`, `lib/run.ts`, `lib/config.ts`, `data/demo.json`),
 every sentence in `messages/en.json` and `messages/ms.json`, the pages under `app/(site)/`, the share card text, the judge-path and
-floor tests (`tests/e2e/`), `kit.config.json`, `.gitignore`, `.dockerignore` and `scripts/gate.sh`. Unchanged from the kit: design
-tokens and their generator, `components/kit` (one line in `stepper.tsx` lets long span names wrap), `components/ui`, `deploy/`, `Dockerfile`.
+floor tests (`tests/e2e/`), `kit.config.json`, `.gitignore`, `.dockerignore`, `scripts/gate.sh` and the play-button lookup in `scripts/shots.mjs`. Unchanged from the kit: design
+tokens and their generator (which now also writes the README logo `docs/images/logo.svg`), `components/kit` (one line in `stepper.tsx` lets long span names wrap), `components/ui`, `deploy/`, `Dockerfile`.
