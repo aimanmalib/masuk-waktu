@@ -1,6 +1,7 @@
 """Workers AI as a Pydantic AI model, with the Neuron guard around every request."""
 
 import os
+import time
 from typing import Any
 
 import httpx2
@@ -86,6 +87,7 @@ class MeteredModel(WrapperModel):
         model_request_parameters: ModelRequestParameters,
     ) -> ModelResponse:
         self.budget.check(expected=self.estimate(messages))
+        started = time.monotonic()
         try:
             response = await super().request(messages, model_settings, model_request_parameters)
         except ModelHTTPError as error:
@@ -93,7 +95,8 @@ class MeteredModel(WrapperModel):
                 raise QuotaReached("Workers AI: the free allocation for today is used up") from error
             raise
         tokens = response.usage.input_tokens, response.usage.output_tokens
-        self.run.add_usage(*tokens, self.budget.record(self.alias, *tokens))
+        ms = round((time.monotonic() - started) * 1000)
+        self.run.add_usage(*tokens, self.budget.record(self.alias, *tokens), ms)
         return response
 
     def request_stream(self, *args: Any, **kwargs: Any) -> Any:

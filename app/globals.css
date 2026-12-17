@@ -69,6 +69,7 @@
   --container-content: var(--content-max);
   --container-prose: calc(var(--content-max) * 0.5);
   --container-form: calc(var(--content-max) * 0.375);
+  --container-thread: calc(var(--content-max) * 0.625);
 
   --radius-*: initial;
   --radius-sm: calc(var(--radius) * 0.4);

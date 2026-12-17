@@ -1,0 +1,94 @@
+{
+  "conversation_id": "fixture-conversation-1",
+  "trace_id": "4f1c2b7a9e0d4c3b8a6f5e4d3c2b1a09",
+  "answer": "Maghrib in Johor Bahru today is at 19:01 (zone JHR02).",
+  "card": {
+    "zone": "JHR02",
+    "zone_name": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+    "state": "Johor",
+    "date": "2026-12-26",
+    "hijri": "1448-07-06",
+    "times": {
+      "imsak": "05:38",
+      "fajr": "05:48",
+      "syuruk": "07:06",
+      "dhuhr": "13:05",
+      "asr": "16:29",
+      "maghrib": "19:01",
+      "isha": "20:16"
+    }
+  },
+  "happened": {
+    "steps": [
+      {
+        "kind": "model",
+        "input_tokens": 912,
+        "output_tokens": 24,
+        "ms": 620
+      },
+      {
+        "kind": "tool",
+        "name": "find_zone",
+        "arguments": {
+          "place": "Johor Bahru"
+        },
+        "status": "found",
+        "payload_bytes": 118,
+        "ms": 1,
+        "error": null
+      },
+      {
+        "kind": "model",
+        "input_tokens": 1061,
+        "output_tokens": 31,
+        "ms": 540
+      },
+      {
+        "kind": "tool",
+        "name": "get_prayer_times",
+        "arguments": {
+          "zone": "JHR02",
+          "date": "2026-12-26"
+        },
+        "status": "OK!",
+        "payload_bytes": 214,
+        "ms": 88,
+        "error": null
+      },
+      {
+        "kind": "model",
+        "input_tokens": 1290,
+        "output_tokens": 22,
+        "ms": 480
+      }
+    ],
+    "tool_calls": [
+      {
+        "name": "find_zone",
+        "arguments": {
+          "place": "Johor Bahru"
+        },
+        "status": "found",
+        "payload_bytes": 118,
+        "ms": 1,
+        "error": null
+      },
+      {
+        "name": "get_prayer_times",
+        "arguments": {
+          "zone": "JHR02",
+          "date": "2026-12-26"
+        },
+        "status": "OK!",
+        "payload_bytes": 214,
+        "ms": 88,
+        "error": null
+      }
+    ],
+    "model_calls": 3,
+    "input_tokens": 3263,
+    "output_tokens": 77,
+    "neurons": 90.848,
+    "latency_ms": 1741
+  }
+}

@@ -37,14 +37,14 @@ def get_prayer_times(
         zone: JAKIM zone code, for example SGR01
         period: How many days to return
     """
-    call = ctx.deps.run.start_tool("get_prayer_times", {"zone": zone, "period": period})
-    code = zone.strip().upper()
-    annotate({"zone.code": code, "zone.official": code in zones(), "zone.resolved_by": "model"})
-    answer = ctx.deps.jakim.fetch(zone, period)
-    call.status, call.payload_bytes = answer.status, len(to_json(answer.raw))
-    annotate({"jakim.status": call.status, "jakim.payload_bytes": call.payload_bytes})
-    ctx.deps.run.keep(answer)
-    return answer.raw
+    with ctx.deps.run.tool("get_prayer_times", {"zone": zone, "period": period}) as call:
+        code = zone.strip().upper()
+        annotate({"zone.code": code, "zone.official": code in zones(), "zone.resolved_by": "model"})
+        answer = ctx.deps.jakim.fetch(zone, period)
+        call.status, call.payload_bytes = answer.status, len(to_json(answer.raw))
+        annotate({"jakim.status": call.status, "jakim.payload_bytes": call.payload_bytes})
+        ctx.deps.run.keep(answer)
+        return answer.raw
 
 
 def find_zone(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
@@ -53,14 +53,14 @@ def find_zone(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
     Args:
         place: The place name as the user wrote it, for example Johor Bahru
     """
-    call = ctx.deps.run.start_tool("find_zone", {"place": place})
-    result = resolve(place)
-    if result.status == "found" and result.code:
-        ctx.deps.resolved.add(result.code)
-    reply = result.to_dict()
-    call.status, call.payload_bytes = result.status, len(to_json(reply))
-    annotate({"zone.query": place, "zone.status": result.status, "zone.code": result.code, "zone.match": result.match})
-    return reply
+    with ctx.deps.run.tool("find_zone", {"place": place}) as call:
+        result = resolve(place)
+        if result.status == "found" and result.code:
+            ctx.deps.resolved.add(result.code)
+        reply = result.to_dict()
+        call.status, call.payload_bytes = result.status, len(to_json(reply))
+        annotate({"zone.query": place, "zone.status": result.status, "zone.code": result.code, "zone.match": result.match})
+        return reply
 
 
 def _period_answer(jakim: JakimClient, zone: str, day: date) -> tuple[JakimAnswer, PrayerDay | None]:
@@ -97,26 +97,26 @@ def get_day_times(ctx: RunContext[Deps], zone: str, date: date) -> dict[str, Any
         zone: The zone code find_zone returned
         date: The day asked about, as YYYY-MM-DD
     """
-    call = ctx.deps.run.start_tool("get_prayer_times", {"zone": zone, "date": date.isoformat()})
-    code = zone.strip().upper()
-    annotate({"zone.code": code, "zone.official": code in zones(), "zone.resolved_by": "find_zone"})
-    if code not in zones():
-        raise ModelRetry(f"{zone!r} is not a JAKIM zone code. Call find_zone with the place name.")
-    if code not in ctx.deps.resolved:
-        raise ModelRetry(f"Call find_zone for the place first; {code} has not been found for this question.")
-    today, reach = ctx.deps.jakim.now().date(), config("agent")["date_range_days"]
-    if not 0 <= (date - today).days <= reach:
-        raise ModelRetry(f"Ask for a date from {today.isoformat()} up to {reach} days later.")
-    answer, row = _period_answer(ctx.deps.jakim, code, date)
-    call.status = answer.status
-    if row is None:
-        raise ModelRetry(f"JAKIM has not published {date.isoformat()} yet; tell the user so and give no time.")
-    reply = day_reply(code, row)
-    call.payload_bytes = len(to_json(reply))
-    annotate({"jakim.status": call.status, "jakim.payload_bytes": call.payload_bytes})
-    ctx.deps.grounded.update(readings(row.times.values()))
-    ctx.deps.run.keep(answer, row)
-    return reply
+    with ctx.deps.run.tool("get_prayer_times", {"zone": zone, "date": date.isoformat()}) as call:
+        code = zone.strip().upper()
+        annotate({"zone.code": code, "zone.official": code in zones(), "zone.resolved_by": "find_zone"})
+        if code not in zones():
+            raise ModelRetry(f"{zone!r} is not a JAKIM zone code. Call find_zone with the place name.")
+        if code not in ctx.deps.resolved:
+            raise ModelRetry(f"Call find_zone for the place first; {code} has not been found for this question.")
+        today, reach = ctx.deps.jakim.now().date(), config("agent")["date_range_days"]
+        if not 0 <= (date - today).days <= reach:
+            raise ModelRetry(f"Ask for a date from {today.isoformat()} up to {reach} days later.")
+        answer, row = _period_answer(ctx.deps.jakim, code, date)
+        call.status = answer.status
+        if row is None:
+            raise ModelRetry(f"JAKIM has not published {date.isoformat()} yet; tell the user so and give no time.")
+        reply = day_reply(code, row)
+        call.payload_bytes = len(to_json(reply))
+        annotate({"jakim.status": call.status, "jakim.payload_bytes": call.payload_bytes})
+        ctx.deps.grounded.update(readings(row.times.values()))
+        ctx.deps.run.keep(answer, row)
+        return reply
 
 
 TOOLS: dict[str, list[Tool[Deps]]] = {

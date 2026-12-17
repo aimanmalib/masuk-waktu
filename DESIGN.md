@@ -39,7 +39,7 @@ images, six questions (what is this, for whom, what would you click, what proof,
 ## One vertical flow
 
 The app is one flow, end to end, with no login or key:
-`/` (the problem and one recorded run) → `/try` (ask the agent; closed until v3 passes the golden set) → `/stage` (one question, three agents).
+`/` (the problem and one recorded run) → `/try` (ask the live agent, version 3; each answer shows JAKIM's row, the trace ID and what happened) → `/stage` (one question, three agents).
 `/dev` shows every component in every state. A second flow is a second product; do not start one.
 
 ## Tokens
@@ -92,6 +92,14 @@ Flat surfaces: a border OR the one frame shadow, never both, and no card inside 
 - One unprompted moment per page: the hero run plays once. Everything else answers an action.
 - The wow is something that moves and means something: several devices in one screen, a stepper against a clock, a total that climbs.
 - `prefers-reduced-motion`: transforms are dropped and the hero shows its end state. State still changes.
+
+## The answer card (`/try`)
+
+The agent's words first, then JAKIM's row for the zone it used: the time the answer names as the big clock (only a time
+that is in the row; a time the model made up is never drawn big), the zone code and JAKIM's zone text, both calendars, the
+whole day as a strip with the asked prayer inverted, and the source link. Under it the trace ID with a copy button and
+"What happened": model and tool calls in order, each a bar as long as its own duration, the way a trace view draws spans.
+A step that raised is filled with the accent and named. Only the latest turn opens its steps.
 
 ## Every screen has all its states
 

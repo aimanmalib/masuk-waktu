@@ -46,7 +46,8 @@ npm test             # no colour or size outside tokens, same keys in every lang
 npm run e2e          # judge path + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
 ```
 
-The e2e suite walks `/` → `/try` → `/stage`, the stage replay, the language switch and reduced motion. The floor checks
+The e2e suite walks `/` → `/try` → `/stage` (on `/try` the real `/api/ask` route calls `tests/e2e/agent-stub.mjs`, which serves
+`tests/fixtures/ask`; `agent/tests/test_api_web.py` holds those fixtures to the agent's real replies), the stage replay, the language switch and reduced motion. The floor checks
 every page at 320 px and in both languages: no horizontal overflow, every tappable thing at least 44 px, clean console.
 
 ## Deploy

@@ -279,3 +279,27 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   turn of `eval/conversations.json` (30). A conversation turn without its conversation id is a malformed row. Whether all ten
   show up in Sentry's Conversations view is read through the Sentry API with the other trace checks (H5).
 - **Undo:** drop the new items from `eval/queue.json` and `conversation_rows()` with its section from `eval/score.py`.
+
+## D18. The live agent on /try, through one web route, with per-step numbers (17 Dec 2026)
+
+- **Route:** the browser posts to `app/api/ask/route.ts`, which checks the question (length from `agent/config/limits.json`,
+  the same value the agent enforces), applies the per-visitor limit, and forwards to the agent inside the Docker network
+  (`data/try.json` `agentUrl`, `AGENT_URL` overrides). Agent replies pass through with their status; the route adds only
+  `invalid` (400), `rate` (429 with `Retry-After`) and `unavailable` (503 when the agent cannot be reached or times out).
+- **Agent address:** `masuk-waktu-agent:8000`, not `agent:8000`. Compose service keys become aliases on the shared
+  Docker network, so the agent service is named with the project prefix like the web service (P16 uses this name).
+- **Who is asking:** the limit (10 per 10 minutes, `limits.json` `rate_limit`) is kept in memory per address, one web
+  container. The address is `X-Real-Ip`, which Traefik sets to the peer that connected; `cf-connecting-ip` replaces it
+  only when that peer is in Cloudflare's published ranges (`data/cloudflare-ips.json`). The first `X-Forwarded-For` hop
+  is never used: the caller writes it.
+- **Per-step numbers:** the run record now keeps `steps`, the model and tool calls in the order they happened, each with
+  its own milliseconds (and tokens for model calls, status, bytes and the exception class for tool calls). "What happened"
+  draws these; the totals are the ones already sent to Sentry. The evaluator's result rows are unchanged.
+- **Big clock:** the first HH:MM in the answer that is one of the card's times. The card is JAKIM's row, so a made-up time
+  never becomes the big clock; with no match the card shows the zone, dates and the day's strip only.
+- **Tests:** the route's pure parts (`lib/client-ip.ts`, `lib/rate-limit.ts`, `lib/answer.ts`) are tested with `node --test`,
+  loading the `.ts` files through Node's type stripping, instead of adding a test runner. The browser tests run the real
+  route against `tests/e2e/agent-stub.mjs`, which serves `tests/fixtures/ask`; `agent/tests/test_api_web.py` fails if a
+  fixture's shape drifts from what the agent sends (built with `FunctionModel`, no network).
+- **Undo:** restore the closed `/try` page, delete `app/api/ask`, the three `lib` files, `components/product/{ask,answer-card,happened}.tsx`,
+  the stub and fixtures; `steps` in `run.py` can stay (nothing else reads it).

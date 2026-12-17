@@ -1,0 +1,6 @@
+{
+  "_about": "The /try page and its /api/ask route. AGENT_URL in the environment overrides agentUrl (tests point it at a stub). The question length and the rate limit are read from agent/config/limits.json, so the agent and the page share one value.",
+  "agentUrl": "http://masuk-waktu-agent:8000",
+  "timeoutSeconds": 45,
+  "sourceUrl": "https://www.e-solat.gov.my/"
+}

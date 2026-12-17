@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { config, demo, en, fill, ms, watch } from "./helpers";
+import { config, demo, en, fill, ms, ownVisitor, watch } from "./helpers";
 
 // The path a judge takes in their first two minutes. If this file is green on both engines, the entry can be judged.
 const probe = demo.probe;
@@ -33,14 +33,17 @@ test("first screen: one sentence names the problem, one primary action, the reco
 
 test("judge path: home, try, stage", async ({ page }) => {
   const log = watch(page);
+  await ownVisitor(page);
   await page.goto("/");
   await page.locator("main").getByRole("link", { name: en.hero.primary }).click();
   await expect(page).toHaveURL(/\/try$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.try.title);
-  await expect(page.getByTestId("try-closed")).toContainText(en.try.closed);
-  for (const q of demo.examples) await expect(page.locator(`li[lang=${q.lang}]`, { hasText: en.examples[q.id] })).toBeVisible();
+  // the live agent answers the first example (a stub agent serves the recorded fixture in tests)
+  for (const q of demo.examples) await expect(page.locator(`li[lang=${q.lang}]`).getByRole("button", { name: en.examples[q.id] })).toBeVisible();
+  await page.getByRole("button", { name: en.examples[demo.examples[0].id] }).click();
+  await expect(page.getByTestId("answer-card")).toBeVisible();
 
-  await page.getByTestId("try-closed").getByRole("link", { name: en.try.stage }).click();
+  await page.getByTestId("try-stage").click();
   await expect(page).toHaveURL(/\/stage$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.stage.title);
   await expect(page.getByTestId("stage-label")).toHaveText(en.stage.label);
@@ -75,7 +78,7 @@ test("language: the toggle switches every screen and the choice survives a reloa
   const log = watch(page);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.hero.title);
   await expect(page.locator("html")).toHaveAttribute("lang", "ms");
   await page.goto("/stage");
@@ -83,7 +86,7 @@ test("language: the toggle switches every screen and the choice survives a reloa
   await expect(page.getByTestId("stage-label")).toHaveText(ms.stage.label);
   await page.goto("/try");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.try.title);
-  await page.getByRole("button", { name: "EN" }).click();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.try.title);
   log.expectClean();
 });

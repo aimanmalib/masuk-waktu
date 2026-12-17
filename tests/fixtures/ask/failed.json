@@ -1,0 +1,51 @@
+{
+  "conversation_id": "fixture-conversation-4",
+  "trace_id": "9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+  "error": "failed",
+  "happened": {
+    "steps": [
+      {
+        "kind": "model",
+        "input_tokens": 912,
+        "output_tokens": 24,
+        "ms": 600
+      },
+      {
+        "kind": "tool",
+        "name": "get_prayer_times",
+        "arguments": {
+          "zone": "JHR02",
+          "date": "2026-12-26"
+        },
+        "status": null,
+        "payload_bytes": null,
+        "ms": 3,
+        "error": "ModelRetry"
+      },
+      {
+        "kind": "model",
+        "input_tokens": 1003,
+        "output_tokens": 20,
+        "ms": 530
+      }
+    ],
+    "tool_calls": [
+      {
+        "name": "get_prayer_times",
+        "arguments": {
+          "zone": "JHR02",
+          "date": "2026-12-26"
+        },
+        "status": null,
+        "payload_bytes": null,
+        "ms": 3,
+        "error": "ModelRetry"
+      }
+    ],
+    "model_calls": 2,
+    "input_tokens": 1915,
+    "output_tokens": 44,
+    "neurons": 53.285,
+    "latency_ms": 1145
+  }
+}

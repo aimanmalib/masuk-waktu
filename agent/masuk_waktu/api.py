@@ -16,7 +16,7 @@ from . import observability
 from .agent import PrayerAgent
 from .budget import Budget, BudgetExceeded
 from .conversations import Conversations
-from .run import Run
+from .run import Run, ToolCall
 from .settings import config
 from .zones import zones
 
@@ -45,6 +45,7 @@ def card(run: Run) -> dict[str, Any] | None:
 def happened(run: Run) -> dict[str, Any]:
     """The "What happened" panel: the numbers this run sent to Sentry."""
     return {
+        "steps": [{"kind": "tool" if isinstance(step, ToolCall) else "model"} | vars(step) for step in run.steps],
         "tool_calls": [vars(call) for call in run.tool_calls],
         "model_calls": run.model_calls,
         "input_tokens": run.input_tokens,

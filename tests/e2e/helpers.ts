@@ -63,3 +63,10 @@ export async function expectFloor(page: Page) {
   expect(result.overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
   expect(result.small, "touch targets under 44 px").toEqual([]);
 }
+
+/**
+ * Makes this page a visitor of its own for /api/ask's per-address limit. Without it every test shares one address and
+ * the limit (agent/config/limits.json) refuses the later ones. X-Real-Ip is what Traefik sets in production.
+ */
+export const visitorIp = () => `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250) + 1).join(".")}`;
+export const ownVisitor = (page: Page) => page.setExtraHTTPHeaders({ "x-real-ip": visitorIp() });

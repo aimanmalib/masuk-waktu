@@ -18,7 +18,7 @@ for (const path of PAGES) {
     await page.goto(path);
     await expectFloor(page);
 
-    await page.getByRole("button", { name: "BM" }).click();
+    await page.getByRole("button", { name: "BM", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ms");
     await expectFloor(page);
     log.expectClean();
