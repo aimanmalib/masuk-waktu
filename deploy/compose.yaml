@@ -1,4 +1,5 @@
 # <SITE_ID>-web, reached by the Traefik proxy BY NAME on the external `coolify` network. No published ports.
+# <SITE_ID>-agent sits only on the project's own network: the web container reaches it, nothing outside does.
 #   ./deploy/deploy.sh vX.Y.Z   (the normal path: build, start, verify, roll back)
 # The service key is prefixed with the project name on purpose: on a shared Docker network every service
 # key becomes a network-wide DNS alias, and a bare `web` would answer for other projects' `web` too.
@@ -9,9 +10,11 @@ services:
     image: ${SITE_ID}-web:${IMAGE_TAG:?set IMAGE_TAG}
     container_name: ${SITE_ID}-web
     restart: unless-stopped
-    networks: [coolify]
+    networks: [coolify, default]
     read_only: true
     tmpfs: [/tmp, /app/.next/cache]
+    environment:
+      AGENT_URL: http://${SITE_ID}-agent:8000
     security_opt: [no-new-privileges:true]
     cpus: 0.5
     mem_limit: 512m
@@ -21,6 +24,34 @@ services:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
 
+  masuk-waktu-agent:
+    image: ${SITE_ID}-agent:${AGENT_TAG:-${IMAGE_TAG}}
+    container_name: ${SITE_ID}-agent
+    restart: unless-stopped
+    networks: [default]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    cpus: 0.5
+    mem_limit: 512m
+    # Keys stay in the private files (mode 600) and reach the process at run time only.
+    env_file:
+      - ${KEYS_DIR:?set KEYS_DIR}/sentry.env
+      - ${KEYS_DIR}/cloudflare.env
+    environment:
+      MASUK_WAKTU_ENV: demo
+    # JAKIM cache and Neuron ledger, shared with the daily evaluation on the host (one Neuron budget per day).
+    volumes:
+      - ${DATA_DIR:?set DATA_DIR}:/data
+    labels:
+      entri: ${ENTRY_LABEL:-2026-join-the-sentry-agent-tracing-challenge-3-000-in}
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
 networks:
+  default:
+    name: ${SITE_ID}-net
   coolify:
     external: true

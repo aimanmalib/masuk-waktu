@@ -14,6 +14,8 @@
 #   META_BIN    share-card / favicon checker, optional, warns only  (default ~/bin/meta-awam)
 # BASIC_AUTH_ENV in site.env (optional) = private file with BASIC_USER, BASIC_PASS, BASIC_HTPASSWD. It is PARSED, never
 # sourced: an apr1 hash is full of `$`. The checks below then log in; the password never reaches argv or the log.
+# The agent image (<SITE_ID>-agent, built from agent/) runs next to the web image with the same tag. KEYS_DIR holds its
+# private key files (sentry.env, cloudflare.env, mode 600; default ~/.config/<SITE_ID>), DATA_DIR its cache (default ~/<SITE_ID>-data).
 main() {
   set -euo pipefail
   local ROOT; ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -22,10 +24,11 @@ main() {
   # shellcheck disable=SC1090
   . "$SITE_ENV"
   : "${SITE_ID:?site.env: SITE_ID}" "${SITE_URL:?site.env: SITE_URL}"
-  export SITE_ID
+  export SITE_ID KEYS_DIR=${KEYS_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/$SITE_ID} DATA_DIR=${DATA_DIR:-$HOME/$SITE_ID-data}
+  export HOST_UID HOST_GID; HOST_UID=$(id -u); HOST_GID=$(id -g)
   local COMPOSE="$ROOT/deploy/compose.yaml" CUR="$ROOT/deploy/CURRENT_TAG" PREV="$ROOT/deploy/PREVIOUS_TAG"
   local HIST="$ROOT/deploy/HISTORY.log" LOCK="$ROOT/deploy/.deploy.lock"
-  local SITE=${SITE_URL%/} HOST=${SITE_URL#https://} CTR="$SITE_ID-web" RID="entri-$SITE_ID"
+  local SITE=${SITE_URL%/} HOST=${SITE_URL#https://} CTR="$SITE_ID-web" AGT="$SITE_ID-agent" RID="entri-$SITE_ID"
   local BUILD_BIN=${BUILD_BIN:-$HOME/bin/bina-imej.sh} PROXY_CTR=${PROXY_CTR:-coolify-proxy} PROXY_DIR=${PROXY_DIR:-/traefik/dynamic}
   local NOTIFY_BIN=${NOTIFY_BIN:-$HOME/bin/notify.sh} META_BIN=${META_BIN:-$HOME/bin/meta-awam}
   local MIN_FREE_GB=5 HEALTH_TRIES=45 HTTP_TRIES=6 HTTP_WAIT=10 UA='Mozilla/5.0 (deploy-check)'
@@ -41,7 +44,10 @@ main() {
   say()    { printf '\033[1m> %s\033[0m\n' "$*"; }
   warn()   { printf '\033[31mx %s\033[0m\n' "$*" >&2; }
   notify() { [ -x "$NOTIFY_BIN" ] && "$NOTIFY_BIN" "$SITE_ID ($HOST): $1" "${2:-info}" >/dev/null 2>&1 || true; }
-  up()     { IMAGE_TAG="$1" docker compose -f "$COMPOSE" up -d --force-recreate >/dev/null 2>&1; }
+  has_agent() { docker image inspect "$AGT:$1" >/dev/null 2>&1; }
+  # A tag from before the agent existed brings the web container back alone.
+  up()     { local only=(); has_agent "$1" || only=("$CTR")
+             IMAGE_TAG="$1" docker compose -f "$COMPOSE" up -d --force-recreate "${only[@]}" >/dev/null 2>&1; }
   # curl with the site login (when there is one) passed as a config on stdin, so it stays out of `ps`.
   get()    { if [ -n "$AUTH_USER" ]; then printf 'user = "%s:%s"\n' "$AUTH_USER" "$AUTH_PASS" | curl -K - "$@"; else curl "$@"; fi; }
   code()   { get -s -o /dev/null -w '%{http_code}' -m 20 -A "$UA" "$1" || true; }
@@ -50,7 +56,8 @@ main() {
   # Image cleaners delete images that no container uses, which silently breaks --rollback.
   # A STOPPED container (no network, no restart) keeps the previous image alive.
   hold_previous() {
-    docker rm -f "$CTR-undo" >/dev/null 2>&1 || true
+    docker rm -f "$CTR-undo" "$AGT-undo" >/dev/null 2>&1 || true
+    has_agent "$1" && docker create --name "$AGT-undo" --network none --restart no "$AGT:$1" >/dev/null
     docker image inspect "$CTR:$1" >/dev/null 2>&1 || { warn "previous image $CTR:$1 is gone: rollback will need a rebuild"; return 0; }
     docker create --name "$CTR-undo" --network none --restart no "$CTR:$1" >/dev/null && say "holding $CTR:$1 for rollback"
   }
@@ -60,6 +67,10 @@ main() {
     local img st=none _ p
     img=$(docker inspect -f '{{.Config.Image}}' "$CTR" 2>/dev/null || echo none)
     [ "$img" = "$CTR:$1" ] || { warn "$CTR runs $img, not $CTR:$1"; return 1; }
+    if has_agent "$1"; then
+      img=$(docker inspect -f '{{.Config.Image}}' "$AGT" 2>/dev/null || echo none)
+      [ "$img" = "$AGT:$1" ] || { warn "$AGT runs $img, not $AGT:$1"; return 1; }
+    fi
     for _ in $(seq 1 "$HEALTH_TRIES"); do
       st=$(docker inspect -f '{{.State.Health.Status}}' "$CTR" 2>/dev/null || echo none)
       [ "$st" = healthy ] && break; sleep 2
@@ -107,6 +118,7 @@ main() {
       echo "site     : $SITE"
       echo "recorded : $(cat "$CUR" 2>/dev/null || echo -)   previous: $(cat "$PREV" 2>/dev/null || echo -)"
       echo "running  : $(docker inspect -f '{{.Config.Image}} ({{.State.Health.Status}})' "$CTR" 2>/dev/null || echo none)"
+      echo "agent    : $(docker inspect -f '{{.Config.Image}} ({{.State.Health.Status}})' "$AGT" 2>/dev/null || echo none)"
       echo "answers  : $(code "$SITE/")$([ -n "$AUTH_USER" ] && echo " (logged in; without login: $(anon "$SITE/"))")"
       tail -5 "$HIST" 2>/dev/null || true
       return 0 ;;
@@ -130,6 +142,11 @@ main() {
   local free; free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
   [ "${free:-0}" -ge "$MIN_FREE_GB" ] || { warn "only ${free}G free, an image build needs $MIN_FREE_GB G"; return 1; }
   [ -n "$(dig +short "$HOST" 2>/dev/null)" ] || { warn "$HOST does not resolve: create the DNS record first (the certificate needs it)"; return 1; }
+  local k; for k in sentry.env cloudflare.env; do
+    [ -s "$KEYS_DIR/$k" ] || { warn "$KEYS_DIR/$k missing: the agent needs it"; return 1; }
+    [ "$(stat -c %a "$KEYS_DIR/$k")" = 600 ] || { warn "$KEYS_DIR/$k must be mode 600"; return 1; }
+  done
+  mkdir -p "$DATA_DIR"
 
   # Build from a clean export of HEAD: untracked files in the working folder cannot leak into the image.
   local ctx; ctx=$(mktemp -d)
@@ -138,6 +155,9 @@ main() {
   local build=(docker build); [ -x "$BUILD_BIN" ] && build=("$BUILD_BIN")
   "${build[@]}" -q -t "$CTR:$TAG" --label "git.sha=$(git -C "$ROOT" rev-parse HEAD)" "$ctx" >/dev/null \
     || { rm -rf "$ctx"; warn "build failed (site untouched)"; notify "build $TAG failed (site untouched)" warn; return 1; }
+  say "building $AGT:$TAG"
+  "${build[@]}" -q -t "$AGT:$TAG" --label "git.sha=$(git -C "$ROOT" rev-parse HEAD)" "$ctx/agent" >/dev/null \
+    || { rm -rf "$ctx"; warn "agent build failed (site untouched)"; notify "agent build $TAG failed (site untouched)" warn; return 1; }
   rm -rf "$ctx"
 
   ensure_route || { warn "could not install the route (site untouched)"; return 1; }

@@ -6,8 +6,8 @@ import { earlyBy } from "@/lib/config";
 
 export const metadata: Metadata = { robots: { index: false } };
 
-// Source of the share card and the home-screen icon. `npm run og` screenshots the two boxes into
-// public/og.png (1200×630) and app/apple-icon.png (180×180), so both follow the tokens and the copy.
+// Source of the share card, the write-up cover and the home-screen icon. `npm run og` screenshots the boxes into
+// public/og.png (1200×630), public/post/cover.png (1000×420) and app/apple-icon.png (180×180), so all follow the tokens and the copy.
 export default async function ShareCardPage() {
   const { t } = await getT();
   return (
@@ -18,7 +18,14 @@ export default async function ShareCardPage() {
           <Stamp className="text-3xl">{t("probe.early", { minutes: earlyBy })}</Stamp>
         </div>
         <p className="max-w-240 text-7xl font-bold tracking-display">{t("hero.title")}</p>
-        <p className="max-w-240 text-xl text-muted-foreground">{t("hero.lead")}</p>
+        <p className="max-w-240 text-xl text-muted-foreground">{t("hero.lead", { minutes: earlyBy })}</p>
+      </div>
+      <div data-og="cover" className="flex h-105 w-250 flex-col justify-between border-b-8 border-primary bg-background px-14 py-10">
+        <div className="flex items-center justify-between">
+          <Logo className="text-3xl" />
+          <Stamp className="text-3xl">{t("probe.early", { minutes: earlyBy })}</Stamp>
+        </div>
+        <p className="max-w-230 text-7xl font-bold tracking-display">{t("hero.title")}</p>
       </div>
       <div data-og="icon" className="grid size-45 place-items-center bg-background">
         <Mark className="size-32" />

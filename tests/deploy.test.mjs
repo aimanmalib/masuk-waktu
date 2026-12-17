@@ -34,7 +34,7 @@ test("compose service key is prefixed with the project name", () => {
   const compose = readFileSync(join(root, "deploy/compose.yaml"), "utf8");
   const services = compose.split("\n").filter((l) => /^  [\w-]+:\s*$/.test(l)).map((l) => l.trim().slice(0, -1));
   assert.ok(services.length > 0);
-  for (const name of services.filter((n) => n !== "coolify")) assert.match(name, /^masuk-waktu-/);
+  for (const name of services.filter((n) => !["coolify", "default"].includes(n))) assert.match(name, /^masuk-waktu-/);
   assert.match(compose, /cpus: 0\.5/);
   assert.match(compose, /mem_limit: 512m/);
   assert.match(compose, /entri:/);
@@ -53,4 +53,22 @@ test("public route: no auth router or middleware is left", () => {
   const out = route(false);
   assert.doesNotMatch(out, /__[A-Z]+__|#auth|basicAuth|-post:|-auth/);
   assert.match(out, /middlewares: \[entri-demo-compress\]/);
+});
+
+// The agent (PRD §4.7): its own image, only on the project network, keys from env_file at run time, same limits as web.
+test("agent service is internal, keyed at run time and limited", () => {
+  const compose = readFileSync(join(root, "deploy/compose.yaml"), "utf8");
+  const agent = compose.split("\nnetworks:")[0].split(/\n  (?=masuk-waktu-)/).find((block) => block.startsWith("masuk-waktu-agent:"));
+  assert.ok(agent, "a masuk-waktu-agent service");
+  assert.match(agent, /networks: \[default\]/);
+  assert.doesNotMatch(agent, /coolify|ports:/);
+  assert.match(agent, /env_file:\n\s+- \$\{KEYS_DIR[^}]*\}\/sentry\.env\n\s+- \$\{KEYS_DIR\}\/cloudflare\.env/);
+  assert.match(agent, /MASUK_WAKTU_ENV: demo/);
+  assert.match(agent, /cpus: 0\.5/);
+  assert.match(agent, /mem_limit: 512m/);
+  assert.match(agent, /read_only: true/);
+  assert.match(compose, /AGENT_URL: http:\/\/\$\{SITE_ID\}-agent:8000/);
+  const dockerfile = readFileSync(join(root, "agent/Dockerfile"), "utf8");
+  assert.match(dockerfile, /--workers", "1"/);
+  assert.doesNotMatch(dockerfile, /SENTRY_DSN|CF_API_TOKEN|torch/);
 });
