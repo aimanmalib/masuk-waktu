@@ -102,3 +102,18 @@ def test_the_scorer_reports_h6_turns_conversations_and_follow_ups_without_a_new_
 
 def test_a_full_conversations_run_is_every_turn_of_every_conversation():
     assert score.golden_size("conversations") == sum(len(talk["turns"]) for talk in TALKS) == 30
+
+
+def test_a_follow_up_that_looks_the_place_up_again_is_right_but_not_counted_as_reused(setup, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(runner, "cases", lambda name: CASES)
+    monkeypatch.setattr(runner, "units", lambda name: UNITS)
+    evaluator = setup()
+    evaluator.model_for = lambda alias: FunctionModel(remembers, model_name="scripted")
+    asyncio.run(evaluator.queue([ITEM]))
+    [(file, written)] = score.load(setup.raw).items()
+    lookup = {"name": "find_zone", "arguments": {"place": "Johor Bahru"}, "status": "ok", "bytes": 40}
+    relooked = [row | {"tool_calls": [lookup, *row["tool_calls"]]} if row["case"] == "jb-ms-t2" else row
+                for row in written]
+    assert score.problems({file: relooked}) == []
+    assert score.conversation_rows("r", relooked)[3:6] == ["3/3", "1/1", "1/2"]
+    assert score.conversation_rows("r", written)[3:6] == ["3/3", "1/1", "2/2"]
