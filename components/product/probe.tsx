@@ -12,6 +12,10 @@ import { Stepper, type StepperStep } from "@/components/kit/stepper";
 
 const probe = demo.probe;
 
+/** What a screen reader hears for the hero frame; the span count comes from the recorded run, never from the copy. */
+const frameLabel = (t: ReturnType<typeof useT>["t"]) =>
+  t("hero.frameLabel", { count: probe.spans.length, answer: probe.answer.time, place: probe.place, truth: probe.truth.time });
+
 // `skipped`: the replay did not play because the visitor asked for less motion (set after hydration, so the attribute is real).
 type Run = ReturnType<typeof useRun> & { skipped: boolean };
 const HeroContext = createContext<Run | null>(null);
@@ -90,7 +94,7 @@ export function HeroPhone() {
       <PhoneFrame className="w-70">
         <div
           role="img"
-          aria-label={t("hero.frameLabel", { answer: probe.answer.time, place: probe.place, truth: probe.truth.time })}
+          aria-label={frameLabel(t)}
           className="h-full"
         >
           <div aria-hidden="true" className="h-full">
@@ -108,7 +112,7 @@ export function HeroCard() {
   const { t } = useT();
   return (
     <div className="rounded-xl border border-foreground p-3 lg:hidden" data-autoplay={skipped ? "off" : "on"}>
-      <div role="img" aria-label={t("hero.frameLabel", { answer: probe.answer.time, place: probe.place, truth: probe.truth.time })}>
+      <div role="img" aria-label={frameLabel(t)}>
         <div aria-hidden="true">
           <ProbeCard run={state} compact />
         </div>

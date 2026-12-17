@@ -22,7 +22,7 @@
     "how": "Cara ia mendapat tempat yang betul: nama tempat dipadankan dengan salah satu daripada 60 zon JAKIM melalui jadual carian sebelum model melihatnya, dan jawapan mesti memetik waktu yang dipulangkan alat.",
     "proofTry": "Tanpa log masuk. Waktu daripada e-Solat JAKIM.",
     "replay": "Main semula",
-    "frameLabel": "Larian ejen yang dirakam: empat span berjaya, kemudian jawapan {answer} untuk {place} sedangkan JAKIM memberi {truth}."
+    "frameLabel": "Larian ejen yang dirakam: {count} span berjaya, kemudian jawapan {answer} untuk {place} sedangkan JAKIM memberi {truth}."
   },
   "probe": {
     "question": "Pukul berapa Maghrib di Johor Bahru hari ini?",

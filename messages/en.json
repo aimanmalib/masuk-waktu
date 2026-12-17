@@ -22,7 +22,7 @@
     "how": "How it gets the place right: the town is matched to one of JAKIM's 60 zones by a lookup table before any model sees it, and the answer must quote the time the tool returned.",
     "proofTry": "No sign-in. Times come from JAKIM e-Solat.",
     "replay": "Play again",
-    "frameLabel": "A recorded agent run: four successful spans, then an answer of {answer} for {place} when JAKIM gives {truth}."
+    "frameLabel": "A recorded agent run: {count} successful spans, then an answer of {answer} for {place} when JAKIM gives {truth}."
   },
   "probe": {
     "question": "What time is Maghrib in Johor Bahru today?",

@@ -55,6 +55,16 @@ test("every language has the same message keys", () => {
   assert.ok(config.locales.length >= 2, "ship at least two languages");
 });
 
+test("the hero frame label takes its span count from the recorded run", () => {
+  // A typed number ("four spans") drifts from data/stage.json the moment a new run is exported.
+  const config = json("kit.config.json");
+  for (const locale of config.locales) {
+    const label = json(`messages/${locale}.json`).hero.frameLabel;
+    assert.match(label, /\{count\}/, `messages/${locale}.json hero.frameLabel must use {count}`);
+  }
+  assert.match(readFileSync(join(root, "components/product/probe.tsx"), "utf8"), /count: probe\.spans\.length/);
+});
+
 test("every literal t() key exists", () => {
   const known = new Set(keys(json("messages/en.json")));
   const missing = [];

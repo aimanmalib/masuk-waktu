@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { config, demo, en, fill, ms, ownVisitor, probe, stage, watch } from "./helpers";
 
 // The path a judge takes in their first two minutes. If this file is green on both engines, the entry can be judged.
-const frameLabel = fill(en.hero.frameLabel, { answer: probe.answer.time, place: probe.place, truth: probe.truth.time });
+const frameLabel = fill(en.hero.frameLabel, { count: probe.spans.length, answer: probe.answer.time, place: probe.place, truth: probe.truth.time });
 
 test("first screen: one sentence names the problem, one primary action, the recorded run in a frame", async ({ page }) => {
   const log = watch(page);
