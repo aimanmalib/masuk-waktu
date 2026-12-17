@@ -356,3 +356,27 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   (1,000 × 420), so `/post/` serves a file while the rest of the site is still behind the login.
 - **Undo:** `bash deploy/deploy.sh --rollback` (back to v0.1.1, web only); delete workflow `6527581` and dashboard
   `11120195` in Sentry.
+
+## D21. H5 read from Sentry and kept in the repo; the screenshot list (17 Dec 2026)
+
+- **Every trace, not a sample:** `eval/sentry_pull.py --pull` reads the `gen_ai.invoke_agent` and `gen_ai.chat` spans of
+  every trace in the committed result files through the events API (spans dataset, 20 traces per query, next-page links
+  followed), and keeps per trace only the chat span count, summed tokens and invoke_agent milliseconds in
+  `eval/sentry/<run>.json`. No prompt, answer or account id is stored.
+- **Why commit them:** the free plan keeps traces for 30 days, so the numbers would vanish before judging ends; and the
+  gate can check `docs/MEASUREMENTS.md` (`--check`) offline, like the other generated sections.
+- **What is compared:** tokens (Sentry sum vs `input_tokens` / `output_tokens` in the row) and time (invoke_agent span vs
+  `latency_ms`). Over 1 % apart (`eval.json` `sentry_pull.tolerance_share`) is counted and the run marked ⚠, as PRD 3 H5
+  asks. Tokens match on every trace pulled so far. Time differs by more than 1 % on a minority of traces because the
+  runner's clock wraps the span; the section prints the size of that gap from the data instead of loosening the
+  threshold. Repeat 1 of v1 70b has no invoke_agent spans (see the "Sentry before the agent" entry above), so its time is
+  shown as "no span" and its traces are counted apart, not as differences.
+- **Neurons and USD per right answer** are computed from the Sentry tokens with the rates in `models.json`; they agree
+  with the result-file numbers because the tokens agree.
+- **Demo cap stays at 1,800 for now:** PRD 4.5 raises it to 9,000 only after the last evaluation run; the v2/v3 runs are
+  still queued.
+- **Screenshot list:** `docs/submission/SHOTS.md` names ten shots with trace ids, URLs and the sidebar path for each
+  (Sentry moves its AI pages; the path is the fallback). Three are marked "later" because the data they show (the v3
+  `JakimNoRecord` issue, the scripted conversations, the alert e-mail) does not exist yet. A test checks every trace id in
+  the list is in a committed result file.
+- **Undo:** delete `eval/sentry/`, the H5 section and the gate line; nothing else reads them.

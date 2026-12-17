@@ -1,0 +1,34 @@
+# Sentry screenshots for the write-up
+
+The write-up needs 8 to 10 screenshots of the Sentry UI, each captioned with its trace id. Judges cannot open our
+Sentry organisation, so these pictures are the evidence. Take them from the account that owns the organisation.
+
+## How to take them
+
+- Organisation `aimanmalib` (US region, `https://aimanmalib.sentry.io`), project `masuk-waktu-agent`.
+- Light theme, browser window 1600 × 1000 or wider, page zoom 100 %. One PNG per shot, cropped to the Sentry page.
+- Keep out of the frame: the account menu, any e-mail address, the browser's other tabs and bookmarks.
+- If a URL below lands on a "page not found", use the sidebar path written next to it; Sentry moves pages now and then.
+- Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
+  be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
+- Every trace id below is in a committed result file under `eval/results/` (a test checks this).
+
+## The shots
+
+| File | What it must show | Where |
+| --- | --- | --- |
+| `masuk-waktu-shot-01-v1-green-trace.png` | v1, `jb-maghrib-en`: the whole span tree green (invoke_agent, two chat spans, one execute_tool), while the answer says 18:58 for Johor Bahru, which is JHR01's Maghrib, not JHR02's. Trace `d4781b7b3e384905bab859901ad00dde` | `https://aimanmalib.sentry.io/explore/traces/trace/d4781b7b3e384905bab859901ad00dde/?statsPeriod=30d` (sidebar: Explore → Traces, search `trace:d4781b7b3e384905bab859901ad00dde`) |
+| `masuk-waktu-shot-02-tool-span.png` | Same trace, the `execute_tool get_prayer_times` span selected, so the side panel shows the tool input `{"zone": "JHR01", "period": "today"}`, the tool output and the `zone.code` and `jakim.status` attributes | Same URL; click the execute_tool span |
+| `masuk-waktu-shot-03-no-record-200.png` | v1, `langkawi-maghrib-ms`: the tool span for zone `LDK01` is green although JAKIM answered `NO_RECORD!` (HTTP 200), and the final answer still gives a time. Trace `230c03ec7dd54db2a9dd80a4007dfe59` | `https://aimanmalib.sentry.io/explore/traces/trace/230c03ec7dd54db2a9dd80a4007dfe59/?statsPeriod=30d`; click the execute_tool span so `jakim.status` shows |
+| `masuk-waktu-shot-04-agents-models.png` | AI Agents dashboard, Models tab: tokens and calls per model (Llama 3.3 70B, Llama 3.1 8B, Mistral Small 3.1, GLM 4.7 Flash). Environment `eval`, last 14 days | Sidebar: Insights → AI → Agents (or Explore → Agents), tab **Models**; set Environment `eval`, period 14D |
+| `masuk-waktu-shot-05-agents-tools.png` | Same dashboard, Tools tab: `get_prayer_times` and `find_zone` with call counts, durations and errors | Same page, tab **Tools** |
+| `masuk-waktu-shot-06-issue-tool-budget.png` | The issue `ToolBudgetExceeded: more than 6 tool calls for one question` (short id `MASUK-WAKTU-AGENT-4`): event count and the trace link on the latest event | `https://aimanmalib.sentry.io/issues/?query=ToolBudgetExceeded&statsPeriod=14d`, open the issue |
+| `masuk-waktu-shot-07-issue-no-record.png` | **later** (after the v3 runs): the issue `JakimNoRecord`, one issue for every NO_RECORD answer the v3 tool refused to pass on | `https://aimanmalib.sentry.io/issues/?query=JakimNoRecord&statsPeriod=14d`, open the issue |
+| `masuk-waktu-shot-08-conversations.png` | **later** (after the conversation runs): the Conversations view with one scripted conversation open, three turns under one `gen_ai.conversation.id` ("Maghrib di Johor Bahru hari ini?" → "Esok?" → another place) | Sidebar: Explore → Agents → **Conversations**; environment `eval` |
+| `masuk-waktu-shot-09-dashboard.png` | Custom dashboard "Masuk Waktu by release": the four tables (answers judged correct, average input tokens, p95 invoke_agent duration, tool spans with an error), period 14 days | `https://aimanmalib.sentry.io/dashboard/11120195/?statsPeriod=14d` (sidebar: Dashboards → "Masuk Waktu by release") |
+| `masuk-waktu-shot-10-alert-email.png` | **later**, only if it has been sent: the Sentry e-mail from the alert "Masuk Waktu: new issue in demo", cropped to the message (no inbox list, no addresses) | The mailbox of the Sentry account; search for `Masuk Waktu: new issue in demo` |
+
+## After the drop
+
+The builder copies the files into `public/post/`, checks each one against this list and writes the captions (trace id
+and one sentence) into the write-up.
