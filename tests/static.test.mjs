@@ -114,3 +114,11 @@ test("robots.txt does not hide the share card or the icons from preview bots", (
 test("generated files are listed and reproducible", () => {
   for (const file of GENERATED) assert.ok(statSync(join(root, file)).size > 0, relative(root, file));
 });
+
+// The share card and the write-up cover come from /share-card (npm run og): sizes the chat apps and DEV expect.
+test("share card and write-up cover exist at their sizes", () => {
+  const size = (file) => { const png = readFileSync(join(root, file)); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
+  assert.deepEqual(size("public/og.png"), [1200, 630]);
+  assert.deepEqual(size("public/post/cover.png"), [1000, 420]);
+  assert.deepEqual(size("app/apple-icon.png"), [180, 180]);
+});
