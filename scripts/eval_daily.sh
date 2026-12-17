@@ -13,6 +13,7 @@ set +a
 
 uv="$(command -v uv || true)"
 uv="${UV:-${uv:-$HOME/.local/bin/uv}}"
+export PYDANTIC_AI_NO_BANNER=1
 mkdir -p eval/raw
 echo "eval_daily start $(date -u +%FT%TZ)"
 exec flock -n eval/raw/.lock "$uv" run --locked --project agent python -m eval.run "$@"

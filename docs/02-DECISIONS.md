@@ -262,3 +262,20 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   Queue items for it are added with the version 2 and 3 runs.
 - **Undo:** drop the `conversation` argument in `agent.py` and `api.py`, and delete `conversations.py`, `eval/conversations.json`,
   `units()` in `eval/run.py` and the two conversation test files.
+
+## D17. Version 2 and 3 runs queued, conversations on 8b, and an H6 table in the scorer (17 Dec 2026)
+
+- **Queue:** `eval/queue.json` now goes on, in the order of the PRD 4.5 table, with v2 `70b` × 1, v3 `70b` × 1, v3 `8b` × 3,
+  the conversations on v3 `8b`, and the six special cases on v1, v2 and v3 `70b`. The daily cron carries it on; nothing is run
+  by hand beyond the day's eval cap.
+- **Conversations on 8b:** the PRD runs H6 on the demo model, which KP4 picks only once the three v3 `8b` repeats are scored.
+  The conversations come straight after those repeats, so they are queued on `8b`, the candidate. If KP4 picks `70b`
+  (H4 under 98 % or p95 over 8 s on `8b`), a v3 `70b` conversations item is added then, and both are reported.
+- **v1 finished:** all six v1 runs are in `eval/results` (the cut rule kept three `70b` repeats). The `error` failures of
+  `glm` (21) and `8b` (6) are the agent's own limits doing their job: 17 and 4 questions called tools more than six times
+  (`ToolBudgetExceeded`), and 4 `glm` answers hit the 400-token output cap before any text; they are scored, not retried.
+- **H6 in the scorer:** `eval/score.py` writes a "Conversations (H6)" table: turns right, conversations right in every turn,
+  and follow-up turns answered right without a new `find_zone` call (the zone of the first turn reused). A full run is every
+  turn of `eval/conversations.json` (30). A conversation turn without its conversation id is a malformed row. Whether all ten
+  show up in Sentry's Conversations view is read through the Sentry API with the other trace checks (H5).
+- **Undo:** drop the new items from `eval/queue.json` and `conversation_rows()` with its section from `eval/score.py`.

@@ -6,7 +6,7 @@ import json
 from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolReturnPart, UserPromptPart
 from pydantic_ai.models.function import FunctionModel
 
-from test_eval_run import CASES, FAJR, MAGHRIB, ROOT, Allowance, rows, runner, settings
+from test_eval_run import CASES, FAJR, MAGHRIB, ROOT, Allowance, rows, runner, score, settings
 from test_eval_run import setup  # noqa: F401 (fixture)
 
 TALKS = json.loads((ROOT / settings()["conversations"]).read_text(encoding="utf-8"))["conversations"]
@@ -80,3 +80,25 @@ def test_a_conversation_stopped_halfway_is_asked_again_from_the_start(setup, mon
     assert asyncio.run(again.queue([ITEM])) == runner.DONE
     assert [(row["case"], row["correct"]) for row in rows(setup.raw)] == [
         ("jb-ms-t1", True), ("jb-ms-t2", True), ("jb-ms-t3", True)]
+
+
+def test_the_scorer_reports_h6_turns_conversations_and_follow_ups_without_a_new_lookup(setup, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(runner, "cases", lambda name: CASES)
+    monkeypatch.setattr(runner, "units", lambda name: UNITS)
+    evaluator = setup()
+    evaluator.model_for = lambda alias: FunctionModel(remembers, model_name="scripted")
+    asyncio.run(evaluator.queue([ITEM]))
+    runs = score.load(setup.raw)
+    assert score.problems(runs) == []
+    text = score.render(runs, None)
+    name = next(iter(runs)).removesuffix(".jsonl")
+    assert "### Conversations (H6)" in text
+    assert f"| `{name}` | v1 | 70b | 3/3 | 1/1 | 2/2 | none |" in text
+    assert f"| `{name}` | v1 | 70b | 1 | 3/3 (100.0 %) | none |" in text
+    written = next(iter(runs.values()))
+    found = score.problems({f"{name}.jsonl": [{k: v for k, v in written[0].items() if k != "conversation"}]})
+    assert any("without its conversation id" in line for line in found)
+
+
+def test_a_full_conversations_run_is_every_turn_of_every_conversation():
+    assert score.golden_size("conversations") == sum(len(talk["turns"]) for talk in TALKS) == 30

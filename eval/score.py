@@ -59,6 +59,8 @@ def problems(runs: dict[str, list[dict[str, Any]]]) -> list[str]:
                 found.append(f"{where}: unknown failure class {row['failure']!r}")
             if row["correct"] != (row["failure"] == "ok"):
                 found.append(f"{where}: correct and failure disagree")
+            if row["set"] == "conversations" and not row.get("conversation"):
+                found.append(f"{where}: a conversation turn without its conversation id")
     return found
 
 
@@ -103,15 +105,33 @@ def summary(name: str, rows: list[dict[str, Any]], size: int) -> list[Any]:
 
 
 def golden_size(name: str) -> int:
+    """Cases in a full run of the set; for conversations, every turn of every conversation."""
+    if name == "conversations":
+        talks = json.loads(path("conversations").read_text(encoding="utf-8"))["conversations"]
+        return sum(len(talk["turns"]) for talk in talks)
     golden = json.loads(path("golden").read_text(encoding="utf-8"))
     return len(golden["cases" if name == "golden" else name])
+
+
+def conversation_rows(name: str, rows: list[dict[str, Any]]) -> list[Any]:
+    """H6 for one run: turns right, conversations right in every turn, and follow-up turns answered right with the
+    zone of the first turn, without looking the place up again."""
+    talks: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        talks[row["conversation"]].append(row)
+    later = [row for row in rows if not row["case"].endswith("-t1")]
+    reused = [row for row in later if row["correct"] and all(call["name"] != "find_zone" for call in row["tool_calls"])]
+    right = sum(row["correct"] for row in rows)
+    return [f"`{name}`", rows[0]["version"], rows[0]["alias"], f"{right}/{len(rows)}",
+            f"{sum(all(row['correct'] for row in talk) for talk in talks.values())}/{len(talks)}",
+            f"{len(reused)}/{len(later)}", failures(rows)]
 
 
 def render(runs: dict[str, list[dict[str, Any]]], cut: dict[str, Any] | None) -> str:
     head = ["Run", "Version", "Model", "Repeat", "Right", "Failures", "Median tokens in", "Median tokens out",
             "Neurons", "Neurons per right answer", "USD equivalent", "Seconds p50 / p95", "Median tool payload bytes"]
     usd_rate = config("models")["usd_per_1000_neurons"]
-    lines = [BEGIN, "## Evaluation runs (H2, H3, H4, H7)", ""]
+    lines = [BEGIN, "## Evaluation runs (H2, H3, H4, H6, H7)", ""]
     by_set: dict[str, list[tuple[str, list[dict[str, Any]]]]] = defaultdict(list)
     for name, rows in runs.items():
         by_set[rows[0]["set"]].append((name.removesuffix(".jsonl"), rows))
@@ -133,6 +153,15 @@ def render(runs: dict[str, list[dict[str, Any]]], cut: dict[str, Any] | None) ->
                       [version, alias, len(rows), f"{sum(r['correct'] for r in rows)} "
                        f"({100 * sum(r['correct'] for r in rows) / len(rows):.1f} %)", failures(rows)]
                       for (version, alias), rows in totals.items()]), ""]
+    if by_set.get("conversations"):
+        lines += ["### Conversations (H6)", "",
+                  "Each conversation names a place once, then asks for the next day and for another prayer today. "
+                  "A turn is judged like a golden case. Every turn carries the conversation id in Sentry.", "",
+                  *table(["Run", "Version", "Model", "Turns right", "Conversations right in every turn",
+                          "Follow-ups right without a new place lookup", "Failures"],
+                         [conversation_rows(name, rows) for name, rows in by_set["conversations"]]), "",
+                  *table(head, [summary(name, rows, golden_size("conversations"))
+                                for name, rows in by_set["conversations"]]), ""]
     if by_set.get("special"):
         lines += ["### Special cases (reported apart from the golden set)", "",
                   *table(["Run", "Case", "Expected", "Verdict", "Answer"], [
