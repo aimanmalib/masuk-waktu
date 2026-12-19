@@ -492,3 +492,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   tied to `docs/MEASUREMENTS.md` by `tests/post.test.mjs`. Placeholders left: cover caption, video id, three
   screenshot captions and the conversations result, which wait for the screenshots, the upload and the 70b run.
 - **Undo:** revert the write-up lines; `eval/sentry/*.json` holds only numbers read from Sentry and can be pulled again.
+
+## D28. Demo film: versions 1, 2 and 3 on the golden set (19 Dec 2026)
+
+- **What changed:** one scene and one voice line after the live version 3 answer: right answers on the golden set on
+  `70b` for each version (34/156, 52/52, 51/52) and the median tokens per answer, all read by `video/facts.mjs` from the
+  pooled golden-set table in `docs/MEASUREMENTS.md`. The line says version 2 is right on every question but pays for
+  the 60-zone table in its prompt, and that version 3's single miss gave no answer (D26), rather than a wrong time.
+- **Read back from Sentry:** the scene now shows one row per version (v1 70b, v2 70b, v3 70b, v3 8b) instead of the
+  four version 1 models. Which rows are shown is `video/filem.json` `angka.pulled`, not code.
+- **Length:** 74 s became 88.4 s, inside the 60–90 s the brief sets. Only the new line was voiced; the other nine came
+  from the voice cache. Rendered in a remote sandbox with the same Hyperframes version; loudness -16.5 LUFS, peak
+  -3.5 dBTP (`video/JANA.json`).
+- **Not yet uploaded:** the upload step has not run, so the new `video/demo.mp4` is the file it takes.
+- **Undo:** revert `video/` and the script; the earlier film is rebuilt from the previous commit with the same steps.

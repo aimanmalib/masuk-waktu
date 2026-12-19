@@ -46,6 +46,20 @@
       .key span:nth-child(1) b { background: var(--ink); }
       .key span:nth-child(2) b { background: var(--accent); border-color: var(--accent); }
 
+      /* Same golden set, three versions: one bar per version, filled to its share right, with its cost beside it. */
+      .vers { position: absolute; left: 100px; top: 110px; right: 100px; }
+      .vers h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
+      .vers > p { margin-top: 20px; font: 500 34px/1.3 var(--sans); color: var(--soft); }
+      .vrow { display: grid; grid-template-columns: 250px 1fr 330px 280px; align-items: center; column-gap: 40px; margin-top: 110px; }
+      .vrow + .vrow { margin-top: 72px; }
+      .vrow .name { font: 700 44px/1 var(--sans); }
+      .vrow .track { height: 92px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; }
+      .vrow .fill { height: 100%; width: 0; background: var(--ink); }
+      .vrow .score { font: 600 80px/1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-align: right; }
+      .vrow .score small { font-size: 40px; color: var(--soft); }
+      .vrow .cost { font: 500 30px/1.25 var(--sans); color: var(--soft); }
+      .vrow .cost b { display: block; font: 600 40px/1.1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
       /* Read back from Sentry: the measured rows, set as a table. */
       .pulled { position: absolute; left: 100px; top: 110px; right: 100px; }
       .pulled h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
@@ -92,26 +106,36 @@
         <div class="win side"><div class="bar"><i></i>{{url}}/try</div><div class="view"><img id="img-try1" src="assets/try-1.png" alt="" /></div></div>
       </div>
 
-      <div id="s-pulled" class="clip scene" data-start="54" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-versions" class="clip scene" data-start="54" data-duration="14.4" data-track-index="1" data-track-kind="graphics">
+        <div class="vers">
+          <h2>Same 52 questions.</h2>
+          <p>Golden-set answers on {{g_model}} (version 1 asked three times), and the median tokens per answer.</p>
+          <div class="vrow"><div class="name">Version 1</div><div class="track"><div class="fill" data-pct="{{v1_pct}}"></div></div><div class="score">{{v1_right}}<small>/{{v1_answers}}</small></div><div class="cost"><b>{{v1_tokens}}</b>tokens an answer</div></div>
+          <div class="vrow"><div class="name">Version 2</div><div class="track"><div class="fill" data-pct="{{v2_pct}}"></div></div><div class="score">{{v2_right}}<small>/{{v2_answers}}</small></div><div class="cost"><b>{{v2_tokens}}</b>tokens an answer</div></div>
+          <div class="vrow"><div class="name">Version 3</div><div class="track"><div class="fill" data-pct="{{v3_pct}}"></div></div><div class="score">{{v3_right}}<small>/{{v3_answers}}</small></div><div class="cost"><b>{{v3_tokens}}</b>tokens an answer</div></div>
+        </div>
+      </div>
+
+      <div id="s-pulled" class="clip scene" data-start="68.4" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
         <div class="pulled">
           <h2>Read back from Sentry.</h2>
-          <p>Each version 1 trace, fetched from the Sentry API and compared with the run's own result file.</p>
+          <p>Each golden-set trace, fetched from the Sentry API and compared with the run's own result file.</p>
           <table>
-            <tr><th>Model</th><th>Traces found</th><th>Tokens in, Sentry / file</th><th>Tokens out, Sentry / file</th></tr>
-            <tr class="row"><td>{{r1_model}}</td><td>{{r1_traces}}</td><td>{{r1_in}}</td><td>{{r1_out}}</td></tr>
-            <tr class="row"><td>{{r2_model}}</td><td>{{r2_traces}}</td><td>{{r2_in}}</td><td>{{r2_out}}</td></tr>
-            <tr class="row"><td>{{r3_model}}</td><td>{{r3_traces}}</td><td>{{r3_in}}</td><td>{{r3_out}}</td></tr>
-            <tr class="row"><td>{{r4_model}}</td><td>{{r4_traces}}</td><td>{{r4_in}}</td><td>{{r4_out}}</td></tr>
+            <tr><th>Version</th><th>Model</th><th>Traces found</th><th>Tokens in, Sentry / file</th><th>Tokens out, Sentry / file</th></tr>
+            <tr class="row"><td>{{r1_version}}</td><td>{{r1_model}}</td><td>{{r1_traces}}</td><td>{{r1_in}}</td><td>{{r1_out}}</td></tr>
+            <tr class="row"><td>{{r2_version}}</td><td>{{r2_model}}</td><td>{{r2_traces}}</td><td>{{r2_in}}</td><td>{{r2_out}}</td></tr>
+            <tr class="row"><td>{{r3_version}}</td><td>{{r3_model}}</td><td>{{r3_traces}}</td><td>{{r3_in}}</td><td>{{r3_out}}</td></tr>
+            <tr class="row"><td>{{r4_version}}</td><td>{{r4_model}}</td><td>{{r4_traces}}</td><td>{{r4_in}}</td><td>{{r4_out}}</td></tr>
           </table>
         </div>
       </div>
 
-      <div id="s-live" class="clip scene" data-start="62.4" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-live" class="clip scene" data-start="76.8" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
         <div class="say" id="say-live"><h2>It keeps the place.</h2><p>Ask in Malay or English, then just ask “And tomorrow?”</p></div>
         <div class="win side"><div class="bar"><i></i>{{url}}/try</div><div class="view"><img id="img-try2" src="assets/try-2.png" alt="" /></div></div>
       </div>
 
-      <div id="s-close" class="clip scene close" data-start="68.2" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-close" class="clip scene close" data-start="82.6" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
         <div class="mark"><div class="sun" id="sun"></div><div class="sea"></div><div class="line"></div></div>
         <h1 id="close-title">{{tajuk}}</h1>
         <div class="url" id="close-url">{{url}}</div>
@@ -163,16 +187,22 @@
       swap("#say-fix", "#say-check", 44.8);
       pan("#img-try1", [0, 430, 1.5], [0, 1170, 1.5], 45.0, 3.2);
 
+      // Versions: each bar fills to its share right, one after another, as the line names them.
+      document.querySelectorAll("#s-versions .fill").forEach((f, i) => {
+        tl.to(f, { width: `${parseFloat(f.dataset.pct)}%`, duration: 1.2, ease: "expo.out" }, [55.0, 58.6, 61.2][i]);
+      });
+      tl.from("#s-versions .vrow", { opacity: 0, y: 24, duration: 0.4, stagger: 0.25, ease: "expo.out" }, 54.4);
+
       // Read back from Sentry: one row at a time.
-      tl.from("#s-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 55.6);
+      tl.from("#s-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 70.0);
 
       // Follow-up: the second turn, same zone.
-      pan("#img-try2", [0, 1150, 1.5], [0, 1380, 1.5], 62.6, 3.6);
+      pan("#img-try2", [0, 1150, 1.5], [0, 1380, 1.5], 77.0, 3.6);
 
       // Close: the sun goes down to the line; the name and address follow.
-      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 68.6);
-      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 68.4);
-      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 69.2);
+      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 83.0);
+      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 82.8);
+      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 83.6);
 
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;

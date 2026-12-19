@@ -49,6 +49,20 @@
       .key span:nth-child(1) b { background: var(--ink); }
       .key span:nth-child(2) b { background: var(--accent); border-color: var(--accent); }
 
+      /* Same golden set, three versions: one bar per version, filled to its share right, with its cost beside it. */
+      .vers { position: absolute; left: 100px; top: 110px; right: 100px; }
+      .vers h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
+      .vers > p { margin-top: 20px; font: 500 34px/1.3 var(--sans); color: var(--soft); }
+      .vrow { display: grid; grid-template-columns: 250px 1fr 330px 280px; align-items: center; column-gap: 40px; margin-top: 110px; }
+      .vrow + .vrow { margin-top: 72px; }
+      .vrow .name { font: 700 44px/1 var(--sans); }
+      .vrow .track { height: 92px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; }
+      .vrow .fill { height: 100%; width: 0; background: var(--ink); }
+      .vrow .score { font: 600 80px/1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-align: right; }
+      .vrow .score small { font-size: 40px; color: var(--soft); }
+      .vrow .cost { font: 500 30px/1.25 var(--sans); color: var(--soft); }
+      .vrow .cost b { display: block; font: 600 40px/1.1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+
       /* Read back from Sentry: the measured rows, set as a table. */
       .pulled { position: absolute; left: 100px; top: 110px; right: 100px; }
       .pulled h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
@@ -72,7 +86,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="74" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="88.4" data-width="1920" data-height="1080">
       <div id="s-hook" class="clip scene" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics">
         <div class="win big"><div class="bar"><i></i>masuk-waktu.sasateguh.com</div><div class="view"><img id="img-home" src="assets/home.png" alt="" /></div></div>
       </div>
@@ -95,26 +109,36 @@
         <div class="win side"><div class="bar"><i></i>masuk-waktu.sasateguh.com/try</div><div class="view"><img id="img-try1" src="assets/try-1.png" alt="" /></div></div>
       </div>
 
-      <div id="s-pulled" class="clip scene" data-start="54" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-versions" class="clip scene" data-start="54" data-duration="14.4" data-track-index="1" data-track-kind="graphics">
+        <div class="vers">
+          <h2>Same 52 questions.</h2>
+          <p>Golden-set answers on 70b (version 1 asked three times), and the median tokens per answer.</p>
+          <div class="vrow"><div class="name">Version 1</div><div class="track"><div class="fill" data-pct="21.8 %"></div></div><div class="score">34<small>/156</small></div><div class="cost"><b>992</b>tokens an answer</div></div>
+          <div class="vrow"><div class="name">Version 2</div><div class="track"><div class="fill" data-pct="100.0 %"></div></div><div class="score">52<small>/52</small></div><div class="cost"><b>3,912</b>tokens an answer</div></div>
+          <div class="vrow"><div class="name">Version 3</div><div class="track"><div class="fill" data-pct="98.1 %"></div></div><div class="score">51<small>/52</small></div><div class="cost"><b>2,494</b>tokens an answer</div></div>
+        </div>
+      </div>
+
+      <div id="s-pulled" class="clip scene" data-start="68.4" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
         <div class="pulled">
           <h2>Read back from Sentry.</h2>
-          <p>Each version 1 trace, fetched from the Sentry API and compared with the run's own result file.</p>
+          <p>Each golden-set trace, fetched from the Sentry API and compared with the run's own result file.</p>
           <table>
-            <tr><th>Model</th><th>Traces found</th><th>Tokens in, Sentry / file</th><th>Tokens out, Sentry / file</th></tr>
-            <tr class="row"><td>70b</td><td>156/156</td><td>946 / 946</td><td>47 / 47</td></tr>
-            <tr class="row"><td>8b</td><td>52/52</td><td>946 / 946</td><td>50 / 50</td></tr>
-            <tr class="row"><td>glm</td><td>52/52</td><td>1,213 / 1,213</td><td>488 / 488</td></tr>
-            <tr class="row"><td>mistral</td><td>52/52</td><td>752 / 752</td><td>53 / 53</td></tr>
+            <tr><th>Version</th><th>Model</th><th>Traces found</th><th>Tokens in, Sentry / file</th><th>Tokens out, Sentry / file</th></tr>
+            <tr class="row"><td>v1</td><td>70b</td><td>156/156</td><td>946 / 946</td><td>47 / 47</td></tr>
+            <tr class="row"><td>v2</td><td>70b</td><td>52/52</td><td>3,858 / 3,858</td><td>50 / 50</td></tr>
+            <tr class="row"><td>v3</td><td>70b</td><td>52/52</td><td>2,418 / 2,418</td><td>76 / 76</td></tr>
+            <tr class="row"><td>v3</td><td>8b</td><td>156/156</td><td>2,410 / 2,410</td><td>70 / 70</td></tr>
           </table>
         </div>
       </div>
 
-      <div id="s-live" class="clip scene" data-start="62.4" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-live" class="clip scene" data-start="76.8" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
         <div class="say" id="say-live"><h2>It keeps the place.</h2><p>Ask in Malay or English, then just ask “And tomorrow?”</p></div>
         <div class="win side"><div class="bar"><i></i>masuk-waktu.sasateguh.com/try</div><div class="view"><img id="img-try2" src="assets/try-2.png" alt="" /></div></div>
       </div>
 
-      <div id="s-close" class="clip scene close" data-start="68.2" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-close" class="clip scene close" data-start="82.6" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
         <div class="mark"><div class="sun" id="sun"></div><div class="sea"></div><div class="line"></div></div>
         <h1 id="close-title">Masuk Waktu</h1>
         <div class="url" id="close-url">masuk-waktu.sasateguh.com</div>
@@ -151,14 +175,21 @@
         <div id="cap-check-1" class="clip cap" data-start="46.61" data-duration="2.21" data-track-index="30"><span>was found, and the answer must quote the</span></div>
         <div id="cap-check-2" class="clip cap" data-start="48.83" data-duration="1.38" data-track-index="30"><span>time the tool returned.</span></div>
         <div id="cap-check-3" class="clip cap" data-start="50.22" data-duration="3.11" data-track-index="30"><span>Now the trace reads JHR02.</span></div>
-        <div id="cap-pulled-0" class="clip cap" data-start="54.15" data-duration="1.50" data-track-index="30"><span>Every run is scored by a script,</span></div>
-        <div id="cap-pulled-1" class="clip cap" data-start="55.66" data-duration="2.56" data-track-index="30"><span>and every trace is read back from Sentry.</span></div>
-        <div id="cap-pulled-2" class="clip cap" data-start="58.23" data-duration="3.18" data-track-index="30"><span>The tokens matched on every one.</span></div>
-        <div id="cap-live-0" class="clip cap" data-start="62.55" data-duration="0.97" data-track-index="30"><span>Ask a follow-up,</span></div>
-        <div id="cap-live-1" class="clip cap" data-start="63.53" data-duration="1.27" data-track-index="30"><span>and it keeps the place.</span></div>
-        <div id="cap-live-2" class="clip cap" data-start="64.81" data-duration="2.04" data-track-index="30"><span>Try it in Malay or English.</span></div>
-        <div id="cap-close-0" class="clip cap" data-start="68.55" data-duration="0.92" data-track-index="30"><span>Masuk Waktu.</span></div>
-        <div id="cap-close-1" class="clip cap" data-start="69.48" data-duration="2.17" data-track-index="30"><span>Traced end to end with Sentry.</span></div>
+        <div id="cap-versions-0" class="clip cap" data-start="54.15" data-duration="1.73" data-track-index="30"><span>On the same 52 questions,</span></div>
+        <div id="cap-versions-1" class="clip cap" data-start="55.89" data-duration="2.47" data-track-index="30"><span>version 2, with all 60 zones in its</span></div>
+        <div id="cap-versions-2" class="clip cap" data-start="58.37" data-duration="1.89" data-track-index="30"><span>prompt, got 52.</span></div>
+        <div id="cap-versions-3" class="clip cap" data-start="60.27" data-duration="2.81" data-track-index="30"><span>Version 3 got 51 on about two thirds</span></div>
+        <div id="cap-versions-4" class="clip cap" data-start="63.09" data-duration="0.65" data-track-index="30"><span>of the tokens,</span></div>
+        <div id="cap-versions-5" class="clip cap" data-start="63.75" data-duration="3.25" data-track-index="30"><span>and its one miss returned no answer at</span></div>
+        <div id="cap-versions-6" class="clip cap" data-start="67.01" data-duration="0.64" data-track-index="30"><span>all.</span></div>
+        <div id="cap-pulled-0" class="clip cap" data-start="68.55" data-duration="1.50" data-track-index="30"><span>Every run is scored by a script,</span></div>
+        <div id="cap-pulled-1" class="clip cap" data-start="70.06" data-duration="2.56" data-track-index="30"><span>and every trace is read back from Sentry.</span></div>
+        <div id="cap-pulled-2" class="clip cap" data-start="72.63" data-duration="3.18" data-track-index="30"><span>The tokens matched on every one.</span></div>
+        <div id="cap-live-0" class="clip cap" data-start="76.95" data-duration="0.97" data-track-index="30"><span>Ask a follow-up,</span></div>
+        <div id="cap-live-1" class="clip cap" data-start="77.93" data-duration="1.27" data-track-index="30"><span>and it keeps the place.</span></div>
+        <div id="cap-live-2" class="clip cap" data-start="79.21" data-duration="2.04" data-track-index="30"><span>Try it in Malay or English.</span></div>
+        <div id="cap-close-0" class="clip cap" data-start="82.95" data-duration="0.92" data-track-index="30"><span>Masuk Waktu.</span></div>
+        <div id="cap-close-1" class="clip cap" data-start="83.88" data-duration="2.17" data-track-index="30"><span>Traced end to end with Sentry.</span></div>
       </div>
       <audio id="vo-hook" class="clip" src="work/suara/hook.mp3" data-start="0.40" data-duration="6.77" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-trace" class="clip" src="work/suara/trace.mp3" data-start="8.20" data-duration="5.72" data-volume="1" data-track-index="20"></audio>
@@ -166,9 +197,10 @@
       <audio id="vo-golden" class="clip" src="work/suara/golden.mp3" data-start="25.60" data-duration="10.76" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-fix" class="clip" src="work/suara/fix.mp3" data-start="37.40" data-duration="6.84" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-check" class="clip" src="work/suara/check.mp3" data-start="45.00" data-duration="8.12" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-pulled" class="clip" src="work/suara/pulled.mp3" data-start="54.20" data-duration="7.00" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-live" class="clip" src="work/suara/live.mp3" data-start="62.60" data-duration="4.05" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-close" class="clip" src="work/suara/close.mp3" data-start="68.60" data-duration="2.85" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-versions" class="clip" src="work/suara/versions.mp3" data-start="54.20" data-duration="13.24" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-pulled" class="clip" src="work/suara/pulled.mp3" data-start="68.60" data-duration="7.00" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-live" class="clip" src="work/suara/live.mp3" data-start="77.00" data-duration="4.05" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-close" class="clip" src="work/suara/close.mp3" data-start="83.00" data-duration="2.85" data-volume="1" data-track-index="20"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -210,16 +242,22 @@
       swap("#say-fix", "#say-check", 44.8);
       pan("#img-try1", [0, 430, 1.5], [0, 1170, 1.5], 45.0, 3.2);
 
+      // Versions: each bar fills to its share right, one after another, as the line names them.
+      document.querySelectorAll("#s-versions .fill").forEach((f, i) => {
+        tl.to(f, { width: `${parseFloat(f.dataset.pct)}%`, duration: 1.2, ease: "expo.out" }, [55.0, 58.6, 61.2][i]);
+      });
+      tl.from("#s-versions .vrow", { opacity: 0, y: 24, duration: 0.4, stagger: 0.25, ease: "expo.out" }, 54.4);
+
       // Read back from Sentry: one row at a time.
-      tl.from("#s-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 55.6);
+      tl.from("#s-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 70.0);
 
       // Follow-up: the second turn, same zone.
-      pan("#img-try2", [0, 1150, 1.5], [0, 1380, 1.5], 62.6, 3.6);
+      pan("#img-try2", [0, 1150, 1.5], [0, 1380, 1.5], 77.0, 3.6);
 
       // Close: the sun goes down to the line; the name and address follow.
-      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 68.6);
-      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 68.4);
-      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 69.2);
+      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 83.0);
+      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 82.8);
+      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 83.6);
 
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;

@@ -1,6 +1,6 @@
 {
  "_about": "Values of the film that change without touching code: length, the second each voice line starts, caption length, which measured rows it shows, and the {{key}} texts. The numbers are written by video/facts.mjs from docs/MEASUREMENTS.md and video/assets/record.json; do not type them here.",
- "tempoh": 74,
+ "tempoh": 88.4,
  "sari": {
   "maks_perkataan": 8,
   "tanpa": []
@@ -31,22 +31,48 @@
    "mula": 45
   },
   {
-   "id": "pulled",
+   "id": "versions",
    "mula": 54.2
   },
   {
+   "id": "pulled",
+   "mula": 68.6
+  },
+  {
    "id": "live",
-   "mula": 62.6
+   "mula": 77.0
   },
   {
    "id": "close",
-   "mula": 68.6
+   "mula": 83.0
   }
  ],
  "angka": {
   "version": "v1",
   "model": "70b",
-  "rows": 4
+  "versions": [
+   "v1",
+   "v2",
+   "v3"
+  ],
+  "pulled": [
+   [
+    "v1",
+    "70b"
+   ],
+   [
+    "v2",
+    "70b"
+   ],
+   [
+    "v3",
+    "70b"
+   ],
+   [
+    "v3",
+    "8b"
+   ]
+  ]
  },
  "teks": {
   "url": "masuk-waktu.sasateguh.com",
@@ -62,19 +88,35 @@
   "r1_traces": "156/156",
   "r1_in": "946 / 946",
   "r1_out": "47 / 47",
-  "r2_model": "8b",
+  "r2_model": "70b",
   "r2_traces": "52/52",
-  "r2_in": "946 / 946",
+  "r2_in": "3,858 / 3,858",
   "r2_out": "50 / 50",
-  "r3_model": "glm",
+  "r3_model": "70b",
   "r3_traces": "52/52",
-  "r3_in": "1,213 / 1,213",
-  "r3_out": "488 / 488",
-  "r4_model": "mistral",
-  "r4_traces": "52/52",
-  "r4_in": "752 / 752",
-  "r4_out": "53 / 53",
+  "r3_in": "2,418 / 2,418",
+  "r3_out": "76 / 76",
+  "r4_model": "8b",
+  "r4_traces": "156/156",
+  "r4_in": "2,410 / 2,410",
+  "r4_out": "70 / 70",
   "live_trace": "b56bc08eee0a40fca490b0d98813a7c1",
-  "live_zone": "JHR02"
+  "live_zone": "JHR02",
+  "v1_right": "34",
+  "v1_answers": "156",
+  "v1_pct": "21.8 %",
+  "v1_tokens": "992",
+  "v2_right": "52",
+  "v2_answers": "52",
+  "v2_pct": "100.0 %",
+  "v2_tokens": "3,912",
+  "v3_right": "51",
+  "v3_answers": "52",
+  "v3_pct": "98.1 %",
+  "v3_tokens": "2,494",
+  "r1_version": "v1",
+  "r2_version": "v2",
+  "r3_version": "v3",
+  "r4_version": "v3"
  }
 }

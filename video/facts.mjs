@@ -33,29 +33,46 @@ export function facts(dir = root) {
   const record = JSON.parse(readFileSync(join(dir, "video", "assets", "record.json"), "utf8"));
   const { version, model } = film.angka;
 
-  const pooled = table(md, "Version", "Answers").find((r) => r.Version === version && r.Model === model);
-  if (!pooled) throw new Error(`MEASUREMENTS has no pooled golden-set row for ${version} ${model}`);
-  const [, right, pct] = pooled.Right.match(/^(\d+) \(([\d.]+ %)\)$/);
-  const fail = failures(pooled.Failures);
+  const pooledRows = table(md, "Version", "Answers");
+  const row = (v, m) => {
+    const r = pooledRows.find((x) => x.Version === v && x.Model === m);
+    if (!r) throw new Error(`MEASUREMENTS has no pooled golden-set row for ${v} ${m}`);
+    const [, right, pct] = r.Right.match(/^(\d+) \(([\d.]+ %)\)$/);
+    return { r, right, pct };
+  };
 
+  const g = row(version, model);
+  const fail = failures(g.r.Failures);
   const out = {
     g_model: model,
-    g_answers: pooled.Answers,
-    g_right: right,
-    g_pct: pct,
+    g_answers: g.r.Answers,
+    g_right: g.right,
+    g_pct: g.pct,
     g_wrong: fail.wrong_zone_valid ?? "0",
     g_invalid: fail.invalid_zone ?? "0",
   };
 
-  const pulled = table(md, "Version", "Traces in Sentry").filter((r) => r.Version === version);
-  pulled.slice(0, film.angka.rows).forEach((r, i) => {
+  // The versions scene: the same golden set, one row per version, on the golden model.
+  for (const v of film.angka.versions) {
+    const { r, right, pct } = row(v, model);
+    out[`${v}_right`] = right;
+    out[`${v}_answers`] = r.Answers;
+    out[`${v}_pct`] = pct;
+    out[`${v}_tokens`] = r["Median tokens per answer"];
+  }
+
+  // Read back from Sentry: the rows the film names, as [version, model].
+  const pulled = table(md, "Version", "Traces in Sentry");
+  film.angka.pulled.forEach(([v, m], i) => {
+    const r = pulled.find((x) => x.Version === v && x.Model === m);
+    if (!r) throw new Error(`MEASUREMENTS H5 has no row for ${v} ${m}`);
     const n = i + 1;
-    out[`r${n}_model`] = r.Model;
+    out[`r${n}_version`] = v;
+    out[`r${n}_model`] = m;
     out[`r${n}_traces`] = r["Traces in Sentry"];
     out[`r${n}_in`] = r["Median tokens in (Sentry / file)"];
     out[`r${n}_out`] = r["Median tokens out (Sentry / file)"];
   });
-  if (pulled.length < film.angka.rows) throw new Error(`MEASUREMENTS H5 has ${pulled.length} ${version} rows, the film shows ${film.angka.rows}`);
 
   const live = record.stills["try-1"];
   out.live_trace = live.traceId;
