@@ -531,3 +531,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   before (only colour quantisation differs); both are replaced anyway so every README picture comes from one commit.
   `docs/images/logo.svg` is unchanged after `npm run tokens`.
 - **Undo:** `git checkout <previous commit> -- docs/images/`.
+
+## D31. Second look at the challenge gallery, and the private pre-checks (19 Dec 2026)
+
+- **Why:** the write-up says how this entry differs from the others (D24). That sentence is only true while it matches
+  the gallery, so the gallery is read again before submission, with one call and no account:
+  `GET https://dev.to/api/articles?tag=sentrychallenge&per_page=1000`.
+- **What it showed (19 Dec, 03:32 UTC):** 330 posts, published from 9 Dec. Their titles and descriptions were searched
+  for prayer times, JAKIM, Malaysia, Muslim topics, "ground truth", "answer key" and "official source": none matched.
+  Six posts are about release or release-note agents, none compares releases against an outside answer key. The
+  write-up's difference paragraph therefore stays as written; other entries are still not named.
+- **Pre-checks while the repository is private:** a secret scan of the whole history finds no leaks; the README check
+  passes with no warnings; the release-ledger check passes for both `README.md` and `docs/submission/POST.md`.
+- **Undo:** none needed; the paragraph in `docs/submission/POST.md` is unchanged. A later scan before submission
+  replaces this one if the gallery changes.
