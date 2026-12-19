@@ -518,3 +518,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   changes. Captured from the current commit with `next dev`, because the deployed v0.2.0 predates the D26 stage fix.
 - **Image count:** eleven images in the body, as before (the cover reference was replaced, not added to).
 - **Undo:** point the image back at `cover.png` and delete the PNG and the script.
+
+## D30. README pictures captured again from the current commit (19 Dec 2026)
+
+- **What changed:** `docs/images/stage-iphone.png`, `home-desktop.png` and `demo.gif` were captured on 17 Dec, before
+  the D26 stage fix. The stage picture was out of date: its summary line said "Answers for the wrong place: 1 of 1";
+  the current stage says "1 of 3", because versions 2 and 3 are now judged against JAKIM on their own recorded day.
+- **How:** `next dev` at the current commit, `node scripts/readme_media.mjs <base-url> <out-dir>` (WebKit iPhone 13 for
+  the stage, Chromium for the home page), the stage still scaled to half width as before, then
+  `python3 scripts/frames_to_gif.py <out-dir>/frames docs/images/demo.gif 800`.
+- **Checked:** the new home still is pixel-identical to the old one, and the GIF's last frame shows the same text as
+  before (only colour quantisation differs); both are replaced anyway so every README picture comes from one commit.
+  `docs/images/logo.svg` is unchanged after `npm run tokens`.
+- **Undo:** `git checkout <previous commit> -- docs/images/`.
