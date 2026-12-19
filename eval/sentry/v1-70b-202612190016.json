@@ -1,0 +1,41 @@
+{
+ "run": "v1-70b-202612190016",
+ "traces": {
+  "08cd88d3f421413191d15c3b13ca93f8": {
+   "chat_spans": 2,
+   "tokens_in": 926,
+   "tokens_out": 45,
+   "invoke_ms": 3591.6
+  },
+  "5165fbaab61d42338f8fe45c98175abb": {
+   "chat_spans": 2,
+   "tokens_in": 946,
+   "tokens_out": 46,
+   "invoke_ms": 2376.2
+  },
+  "8f43fe735b344b8183c9027905984d95": {
+   "chat_spans": 4,
+   "tokens_in": 2048,
+   "tokens_out": 108,
+   "invoke_ms": 4748.0
+  },
+  "9e6a516fc9934b8d951593e0446fa501": {
+   "chat_spans": 2,
+   "tokens_in": 942,
+   "tokens_out": 44,
+   "invoke_ms": 2809.1
+  },
+  "bd304cbacd98435caac8689ce1f4ca90": {
+   "chat_spans": 3,
+   "tokens_in": 1398,
+   "tokens_out": 74,
+   "invoke_ms": 3391.1
+  },
+  "e473d14c9cec48c3bb16ddf0ead5c69e": {
+   "chat_spans": 2,
+   "tokens_in": 934,
+   "tokens_out": 41,
+   "invoke_ms": 2518.2
+  }
+ }
+}

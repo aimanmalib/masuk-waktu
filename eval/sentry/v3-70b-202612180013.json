@@ -1,0 +1,317 @@
+{
+ "run": "v3-70b-202612180013",
+ "traces": {
+  "0047d4a4c97c4341ac3ca0a1a1a94741": {
+   "chat_spans": 3,
+   "tokens_in": 2409,
+   "tokens_out": 78,
+   "invoke_ms": 3713.6
+  },
+  "0433ce819f264b95b6d3f2518df87001": {
+   "chat_spans": 4,
+   "tokens_in": 3397,
+   "tokens_out": 127,
+   "invoke_ms": 6153.5
+  },
+  "072768a0522b49e7a91414a638ee18d8": {
+   "chat_spans": 3,
+   "tokens_in": 2418,
+   "tokens_out": 73,
+   "invoke_ms": 4398.7
+  },
+  "10cd2ab4ea4444d3bb59429cd6563565": {
+   "chat_spans": 3,
+   "tokens_in": 2445,
+   "tokens_out": 78,
+   "invoke_ms": 3915.8
+  },
+  "209a66a76e1a4de999db7bb20d63c417": {
+   "chat_spans": 3,
+   "tokens_in": 2429,
+   "tokens_out": 81,
+   "invoke_ms": 4586.3
+  },
+  "27f9e1fe2bd3476da65fdc0d644cdcec": {
+   "chat_spans": 3,
+   "tokens_in": 2436,
+   "tokens_out": 74,
+   "invoke_ms": 3415.4
+  },
+  "3dfedd6ee9184cfe9e56a238e7255ad5": {
+   "chat_spans": 3,
+   "tokens_in": 2460,
+   "tokens_out": 77,
+   "invoke_ms": 4718.0
+  },
+  "413b9adbedc64fde9ee71e8cc2906cf5": {
+   "chat_spans": 3,
+   "tokens_in": 2451,
+   "tokens_out": 74,
+   "invoke_ms": 3316.0
+  },
+  "419eb8dfbda54423b9ffac66c3f561fb": {
+   "chat_spans": 3,
+   "tokens_in": 2447,
+   "tokens_out": 82,
+   "invoke_ms": 3992.1
+  },
+  "43b4ac9aabe64023a7791a4cc7c2b0df": {
+   "chat_spans": 3,
+   "tokens_in": 2403,
+   "tokens_out": 71,
+   "invoke_ms": 5620.7
+  },
+  "44130d58e7084bc9840b65f04f1a70b9": {
+   "chat_spans": 3,
+   "tokens_in": 2418,
+   "tokens_out": 75,
+   "invoke_ms": 3349.8
+  },
+  "46934dc005f44257a54f14be0866e43a": {
+   "chat_spans": 3,
+   "tokens_in": 2392,
+   "tokens_out": 74,
+   "invoke_ms": 5155.6
+  },
+  "539bb1df117843b587737007d5b5f18e": {
+   "chat_spans": 4,
+   "tokens_in": 3483,
+   "tokens_out": 129,
+   "invoke_ms": 6925.3
+  },
+  "5b68423b327b4511bc76dce908ee81fc": {
+   "chat_spans": 3,
+   "tokens_in": 2397,
+   "tokens_out": 72,
+   "invoke_ms": 3451.3
+  },
+  "65628969c03549e98719c4907c0ea7c6": {
+   "chat_spans": 3,
+   "tokens_in": 2398,
+   "tokens_out": 74,
+   "invoke_ms": 4187.8
+  },
+  "6b955ef685794738a7f66a5c451eef50": {
+   "chat_spans": 3,
+   "tokens_in": 2400,
+   "tokens_out": 78,
+   "invoke_ms": 5954.8
+  },
+  "7644b90d6daa4b4892fce4dda4ceb255": {
+   "chat_spans": 4,
+   "tokens_in": 3401,
+   "tokens_out": 122,
+   "invoke_ms": 6454.7
+  },
+  "772eda6cf0bf4c1b948f5b018ef9ba90": {
+   "chat_spans": 3,
+   "tokens_in": 2424,
+   "tokens_out": 74,
+   "invoke_ms": 3779.7
+  },
+  "803c216721c148b2acaa8af8d168ac9c": {
+   "chat_spans": 3,
+   "tokens_in": 2430,
+   "tokens_out": 78,
+   "invoke_ms": 4779.4
+  },
+  "806552f62fc342158311ac26eeb781a0": {
+   "chat_spans": 3,
+   "tokens_in": 2375,
+   "tokens_out": 77,
+   "invoke_ms": 3093.6
+  },
+  "92593a6d5c2b408abd5ad30b4f7736b6": {
+   "chat_spans": 3,
+   "tokens_in": 2427,
+   "tokens_out": 79,
+   "invoke_ms": 3590.7
+  },
+  "93ff97954a564cb8b35e3b8750a6f3a1": {
+   "chat_spans": 3,
+   "tokens_in": 2415,
+   "tokens_out": 76,
+   "invoke_ms": 4225.3
+  },
+  "9a8d2a43e7e349389fd8725a01b098a7": {
+   "chat_spans": 3,
+   "tokens_in": 2415,
+   "tokens_out": 78,
+   "invoke_ms": 5403.7
+  },
+  "9c5d282b56af431dab892142797dcc87": {
+   "chat_spans": 4,
+   "tokens_in": 3411,
+   "tokens_out": 125,
+   "invoke_ms": 5194.5
+  },
+  "a0aa693072974ec88b4cbe5ce7ea83c8": {
+   "chat_spans": 3,
+   "tokens_in": 2427,
+   "tokens_out": 80,
+   "invoke_ms": 3201.8
+  },
+  "a0d20c776cfc4d8492a0be3cbda5c2ac": {
+   "chat_spans": 3,
+   "tokens_in": 2391,
+   "tokens_out": 73,
+   "invoke_ms": 3208.4
+  },
+  "a176f32907454645bb553ea9948f3728": {
+   "chat_spans": 3,
+   "tokens_in": 2400,
+   "tokens_out": 75,
+   "invoke_ms": 4610.4
+  },
+  "a30c64e8f3e74dae984f40ca9a9dcc3a": {
+   "chat_spans": 3,
+   "tokens_in": 2430,
+   "tokens_out": 80,
+   "invoke_ms": 3845.4
+  },
+  "a321fbcbf029482480bc134a8a864676": {
+   "chat_spans": 3,
+   "tokens_in": 2403,
+   "tokens_out": 73,
+   "invoke_ms": 5055.8
+  },
+  "a42faae4fdc048948825b774435f2261": {
+   "chat_spans": 3,
+   "tokens_in": 2383,
+   "tokens_out": 74,
+   "invoke_ms": 3304.2
+  },
+  "acd748e6cd1b43b3b4db160e338a063b": {
+   "chat_spans": 3,
+   "tokens_in": 2466,
+   "tokens_out": 75,
+   "invoke_ms": 3795.0
+  },
+  "b0003ee8ede648c4abeadab59a125fe1": {
+   "chat_spans": 3,
+   "tokens_in": 2400,
+   "tokens_out": 74,
+   "invoke_ms": 3027.9
+  },
+  "b34d939040a24435ba5bf054785add74": {
+   "chat_spans": 3,
+   "tokens_in": 2395,
+   "tokens_out": 118,
+   "invoke_ms": 5461.2
+  },
+  "b988038c80fa413aba9d85fdbfae8865": {
+   "chat_spans": 3,
+   "tokens_in": 2410,
+   "tokens_out": 74,
+   "invoke_ms": 2978.2
+  },
+  "ba02e74891e944bd96acbe51d236b698": {
+   "chat_spans": 3,
+   "tokens_in": 2436,
+   "tokens_out": 84,
+   "invoke_ms": 4510.1
+  },
+  "ba35f630548a48fa93913cbf7e8210c3": {
+   "chat_spans": 4,
+   "tokens_in": 3409,
+   "tokens_out": 131,
+   "invoke_ms": 11770.7
+  },
+  "baacc042b40b45999c24182506454def": {
+   "chat_spans": 3,
+   "tokens_in": 2410,
+   "tokens_out": 75,
+   "invoke_ms": 6241.4
+  },
+  "c35fa33da2fd472b81bb9d1a0af42beb": {
+   "chat_spans": 3,
+   "tokens_in": 2386,
+   "tokens_out": 76,
+   "invoke_ms": 3389.2
+  },
+  "c452de8ae52d45479ac2e5e1862b8df4": {
+   "chat_spans": 3,
+   "tokens_in": 2424,
+   "tokens_out": 75,
+   "invoke_ms": 6597.4
+  },
+  "c893148ca51c408ebdfe611124fb0767": {
+   "chat_spans": 3,
+   "tokens_in": 2418,
+   "tokens_out": 76,
+   "invoke_ms": 5282.8
+  },
+  "d91feead4714471fbafe309dc4877a6a": {
+   "chat_spans": 4,
+   "tokens_in": 3643,
+   "tokens_out": 123,
+   "invoke_ms": 6401.4
+  },
+  "dc8d3eee6b244092916fa421f0f6ed8c": {
+   "chat_spans": 4,
+   "tokens_in": 3511,
+   "tokens_out": 129,
+   "invoke_ms": 4708.9
+  },
+  "dede4f8b072a45deb71d2f7fb52cb1c0": {
+   "chat_spans": 3,
+   "tokens_in": 2447,
+   "tokens_out": 76,
+   "invoke_ms": 3324.7
+  },
+  "e06282f54caf405faceca07fcb416c2c": {
+   "chat_spans": 3,
+   "tokens_in": 2470,
+   "tokens_out": 79,
+   "invoke_ms": 5064.6
+  },
+  "e32b2493d2c4465586085a1f2589b6e3": {
+   "chat_spans": 3,
+   "tokens_in": 2413,
+   "tokens_out": 75,
+   "invoke_ms": 6883.0
+  },
+  "e4cd28fa56c34974aa3a8a47e61fd148": {
+   "chat_spans": 3,
+   "tokens_in": 2412,
+   "tokens_out": 77,
+   "invoke_ms": 3515.5
+  },
+  "e81e449d39794d27a6d9c964e048d77f": {
+   "chat_spans": 3,
+   "tokens_in": 2397,
+   "tokens_out": 82,
+   "invoke_ms": 3609.1
+  },
+  "f0bf091de7824463aa3e7e724c00e454": {
+   "chat_spans": 3,
+   "tokens_in": 2412,
+   "tokens_out": 73,
+   "invoke_ms": 5008.5
+  },
+  "f1ba02ef7a824565bba4ab49f21f216a": {
+   "chat_spans": 3,
+   "tokens_in": 2401,
+   "tokens_out": 75,
+   "invoke_ms": 5182.9
+  },
+  "fa74d716bb3e404897833eb2e558635a": {
+   "chat_spans": 3,
+   "tokens_in": 2394,
+   "tokens_out": 73,
+   "invoke_ms": 4451.3
+  },
+  "fbf0c361743c428fa419e9734ec0a939": {
+   "chat_spans": 3,
+   "tokens_in": 2401,
+   "tokens_out": 75,
+   "invoke_ms": 3400.4
+  },
+  "fc42c3d82af9496d8b2304a54673c198": {
+   "chat_spans": 3,
+   "tokens_in": 2445,
+   "tokens_out": 78,
+   "invoke_ms": 4896.1
+  }
+ }
+}

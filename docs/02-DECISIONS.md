@@ -479,3 +479,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   `components/product/stage-column.tsx` compares against it. `test_each_run_is_judged_against_jakim_on_its_own_day`
   fails on the old export.
 - **Undo:** revert the export and column change; the result files stay (append-only); drop the last queue item.
+
+## D27. Sentry read-back for versions 2 and 3, and their numbers in the write-up (19 Dec 2026)
+
+- **Read-back now, not after the last run:** `eval.sentry_pull --pull` fetches only traces it does not have yet, so
+  the nine result files promoted in D26 were read back now; the v3 `70b` conversations run still queued is read back
+  when it is promoted. All golden-set traces of the three versions are in Sentry, with token counts equal to the result
+  files on every trace.
+- **Write-up:** the version 2 and 3 rows of the golden-set table in `docs/submission/POST.md` use the pooled
+  golden-set table (right, median tokens, p95) and the pooled H5 table (Neurons and USD per right answer); the "wrong
+  place" and "no such zone" columns are 0 because neither failure class occurs in those runs. The prose numbers stay
+  tied to `docs/MEASUREMENTS.md` by `tests/post.test.mjs`. Placeholders left: cover caption, video id, three
+  screenshot captions and the conversations result, which wait for the screenshots, the upload and the 70b run.
+- **Undo:** revert the write-up lines; `eval/sentry/*.json` holds only numbers read from Sentry and can be pulled again.

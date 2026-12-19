@@ -1,0 +1,185 @@
+{
+ "run": "v3-8b-202612190015",
+ "traces": {
+  "2051a48adebc4281b26c68ced4b71353": {
+   "chat_spans": 3,
+   "tokens_in": 2461,
+   "tokens_out": 69,
+   "invoke_ms": 1150.5
+  },
+  "32cc02bd030a4b4eb2a75de0b08e4547": {
+   "chat_spans": 3,
+   "tokens_in": 4054,
+   "tokens_out": 67,
+   "invoke_ms": 1238.6
+  },
+  "33d3caf65ff64ec1a0dd1ec05853599e": {
+   "chat_spans": 2,
+   "tokens_in": 1482,
+   "tokens_out": 77,
+   "invoke_ms": 987.6
+  },
+  "437e4cf263484fcf91a2cd1c1297bba6": {
+   "chat_spans": 3,
+   "tokens_in": 3115,
+   "tokens_out": 68,
+   "invoke_ms": 1187.8
+  },
+  "4e49b143a12c4a169307eaa9d5aa97fb": {
+   "chat_spans": 3,
+   "tokens_in": 3663,
+   "tokens_out": 69,
+   "invoke_ms": 1413.9
+  },
+  "50efafeaf7194ddea90736b6add78117": {
+   "chat_spans": 3,
+   "tokens_in": 3189,
+   "tokens_out": 77,
+   "invoke_ms": 1185.7
+  },
+  "62aac5b13c954e69b647e2a76e3b6951": {
+   "chat_spans": 3,
+   "tokens_in": 2401,
+   "tokens_out": 68,
+   "invoke_ms": 1247.3
+  },
+  "63563509a5e64d189e37cc735e1ca982": {
+   "chat_spans": 3,
+   "tokens_in": 2418,
+   "tokens_out": 77,
+   "invoke_ms": 1294.9
+  },
+  "7c5c9a73da764313be567c3584bc9af6": {
+   "chat_spans": 2,
+   "tokens_in": 2264,
+   "tokens_out": 74,
+   "invoke_ms": 1809.6
+  },
+  "7ea63a957abf4836a999bcaae9ac9896": {
+   "chat_spans": 3,
+   "tokens_in": 2410,
+   "tokens_out": 68,
+   "invoke_ms": 1188.9
+  },
+  "85009469c9f24ef092dce58e4e936887": {
+   "chat_spans": 2,
+   "tokens_in": 1492,
+   "tokens_out": 75,
+   "invoke_ms": 713.1
+  },
+  "91f68a92f5d6452eb93935b3c9748c53": {
+   "chat_spans": 3,
+   "tokens_in": 3087,
+   "tokens_out": 69,
+   "invoke_ms": 1169.1
+  },
+  "947f657a366c4436a467fb97bda55e63": {
+   "chat_spans": 3,
+   "tokens_in": 3585,
+   "tokens_out": 68,
+   "invoke_ms": 1185.1
+  },
+  "9de5e6d559c345f4a96a31de12e406be": {
+   "chat_spans": 2,
+   "tokens_in": 2034,
+   "tokens_out": 50,
+   "invoke_ms": 693.4
+  },
+  "9dfa1112723f41488660c975e036f760": {
+   "chat_spans": 2,
+   "tokens_in": 2006,
+   "tokens_out": 49,
+   "invoke_ms": 886.2
+  },
+  "a128dc4388bb41b7ab7c20ab586eca1c": {
+   "chat_spans": 2,
+   "tokens_in": 2018,
+   "tokens_out": 49,
+   "invoke_ms": 1462.7
+  },
+  "b600025232ff42c48151380a1dd839e0": {
+   "chat_spans": 3,
+   "tokens_in": 3696,
+   "tokens_out": 67,
+   "invoke_ms": 1374.0
+  },
+  "b7998234b5094f72babe451345d7049a": {
+   "chat_spans": 2,
+   "tokens_in": 2076,
+   "tokens_out": 50,
+   "invoke_ms": 814.1
+  },
+  "b9ab64ed23d34563a9bbc01cbd7332eb": {
+   "chat_spans": 2,
+   "tokens_in": 2280,
+   "tokens_out": 48,
+   "invoke_ms": 1038.4
+  },
+  "bf35a31ed1b6412c8763d080fb5125ff": {
+   "chat_spans": 3,
+   "tokens_in": 2436,
+   "tokens_out": 73,
+   "invoke_ms": 2205.0
+  },
+  "c1d02390e2394d37bd1e5444c9e9122d": {
+   "chat_spans": 3,
+   "tokens_in": 2388,
+   "tokens_out": 67,
+   "invoke_ms": 1026.1
+  },
+  "c41e6067d44548b8b16645760600c879": {
+   "chat_spans": 4,
+   "tokens_in": 3092,
+   "tokens_out": 98,
+   "invoke_ms": 1925.6
+  },
+  "c735f852841c445f9f944fbaf74ed868": {
+   "chat_spans": 3,
+   "tokens_in": 2424,
+   "tokens_out": 68,
+   "invoke_ms": 1321.6
+  },
+  "cb5272aadc73440ba92ec0df48285616": {
+   "chat_spans": 3,
+   "tokens_in": 3253,
+   "tokens_out": 69,
+   "invoke_ms": 1201.2
+  },
+  "cf24a2a76dff4dadb867a7eb798a425d": {
+   "chat_spans": 3,
+   "tokens_in": 3801,
+   "tokens_out": 67,
+   "invoke_ms": 1160.4
+  },
+  "d1b5ada1330a4d4ca7f229ffa1f832bb": {
+   "chat_spans": 3,
+   "tokens_in": 2466,
+   "tokens_out": 70,
+   "invoke_ms": 1252.0
+  },
+  "dcf404cb71d24b0cb78dc279c14a9f41": {
+   "chat_spans": 2,
+   "tokens_in": 2048,
+   "tokens_out": 52,
+   "invoke_ms": 1001.1
+  },
+  "e0f37b18ef684a84a2d7cd6b60ff2031": {
+   "chat_spans": 3,
+   "tokens_in": 3972,
+   "tokens_out": 76,
+   "invoke_ms": 1161.7
+  },
+  "e6b5fc73e7674d21a68b4ee07d2e02b0": {
+   "chat_spans": 3,
+   "tokens_in": 3841,
+   "tokens_out": 67,
+   "invoke_ms": 1210.4
+  },
+  "e74c6c3c99d04d2a9405e712f9ac4835": {
+   "chat_spans": 3,
+   "tokens_in": 2397,
+   "tokens_out": 67,
+   "invoke_ms": 1285.2
+  }
+ }
+}

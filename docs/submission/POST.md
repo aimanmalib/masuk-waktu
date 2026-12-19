@@ -78,7 +78,7 @@ Two things went wrong in the harness before the agent itself, and the traces sho
 - **No tool span at all.** The integration adds its hooks when an `Agent` is created. My evaluator created the agent before calling `sentry_sdk.init`, so the first run had chat spans but no `invoke_agent` or `execute_tool`. The 52 traces of that run are kept and marked; every later run has the full tree, and a test pins the order.
 - **Every tool answer failed.** Pydantic AI sends the assistant turn that holds a tool call with `content: null`; Workers AI rejects that with HTTP `400`. A small model subclass sends an empty string instead.
 
-To check that Sentry and my own files agree, `eval/sentry_pull.py` reads every evaluation trace back through the Sentry API: 156/156 version 1 traces of the 70B runs are there, and the token counts match the result files on every one. The runner's clock wraps the `invoke_agent` span, so its time is a little longer: over 260 traces the median gap is 4.5 ms and the largest 364.6 ms.
+To check that Sentry and my own files agree, `eval/sentry_pull.py` reads every evaluation trace back through the Sentry API: every golden-set trace of all three versions is there, and the token counts match the result files on every one. The runner's clock wraps the `invoke_agent` span, so its time is a little longer: over 520 traces the median gap is 4.1 ms and the largest 364.6 ms.
 
 ## What the Traces Showed
 
@@ -104,9 +104,9 @@ Before writing any agent code I asked the four models directly. All 4 of 4 retur
 | v1 | Llama 3.1 8B | 6/52 | 18 | 22 | 992 | 112.2 | $1.23 | 6.2 |
 | v1 | Mistral Small 3.1 | 12/52 | 19 | 21 | 800 | 108.2 | $1.19 | 2.7 |
 | v1 | GLM 4.7 Flash | 9/52 | 17 | 4 | 1,819 | 209.1 | $2.30 | 26.1 |
-| v2 | Llama 3.3 70B | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> |
-| v3 | Llama 3.3 70B | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> |
-| v3 | Llama 3.1 8B | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> | <<TBD>> |
+| v2 | Llama 3.3 70B | 52/52 (100.0 %) | 0 | 0 | 3,912 | 119.6 | $1.32 | 5.5 |
+| v3 | Llama 3.3 70B | 51/52 (98.1 %) | 0 | 0 | 2,494 | 87.0 | $0.96 | 6.9 |
+| v3 | Llama 3.1 8B (3 repeats) | 123/156 (78.8 %) | 0 | 0 | 2,478 | 15.2 | $0.17 | 2.1 |
 
 USD is the Workers Paid rate of $0.011 per 1,000 Neurons; the runs themselves used the free daily allocation.
 
@@ -118,11 +118,11 @@ USD is the Workers Paid rate of $0.011 per 1,000 Neurons; the runs themselves us
 
 ### How I fixed it
 
-- **Version 2** pastes JAKIM's zone table into the prompt. It is the obvious fix and the expensive one: <<TBD v2 tokens and accuracy>>.
+- **Version 2** pastes JAKIM's zone table into the prompt. It is the obvious fix and the expensive one: it got 52 of 52, but every question carries the table, so the median answer took 3,912 tokens against version 1's 992, and 119.6 Neurons against 44.8.
 - **Version 3** takes the choice away from the model. `find_zone(place)` matches the place against JAKIM's own zone text (exact, then aliases with a written reason, then a strict fuzzy match) and asks back when a place fits no zone or two. `get_prayer_times(zone, date)` accepts only a zone that lookup returned in this question, refuses a non-existent code with `ModelRetry` before it reaches JAKIM, raises `JakimNoRecord` on "no record", and returns one day's row, at most `600` bytes. A grounding check rejects any answer whose clock times did not come from that row.
-- **Same assertion, new trace.** Johor Bahru on version 3: <<TBD v3 jb-maghrib-en trace id, find_zone → JHR02, 19:03>>.
+- **Same assertion, new trace.** Johor Bahru on version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`: `find_zone("Johor Bahru")` returns JHR02, `get_prayer_times` asks JAKIM for that zone and that day only, and the answer is 19:04, JAKIM's Maghrib for JHR02 on the day of the run.
 
-Other entries have already compared releases by error count and tokens, and shown before-and-after numbers. What I wanted to add is the answer key: every case is checked against an outside official source and the verdict is a tag on the trace, so the release comparison is about correctness. <<TBD: whether the cheaper Llama 3.1 8B passes on version 3, and the cost per right answer.>>
+Other entries have already compared releases by error count and tokens, and shown before-and-after numbers. What I wanted to add is the answer key: every case is checked against an outside official source and the verdict is a tag on the trace, so the release comparison is about correctness. It also answers a cost question: on version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: for "tomorrow" questions it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
 
 ## Traces and Screenshots
 
@@ -159,8 +159,8 @@ Other entries have already compared releases by error count and tokens, and show
 ## Bonus
 
 - **Conversations.** Follow-up questions share a `gen_ai.conversation.id`, and the agent keeps the zones it found per conversation, so "Esok?" after a Johor Bahru question uses JHR02 without asking again. Ten scripted conversations, five in Malay and five in English, three turns each: <<TBD H6 result>>.
-- **Broken tool calls.** In version 1 a broken call looks like a working one: 40 answers used a code that does not exist and the tool span stayed green. Version 3 turns each kind into something Sentry can count: a non-existent code is a `ModelRetry`, a "no record" is a `JakimNoRecord` issue, an answer with an invented time is a `GroundingFailed` issue, and a loop is `ToolBudgetExceeded`. <<TBD v3 counts>>.
-- **Wasted tokens.** The `jakim.payload_bytes` attribute on every tool span shows what version 1 pulled back from JAKIM; version 3 caps it at one day. Version 2's zone table is paid for on every question: <<TBD v2 vs v3 input tokens>>.
+- **Broken tool calls.** In version 1 a broken call looks like a working one: 40 answers used a code that does not exist and the tool span stayed green. Version 3 turns each kind into something Sentry can count: a non-existent code is a `ModelRetry`, a "no record" is a `JakimNoRecord` issue, an answer with an invented time is a `GroundingFailed` issue, and a loop is `ToolBudgetExceeded`. On version 3 no golden answer named a wrong place or an invented code: the 70B model's one miss and the 8B model's 33 were calls refused twice by `ModelRetry`, and the two-zone special case stopped at `ToolBudgetExceeded`.
+- **Wasted tokens.** The `jakim.payload_bytes` attribute on every tool span shows what version 1 pulled back from JAKIM; version 3 caps it at one day. Version 2's zone table is paid for on every question: a median of 3,858 input tokens, against 2,418 for version 3 and 945 for version 1, with Sentry's token counts matching the result files on every trace.
 
 ## Credits
 

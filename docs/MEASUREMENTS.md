@@ -142,18 +142,18 @@ Each trace was read back from the Sentry API: tokens are the sum over its `gen_a
 | `v1-70b-202612161006` | v1 | 70b | 52/52 | 945 / 945 | 46 / 46 | 204.5 | $2.25 | no span | 0 / 0 (52 without invoke_agent) |
 | `v1-70b-202612161010` | v1 | 70b | 52/52 | 948 / 948 | 47 / 47 | 224.6 | $2.47 | 2.8 / 12.1 | 0 / 7 ⚠ |
 | `v1-70b-202612161014` | v1 | 70b | 52/52 | 944 / 944 | 47 / 47 | 189.6 | $2.09 | 2.4 / 7.0 | 0 / 6 ⚠ |
-| `v1-70b-202612190016` | v1 | 70b | not pulled yet | – | – | – | – | – | – |
+| `v1-70b-202612190016` | v1 | 70b | 6/6 | 944 / 944 | 46 / 46 | – | – | 2.8 / 4.7 | 0 / 0 |
 | `v1-8b-202612170012` | v1 | 8b | 52/52 | 946 / 946 | 50 / 50 | 112.2 | $1.23 | 1.0 / 6.2 | 0 / 1 ⚠ |
 | `v1-glm-202612170016` | v1 | glm | 52/52 | 1,213 / 1,213 | 488 / 488 | 209.1 | $2.30 | 7.0 / 26.0 | 0 / 3 ⚠ |
 | `v1-mistral-202612170014` | v1 | mistral | 52/52 | 752 / 752 | 53 / 53 | 108.2 | $1.19 | 2.0 / 2.7 | 0 / 5 ⚠ |
-| `v2-70b-202612170715` | v2 | 70b | not pulled yet | – | – | – | – | – | – |
-| `v2-70b-202612190016` | v2 | 70b | not pulled yet | – | – | – | – | – | – |
-| `v3-70b-202612180013` | v3 | 70b | not pulled yet | – | – | – | – | – | – |
-| `v3-70b-202612190017` | v3 | 70b | not pulled yet | – | – | – | – | – | – |
-| `v3-8b-202612190012` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
-| `v3-8b-202612190013` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
-| `v3-8b-202612190014` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
-| `v3-8b-202612190015` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
+| `v2-70b-202612170715` | v2 | 70b | 52/52 | 3,858 / 3,858 | 50 / 50 | 119.6 | $1.32 | 3.2 / 5.5 | 0 / 6 ⚠ |
+| `v2-70b-202612190016` | v2 | 70b | 6/6 | 3,851 / 3,851 | 51 / 51 | 226.1 | $2.49 | 2.7 / 3.3 | 0 / 1 ⚠ |
+| `v3-70b-202612180013` | v3 | 70b | 52/52 | 2,418 / 2,418 | 76 / 76 | 87.0 | $0.96 | 4.5 / 6.9 | 0 / 7 ⚠ |
+| `v3-70b-202612190017` | v3 | 70b | 6/6 | 2,396 / 2,396 | 78 / 78 | 138.4 | $1.52 | 3.3 / 18.5 | 0 / 0 |
+| `v3-8b-202612190012` | v3 | 8b | 52/52 | 2,410 / 2,410 | 70 / 70 | 15.3 | $0.17 | 1.2 / 1.8 | 0 / 1 ⚠ |
+| `v3-8b-202612190013` | v3 | 8b | 52/52 | 2,410 / 2,410 | 69 / 69 | 15.0 | $0.17 | 1.1 / 1.7 | 0 / 1 ⚠ |
+| `v3-8b-202612190014` | v3 | 8b | 52/52 | 2,410 / 2,410 | 70 / 70 | 15.4 | $0.17 | 1.2 / 2.4 | 0 / 7 ⚠ |
+| `v3-8b-202612190015` | v3 | 8b | 30/30 | 2,430 / 2,430 | 68 / 68 | 17.7 | $0.19 | 1.2 / 1.9 | 0 / 2 ⚠ |
 
 Golden set by version and model, all repeats together:
 
@@ -163,6 +163,9 @@ Golden set by version and model, all repeats together:
 | v1 | 8b | 52/52 | 946 / 946 | 50 / 50 | 112.2 | $1.23 | 1.0 / 6.2 | 0 / 1 ⚠ |
 | v1 | glm | 52/52 | 1,213 / 1,213 | 488 / 488 | 209.1 | $2.30 | 7.0 / 26.0 | 0 / 3 ⚠ |
 | v1 | mistral | 52/52 | 752 / 752 | 53 / 53 | 108.2 | $1.19 | 2.0 / 2.7 | 0 / 5 ⚠ |
+| v2 | 70b | 52/52 | 3,858 / 3,858 | 50 / 50 | 119.6 | $1.32 | 3.2 / 5.5 | 0 / 6 ⚠ |
+| v3 | 70b | 52/52 | 2,418 / 2,418 | 76 / 76 | 87.0 | $0.96 | 4.5 / 6.9 | 0 / 7 ⚠ |
+| v3 | 8b | 156/156 | 2,410 / 2,410 | 70 / 70 | 15.2 | $0.17 | 1.2 / 2.0 | 0 / 9 ⚠ |
 
-Golden-set time in the result file minus the `invoke_agent` span, over 260 traces: median 4.5 ms, largest 364.6 ms, 0 where the span was the longer. The result file's clock starts before the span opens and stops after it closes, so its time is the larger one.
+Golden-set time in the result file minus the `invoke_agent` span, over 520 traces: median 4.1 ms, largest 364.6 ms, 0 where the span was the longer. The result file's clock starts before the span opens and stops after it closes, so its time is the larger one.
 <!-- H5:end -->
