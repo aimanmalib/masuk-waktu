@@ -60,7 +60,7 @@ function Recorded({ c, run, command, onPhase }: { c: StageCase; run: StageRun; c
     ms: s.paceMs,
   }));
   const done = state.phase === "done";
-  const truth = c.truth!;
+  const truth = run.truth;
   const off = run.answerTime ? minutesBetween(run.answerTime, truth.time) : null;
 
   return (

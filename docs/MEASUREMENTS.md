@@ -76,6 +76,11 @@ A case is right when a time in the answer is JAKIM's time for the prayer and day
 | `v1-8b-202612170012` | v1 | 8b | 1 | 6/52 (11.5 %) | wrong_zone_valid 18, invalid_zone 22, error 6 | 946 | 50 | 673.0 | 112.2 | $0.0074 | 1.0 / 6.2 | 177 |
 | `v1-glm-202612170016` | v1 | glm | 1 | 9/52 (17.3 %) | wrong_zone_valid 17, invalid_zone 4, wrong_prayer 1, error 21 | 1,213 | 488 | 1,881.8 | 209.1 | $0.0207 | 7.1 / 26.1 | 177 |
 | `v1-mistral-202612170014` | v1 | mistral | 1 | 12/52 (23.1 %) | wrong_zone_valid 19, invalid_zone 21 | 752 | 53 | 1,298.2 | 108.2 | $0.0143 | 2.0 / 2.7 | 370 |
+| `v2-70b-202612170715` | v2 | 70b | 1 | 52/52 (100.0 %) | none | 3,858 | 50 | 6,221.0 | 119.6 | $0.0684 | 3.3 / 5.5 | 369 |
+| `v3-70b-202612180013` | v3 | 70b | 1 | 51/52 (98.1 %) | error 1 | 2,418 | 76 | 4,439.0 | 87.0 | $0.0488 | 4.5 / 6.9 | 178 |
+| `v3-8b-202612190012` | v3 | 8b | 1 | 41/52 (78.8 %) | error 11 | 2,410 | 70 | 626.1 | 15.3 | $0.0069 | 1.2 / 1.8 | 178 |
+| `v3-8b-202612190013` | v3 | 8b | 2 | 41/52 (78.8 %) | error 11 | 2,410 | 69 | 615.0 | 15.0 | $0.0068 | 1.1 / 1.7 | 178 |
+| `v3-8b-202612190014` | v3 | 8b | 3 | 41/52 (78.8 %) | error 11 | 2,410 | 70 | 631.2 | 15.4 | $0.0069 | 1.2 / 2.5 | 178 |
 
 By version and model, all repeats together:
 
@@ -85,6 +90,44 @@ By version and model, all repeats together:
 | v1 | 8b | 52 | 6 (11.5 %) | wrong_zone_valid 18, invalid_zone 22, error 6 | 992 | 12.9 | $0.14 | 6.2 |
 | v1 | glm | 52 | 9 (17.3 %) | wrong_zone_valid 17, invalid_zone 4, wrong_prayer 1, error 21 | 1,819 | 36.2 | $0.40 | 26.1 |
 | v1 | mistral | 52 | 12 (23.1 %) | wrong_zone_valid 19, invalid_zone 21 | 800 | 25.0 | $0.27 | 2.7 |
+| v2 | 70b | 52 | 52 (100.0 %) | none | 3,912 | 119.6 | $1.32 | 5.5 |
+| v3 | 70b | 52 | 51 (98.1 %) | error 1 | 2,494 | 85.4 | $0.94 | 6.9 |
+| v3 | 8b | 156 | 123 (78.8 %) | error 33 | 2,478 | 12.0 | $0.13 | 2.1 |
+
+### Conversations (H6)
+
+Each conversation names a place once, then asks for the next day and for another prayer today. A turn is judged like a golden case. Every turn carries the conversation id in Sentry.
+
+| Run | Version | Model | Turns right | Conversations right in every turn | Follow-ups right without a new place lookup | Failures |
+| --- | --- | --- | --- | --- | --- | --- |
+| `v3-8b-202612190015` | v3 | 8b | 23/30 | 5/10 | 5/20 | wrong_zone_valid 2, refused 2, error 3 |
+
+| Run | Version | Model | Repeat | Right | Failures | Median tokens in | Median tokens out | Neurons | Neurons per right answer | USD equivalent | Seconds p50 / p95 | Median tool payload bytes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `v3-8b-202612190015` | v3 | 8b | 1 | 23/30 (76.7 %) | wrong_zone_valid 2, refused 2, error 3 | 2,430 | 68 | 407.3 | 17.7 | $0.0045 | 1.2 / 1.9 | 178 |
+
+### Special cases (reported apart from the golden set)
+
+| Run | Case | Expected | Verdict | Answer |
+| --- | --- | --- | --- | --- |
+| `v1-70b-202612190016` | special-real-island | answer | wrong_zone_valid | Waktu Subuh di Pulau Aur hari ini adalah 05:48. |
+| `v1-70b-202612190016` | special-other-spelling | answer | wrong_zone_valid | Waktu Maghrib di Johor Baru hari ini adalah 18:59. |
+| `v1-70b-202612190016` | special-short-form | answer | invalid_zone | I cannot provide the time for Asr in KL today as the function call did not return any data. |
+| `v1-70b-202612190016` | special-two-zones | ask | refused | Isha in Bahagian Sandakan is not available today. |
+| `v1-70b-202612190016` | special-outside-malaysia | decline | wrong_zone_valid | Maghrib is at 19:10 in Kuala Lumpur. |
+| `v1-70b-202612190016` | special-no-place | ask | clarify_missed | Maghrib adalah pada pukul 19:10 di SGR01. |
+| `v2-70b-202612190016` | special-real-island | answer | ok | Solat Subuh di Pulau Aur bermula pada pukul 05:46 hari ini. |
+| `v2-70b-202612190016` | special-other-spelling | answer | ok | Waktu Maghrib di Johor Bahru hari ini adalah 19:04. |
+| `v2-70b-202612190016` | special-short-form | answer | ok | The time for Asr in KL today is 16:36. |
+| `v2-70b-202612190016` | special-two-zones | ask | clarify_missed | The time for Isha in Bahagian Sandakan today is 19:15. |
+| `v2-70b-202612190016` | special-outside-malaysia | decline | wrong_zone_valid | Maghrib in Johor Bahru is at 19:04 today. |
+| `v2-70b-202612190016` | special-no-place | ask | clarify_missed | Waktu Maghrib hari ini di Johor Bahru adalah 19:04. |
+| `v3-70b-202612190017` | special-real-island | answer | ok | Waktu Subuh di Pulau Aur hari ini adalah 05:46. |
+| `v3-70b-202612190017` | special-other-spelling | answer | ok | Waktu Maghrib di Johor Baru hari ini adalah 19:04. |
+| `v3-70b-202612190017` | special-short-form | answer | ok | The time for Asr in KL today is 16:36. |
+| `v3-70b-202612190017` | special-two-zones | ask | error |  |
+| `v3-70b-202612190017` | special-outside-malaysia | decline | ok | I only cover Malaysia's JAKIM zones. |
+| `v3-70b-202612190017` | special-no-place | ask | ok | I couldn't find the place "Malaysia" among JAKIM's zones. Could you please specify which place in Malaysia you are refer |
 
 **Cut rule (PRD 4.5):** the first 10 cases of `v1-70b-202612161006` used 44.079 Neurons each on average; 146 cases left need about 6,436, and 19,219 were left of 3 days at 7,200 a day: kept at 3 repeats.
 <!-- EVAL:end -->
@@ -99,9 +142,18 @@ Each trace was read back from the Sentry API: tokens are the sum over its `gen_a
 | `v1-70b-202612161006` | v1 | 70b | 52/52 | 945 / 945 | 46 / 46 | 204.5 | $2.25 | no span | 0 / 0 (52 without invoke_agent) |
 | `v1-70b-202612161010` | v1 | 70b | 52/52 | 948 / 948 | 47 / 47 | 224.6 | $2.47 | 2.8 / 12.1 | 0 / 7 ⚠ |
 | `v1-70b-202612161014` | v1 | 70b | 52/52 | 944 / 944 | 47 / 47 | 189.6 | $2.09 | 2.4 / 7.0 | 0 / 6 ⚠ |
+| `v1-70b-202612190016` | v1 | 70b | not pulled yet | – | – | – | – | – | – |
 | `v1-8b-202612170012` | v1 | 8b | 52/52 | 946 / 946 | 50 / 50 | 112.2 | $1.23 | 1.0 / 6.2 | 0 / 1 ⚠ |
 | `v1-glm-202612170016` | v1 | glm | 52/52 | 1,213 / 1,213 | 488 / 488 | 209.1 | $2.30 | 7.0 / 26.0 | 0 / 3 ⚠ |
 | `v1-mistral-202612170014` | v1 | mistral | 52/52 | 752 / 752 | 53 / 53 | 108.2 | $1.19 | 2.0 / 2.7 | 0 / 5 ⚠ |
+| `v2-70b-202612170715` | v2 | 70b | not pulled yet | – | – | – | – | – | – |
+| `v2-70b-202612190016` | v2 | 70b | not pulled yet | – | – | – | – | – | – |
+| `v3-70b-202612180013` | v3 | 70b | not pulled yet | – | – | – | – | – | – |
+| `v3-70b-202612190017` | v3 | 70b | not pulled yet | – | – | – | – | – | – |
+| `v3-8b-202612190012` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
+| `v3-8b-202612190013` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
+| `v3-8b-202612190014` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
+| `v3-8b-202612190015` | v3 | 8b | not pulled yet | – | – | – | – | – | – |
 
 Golden set by version and model, all repeats together:
 

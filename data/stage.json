@@ -32,6 +32,12 @@
      "tokensIn": 940,
      "tokensOut": 50,
      "neurons": 35.308,
+     "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:03",
+      "date": "2026-12-17"
+     },
      "steps": [
       {
        "kind": "chat",
@@ -74,12 +80,152 @@
     {
      "version": "v2",
      "alias": "70b",
-     "pending": true
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v2-70b-202612170715",
+     "askedAt": "2026-12-18T00:10:45+00:00",
+     "traceId": "d7462f0427114a94afac301afe780489",
+     "source": "sentry",
+     "answer": "The Maghrib time in Johor Bahru today is 19:04.",
+     "answerTime": "19:04",
+     "zone": "JHR02",
+     "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+     "correct": true,
+     "failure": "ok",
+     "latencyMs": 3095,
+     "tokensIn": 3854,
+     "tokensOut": 51,
+     "neurons": 113.224,
+     "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:04",
+      "date": "2026-12-18"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 1823,
+       "tokensOut": 33,
+       "ms": 1712.2,
+       "paceMs": 1712,
+       "ok": true
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "JHR02",
+        "period": "today"
+       },
+       "bytes": 403,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1.6,
+       "paceMs": 700,
+       "ok": true
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 2031,
+       "tokensOut": 18,
+       "ms": 1368.8,
+       "paceMs": 1368,
+       "ok": true
+      }
+     ]
     },
     {
      "version": "v3",
      "alias": "70b",
-     "pending": true
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v3-70b-202612180013",
+     "askedAt": "2026-12-18T00:14:20+00:00",
+     "traceId": "92593a6d5c2b408abd5ad30b4f7736b6",
+     "source": "sentry",
+     "answer": "The time for Maghrib in Johor Bahru today is 19:04.",
+     "answerTime": "19:04",
+     "zone": "JHR02",
+     "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+     "correct": true,
+     "failure": "ok",
+     "latencyMs": 3593,
+     "tokensIn": 2427,
+     "tokensOut": 79,
+     "neurons": 80.903,
+     "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:04",
+      "date": "2026-12-18"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 705,
+       "tokensOut": 27,
+       "ms": 988.4,
+       "paceMs": 988,
+       "ok": true
+      },
+      {
+       "kind": "tool",
+       "tool": "find_zone",
+       "args": {
+        "place": "Johor Bahru"
+       },
+       "bytes": 174,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1.3,
+       "paceMs": 700,
+       "ok": true
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 797,
+       "tokensOut": 33,
+       "ms": 1790.7,
+       "paceMs": 1790,
+       "ok": true
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "JHR02",
+        "date": "2026-12-18"
+       },
+       "bytes": 198,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1.4,
+       "paceMs": 700,
+       "ok": true
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 925,
+       "tokensOut": 19,
+       "ms": 794.9,
+       "paceMs": 794,
+       "ok": true
+      }
+     ]
     }
    ]
   },
@@ -114,6 +260,12 @@
      "tokensIn": 946,
      "tokensOut": 46,
      "neurons": 34.649,
+     "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:03",
+      "date": "2026-12-17"
+     },
      "steps": [
       {
        "kind": "chat",
@@ -156,12 +308,152 @@
     {
      "version": "v2",
      "alias": "70b",
-     "pending": true
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v2-70b-202612170715",
+     "askedAt": "2026-12-18T00:10:41+00:00",
+     "traceId": "b11d76979a614d4580636c00a97ba09a",
+     "source": "sentry",
+     "answer": "Waktu Maghrib di Johor Bahru hari ini adalah 19:04.",
+     "answerTime": "19:04",
+     "zone": "JHR02",
+     "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+     "correct": true,
+     "failure": "ok",
+     "latencyMs": 4605,
+     "tokensIn": 3860,
+     "tokensOut": 52,
+     "neurons": 113.588,
+     "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:04",
+      "date": "2026-12-18"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 1826,
+       "tokensOut": 33,
+       "ms": 2188.3,
+       "paceMs": 2188,
+       "ok": true
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "JHR02",
+        "period": "today"
+       },
+       "bytes": 403,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1036.6,
+       "paceMs": 1036,
+       "ok": true
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 2034,
+       "tokensOut": 19,
+       "ms": 1310.2,
+       "paceMs": 1310,
+       "ok": true
+      }
+     ]
     },
     {
      "version": "v3",
      "alias": "70b",
-     "pending": true
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v3-70b-202612180013",
+     "askedAt": "2026-12-18T00:14:16+00:00",
+     "traceId": "ba02e74891e944bd96acbe51d236b698",
+     "source": "sentry",
+     "answer": "Waktu Maghrib di Johor Bahru hari ini adalah 19:04.",
+     "answerTime": "19:04",
+     "zone": "JHR02",
+     "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+     "correct": true,
+     "failure": "ok",
+     "latencyMs": 4571,
+     "tokensIn": 2436,
+     "tokensOut": 84,
+     "neurons": 82.167,
+     "truth": {
+      "zone": "JHR02",
+      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+      "time": "19:04",
+      "date": "2026-12-18"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 708,
+       "tokensOut": 27,
+       "ms": 1195.9,
+       "paceMs": 1195,
+       "ok": true
+      },
+      {
+       "kind": "tool",
+       "tool": "find_zone",
+       "args": {
+        "place": "Johor Bahru"
+       },
+       "bytes": 174,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 3.3,
+       "paceMs": 700,
+       "ok": true
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 800,
+       "tokensOut": 38,
+       "ms": 1488.5,
+       "paceMs": 1488,
+       "ok": true
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "JHR02",
+        "date": "2026-12-18"
+       },
+       "bytes": 198,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1.7,
+       "paceMs": 700,
+       "ok": true
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 928,
+       "tokensOut": 19,
+       "ms": 1799.4,
+       "paceMs": 1799,
+       "ok": true
+      }
+     ]
     }
    ]
   }
@@ -182,12 +474,26 @@
   {
    "version": "v2",
    "alias": "70b",
-   "pending": true
+   "answers": 52,
+   "right": 52,
+   "accuracy": 100.0,
+   "failures": "none",
+   "median_tokens": 3911.5,
+   "neurons_per_answer": 119.6,
+   "usd_per_1000": 1.32,
+   "p95_s": 5.5
   },
   {
    "version": "v3",
    "alias": "70b",
-   "pending": true
+   "answers": 52,
+   "right": 51,
+   "accuracy": 98.1,
+   "failures": "error 1",
+   "median_tokens": 2493.5,
+   "neurons_per_answer": 85.4,
+   "usd_per_1000": 0.94,
+   "p95_s": 6.9
   }
  ]
 }

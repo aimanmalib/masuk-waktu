@@ -27,6 +27,8 @@ export type StageRun = {
   zoneName: string | null;
   correct: boolean;
   failure: string;
+  /** JAKIM's time for the day this run was asked; each version was run on its own day. */
+  truth: { zone: string; zoneName: string; time: string; date: string };
   latencyMs: number;
   tokensIn: number;
   tokensOut: number;

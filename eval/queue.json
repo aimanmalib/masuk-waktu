@@ -15,6 +15,7 @@
     { "version": "v3", "alias": "8b", "set": "conversations", "repeat": 1 },
     { "version": "v1", "alias": "70b", "set": "special", "repeat": 1 },
     { "version": "v2", "alias": "70b", "set": "special", "repeat": 1 },
-    { "version": "v3", "alias": "70b", "set": "special", "repeat": 1 }
+    { "version": "v3", "alias": "70b", "set": "special", "repeat": 1 },
+    { "version": "v3", "alias": "70b", "set": "conversations", "repeat": 1 }
   ]
 }

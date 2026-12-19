@@ -1,0 +1,70 @@
+{
+ "trace_id": "ba02e74891e944bd96acbe51d236b698",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1195.9,
+   "start": 1797552856.361822,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 708,
+   "tokens_out": 27,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 3.3,
+   "start": 1797552857.561687,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "find_zone",
+   "input": "{\"place\": \"Johor Bahru\"}",
+   "output": "{\"query\": \"Johor Bahru\", \"status\": \"found\", \"code\": \"JHR02\", \"state\": \"Johor\", \"text\": \"Johor Bahru, Kota Tinggi, Mersing, Kulai\", \"matched\": \"Johor Bahru\", \"match\": \"exact\"}",
+   "bytes": 174
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1488.5,
+   "start": 1797552857.568935,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 800,
+   "tokens_out": 38,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 1.7,
+   "start": 1797552859.060108,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"JHR02\", \"date\": \"2026-12-18\"}",
+   "output": "{\"zone\": \"JHR02\", \"date\": \"2026-12-18\", \"hijri\": \"1448-07-08\", \"times\": {\"imsak\": \"05:37\", \"fajr\": \"05:47\", \"syuruk\": \"07:01\", \"dhuhr\": \"13:04\", \"asr\": \"16:28\", \"maghrib\": \"19:04\", \"isha\": \"20:19\"}}",
+   "bytes": 198
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1799.4,
+   "start": 1797552859.064313,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 928,
+   "tokens_out": 19,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

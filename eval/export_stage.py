@@ -115,6 +115,12 @@ def zone_name(code: str | None) -> str | None:
     return next((zone["text"] for zone in data("zones") if zone["code"] == code), None)
 
 
+def truth(expected: dict[str, Any]) -> dict[str, Any]:
+    """JAKIM's answer for the day a run was asked: runs of different versions were made on different days."""
+    return {"zone": expected["zone"], "zoneName": zone_name(expected["zone"]), "time": expected["time"],
+            "date": expected["date"]}
+
+
 def replay(row: dict[str, Any], folder: Path) -> dict[str, Any]:
     trace = folder / f"{row['trace_id']}.json"
     steps = (steps_from_trace(json.loads(trace.read_text(encoding="utf-8"))["spans"]) if trace.exists()
@@ -128,7 +134,7 @@ def replay(row: dict[str, Any], folder: Path) -> dict[str, Any]:
         "zone": zones[-1] if zones else None, "zoneName": zone_name(zones[-1] if zones else None),
         "correct": row["correct"], "failure": row["failure"], "latencyMs": row["latency_ms"],
         "tokensIn": row["input_tokens"], "tokensOut": row["output_tokens"], "neurons": row["neurons"],
-        "steps": steps,
+        "truth": truth(row["expected"]), "steps": steps,
     }
 
 
@@ -142,8 +148,7 @@ def build(runs: dict[str, list[dict[str, Any]]], folder: Path) -> dict[str, Any]
         cases.append({
             "id": case_id, "lang": case["lang"], "question": case["question"], "place": case["place"],
             "prayer": case["prayer"],
-            "truth": expected and {"zone": expected["zone"], "zoneName": zone_name(expected["zone"]),
-                                   "time": expected["time"], "date": expected["date"]},
+            "truth": expected and truth(expected),
             "runs": [replay(row, folder) if row else {"version": v, "alias": stage_alias(v), "pending": True}
                      for v, row in rows.items()],
         })

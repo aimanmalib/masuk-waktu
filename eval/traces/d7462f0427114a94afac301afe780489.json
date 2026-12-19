@@ -1,0 +1,44 @@
+{
+ "trace_id": "d7462f0427114a94afac301afe780489",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1712.2,
+   "start": 1797552645.776011,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 1823,
+   "tokens_out": 33,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 1.6,
+   "start": 1797552647.490435,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"JHR02\", \"period\": \"today\"}",
+   "output": "{\"prayerTime\": [{\"hijri\": \"1448-07-08\", \"date\": \"18-Dis-2026\", \"day\": \"Friday\", \"imsak\": \"05:37:00\", \"fajr\": \"05:47:00\", \"syuruk\": \"07:01:00\", \"dhuha\": \"07:28:00\", \"dhuhr\": \"13:04:00\", \"asr\": \"16:28:00\", \"maghrib\": \"19:04:00\", \"isha\": \"20:19:00\"}], \"status\": \"OK!\", \"serverTime\": \"2026-12-18 08:10:44\", \"periodType\": \"today\", \"lang\": \"ms_my\", \"zone\": \"JHR02\", \"bearing\": \"292&#176; 54&#8242; 30&#8243;\"}",
+   "bytes": 403
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1368.8,
+   "start": 1797552647.493997,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 2031,
+   "tokens_out": 18,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

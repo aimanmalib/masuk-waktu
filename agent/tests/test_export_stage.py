@@ -78,3 +78,16 @@ def test_replay_pace_is_clamped():
 
 def test_the_committed_stage_file_is_what_the_export_writes():
     assert export_stage.main(["--check"]) == 0
+
+
+def test_each_run_is_judged_against_jakim_on_its_own_day(tmp_path):
+    v1 = row(f"v1-{stage_alias('v1')}-202612160000")
+    v2 = {**row(f"v2-{stage_alias('v2')}-202612180000", version="v2", zone="JHR02", correct=True),
+          "answer": "Maghrib is at 19:04.",
+          "expected": {"expect": "answer", "zone": "JHR02", "prayer": "maghrib", "date": "2026-12-18", "time": "19:04"}}
+    case = build(runs(v1, v2), tmp_path)["cases"][0]
+    first, second, _ = case["runs"]
+    assert first["truth"]["time"] == "19:03" and first["truth"]["date"] == "2026-12-16"
+    assert second["truth"] == {"zone": "JHR02", "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
+                               "time": "19:04", "date": "2026-12-18"}
+    assert second["answerTime"] == second["truth"]["time"]

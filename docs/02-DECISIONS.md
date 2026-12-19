@@ -453,3 +453,29 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   other jobs it is skipped while the repository is private. `tests/ci.test.mjs` holds it: every script the README tells
   readers to run must appear as `/bin/bash <script>` in the macOS job, and every job carries the private-repository guard.
 - **Undo:** delete the job and the test; tags can stay, they only name commits.
+
+## D26. Versions 2 and 3 scored, the demo stays on 70b, and each stage column judged on its own day (19 Dec 2026)
+
+- **Results kept:** the cron finished every queued item; `eval.run --promote` copied v2 `70b`, v3 `70b`, v3 `8b` × 3,
+  the v3 `8b` conversations and the three special-case runs into `eval/results`, and `eval.score` rewrote
+  `docs/MEASUREMENTS.md`. No case or rule of the golden set was changed after the runs.
+- **KP4, demo model:** `70b`. H4 on `8b` is 41/52 (78.8 %) in each of the three repeats, under the 98 % bar, so `8b`
+  is not the demo model (G2). v3 `70b` is 51/52 (98.1 %), which meets it. `agent/config/agent.json` already had
+  `demo.model` = `70b`; nothing there changes.
+- **Why 8b misses (read from its Sentry traces):** most of its eleven misses are "tomorrow" questions. Instead of calling
+  `find_zone` first, `8b` calls `get_prayer_times` with the tool's name as the zone (`"zone": "find_zone"`) and adds a
+  `place` argument the tool does not have. v3 rejects the call with `ModelRetry`. The model makes the same mistake on
+  its one retry, and the run ends as an `error` rather than as a wrong time. This is the "broken tool call" the
+  challenge asks about: no wrong time reached a user, and the trace shows the bad arguments. The single v3 `70b` miss is
+  also a "tomorrow" case (Labuan) that ended the same way after `find_zone` had succeeded.
+- **Conversations on 70b:** as D17 planned, a v3 `70b` conversations item is added to `eval/queue.json`. The day's eval
+  cap had too little left for 30 turns, so the next daily cron run does it; both conversation runs will be reported.
+- **H6 in Sentry:** read through the spans API for the v3 `8b` conversations run: all 30 turns have an `invoke_agent`
+  span, and each of the 10 conversations carries one `gen_ai.conversation.id` on all three of its turns (10/10, ten
+  distinct ids). Turns right: 23/30, under the PRD's 28/30, so this is recorded and not loosened (G2).
+- **Stage fix:** the stage compared every version's answer with one JAKIM time, taken from the v1 run. The v2 and v3
+  runs were made on later days, when Maghrib in Johor Bahru was 19:04, not 19:03, so a right answer would have been
+  shown as one minute late. Each replayed run now carries `truth` from its own result row (`eval/export_stage.py`), and
+  `components/product/stage-column.tsx` compares against it. `test_each_run_is_judged_against_jakim_on_its_own_day`
+  fails on the old export.
+- **Undo:** revert the export and column change; the result files stay (append-only); drop the last queue item.
