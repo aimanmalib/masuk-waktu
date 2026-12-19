@@ -506,3 +506,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   -3.5 dBTP (`video/JANA.json`).
 - **Not yet uploaded:** the upload step has not run, so the new `video/demo.mp4` is the file it takes.
 - **Undo:** revert `video/` and the script; the earlier film is rebuilt from the previous commit with the same steps.
+
+## D29. The write-up's opening image is a capture of the stage (19 Dec 2026)
+
+- **What changed:** the first image in `docs/submission/POST.md` was the text cover with a placeholder caption. It is
+  now `public/post/hero-stage.png`, the stage after Play on the English question, cropped to the question and the
+  three answer cards: version 1 says 18:58 for the island zone JHR01, five minutes before JAKIM's 19:03 for Johor
+  Bahru, and versions 2 and 3 match JAKIM on the day each was recorded (D26). The cover stays the DEV cover image.
+- **How it is made:** `node scripts/post_hero.mjs <base-url>` against a running app (Chromium, 1440 wide, light
+  theme); the crop is the union of the question and the answer cards, so it follows `data/stage.json` without code
+  changes. Captured from the current commit with `next dev`, because the deployed v0.2.0 predates the D26 stage fix.
+- **Image count:** eleven images in the body, as before (the cover reference was replaced, not added to).
+- **Undo:** point the image back at `cover.png` and delete the PNG and the script.

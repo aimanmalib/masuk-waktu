@@ -13,7 +13,7 @@ Masuk Waktu is a small agent that answers prayer-time questions for places in Ma
 
 It is also a tracing case study. The first version failed most questions while every span stayed green. I built three versions, each a Sentry release, and scored all three on the same 52 questions with an answer key taken from JAKIM's own text.
 
-![<<TBD hero: version 1's card, Maghrib 18:58, beside version 3's card, 19:03, with JAKIM's time>>](https://masuk-waktu.sasateguh.com/post/cover.png)
+![the stage after Play: version 1 says Maghrib 18:58 for an island zone, five minutes before JAKIM's 19:03 for Johor Bahru; versions 2 and 3 both match JAKIM on their own day](https://masuk-waktu.sasateguh.com/post/hero-stage.png)
 
 ## Demo
 
