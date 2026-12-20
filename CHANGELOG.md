@@ -5,6 +5,10 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+## v0.3.0 (2026-12-20)
+
+- The last evaluation run (version 3 conversations on the 70B model, 30 of 30 turns) is scored and read back from Sentry.
+- The demo gets 9,000 Neurons a day now that the evaluation runs are over; the eval cap is 0.
 - Every evaluation trace is read back from the Sentry API and compared with its result file (`eval/sentry_pull.py`).
 - README with a two-minute judge path, how it works, measurements, limits and a local `docker compose` setup.
 - Community files, issue and pull request templates, and a CI workflow.

@@ -100,10 +100,12 @@ Each conversation names a place once, then asks for the next day and for another
 
 | Run | Version | Model | Turns right | Conversations right in every turn | Follow-ups right without a new place lookup | Failures |
 | --- | --- | --- | --- | --- | --- | --- |
+| `v3-70b-202612200010` | v3 | 70b | 30/30 | 10/10 | 20/20 | none |
 | `v3-8b-202612190015` | v3 | 8b | 23/30 | 5/10 | 5/20 | wrong_zone_valid 2, refused 2, error 3 |
 
 | Run | Version | Model | Repeat | Right | Failures | Median tokens in | Median tokens out | Neurons | Neurons per right answer | USD equivalent | Seconds p50 / p95 | Median tool payload bytes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `v3-70b-202612200010` | v3 | 70b | 1 | 30/30 (100.0 %) | none | 2,391 | 51 | 2,338.4 | 77.9 | $0.0257 | 3.3 / 6.8 | 178 |
 | `v3-8b-202612190015` | v3 | 8b | 1 | 23/30 (76.7 %) | wrong_zone_valid 2, refused 2, error 3 | 2,430 | 68 | 407.3 | 17.7 | $0.0045 | 1.2 / 1.9 | 178 |
 
 ### Special cases (reported apart from the golden set)
@@ -150,6 +152,7 @@ Each trace was read back from the Sentry API: tokens are the sum over its `gen_a
 | `v2-70b-202612190016` | v2 | 70b | 6/6 | 3,851 / 3,851 | 51 / 51 | 226.1 | $2.49 | 2.7 / 3.3 | 0 / 1 ⚠ |
 | `v3-70b-202612180013` | v3 | 70b | 52/52 | 2,418 / 2,418 | 76 / 76 | 87.0 | $0.96 | 4.5 / 6.9 | 0 / 7 ⚠ |
 | `v3-70b-202612190017` | v3 | 70b | 6/6 | 2,396 / 2,396 | 78 / 78 | 138.4 | $1.52 | 3.3 / 18.5 | 0 / 0 |
+| `v3-70b-202612200010` | v3 | 70b | 30/30 | 2,391 / 2,391 | 51 / 51 | 77.9 | $0.86 | 3.3 / 6.8 | 0 / 2 ⚠ |
 | `v3-8b-202612190012` | v3 | 8b | 52/52 | 2,410 / 2,410 | 70 / 70 | 15.3 | $0.17 | 1.2 / 1.8 | 0 / 1 ⚠ |
 | `v3-8b-202612190013` | v3 | 8b | 52/52 | 2,410 / 2,410 | 69 / 69 | 15.0 | $0.17 | 1.1 / 1.7 | 0 / 1 ⚠ |
 | `v3-8b-202612190014` | v3 | 8b | 52/52 | 2,410 / 2,410 | 70 / 70 | 15.4 | $0.17 | 1.2 / 2.4 | 0 / 7 ⚠ |

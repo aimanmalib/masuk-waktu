@@ -1,10 +1,12 @@
 """Config files agree with each other, and the pinned packages work together."""
 
+import json
+
 from pydantic_ai import Agent
 from pydantic_ai.models.test import TestModel
 from sentry_sdk.ai import set_conversation_id
 
-from masuk_waktu.settings import config
+from masuk_waktu.settings import CONFIG_DIR, config
 
 
 def test_every_version_and_the_demo_use_a_known_model():
@@ -27,7 +29,7 @@ def test_models_have_workers_ai_ids_and_rates():
 
 
 def test_daily_caps_stay_under_the_free_allocation():
-    limits = config("limits")
+    limits = json.loads((CONFIG_DIR / "limits.json").read_text(encoding="utf-8"))  # the live file, not the test caps
     assert set(limits["daily_neurons"]) == {"eval", "demo", "dev"}
     assert sum(limits["daily_neurons"].values()) < limits["free_neurons_per_day"]
 
@@ -47,3 +49,9 @@ def test_pinned_sentry_records_a_pydantic_ai_run(outbox):
     assert "gen_ai.invoke_agent" in spans
     assert {"gen_ai.usage.input_tokens", "gen_ai.request.model"} <= set(spans["gen_ai.chat"])
     assert spans["gen_ai.chat"]["gen_ai.conversation.id"] == "test-conversation"
+
+
+def test_after_the_last_evaluation_run_the_demo_has_the_cap():
+    # PRD 4.5: once the evaluation runs are over, the demo cap is raised to 9,000 in limits.json (D32).
+    caps = json.loads((CONFIG_DIR / "limits.json").read_text(encoding="utf-8"))["daily_neurons"]
+    assert caps["demo"] >= 9000

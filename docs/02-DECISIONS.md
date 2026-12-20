@@ -545,3 +545,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   passes with no warnings; the release-ledger check passes for both `README.md` and `docs/submission/POST.md`.
 - **Undo:** none needed; the paragraph in `docs/submission/POST.md` is unchanged. A later scan before submission
   replaces this one if the gallery changes.
+
+## D32. The last evaluation run, and the demo's daily cap (20 Dec 2026)
+
+- **Why:** PRD 4.5 raises the demo's daily Neuron cap to 9,000 once the last evaluation run is done. That run, version 3
+  conversations on `70b` (D17), finished on 20 Dec at 00:10 UTC; the queue has nothing left.
+- **Scored and read back:** `eval.run --promote` copied `v3-70b-202612200010` into `eval/results/`; `eval.score`
+  added its rows (30/30 turns, 10/10 conversations right in every turn, 20/20 follow-ups without a new place lookup);
+  `eval.sentry_pull --pull` found all 30 traces in Sentry with token counts equal to the result file. A one-off read
+  of the `gen_ai.invoke_agent` spans by trace id showed every turn there and one `gen_ai.conversation.id` per
+  conversation, ten different ids. The write-up's conversations sentence now gives the 70B result.
+- **Caps:** `agent/config/limits.json` is now eval 0, demo 9,000, dev 500 (9,500, still 500 under the free 10,000).
+  Eval goes to 0 rather than staying at 7,200 because the three caps must stay under the free allocation; the daily
+  eval job keeps running until its end date but stops at once with nothing queued and no budget.
+- **Tests:** the agent tests used the live caps, so a 0 eval cap refused every call in the runner and probe tests.
+  `agent/tests/conftest.py` now pins the caps the tests run under (the evaluation-phase values); `test_config.py` reads
+  the live file for the sum check and for the demo cap.
+- **Deploy:** v0.3.0 carries the new cap (the config is baked into the agent image) and the stage fix from D26.
+- **Undo:** set the caps back in `limits.json` and deploy, or `bash deploy/deploy.sh --rollback` to v0.2.0.

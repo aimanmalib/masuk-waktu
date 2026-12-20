@@ -12,6 +12,7 @@ from masuk_waktu import observability
 from masuk_waktu.budget import Budget
 from masuk_waktu.jakim import JakimClient
 from masuk_waktu.jakim_cache import Cache
+from masuk_waktu.settings import config
 
 FIXTURES = Path(__file__).parent / "fixtures" / "jakim"
 
@@ -43,6 +44,16 @@ class Outbox(Transport):
     def text(self):
         sentry_sdk.flush()
         return json.dumps(self.items)
+
+
+# Caps the tests run under, fixed here so they do not follow the live file: after the last evaluation run the eval cap in
+# agent/config/limits.json is 0 and every eval call would be refused (D32). test_config.py checks the live file itself.
+TEST_CAPS = {"eval": 7200, "demo": 1800, "dev": 500}
+
+
+@pytest.fixture(autouse=True)
+def test_caps(monkeypatch):
+    monkeypatch.setitem(config("limits"), "daily_neurons", dict(TEST_CAPS))
 
 
 @pytest.fixture

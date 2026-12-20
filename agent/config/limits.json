@@ -1,7 +1,7 @@
 {
-  "_about": "Daily Neuron caps per environment (UTC day) and the web rate limit. The caps must stay under the free allocation.",
+  "_about": "Daily Neuron caps per environment (UTC day) and the web rate limit. The caps must stay under the free allocation. After the last evaluation run (20 Dec 2026) eval is 0 and demo 9000 (D32).",
   "free_neurons_per_day": 10000,
-  "daily_neurons": { "eval": 7200, "demo": 1800, "dev": 500 },
+  "daily_neurons": { "eval": 0, "demo": 9000, "dev": 500 },
   "chars_per_token": 3,
   "quota_error": {
     "_about": "Workers AI answers HTTP 429 for both a used-up day (3036) and a busy model (3040).",
