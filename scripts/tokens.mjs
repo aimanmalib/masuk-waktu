@@ -109,7 +109,9 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const { css, icon, checks } = build(read("design/tokens.json"), read("kit.config.json"));
   if (process.argv.includes("--check")) {
-    const same = [[out, css], [iconOut, icon], [logoOut, icon]].every(([file, text]) => existsSync(file) && readFileSync(file, "utf8") === text);
+    // docs/ is not in the Docker build context (.dockerignore): the README logo is checked only where docs/ exists.
+    const pairs = [[out, css], [iconOut, icon], ...(existsSync(join(root, "docs")) ? [[logoOut, icon]] : [])];
+    const same = pairs.every(([file, text]) => existsSync(file) && readFileSync(file, "utf8") === text);
     if (!same) {
       console.error("app/tokens.css, app/icon.svg or docs/images/logo.svg is stale. Run: npm run tokens");
       process.exit(1);

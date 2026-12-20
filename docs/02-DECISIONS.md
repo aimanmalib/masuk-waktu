@@ -562,4 +562,8 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   `agent/tests/conftest.py` now pins the caps the tests run under (the evaluation-phase values); `test_config.py` reads
   the live file for the sum check and for the demo cap.
 - **Deploy:** v0.3.0 carries the new cap (the config is baked into the agent image) and the stage fix from D26.
+  Its first build failed: since D22 `scripts/tokens.mjs --check`, which runs before every `npm run build`, also
+  compared `docs/images/logo.svg`, and `docs/` is not in the Docker build context. The check now compares the README
+  logo only where `docs/` exists; `tests/tokens-check.test.mjs` runs it in a copy without `docs/` (red on the old
+  code) and with a stale logo (still caught).
 - **Undo:** set the caps back in `limits.json` and deploy, or `bash deploy/deploy.sh --rollback` to v0.2.0.
