@@ -567,3 +567,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   logo only where `docs/` exists; `tests/tokens-check.test.mjs` runs it in a copy without `docs/` (red on the old
   code) and with a stale logo (still caught).
 - **Undo:** set the caps back in `limits.json` and deploy, or `bash deploy/deploy.sh --rollback` to v0.2.0.
+
+## D33. The demo goes public, and H8 is measured on it (20 Dec 2026)
+
+- **Why:** PRD 4.6 keeps the site behind basic auth until the write-up stage (P4), then removes it before the DEV
+  draft; PRD 3 H8 then asks 20 golden-set questions (10 BM, 10 EN) through the real site on WebKit iPhone 13 and
+  Chromium 1440: 20/20 right against JAKIM, p95 at most 8 s, no console errors, the Neuron cap never passed.
+- **Public:** `BASIC_AUTH_ENV` is emptied in the untracked `deploy/site.env`; the next deploy renders the Traefik route
+  without the auth middleware and without the separate `/post/` router (`deploy.sh --print-route`).
+- **Questions:** `eval/live.json` lists 20 golden-set cases, 10 places in both languages: every prayer, four asking
+  about tomorrow, both Sabah and Sarawak, and `jb-maghrib-*` and `langkawi-maghrib-*` (the two places H0 showed going
+  wrong). Each view asks all 20, so 40 questions; the site's own rate limit (10 per 10 minutes per address) applies
+  to the script as to anyone, so it asks in batches of 10 with the window between. No bypass was added to the site.
+- **How:** `scripts/h8_live.mjs` opens `/try?question=…` in a fresh browser context per question (the path a home
+  example chip takes), keeps what `/api/ask` returned, the wait from request to last byte, whether the answer card
+  showed and any console error. `eval/live.py --judge` judges each line with `eval/judge.py` against JAKIM's table for
+  the expected zone on the Malaysian day it was asked, keeps the judged file in `eval/live/`, and writes the H8 section
+  of MEASUREMENTS; `eval.live --check` runs in `scripts/gate.sh`.
+- **Undo:** put the auth file back in `deploy/site.env` and deploy a new tag, or `bash deploy/deploy.sh --rollback`.

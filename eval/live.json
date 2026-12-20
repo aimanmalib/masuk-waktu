@@ -1,0 +1,19 @@
+{
+  "_about": "H8 (PRD 3): golden-set questions asked through the deployed site in a real browser, then judged against JAKIM like the evaluation runs. Change a value here; no code change.",
+  "cases": [
+    "jb-maghrib-en", "jb-maghrib-ms",
+    "kl-asr-en", "kl-asr-ms",
+    "putrajaya-maghrib-en", "putrajaya-maghrib-ms",
+    "melaka-fajr-en", "melaka-fajr-ms",
+    "kuantan-asr-en", "kuantan-asr-ms",
+    "ipoh-isha-en", "ipoh-isha-ms",
+    "george-town-dhuhr-en", "george-town-dhuhr-ms",
+    "langkawi-maghrib-en", "langkawi-maghrib-ms",
+    "kuching-asr-en", "kuching-asr-ms",
+    "kota-kinabalu-isha-en", "kota-kinabalu-isha-ms"
+  ],
+  "engines": ["webkit-iphone13", "chromium-1440"],
+  "p95_target_seconds": 8,
+  "results_dir": "eval/live",
+  "raw_prefix": "h8-"
+}

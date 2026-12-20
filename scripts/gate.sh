@@ -10,6 +10,8 @@ uv run --locked --project agent python -m eval.score --check
 uv run --locked --project agent python -m eval.export_stage --check
 # The H5 section (Sentry spans read back and compared with the result files) matches the committed eval/sentry files.
 uv run --locked --project agent python -m eval.sentry_pull --check
+# The H8 section (questions asked through the deployed site) matches the committed eval/live files.
+uv run --locked --project agent python -m eval.live --check
 
 [ -d node_modules ] || npm ci --no-audit --no-fund
 npm test
