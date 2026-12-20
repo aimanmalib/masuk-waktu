@@ -32,3 +32,10 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 
 The builder copies the files into `public/post/`, checks each one against this list and writes the captions (trace id
 and one sentence) into the write-up.
+
+## What arrived (19 Dec 2026)
+
+Eight of the ten, now in `public/post/` and captioned in the write-up. Two were not taken because the data does not exist:
+`shot-07` (no `JakimNoRecord` issue: no version 3 run asked JAKIM for a zone it had no record of) and `shot-10` (no new issue
+in the `demo` environment, so the alert never sent an e-mail). Sentry no longer has Models and Tools tabs under Agents, so
+`shot-04` is its built-in AI Agents overview and `shot-05` is Explore, Traces grouped by tool name.

@@ -135,26 +135,20 @@ Other entries have already compared releases by error count and tokens, and show
 ![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png)
 *Trace `230c03ec7dd54db2a9dd80a4007dfe59`: a code that does not exist, a green span, and a time in the answer anyway.*
 
-![AI Agents, Models tab](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-04-agents-models.png)
-*AI Agents, Models: tokens and calls for the four models in the `eval` environment.*
+![AI Agents overview: LLM calls and tokens by model](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-04-agents-models.png)
+*Sentry's own AI Agents overview for the `eval` environment: model calls and tokens per model. The legend lists the three busiest models.*
 
-![AI Agents, Tools tab](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png)
-*AI Agents, Tools: `get_prayer_times` and `find_zone` with calls, durations and errors.*
+![tool spans grouped by tool name](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png)
+*Explore, Traces: `gen_ai.execute_tool` spans grouped by `gen_ai.tool.name`, so `get_prayer_times` and `find_zone` each get their calls, durations and failure rate.*
 
 ![ToolBudgetExceeded issue](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-06-issue-tool-budget.png)
-*`ToolBudgetExceeded`: one issue for every run that went past the tool-call limit, grouped by class.*
+*`ToolBudgetExceeded`: one issue for every run that went past the tool-call limit, grouped by class. The latest event links to trace `3d6e2b07be8c4517a3a0f56fbe70bd8a`.*
 
-![JakimNoRecord issue](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-07-issue-no-record.png)
-*<<TBD caption: `JakimNoRecord` on version 3, one issue, event count.>>*
-
-![Conversations view](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-08-conversations.png)
-*<<TBD caption: one scripted conversation, three turns under one `gen_ai.conversation.id`.>>*
+![Conversations view, three turns](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-08-conversations.png)
+*One scripted conversation on version 3 with Llama 3.1 8B: three turns, three traces, one conversation id. "Esok?" keeps JHR02 without a new lookup; on the third turn the small model looked up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`), one reason the demo runs the 70B model.*
 
 ![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png)
 *The dashboard "Masuk Waktu by release": answers judged correct, input tokens, p95 duration and tool errors per release.*
-
-![alert e-mail](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-10-alert-email.png)
-*<<TBD caption: the alert e-mail for a new issue in the `demo` environment, if it has been sent.>>*
 
 ## Bonus
 

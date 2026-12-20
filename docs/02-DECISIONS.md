@@ -605,3 +605,18 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Checked:** no horizontal overflow at 320 px, iPhone 13 (WebKit) and 1440 px; no console errors;
   `tests/e2e/judge-path.spec.ts` checks one row per measured version, its right/answers text and the link.
 - **Undo:** remove the `<HomeVersions>` line from `app/(site)/page.tsx`.
+
+## D35. Sentry screenshots in the write-up; two shots dropped (20 Dec 2026)
+
+- **Why:** judges cannot open our Sentry organisation; the write-up promised screenshots, and seven captions waited for them.
+- **What:** the eight screenshots taken from the organisation owner's account go to `public/post/` unchanged. Captions
+  name what the picture shows and a trace id from a committed result file (`shot-06` latest event, `shot-08` third turn).
+  `shot-07` (`JakimNoRecord` issue) and `shot-10` (alert e-mail) are removed from the write-up rather than staged: neither
+  event happened, and a picture of something that did not happen would be a made-up claim. `shot-08` shows an 8B
+  conversation whose third turn went to Kuala Lumpur; the caption says so, because that is what the run recorded
+  (MEASUREMENTS, Conversations: 8B 23/30, 70B 30/30). Shots 04 and 05 use the views Sentry has now (AI Agents
+  overview; Traces grouped by `gen_ai.tool.name`); captions do not quote the counts in the pictures, which are not in
+  MEASUREMENTS.
+- **Gallery:** one read of the challenge tag (394 posts): none about prayer times, Malaysia or an outside answer key.
+- **Left:** the video id (`{% youtube … %}`), once the video is uploaded.
+- **Undo:** restore the previous captions; delete the eight PNGs.
