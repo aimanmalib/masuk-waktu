@@ -1,0 +1,1482 @@
+[
+ {
+  "case": "jb-maghrib-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:09:48.679Z",
+  "http": 200,
+  "seconds": 4.681,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Maghrib in Johor Bahru today is 19:05.",
+  "trace_id": "0e2c3b45d8724eb29dbab1ba718e6683",
+  "error": null,
+  "card_zone": "JHR02",
+  "neurons": 80.903,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Johor Bahru"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "JHR02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:05",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "jb-maghrib-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:09:57.675Z",
+  "http": 200,
+  "seconds": 5.658,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Maghrib di Johor Bahru hari ini adalah 19:05.",
+  "trace_id": "47116bd66bfb42b589a1c14c4f27aea6",
+  "error": null,
+  "card_zone": "JHR02",
+  "neurons": 82.372,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Johor Bahru"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "JHR02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:05",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kl-asr-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:10:10.198Z",
+  "http": 200,
+  "seconds": 5.482,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Asr in Kuala Lumpur today is 16:36.",
+  "trace_id": "66565b8831ca4f4cb5dbe10f5f1d48fc",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 78.794,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuala Lumpur"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "16:36",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kl-asr-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:10:21.713Z",
+  "http": 200,
+  "seconds": 4.57,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Asar di Kuala Lumpur hari ini adalah 16:36.",
+  "trace_id": "b9b2fcb8df114728839b6b086116ee5c",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 80.263,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuala Lumpur"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "16:36",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "putrajaya-maghrib-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:10:29.961Z",
+  "http": 200,
+  "seconds": 3.518,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The Maghrib prayer time in Putrajaya tomorrow is 19:11.",
+  "trace_id": "2e7554a3da254365b33f62558fee1fe8",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 79.488,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Putrajaya"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:11",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "putrajaya-maghrib-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:10:35.405Z",
+  "http": 200,
+  "seconds": 4.095,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Maghrib di Putrajaya esok adalah pukul 19:11.",
+  "trace_id": "27bc60d638314e0e9206d2eefb22fe98",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 81.812,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Putrajaya"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:11",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "melaka-fajr-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:10:43.385Z",
+  "http": 200,
+  "seconds": 3.865,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Fajr in Melaka today is 05:56.",
+  "trace_id": "0a7e37752c044a2ebc73a27402d796e2",
+  "error": null,
+  "card_zone": "MLK01",
+  "neurons": 78.919,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Melaka"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "MLK01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "05:56",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "melaka-fajr-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:10:51.575Z",
+  "http": 200,
+  "seconds": 3.494,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Subuh di Melaka hari ini adalah 05:56.",
+  "trace_id": "c6ad67eb68aa4e95a117a806c28a9cef",
+  "error": null,
+  "card_zone": "MLK01",
+  "neurons": 78.669,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Melaka"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "MLK01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "05:56",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuantan-asr-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:11:01.654Z",
+  "http": 200,
+  "seconds": 4.064,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Asr in Kuantan tomorrow is 16:31.",
+  "trace_id": "d957b669634048ee9bae7275370ae3a5",
+  "error": null,
+  "card_zone": "PHG02",
+  "neurons": 79.39,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuantan"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PHG02",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "16:31",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuantan-asr-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:11:13.068Z",
+  "http": 200,
+  "seconds": 7.397,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Asar di Kuantan esok adalah 16:31.",
+  "trace_id": "302601a4b862429bab160a196ef0656f",
+  "error": null,
+  "card_zone": "PHG02",
+  "neurons": 79.63,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuantan"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PHG02",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "16:31",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "ipoh-isha-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:21:43.591Z",
+  "http": 200,
+  "seconds": 5.272,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Isha in Ipoh today is 20:26.",
+  "trace_id": "b8e2795f005e452e91beb6ad340f32c8",
+  "error": null,
+  "card_zone": "PRK02",
+  "neurons": 79.274,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Ipoh"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PRK02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "20:26",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "ipoh-isha-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:21:52.369Z",
+  "http": 200,
+  "seconds": 3.413,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Isyak di Ipoh hari ini adalah 20:26.",
+  "trace_id": "b69a72ea8096461ea7d0adbb63b88bdd",
+  "error": null,
+  "card_zone": "PRK02",
+  "neurons": 79.799,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Ipoh"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PRK02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "20:26",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "george-town-dhuhr-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:21:59.174Z",
+  "http": 200,
+  "seconds": 4.327,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The Dhuhr prayer time in George Town today is 13:18.",
+  "trace_id": "a0416744ba98498db0f69e66a52bb5e5",
+  "error": null,
+  "card_zone": "PNG01",
+  "neurons": 78.714,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "George Town"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PNG01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "13:18",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "george-town-dhuhr-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:06.952Z",
+  "http": 200,
+  "seconds": 3.683,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Zohor di George Town hari ini adalah 13:18.",
+  "trace_id": "de229897d6b347c2ba183fef49a41e8e",
+  "error": null,
+  "card_zone": "PNG01",
+  "neurons": 78.749,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "George Town"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PNG01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "13:18",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "langkawi-maghrib-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:13.191Z",
+  "http": 200,
+  "seconds": 4.502,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Maghrib in Langkawi tomorrow is 19:13.",
+  "trace_id": "f6cfc9eae69e460095cb7612e16506cf",
+  "error": null,
+  "card_zone": "KDH06",
+  "neurons": 79.195,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Langkawi"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "KDH06",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:13",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "langkawi-maghrib-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:20.877Z",
+  "http": 200,
+  "seconds": 9.177,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Maghrib di Langkawi esok adalah 19:13.",
+  "trace_id": "d24286be07a543e995294b88307143f5",
+  "error": null,
+  "card_zone": "KDH06",
+  "neurons": 79.435,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Langkawi"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "KDH06",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:13",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuching-asr-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:33.465Z",
+  "http": 200,
+  "seconds": 8.493,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Asr in Kuching today is 16:04.",
+  "trace_id": "5976f2371888485789947ba4f1bda67c",
+  "error": null,
+  "card_zone": "SWK08",
+  "neurons": 79.39,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuching"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SWK08",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "16:04",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuching-asr-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:45.350Z",
+  "http": 200,
+  "seconds": 3.82,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Asar di Kuching hari ini ialah 16:04.",
+  "trace_id": "27b929c569eb4dc085e281846e4cdf7f",
+  "error": null,
+  "card_zone": "SWK08",
+  "neurons": 80.04,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuching"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SWK08",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "16:04",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kota-kinabalu-isha-en",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:52.773Z",
+  "http": 200,
+  "seconds": 3.714,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Isha in Kota Kinabalu tomorrow is 19:23.",
+  "trace_id": "4e9dc90380064852bc0f80cc7106e435",
+  "error": null,
+  "card_zone": "SBH07",
+  "neurons": 81.525,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kota Kinabalu"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SBH07",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:23",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kota-kinabalu-isha-ms",
+  "engine": "webkit-iphone13",
+  "asked_at": "2026-12-20T10:22:59.756Z",
+  "http": 200,
+  "seconds": 7.659,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Isyak di Kota Kinabalu esok adalah 19:23.",
+  "trace_id": "adb1491a0ded4221acda4325f136190f",
+  "error": null,
+  "card_zone": "SBH07",
+  "neurons": 82.05,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kota Kinabalu"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SBH07",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:23",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "jb-maghrib-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:33:45.690Z",
+  "http": 200,
+  "seconds": 3.998,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Maghrib in Johor Bahru today is 19:05.",
+  "trace_id": "12785623583f4f2cacc75bfab5bb21cb",
+  "error": null,
+  "card_zone": "JHR02",
+  "neurons": 80.903,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Johor Bahru"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "JHR02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:05",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "jb-maghrib-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:33:50.866Z",
+  "http": 200,
+  "seconds": 3.752,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Maghrib di Johor Bahru hari ini adalah 19:05.",
+  "trace_id": "a352a84af1e04cd590db778e655bcdbd",
+  "error": null,
+  "card_zone": "JHR02",
+  "neurons": 82.372,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Johor Bahru"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "JHR02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:05",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kl-asr-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:33:55.571Z",
+  "http": 200,
+  "seconds": 3.402,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Asr in Kuala Lumpur today is 16:36.",
+  "trace_id": "bf99b49eda254ce7b6d44b04feb3379c",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 78.794,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuala Lumpur"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "16:36",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kl-asr-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:00.155Z",
+  "http": 200,
+  "seconds": 3.725,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Asar di Kuala Lumpur hari ini adalah 16:36.",
+  "trace_id": "521852523c244271947cc50e046d677b",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 79.239,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuala Lumpur"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "16:36",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "putrajaya-maghrib-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:05.599Z",
+  "http": 200,
+  "seconds": 3.506,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The Maghrib prayer time in Putrajaya tomorrow is 19:11.",
+  "trace_id": "a3e6b23c3698412f837dedcb639e9133",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 79.488,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Putrajaya"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:11",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "putrajaya-maghrib-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:10.598Z",
+  "http": 200,
+  "seconds": 3.293,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Maghrib di Putrajaya esok adalah 19:11.",
+  "trace_id": "20aaa809fdc744feafaa2e77728537a7",
+  "error": null,
+  "card_zone": "WLY01",
+  "neurons": 79.968,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Putrajaya"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "WLY01",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:11",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "melaka-fajr-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:14.885Z",
+  "http": 200,
+  "seconds": 4.431,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Fajr in Melaka today is 05:56.",
+  "trace_id": "3111c08bdc1a4298b8fcc397c6d387d6",
+  "error": null,
+  "card_zone": "MLK01",
+  "neurons": 78.714,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Melaka"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "MLK01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "05:56",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "melaka-fajr-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:20.370Z",
+  "http": 200,
+  "seconds": 2.957,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Subuh di Melaka hari ini adalah 05:56.",
+  "trace_id": "6a404616b3dc40f68329b7817ba97be7",
+  "error": null,
+  "card_zone": "MLK01",
+  "neurons": 78.669,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Melaka"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "MLK01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "05:56",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuantan-asr-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:24.594Z",
+  "http": 200,
+  "seconds": 3.182,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Asr in Kuantan tomorrow is 16:31.",
+  "trace_id": "3f3beaebb7bb441e8de10695d0d4b4c6",
+  "error": null,
+  "card_zone": "PHG02",
+  "neurons": 79.39,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuantan"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PHG02",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "16:31",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuantan-asr-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:34:29.293Z",
+  "http": 200,
+  "seconds": 3.045,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Asar di Kuantan esok adalah 16:31.",
+  "trace_id": "796f8cb30f8b4a78a5404fa257a9c56a",
+  "error": null,
+  "card_zone": "PHG02",
+  "neurons": 79.63,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuantan"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PHG02",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "16:31",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "ipoh-isha-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:44:44.599Z",
+  "http": 200,
+  "seconds": 3.441,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Isha in Ipoh today is 20:26.",
+  "trace_id": "1d8eef48a8784aa89d732da7bb94bd7f",
+  "error": null,
+  "card_zone": "PRK02",
+  "neurons": 79.274,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Ipoh"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PRK02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "20:26",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "ipoh-isha-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:44:49.199Z",
+  "http": 200,
+  "seconds": 3.546,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Isyak di Ipoh hari ini adalah 20:26.",
+  "trace_id": "8ccdbbebb108474f832e8ef7f7168c15",
+  "error": null,
+  "card_zone": "PRK02",
+  "neurons": 79.799,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Ipoh"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PRK02",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "20:26",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "george-town-dhuhr-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:44:53.753Z",
+  "http": 200,
+  "seconds": 3.301,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The Dhuhr prayer time in George Town today is 13:18.",
+  "trace_id": "1f7a8f60b35e4aa3afb19511f18e5cc2",
+  "error": null,
+  "card_zone": "PNG01",
+  "neurons": 78.714,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "George Town"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PNG01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "13:18",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "george-town-dhuhr-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:44:58.112Z",
+  "http": 200,
+  "seconds": 3.654,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Zohor di George Town hari ini adalah 13:18.",
+  "trace_id": "5f0fe1aa70aa4435b532ff5bc669e996",
+  "error": null,
+  "card_zone": "PNG01",
+  "neurons": 79.978,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "George Town"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PNG01",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "13:18",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "langkawi-maghrib-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:45:02.800Z",
+  "http": 200,
+  "seconds": 3.359,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Maghrib in Langkawi tomorrow is 19:13.",
+  "trace_id": "927f53405548451ea8f0b1c4e9efe0ca",
+  "error": null,
+  "card_zone": "KDH06",
+  "neurons": 79.195,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Langkawi"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "KDH06",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:13",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "langkawi-maghrib-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:45:07.242Z",
+  "http": 200,
+  "seconds": 3.298,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Maghrib di Langkawi esok adalah 19:13.",
+  "trace_id": "add0bddbc1be4f949eb7cdd6cc1dac77",
+  "error": null,
+  "card_zone": "KDH06",
+  "neurons": 79.435,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Langkawi"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "KDH06",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:13",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuching-asr-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:45:11.785Z",
+  "http": 200,
+  "seconds": 3.422,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Asr in Kuching today is 16:04.",
+  "trace_id": "d98cf9201db0480f8bb951c1a242f261",
+  "error": null,
+  "card_zone": "SWK08",
+  "neurons": 79.39,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuching"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SWK08",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "16:04",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kuching-asr-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:45:16.435Z",
+  "http": 200,
+  "seconds": 3.463,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Asar di Kuching hari ini adalah 16:04.",
+  "trace_id": "8f033658957c4b2fbd1660b39e4c0c80",
+  "error": null,
+  "card_zone": "SWK08",
+  "neurons": 79.425,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kuching"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SWK08",
+     "date": "2026-12-20"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "16:04",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kota-kinabalu-isha-en",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:45:21.104Z",
+  "http": 200,
+  "seconds": 3.861,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "The time for Isha in Kota Kinabalu tomorrow is 19:23.",
+  "trace_id": "ffefea6ecaee49c2901e290aed5de918",
+  "error": null,
+  "card_zone": "SBH07",
+  "neurons": 81.525,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kota Kinabalu"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SBH07",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "en",
+  "expected": "19:23",
+  "correct": true,
+  "failure": "ok"
+ },
+ {
+  "case": "kota-kinabalu-isha-ms",
+  "engine": "chromium-1440",
+  "asked_at": "2026-12-20T10:45:26.087Z",
+  "http": 200,
+  "seconds": 3.341,
+  "card_shown": true,
+  "console_errors": [],
+  "answer": "Waktu Isyak di Kota Kinabalu esok adalah 19:23.",
+  "trace_id": "01a777f2eea94dd78ec31f98b984d817",
+  "error": null,
+  "card_zone": "SBH07",
+  "neurons": 82.05,
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Kota Kinabalu"
+    },
+    "status": "found",
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "SBH07",
+     "date": "2026-12-21"
+    },
+    "status": "OK!",
+    "error": null
+   }
+  ],
+  "lang": "ms",
+  "expected": "19:23",
+  "correct": true,
+  "failure": "ok"
+ }
+]

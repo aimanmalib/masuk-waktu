@@ -585,3 +585,9 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   the expected zone on the Malaysian day it was asked, keeps the judged file in `eval/live/`, and writes the H8 section
   of MEASUREMENTS; `eval.live --check` runs in `scripts/gate.sh`.
 - **Undo:** put the auth file back in `deploy/site.env` and deploy a new tag, or `bash deploy/deploy.sh --rollback`.
+- **Result (20 Dec, 10:10–10:45 UTC, v0.3.1, run `h8-202612201009`):** 40 of 40 right against JAKIM, 20/20 on each
+  view, 40 answer cards shown, 0 console errors, 0 budget refusals; the demo used 3,521 Neurons that UTC day of its
+  9,000 cap. Seconds p95: Chromium 4.0, WebKit 8.5. The WebKit p95 misses the 8 s target by 0.5 s: two of its 20
+  answers took 8.5 s and 9.2 s, both in the same minutes as other slow model calls and well within the same pages'
+  timeouts; Chromium, asking the same 20 questions 20 minutes later, never passed 4.5 s. The number is reported as
+  measured, not re-run until it passes.
