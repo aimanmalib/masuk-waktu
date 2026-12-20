@@ -633,3 +633,13 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   The other README pictures were taken again from the public site at v0.3.3: the home still is pixel-identical, the
   stage still shows the same content, so they are not replaced.
 - **Undo:** revert the commit; redeploy the previous tag.
+
+## D37. The write-up reports the live-site check (20 Dec 2026)
+
+- **Why:** the DEV post covered the evaluation runs but not H8, the 20 golden-set questions asked through the public
+  site, so a reader of the post could not tell whether the demo they open answers as well as the measured agent.
+- **What:** one sentence under "Demo": 20 of 20 right on the phone view (WebKit) and the laptop view (Chromium), no
+  console errors, p95 4.0 s and 8.5 s, the phone above the 8 s target. Every number is in MEASUREMENTS
+  (`tests/post.test.mjs`). To stay inside the gallery's 1,900-word bound, the paragraph comparing other entries and
+  one screenshot caption were shortened; no claim changed. No deploy: the post is not served by the site.
+- **Undo:** revert the commit.

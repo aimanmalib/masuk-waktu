@@ -19,6 +19,8 @@ It is also a tracing case study. The first version failed most questions while e
 
 Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3).
 
+I also asked the live site 20 golden-set questions on a phone view (WebKit) and a laptop view (Chromium): 20 of 20 right on each, no console errors, p95 4.0 s on the laptop and 8.5 s on the phone, over my 8 s target.
+
 {% youtube <<TBD K4 video id>> %}
 
 Three things to try on the [Ask page](https://masuk-waktu.sasateguh.com/try):
@@ -122,7 +124,7 @@ USD is the Workers Paid rate of $0.011 per 1,000 Neurons; the runs themselves us
 - **Version 3** takes the choice away from the model. `find_zone(place)` matches the place against JAKIM's own zone text (exact, then aliases with a written reason, then a strict fuzzy match) and asks back when a place fits no zone or two. `get_prayer_times(zone, date)` accepts only a zone that lookup returned in this question, refuses a non-existent code with `ModelRetry` before it reaches JAKIM, raises `JakimNoRecord` on "no record", and returns one day's row, at most `600` bytes. A grounding check rejects any answer whose clock times did not come from that row.
 - **Same assertion, new trace.** Johor Bahru on version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`: `find_zone("Johor Bahru")` returns JHR02, `get_prayer_times` asks JAKIM for that zone and that day only, and the answer is 19:04, JAKIM's Maghrib for JHR02 on the day of the run.
 
-Other entries have already compared releases by error count and tokens, and shown before-and-after numbers. What I wanted to add is the answer key: every case is checked against an outside official source and the verdict is a tag on the trace, so the release comparison is about correctness. It also answers a cost question: on version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: for "tomorrow" questions it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
+Other entries compare releases by errors and tokens. What I add is the answer key: every case is checked against an outside official source and the verdict is a tag on the trace, so the release comparison is about correctness. It also answers a cost question: on version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: for "tomorrow" questions it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
 
 ## Traces and Screenshots
 
@@ -136,7 +138,7 @@ Other entries have already compared releases by error count and tokens, and show
 *Trace `230c03ec7dd54db2a9dd80a4007dfe59`: a code that does not exist, a green span, and a time in the answer anyway.*
 
 ![AI Agents overview: LLM calls and tokens by model](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-04-agents-models.png)
-*Sentry's own AI Agents overview for the `eval` environment: model calls and tokens per model. The legend lists the three busiest models.*
+*Sentry's own AI Agents overview for the `eval` environment: model calls and tokens per model.*
 
 ![tool spans grouped by tool name](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png)
 *Explore, Traces: `gen_ai.execute_tool` spans grouped by `gen_ai.tool.name`, so `get_prayer_times` and `find_zone` each get their calls, durations and failure rate.*
