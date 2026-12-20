@@ -4,6 +4,7 @@ import { stage } from "@/lib/stage";
 import { getT } from "@/lib/i18n-server";
 import { Button } from "@/components/ui/button";
 import { HeroCard, HeroPhone, HeroRail, HeroRun } from "@/components/product/probe";
+import { HomeVersions } from "@/components/product/versions";
 
 const section = "mx-auto max-w-content px-5 sm:px-8";
 // A long translation wraps inside the button instead of pushing the page wider than a small phone.
@@ -66,6 +67,8 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+
+      <HomeVersions className={`${section} mt-section`} />
 
       <section id="about" className={`${section} mt-section pt-section`} aria-labelledby="about-title">
         <h2 id="about-title" className="text-3xl font-bold tracking-display">{t("about.title")}</h2>

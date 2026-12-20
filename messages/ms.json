@@ -199,6 +199,11 @@
   "home": {
     "examples": "Tanya salah satu ini",
     "examplesLead": "Setiap satu membuka ejen langsung dengan soalan itu sudah ditanya.",
-    "source": "Baca kod"
+    "source": "Baca kod",
+    "versions": "Tiga versi, 52 soalan yang sama",
+    "versionsLead": "Setiap jawapan dinilai dengan jadual JAKIM sendiri bagi tempat yang ditanya, digabung bagi setiap ulangan.",
+    "versionsRight": "{right} daripada {answers} jawapan betul",
+    "versionsCost": "{neurons} Neuron setiap jawapan, p95 {p95} s",
+    "versionsStage": "Main semula satu soalan pada ketiga-tiganya"
   }
 }

@@ -591,3 +591,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   answers took 8.5 s and 9.2 s, both in the same minutes as other slow model calls and well within the same pages'
   timeouts; Chromium, asking the same 20 questions 20 minutes later, never passed 4.5 s. The number is reported as
   measured, not re-run until it passes.
+
+## D34. Home shows the three versions on the whole golden set (20 Dec 2026)
+
+- **Why:** the pre-submission check measures the public home page and asks for at least four sections; it had three
+  (first screen, examples, About). The missing piece was also the entry's main result: home showed one recorded
+  run but not what each version did on all 52 questions, which judges otherwise find only at the bottom of `/stage`.
+- **What:** `components/product/versions.tsx` sits between the examples and About. One row per version with a
+  measured result (rows still marked pending are left out): its name and one-line lead from the stage messages, the
+  share right in data type, a track drawn like a span on the rail (right answers in ink, wrong ones in the accent),
+  Neurons per answer and p95, and a link to `/stage`. The numbers are the pooled rows of `data/stage.json`, the same
+  ones MEASUREMENTS prints; nothing is typed. Text in `messages/en.json` and `ms.json`.
+- **Checked:** no horizontal overflow at 320 px, iPhone 13 (WebKit) and 1440 px; no console errors;
+  `tests/e2e/judge-path.spec.ts` checks one row per measured version, its right/answers text and the link.
+- **Undo:** remove the `<HomeVersions>` line from `app/(site)/page.tsx`.

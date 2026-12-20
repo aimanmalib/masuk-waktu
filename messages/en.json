@@ -199,6 +199,11 @@
   "home": {
     "examples": "Ask one of these",
     "examplesLead": "Each opens the live agent with the question already asked.",
-    "source": "Read the code"
+    "source": "Read the code",
+    "versions": "Three versions, the same 52 questions",
+    "versionsLead": "Each answer was judged against JAKIM's own timetable for the place asked, pooled over every repeat.",
+    "versionsRight": "{right} of {answers} answers right",
+    "versionsCost": "{neurons} Neurons per answer, {p95} s at p95",
+    "versionsStage": "Replay one question on all three"
   }
 }

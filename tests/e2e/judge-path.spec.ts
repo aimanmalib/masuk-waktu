@@ -32,6 +32,12 @@ test("first screen: one sentence names the problem, one primary action, the reco
     const chip = page.getByTestId("home-examples").locator(`li[lang=${q.lang}]`).getByRole("link", { name: en.examples[q.id] });
     await expect(chip).toHaveAttribute("href", `/try?question=${encodeURIComponent(en.examples[q.id])}`);
   }
+  // the whole golden set per version, from the same pooled rows /stage prints, links on to the replay
+  const versions = page.getByTestId("home-versions");
+  const recordedRows = stage.table.filter((row: { pending?: boolean }) => !row.pending);
+  await expect(versions.locator("ol > li")).toHaveCount(recordedRows.length);
+  for (const row of recordedRows) await expect(versions.getByText(fill(en.home.versionsRight, { right: row.right, answers: row.answers }))).toBeVisible();
+  await expect(versions.getByRole("link", { name: en.home.versionsStage })).toHaveAttribute("href", "/stage");
   await expect(page.getByTestId("llama")).toHaveText(en.about.llama);
   await expect(page.getByTestId("limits").locator("li").first()).toHaveText(en.about.limits[demo.limits[0]]);
   log.expectClean();
