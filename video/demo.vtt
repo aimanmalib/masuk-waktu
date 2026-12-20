@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:02.860
+I asked my prayer-times agent for Maghrib in
+
+2
+00:00:02.870 --> 00:00:03.820
+Johor Bahru.
+
+3
+00:00:03.830 --> 00:00:05.600
+It said 18:58.
+
+4
+00:00:05.610 --> 00:00:07.370
+JAKIM says 19:03.
+
+5
+00:00:08.150 --> 00:00:10.330
+In Sentry, every span of that run is
+
+6
+00:00:10.340 --> 00:00:10.600
+green.
+
+7
+00:00:10.600 --> 00:00:11.500
+The model call,
+
+8
+00:00:11.510 --> 00:00:12.460
+the tool call,
+
+9
+00:00:12.470 --> 00:00:14.130
+the answer.
+
+10
+00:00:14.750 --> 00:00:16.620
+But the tool span shows the zone the
+
+11
+00:00:16.630 --> 00:00:17.980
+model picked: JHR01.
+
+12
+00:00:17.990 --> 00:00:18.860
+A real code,
+
+13
+00:00:18.870 --> 00:00:20.560
+for two islands off the coast.
+
+14
+00:00:20.570 --> 00:00:22.570
+Valid code, wrong place,
+
+15
+00:00:22.580 --> 00:00:24.890
+and no error anywhere.
+
+16
+00:00:25.550 --> 00:00:27.810
+On 52 golden questions,
+
+17
+00:00:27.820 --> 00:00:29.360
+asked three times,
+
+18
+00:00:29.370 --> 00:00:31.660
+version 1 was right 34 times out of
+
+19
+00:00:31.670 --> 00:00:31.820
+156.
+
+20
+00:00:31.820 --> 00:00:34.820
+82 of the misses were a real zone
+
+21
+00:00:34.830 --> 00:00:36.570
+in the wrong place.
+
+22
+00:00:37.350 --> 00:00:39.280
+Version 3 takes the choice away from the
+
+23
+00:00:39.290 --> 00:00:39.400
+model.
+
+24
+00:00:39.400 --> 00:00:43.080
+A find-zone tool matches the town against JAKIM's
+
+25
+00:00:43.090 --> 00:00:44.450
+own zone list.
+
+26
+00:00:44.950 --> 00:00:46.600
+The time tool only takes a zone that
+
+27
+00:00:46.610 --> 00:00:48.820
+was found, and the answer must quote the
+
+28
+00:00:48.830 --> 00:00:50.210
+time the tool returned.
+
+29
+00:00:50.220 --> 00:00:53.330
+Now the trace reads JHR02.
+
+30
+00:00:54.150 --> 00:00:55.880
+On the same 52 questions,
+
+31
+00:00:55.890 --> 00:00:58.360
+version 2, with all 60 zones in its
+
+32
+00:00:58.370 --> 00:01:00.260
+prompt, got 52.
+
+33
+00:01:00.270 --> 00:01:03.080
+Version 3 got 51 on about two thirds
+
+34
+00:01:03.090 --> 00:01:03.740
+of the tokens,
+
+35
+00:01:03.750 --> 00:01:07.000
+and its one miss returned no answer at
+
+36
+00:01:07.010 --> 00:01:07.650
+all.
+
+37
+00:01:08.550 --> 00:01:10.050
+Every run is scored by a script,
+
+38
+00:01:10.060 --> 00:01:12.620
+and every trace is read back from Sentry.
+
+39
+00:01:12.630 --> 00:01:15.810
+The tokens matched on every one.
+
+40
+00:01:16.950 --> 00:01:17.920
+Ask a follow-up,
+
+41
+00:01:17.930 --> 00:01:19.200
+and it keeps the place.
+
+42
+00:01:19.210 --> 00:01:21.250
+Try it in Malay or English.
+
+43
+00:01:22.950 --> 00:01:23.870
+Masuk Waktu.
+
+44
+00:01:23.880 --> 00:01:26.050
+Traced end to end with Sentry.

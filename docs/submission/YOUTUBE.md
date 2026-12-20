@@ -9,7 +9,7 @@ The file is `video/demo.mp4` (88 seconds, 1920 × 1080). Its hash and loudness a
 | Audience | No, it's not made for kids |
 | Altered or synthetic content | Yes (the narration voice is synthesized) |
 | Category | Science & Technology |
-| Captions | Burned into the picture; the same words are in `docs/submission/VIDEO-SCRIPT.md` |
+| Captions | Burned into the picture, and upload `video/demo.vtt` as the English subtitle track (same words and times, written by `node video/captions.mjs`) |
 
 ## Description
 

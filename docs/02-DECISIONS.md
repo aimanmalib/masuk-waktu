@@ -643,3 +643,14 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   (`tests/post.test.mjs`). To stay inside the gallery's 1,900-word bound, the paragraph comparing other entries and
   one screenshot caption were shortened; no claim changed. No deploy: the post is not served by the site.
 - **Undo:** revert the commit.
+
+## D38. Sidecar captions for the demo video (21 Dec 2026)
+
+- **Why:** the captions were only burned into the picture, so YouTube had no subtitle track (no auto-translate, no
+  screen-reader text) and the submission check could find no caption file next to `video/demo.mp4`.
+- **What:** `video/captions.mjs` writes `video/demo.vtt` from the caption clips in `video/index.html`, the same words at
+  the same times; a cue ends where the next starts. `tests/video.test.mjs` fails when the file is out of date, when the
+  captions do not read as the narration in `video/skrip.json`, or when cues overlap or run past the film.
+  `docs/submission/YOUTUBE.md` asks for the file to be uploaded as the English track. The film itself is unchanged
+  (no re-render, same hash in `video/JANA.json`).
+- **Undo:** revert the commit; the burned-in captions remain.

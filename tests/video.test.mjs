@@ -41,3 +41,24 @@ test("table() reads a markdown table by its first header and a column it must ha
   assert.deepEqual(table(md, "Version", "Answers"), [{ Version: "v1", Model: "70b", Answers: "156" }]);
   assert.throws(() => table(md, "Version", "Traces"));
 });
+
+test("video/demo.vtt is the burned-in captions: every narration line, in order, no two cues on screen at once", async () => {
+  const { cues, vtt } = await import("../video/captions.mjs");
+  const list = cues(read("video", "index.html"));
+  assert.equal(read("video", "demo.vtt"), vtt(list), "video/demo.vtt is out of date (run: node video/captions.mjs)");
+  const said = list.map((c) => c.text).join(" ");
+  assert.equal(said, baris.map((b) => b.sari).join(" "), "the captions do not read as the narration in skrip.json");
+  list.forEach((c, i) => {
+    assert.ok(c.end > c.start, `cue ${i + 1} has no length`);
+    if (i) assert.ok(c.start >= list[i - 1].end, `cue ${i + 1} starts before cue ${i} ends`);
+  });
+  assert.ok(list.at(-1).end <= film.tempoh, "the last caption runs past the film");
+});
+
+test("cues() ends a caption where the next starts and decodes entities", async () => {
+  const { cues, vtt } = await import("../video/captions.mjs");
+  const html = '<div id="cap-a-0" class="clip cap" data-start="0.5" data-duration="2" data-track-index="30"><span>Bahru &amp; JAKIM&#39;s</span></div>' +
+    '<div id="cap-a-1" class="clip cap" data-start="2" data-duration="1" data-track-index="30"><span>list.</span></div>';
+  assert.deepEqual(cues(html), [{ start: 0.5, end: 2, text: "Bahru & JAKIM's" }, { start: 2, end: 3, text: "list." }]);
+  assert.match(vtt(cues(html)), /^WEBVTT\n\n1\n00:00:00\.500 --> 00:00:02\.000\nBahru & JAKIM's\n/);
+});
