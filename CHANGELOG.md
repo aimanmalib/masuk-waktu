@@ -5,6 +5,7 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- The README's stage picture is taken again from the live site, so its label matches the stage today.
 - README measurements cover versions 2 and 3, the conversations and the live site, with a still of the home page's
   results; the stage label no longer calls the recorded version 2 answers wrong.
 

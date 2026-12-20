@@ -654,3 +654,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   `docs/submission/YOUTUBE.md` asks for the file to be uploaded as the English track. The film itself is unchanged
   (no re-render, same hash in `video/JANA.json`).
 - **Undo:** revert the commit; the burned-in captions remain.
+
+## D39. README pictures checked against the live site after the D34 and D36 changes (21 Dec 2026)
+
+- **Why:** the home results (D34) and the stage label (D36) changed after the README pictures were taken (D30), so a
+  picture could show text the site no longer has.
+- **How:** `node scripts/readme_media.mjs https://masuk-waktu.sasateguh.com <out-dir>` against the public site (deploy
+  `v0.3.4`, no UI change between that tag and this commit), then `scripts/frames_to_gif.py` as in D30.
+- **Result:** the stage still did change: the label above the question now reads as the site does, so
+  `docs/images/stage-iphone.png` is replaced (scaled to half width as before). The home still and `home-versions.png`
+  are pixel-identical to the committed files, and the GIF's last frame is pixel-identical too, so those stay; the
+  committed GIF is kept because it was taken locally with more frames (14 against 8 over the network). `npm run tokens`
+  leaves `docs/images/logo.svg` unchanged.
+- **Undo:** `git checkout <previous commit> -- docs/images/stage-iphone.png`.
