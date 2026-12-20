@@ -94,7 +94,7 @@
   },
   "stage": {
     "title": "One question, three agents",
-    "label": "Recorded runs. The v1 and v2 answers are wrong on purpose; do not use them for prayer.",
+    "label": "Recorded runs. The v1 answers are wrong on purpose; do not use any recorded answer for prayer.",
     "lead": "The same golden-set question went to each version of the agent. Each step is one span, with the duration, tokens and bytes Sentry recorded for it.",
     "play": "Play",
     "next": "Next span",
@@ -167,7 +167,7 @@
       "zones": "Only places in Malaysia, matched to one of JAKIM's 60 prayer-time zones. A place outside them gets a question back, not a guess.",
       "days": "Only days JAKIM publishes: today, tomorrow and dates near them.",
       "allowance": "The live agent runs on a free daily model allowance. When it is used up, the agent says so until 08:00 Malaysia time.",
-      "recorded": "The v1 and v2 answers on the stage are recorded failures, kept on purpose. Only version 3 answers live.",
+      "recorded": "The v1 answers on the stage are recorded failures, kept on purpose. Only version 3 answers live.",
       "partial": "Some golden-set runs are still going, so parts of the table on the stage say so."
     }
   },

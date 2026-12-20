@@ -1,4 +1,4 @@
-// README pictures from the running site: two stills and the frames of the home-page demo (turned into a GIF by
+// README pictures from the running site: three stills and the frames of the home-page demo (turned into a GIF by
 // scripts/frames_to_gif.py). Every picture is the real product, nothing drawn.
 //   node scripts/readme_media.mjs <base-url> <out-dir>
 // A site behind HTTP basic auth: set E2E_USER and E2E_PASS (the same variables the e2e suite reads).
@@ -27,6 +27,16 @@ async function shoot(launch, context, path, file, { play = false, wait = SETTLE_
 
 await shoot(() => chromium.launch(), { viewport: { width: 1440, height: 900 } }, "/", "home-desktop.png");
 await shoot(() => webkit.launch(), devices["iPhone 13"], "/stage", "stage-iphone.png", { play: true });
+
+// The three versions on the whole golden set, as the home page shows them (numbers from data/stage.json).
+{
+  const browser = await chromium.launch();
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, ...auth })).newPage();
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.getByTestId("home-versions").screenshot({ path: join(out, "home-versions.png") });
+  console.log(join(out, "home-versions.png"));
+  await browser.close();
+}
 
 // Home-page demo frames, desktop: the recorded v1 answer, the JAKIM time beside it, then the three green spans.
 const browser = await chromium.launch();

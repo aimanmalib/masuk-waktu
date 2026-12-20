@@ -5,6 +5,9 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- README measurements cover versions 2 and 3, the conversations and the live site, with a still of the home page's
+  results; the stage label no longer calls the recorded version 2 answers wrong.
+
 ## v0.3.0 (2026-12-20)
 
 - The last evaluation run (version 3 conversations on the 70B model, 30 of 30 turns) is scored and read back from Sentry.

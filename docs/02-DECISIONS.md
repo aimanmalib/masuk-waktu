@@ -620,3 +620,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Gallery:** one read of the challenge tag (394 posts): none about prayer times, Malaysia or an outside answer key.
 - **Left:** the video id (`{% youtube … %}`), once the video is uploaded.
 - **Undo:** restore the previous captions; delete the eight PNGs.
+
+## D36. README measurements brought up to the final runs; stage label corrected (20 Dec 2026)
+
+- **Why:** the README still said versions 2 and 3 were "Not recorded yet", although their runs were scored on 19–20 Dec.
+  The stage label and About said "the v1 and v2 answers are wrong on purpose", but the recorded v2 answers on the stage
+  are right (`data/stage.json`: v1 wrong, v2 and v3 right on both questions).
+- **What:** README "What we measured" gains a line each for version 2, version 3, conversations and the live site, and
+  a still of the home page's per-version section (`docs/images/home-versions.png`, taken from the public site by
+  `scripts/readme_media.mjs`). Every number is in MEASUREMENTS (`tests/readme.test.mjs`). The label, the About line
+  (both languages) and the README limit now name v1 alone as wrong on purpose, and say no recorded answer is for prayer.
+  The other README pictures were taken again from the public site at v0.3.3: the home still is pixel-identical, the
+  stage still shows the same content, so they are not replaced.
+- **Undo:** revert the commit; redeploy the previous tag.

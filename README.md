@@ -63,14 +63,25 @@ Every number here and on the site comes from [the measurements page](docs/MEASUR
 file from the result files in `eval/results/`, and the gate fails if the two disagree. A case is right when the answer
 gives JAKIM's time for the prayer and day asked, and the last tool call was for the expected zone.
 
+<p align="center"><img src="docs/images/home-versions.png" width="800" alt="The home page's results: version 1 right on 34 of 156 answers (21.8 %), version 2 on 52 of 52, version 3 on 51 of 52 (98.1 %), with Neurons per answer and p95 seconds for each"></p>
+
 - **Version 1, Llama 3.3 70B, three repeats:** 34 right out of 156 answers (21.8 %). Of the wrong ones, 82 used a real
   zone code for the wrong place and 40 used a code that does not exist. Other models on the same 52 questions: Llama 3.1 8B
   got 6 right, GLM 4.7 Flash 9 and Mistral Small 3.1 12. Choosing the zone was the hard part for all of them.
+- **Version 2, JAKIM's zone table in the prompt:** 52 of 52 right (100.0 %) on the 70B model. The price is the prompt: a
+  median of 3,912 tokens per answer against 992 for version 1, and 119.6 Neurons per answer against 44.8. On the special
+  cases it still gave Johor Bahru's time for a place outside Malaysia, and it did not ask back when no place was given.
+- **Version 3, zone lookup and a grounding check:** 51 of 52 right (98.1 %) on the 70B model, at 85.4 Neurons per answer
+  and 6.9 s at p95. The one miss was an error, not a wrong place. It declined the place outside Malaysia and asked back
+  when no place was given; a name that fits two zones ended in an error instead of a question. On Llama 3.1 8B it got 123
+  of 156 (78.8 %), and all 33 misses were errors, so the live demo runs the 70B model.
+- **Conversations.** Version 3 on the 70B model got 30 of 30 turns right over 10 three-turn conversations, including 20 of
+  20 follow-ups answered without a new place lookup.
 - **Sentry agrees with our own files.** Every evaluation trace was read back from the Sentry API (`eval/sentry_pull.py`).
-  Token counts match the result files on all 156 version 1 traces of the 70B runs, and the time gap is reported as
-  measured, not hidden.
-- **Versions 2 and 3** run every morning on the free Neuron allowance, and their rows appear on the measurements page as
-  each run finishes. Until then the stage says "Not recorded yet" for them.
+  Token counts match the result files on every trace. Over 520 golden-set traces the result file's time is a median
+  4.1 ms longer than the `invoke_agent` span, the largest gap 364.6 ms, and the gap is reported, not hidden.
+- **The live site.** 20 golden-set questions asked through the public site, on a phone view (WebKit) and a laptop view
+  (Chromium): 20 of 20 right on each, p95 4.0 s on the laptop and 8.5 s on the phone, above our 8 s target.
 
 ## Run it yourself
 
@@ -105,7 +116,8 @@ The agent tests use Pydantic AI's test models, so they never call a real model. 
   back instead of a guess.
 - Only days JAKIM publishes: today, tomorrow and dates near them.
 - The live agent runs on a free daily allowance. When it is used up, it says so until the next day.
-- The v1 and v2 answers on the stage are recorded failures, kept on purpose. Do not use them for prayer.
+- The v1 answers on the stage are recorded failures, kept on purpose. The v2 and v3 answers there are recordings too,
+  with the times of the day they ran. Do not use any of them for prayer.
 - Masuk Waktu does not issue religious rulings. Times come from JAKIM e-Solat for the zone shown; check with your local
   mosque or JAKIM if unsure. It is not an official JAKIM service and is not endorsed by JAKIM.
 
