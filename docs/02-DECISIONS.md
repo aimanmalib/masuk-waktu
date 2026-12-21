@@ -667,3 +667,13 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   committed GIF is kept because it was taken locally with more frames (14 against 8 over the network). `npm run tokens`
   leaves `docs/images/logo.svg` unchanged.
 - **Undo:** `git checkout <previous commit> -- docs/images/stage-iphone.png`.
+
+## D40. The changelog names every deployed tag (21 Dec 2026)
+
+- **Why:** `CHANGELOG.md` stopped at v0.3.0 although v0.3.1 to v0.3.4 are deployed git tags, so a reader of the
+  changelog was told about a release four deploys old, and the pre-submission check flagged the gap.
+- **What:** one section per tag (v0.3.1 public demo and live-check tooling, v0.3.2 home results and the live-site
+  measurement, v0.3.3 Sentry screenshots, v0.3.4 README measurements and stage label); "Unreleased" keeps only the
+  commits after v0.3.4 (write-up live check, video captions, README stage picture). Each line follows the commit and
+  decision (D33 to D39) it names. The `v1.0.0` tag still waits for the video id (P22), so the tag matches what is submitted.
+- **Undo:** revert the commit.

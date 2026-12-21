@@ -5,9 +5,31 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- The write-up reports the live-site check: 20 of 20 right on each of the phone and laptop views, with their p95 times.
+- The demo video gets a caption file, `video/demo.vtt`, written from the captions burned into the film.
 - The README's stage picture is taken again from the live site, so its label matches the stage today.
+
+## v0.3.4 (2026-12-20)
+
 - README measurements cover versions 2 and 3, the conversations and the live site, with a still of the home page's
-  results; the stage label no longer calls the recorded version 2 answers wrong.
+  results; the stage label and About no longer call the recorded version 2 answers wrong.
+
+## v0.3.3 (2026-12-20)
+
+- Eight Sentry screenshots in the write-up, each caption naming a trace id from a committed result file; two planned
+  shots of events that never happened are left out.
+
+## v0.3.2 (2026-12-20)
+
+- Home shows each version's result on the whole golden set, from the same rows as `/stage`, with a link to the replay.
+- The live-site check (20 golden-set questions through the public site on WebKit and Chromium) is recorded in the
+  measurements: 40 of 40 right against JAKIM, no console errors.
+
+## v0.3.1 (2026-12-20)
+
+- The demo is public: basic auth is removed from the site.
+- Tooling for the live-site check: questions asked through the deployed site, judged against JAKIM into the
+  measurements, with the gate checking that section.
 
 ## v0.3.0 (2026-12-20)
 
