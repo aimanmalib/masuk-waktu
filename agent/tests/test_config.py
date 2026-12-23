@@ -30,7 +30,7 @@ def test_models_have_workers_ai_ids_and_rates():
 
 def test_daily_caps_stay_under_the_free_allocation():
     limits = json.loads((CONFIG_DIR / "limits.json").read_text(encoding="utf-8"))  # the live file, not the test caps
-    assert set(limits["daily_neurons"]) == {"eval", "demo", "dev"}
+    assert set(limits["daily_neurons"]) == {"eval", "demo", "canary", "dev"}
     assert sum(limits["daily_neurons"].values()) < limits["free_neurons_per_day"]
 
 
@@ -52,6 +52,6 @@ def test_pinned_sentry_records_a_pydantic_ai_run(outbox):
 
 
 def test_after_the_last_evaluation_run_the_demo_has_the_cap():
-    # PRD 4.5: once the evaluation runs are over, the demo cap is raised to 9,000 in limits.json (D32).
+    # PRD 4.5: once the evaluation runs are over, their Neurons go to the demo (D32), less the canary's share (D41).
     caps = json.loads((CONFIG_DIR / "limits.json").read_text(encoding="utf-8"))["daily_neurons"]
-    assert caps["demo"] >= 9000
+    assert caps["demo"] >= 8000 > caps["canary"] > caps["eval"] == 0

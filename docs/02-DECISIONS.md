@@ -677,3 +677,30 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   commits after v0.3.4 (write-up live check, video captions, README stage picture). Each line follows the commit and
   decision (D33 to D39) it names. The `v1.0.0` tag still waits for the video id (P22), so the tag matches what is submitted.
 - **Undo:** revert the commit.
+
+## D41. A daily canary on the live demo, with expected answers that expire at midnight (23 Dec 2026)
+
+- **Why:** the evaluation runs are over, so nothing measured the agent visitors actually get. Prayer times change every
+  day, so an expected answer written yesterday is wrong today; the check has to read JAKIM on the day it runs.
+- **What:** the existing daily job (`scripts/eval_daily.sh`, same cron line) now also runs `eval/canary.py`: 12 golden-set
+  questions (`eval/canary.json`, twelve zones, six in each language) asked through the public site, judged by the same
+  rules as the evaluation runs. A failed queue does not stop it, and a day already asked is not asked again.
+- **One trace per question, environment `canary`:** the evaluator opens the root span (`eval.canary`) and puts the
+  verdict there (`eval.correct`, `eval.failure`), because the verdict exists only after the answer has come back. The
+  live agent joins that trace. It knows a canary question by a ticket: the evaluator writes a random conversation id and
+  the trace headers into `canary.sqlite` in the data folder both sides share, and the agent takes it once, within two
+  minutes. No new secret, and no header that a visitor could send to change a trace or its environment.
+- **How the environment is split per request:** the request's isolation scope overrides `sentry.environment` on spans and
+  `environment` on issues. A second SDK client or a second container was not needed, and the agent under test stays the
+  one that serves visitors.
+- **Alert:** none added. The one alert watches `demo`; canary failures are filed under `canary`.
+- **Caps:** the canary has its own 1,200 Neurons a day (12 questions at about 80, plus the guard's reserve for a
+  full-length answer). The demo goes from 9,000 to 8,000 so that all caps still sum to under the free 10,000 (9,700).
+- **Rate limit:** the canary keeps to the visitor limit in `limits.json`, so 12 questions take a little over ten minutes.
+- **Dashboard:** `scripts/sentry_setup.py` now adds widgets an existing board lacks. "Daily canary on the live demo,
+  judged correct" is the fifth; its id is below. The first widget counts evaluation spans (`span.op:function`), so the
+  canary does not mix into the per-release scores.
+- **Evidence:** a day is written to `eval/raw/` and copied to `eval/canary/` by `python -m eval.canary --promote`, which
+  also rewrites the canary section of `docs/MEASUREMENTS.md`; the gate checks that section. Files there are never changed.
+- **Overrides:** the demo cap of D32.
+- **Undo:** remove the `eval.canary` line from `scripts/eval_daily.sh`; set the caps back in `agent/config/limits.json`.

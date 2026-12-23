@@ -1,0 +1,7 @@
+{
+  "_about": "The daily canary: golden-set questions the evaluator asks the live demo through the site. A question that carries a ticket (masuk_waktu/canary.py) is counted in its own Sentry environment and its own Neuron cap (limits.json).",
+  "environment": "canary",
+  "span": { "name": "canary_question", "op": "eval.canary" },
+  "tickets_file": "canary.sqlite",
+  "ticket_seconds": 120
+}

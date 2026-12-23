@@ -21,6 +21,7 @@ Node 22 or newer. `npm run dev` for development.
 | Agent versions, model, tool-call cap, conversation length | `agent/config/agent.json` |
 | Workers AI model ids and Neuron rates | `agent/config/models.json` |
 | Daily Neuron caps, question length, web rate limit | `agent/config/limits.json` |
+| Daily canary: its questions, the site it asks; its Sentry environment and ticket life | `eval/canary.json`; `agent/config/canary.json` |
 | What Sentry receives, which failures are grouped | `agent/config/sentry.json` |
 | What each agent version is told | `agent/prompts/` |
 | JAKIM address, request pace, cache lifetime, prayer names | `agent/config/jakim.json` |

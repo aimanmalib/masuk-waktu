@@ -15,6 +15,7 @@ from sentry_sdk.ai import set_conversation_id
 from . import observability
 from .agent import PrayerAgent
 from .budget import Budget, BudgetExceeded
+from .canary import Tickets
 from .conversations import Conversations
 from .run import Run, ToolCall
 from .settings import config
@@ -60,6 +61,9 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
         environment, demo = os.environ.get("MASUK_WAKTU_ENV", "dev"), config("agent")["demo"]
         observability.init(environment, demo["version"])
         agent = PrayerAgent(demo["version"], Budget(environment), alias=demo["model"])
+    # The same agent under the canary's own cap, for questions that carry a ticket (canary.py).
+    tickets, canary_environment = Tickets(agent.budget.path), config("canary")["environment"]
+    canary = PrayerAgent(agent.version, Budget(canary_environment, agent.budget.path), agent.alias, agent.jakim, agent.model)
     conversations = Conversations()
     app = FastAPI(title="Masuk Waktu agent", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -71,12 +75,16 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
     async def ask(body: Question) -> JSONResponse:
         conversation, run = body.conversation_id or uuid.uuid4().hex, Run()
         reply: dict[str, Any] = {"conversation_id": conversation}
+        ticket = tickets.take(body.conversation_id)
+        answering = canary if ticket else agent
+        if ticket:
+            observability.in_environment(canary_environment)
         try:
-            agent.budget.check()
-            with observability.traced_run(agent.version, agent.alias, {"ui.lang": body.lang}) as trace:
+            answering.budget.check()
+            with observability.traced_run(agent.version, agent.alias, {"ui.lang": body.lang}, joins=ticket) as trace:
                 reply["trace_id"] = trace.id
                 set_conversation_id(conversation)
-                await agent.ask(body.question, run, conversations.get(conversation))
+                await answering.ask(body.question, run, conversations.get(conversation))
         except BudgetExceeded:
             return JSONResponse(reply | {"error": "budget"}, 503)
         except Exception:  # traced_run has sent it to Sentry; the visitor gets a reason code and the trace id

@@ -14,7 +14,7 @@ from typing import Any
 import sentry_sdk
 from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.pydantic_ai import PydanticAIIntegration
-from sentry_sdk.traces import Span, new_trace
+from sentry_sdk.traces import Span, continue_trace, new_trace
 
 from .settings import config
 
@@ -59,6 +59,18 @@ def init(environment: str, version: str, **options: Any) -> None:
     )
 
 
+def in_environment(environment: str) -> None:
+    """Files everything the current request sends from here on, its spans and its issues, under another environment."""
+
+    def rename(event: dict[str, Any], hint: dict[str, Any]) -> dict[str, Any]:
+        event["environment"] = environment
+        return event
+
+    scope = sentry_sdk.get_isolation_scope()
+    scope.set_attribute("sentry.environment", environment)
+    scope.add_event_processor(rename)
+
+
 def annotate(values: dict[str, Any]) -> None:
     """Attributes on the span that is open now; `None` is left out."""
     if span := sentry_sdk.get_current_span():
@@ -83,18 +95,32 @@ class Trace:
         self.scope.set_tags({key: str(value).lower() if isinstance(value, bool) else value for key, value in known.items()})
         self.span.set_attributes(known)
 
+    def headers(self) -> dict[str, str]:
+        """What another process needs to put its spans under this one."""
+        found = {"sentry-trace": sentry_sdk.get_traceparent(), "baggage": sentry_sdk.get_baggage()}
+        return {name: value for name, value in found.items() if value}
+
     def score(self, correct: bool, failure: str) -> None:
         """The evaluator's verdict. It arrives after the model spans have closed, so it sits on this span."""
         self.tag({"eval.correct": correct, "eval.failure": failure})
 
 
 @contextmanager
-def traced_run(version: str, alias: str, tags: dict[str, Any] | None = None) -> Iterator[Trace]:
-    """One question, isolated from every other: a span of its own, in a trace of its own unless a web request holds one."""
+def traced_run(
+    version: str, alias: str, tags: dict[str, Any] | None = None, joins: dict[str, str] | None = None,
+    name: str | None = None, op: str = "function",
+) -> Iterator[Trace]:
+    """One question, isolated from every other: a span of its own, in a trace of its own unless a web request holds one.
+    `joins` (another process's `Trace.headers`) puts the span in that trace instead."""
     with sentry_sdk.isolation_scope() as scope:
-        if sentry_sdk.get_current_span() is None:
+        parent = {}
+        if joins:
+            continue_trace(joins)
+            parent = {"parent_span": None}  # not the web request's span: the one the headers name
+        elif sentry_sdk.get_current_span() is None:
             new_trace()
-        with sentry_sdk.start_span(name=f"answer_question {version}", attributes={"sentry.op": "function"}) as span:
+        title = name or f"answer_question {version}"
+        with sentry_sdk.start_span(name=title, attributes={"sentry.op": op}, **parent) as span:
             trace = Trace(scope, span)
             trace.tag({"agent.version": version, "model.alias": alias} | (tags or {}))
             try:

@@ -50,7 +50,7 @@
     ]
   },
   "setup": {
-    "_about": "The one issue alert and the one dashboard scripts/sentry_setup.py creates (PRD 4.4). Found by name, so running it again changes nothing.",
+    "_about": "The one issue alert and the one dashboard scripts/sentry_setup.py creates (PRD 4.4). Found by name, widgets by title, so running it again changes nothing.",
     "alert": {
       "name": "Masuk Waktu: new issue in demo",
       "environment": "demo",
@@ -105,6 +105,18 @@
           "conditions": "span.op:gen_ai.execute_tool !span.status:ok",
           "columns": [
             "gen_ai.tool.name"
+          ],
+          "aggregates": [
+            "count()"
+          ]
+        },
+        {
+          "title": "Daily canary on the live demo, judged correct",
+          "display": "table",
+          "conditions": "span.op:eval.canary has:eval.failure",
+          "columns": [
+            "release",
+            "tags[eval.correct,boolean]"
           ],
           "aggregates": [
             "count()"

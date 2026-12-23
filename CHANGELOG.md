@@ -5,6 +5,9 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- A daily canary: twelve golden-set questions asked to the live demo every morning and judged against JAKIM's times for
+  that day, each one a trace in the Sentry environment `canary` with the verdict on its root span.
+- The canary has its own cap of 1,200 Neurons a day; the demo's goes from 9,000 to 8,000.
 - The write-up reports the live-site check: 20 of 20 right on each of the phone and laptop views, with their p95 times.
 - The demo video gets a caption file, `video/demo.vtt`, written from the captions burned into the film.
 - The README's stage picture is taken again from the live site, so its label matches the stage today.
