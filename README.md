@@ -23,7 +23,7 @@ spans carried: the tool's arguments, the bytes it returned and the tokens each m
 
 ## Judges: quick start (2 minutes)
 
-1. Open the [live demo](https://masuk-waktu.sasateguh.com). The phone on the home page replays a recorded version 1
+1. Open the [live demo](https://masuk-waktu.sasateguh.com). The home page replays a recorded version 1
    answer next to JAKIM's time, then the three spans Sentry stored for it. Every one of them is green.
 2. Go to [Ask the agent](https://masuk-waktu.sasateguh.com/try) and ask, in either language:
    - `Pukul berapa Maghrib di Johor Bahru hari ini?`

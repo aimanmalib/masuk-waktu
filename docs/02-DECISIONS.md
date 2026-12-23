@@ -813,3 +813,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   second wait is shown whole. `record.json` holds the moments, and a test checks that both answers fall inside the scene.
 - **The clip is not committed** (`video/mentah/`): it is a raw take, and `video/record.mjs` films a new one.
 - **Undo:** `git revert` this change; the previous film stays on YouTube at its own address.
+
+## D47. The home page plays the wrong answer against the horizon, and the site has a dark theme (24 Dec 2026)
+
+- **Decision:** the drawn phone and the card on the home page are replaced by one scene, `components/product/horizon.tsx`: the logo's sun and
+  line, with the clock on the sun. The agent answers while the sun is on the line; JAKIM's time comes when it is under it.
+- **Why:** the finding is five minutes, and a card with two numbers does not show five minutes. Maghrib begins at sunset, so the
+  scene is the subject itself, and it gives the phone and the laptop the same first screen.
+- **Not an astronomical drawing.** One sun diameter stands for the minutes between the two times, whatever they are. Times, place, zones
+  and spans come from `data/stage.json`; the pace on screen is in `data/demo.json` (`hero`). A test fails if the component types either.
+- **Theme:** `kit.config.json` → `theme` is now `auto`. Both sets of colours are generated from `design/tokens.json`; the build
+  stops if text is below 4.5:1 in either. The visitor's choice is a cookie the server reads, so there is no flash and no
+  inline script. A choice equal to the device's setting is forgotten instead of stored.
+- **Not redrawn yet:** the README pictures and the film's first seconds show the earlier home page.
+- **Undo:** `git revert` this change; for the theme alone, `theme` back to `light` and `npm run tokens`.

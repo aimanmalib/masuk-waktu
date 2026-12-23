@@ -2,32 +2,31 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
+import { RotateCcw } from "lucide-react";
 import { cn } from "cn";
 import { demo, earlyBy } from "@/lib/config";
 import { useRun, type RunState } from "@/lib/run";
 import { useT } from "@/components/kit/providers";
-import { PhoneFrame } from "@/components/kit/device";
+import { Button } from "@/components/ui/button";
 import { Stamp } from "@/components/kit/stamp";
 import { Stepper, type StepperStep } from "@/components/kit/stepper";
 
 const probe = demo.probe;
 
 /** What a screen reader hears for the hero frame; the span count comes from the recorded run, never from the copy. */
-const frameLabel = (t: ReturnType<typeof useT>["t"]) =>
+export const frameLabel = (t: ReturnType<typeof useT>["t"]) =>
   t("hero.frameLabel", { count: probe.spans.length, answer: probe.answer.time, place: probe.place, truth: probe.truth.time });
 
 // `skipped`: the replay did not play because the visitor asked for less motion (set after hydration, so the attribute is real).
 type Run = ReturnType<typeof useRun> & { skipped: boolean };
 const HeroContext = createContext<Run | null>(null);
-const useHero = () => {
+export const useHero = () => {
   const value = useContext(HeroContext);
   if (!value) throw new Error("hero parts must sit inside <HeroRun>");
   return value;
 };
 
-const AUTOPLAY_DELAY_MS = 700;
-
-/** One recorded run shared by the phone and the rail. It plays once on load: the single unprompted motion on the page. */
+/** One recorded run shared by the horizon and the rail. It plays once on load: the single unprompted motion on the page. */
 export function HeroRun({ children }: { children: ReactNode }) {
   const run = useRun();
   const reduce = useReducedMotion();
@@ -39,7 +38,7 @@ export function HeroRun({ children }: { children: ReactNode }) {
       dispatch({ type: "finish" });
       return;
     }
-    const timer = setTimeout(() => dispatch({ type: "play" }), AUTOPLAY_DELAY_MS);
+    const timer = setTimeout(() => dispatch({ type: "play" }), demo.hero.startDelayMs);
     return () => clearTimeout(timer);
   }, [dispatch, reduce]);
   return <HeroContext.Provider value={{ ...run, skipped }}>{children}</HeroContext.Provider>;
@@ -85,52 +84,22 @@ export function ProbeCard({ run, compact = false }: { run: RunState; compact?: b
   );
 }
 
-/** Laptop and up: the answer card inside a drawn phone, the spans listed under it as Sentry would list them. */
-export function HeroPhone() {
-  const { state, skipped } = useHero();
-  const { t } = useT();
-  return (
-    <div className="flex flex-col items-center max-lg:hidden" data-autoplay={skipped ? "off" : "on"}>
-      <PhoneFrame className="w-70">
-        <div
-          role="img"
-          aria-label={frameLabel(t)}
-          className="h-full"
-        >
-          <div aria-hidden="true" className="h-full">
-            <ProbeCard run={state} compact />
-          </div>
-        </div>
-      </PhoneFrame>
-    </div>
-  );
-}
-
-/** Phone: the same card with no frame around it, above the button. */
-export function HeroCard() {
-  const { state, skipped } = useHero();
-  const { t } = useT();
-  return (
-    <div className="rounded-xl border border-foreground p-3 lg:hidden" data-autoplay={skipped ? "off" : "on"}>
-      <div role="img" aria-label={frameLabel(t)}>
-        <div aria-hidden="true">
-          <ProbeCard run={state} compact />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** The span rail under the hero: every step finishes, which is the point. */
 export function HeroRail() {
-  const { state } = useHero();
+  const { state, dispatch } = useHero();
   const { t } = useT();
   const steps = useSpanSteps();
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <h2 className="text-xl font-semibold">{t("probe.spansTitle")}</h2>
-        <p className={cn("text-sm text-muted-foreground", state.phase !== "done" && "invisible")}>{t("probe.allOk")}</p>
+        <div className={cn("flex flex-wrap items-center gap-x-4", state.phase !== "done" && "invisible")}>
+          <p className="text-sm text-muted-foreground">{t("probe.allOk")}</p>
+          <Button variant="outline" onClick={() => dispatch({ type: "play" })}>
+            <RotateCcw aria-hidden="true" />
+            {t("hero.replay")}
+          </Button>
+        </div>
       </div>
       <Stepper steps={steps} active={state.step} runId={state.runId} />
       <p className="mt-4 text-xs text-muted-foreground">{t("probe.measured", { date: probe.measuredOn })}</p>

@@ -12,7 +12,9 @@
   "nav": {
     "home": "Laman utama {name}",
     "language": "Bahasa",
-    "skip": "Langkau ke kandungan"
+    "skip": "Langkau ke kandungan",
+    "toDark": "Tukar kepada tema gelap",
+    "toLight": "Tukar kepada tema terang"
   },
   "hero": {
     "title": "Setiap span hijau. Waktu solat tetap salah.",

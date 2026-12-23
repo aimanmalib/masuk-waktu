@@ -6,6 +6,7 @@ const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..
 export const en = read("messages/en.json");
 export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
+export const tokens = read("design/tokens.json");
 export const demo = read("data/demo.json");
 export const stage = read("data/stage.json");
 

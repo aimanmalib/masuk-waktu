@@ -3,7 +3,8 @@ import { config, demo, earlyBy } from "@/lib/config";
 import { stage } from "@/lib/stage";
 import { getT } from "@/lib/i18n-server";
 import { Button } from "@/components/ui/button";
-import { HeroCard, HeroPhone, HeroRail, HeroRun } from "@/components/product/probe";
+import { Horizon } from "@/components/product/horizon";
+import { HeroRail, HeroRun } from "@/components/product/probe";
 import { HomeVersions } from "@/components/product/versions";
 
 const section = "mx-auto max-w-content px-5 sm:px-8";
@@ -12,26 +13,33 @@ const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-s
 // The four steps of the fixed agent, in the order they run. A real sequence, so an ordered list.
 const HOW = ["find", "fetch", "answer", "check"] as const;
 
-// First screen, in the order a stranger reads it: the problem in one sentence, what this is, the recorded run itself
-// (in a drawn phone on a laptop, as its card on a phone), the one thing to click, then how it works in one sentence.
+// First screen, in the order a stranger reads it: the problem in one sentence over the sky, the recorded run played against
+// the horizon under it, the one thing to click, then what this is and how it works.
 export default async function Home() {
   const { t } = await getT();
   // "partial" is only true while a version on the stage still has no measurements.
   const partial = stage.table.some((row) => row.pending);
   const limits = demo.limits.filter((id) => id !== "partial" || partial);
 
+  // One sentence per line where there is room; both together say the problem.
+  const sentences = t("hero.title").match(/[^.]+\.?\s*/g) ?? [];
+
   return (
     <>
       <HeroRun>
-        <section className={`${section} pt-4 lg:pt-6`}>
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
+        <div className="bg-accent text-accent-foreground">
+          {/* above the sun, which comes from behind the headline */}
+          <h1 className={`${section} relative z-1 pt-4 text-7xl font-bold tracking-display lg:pt-8`}>
+            {sentences.map((sentence) => (
+              <span key={sentence} className="lg:block">{sentence}</span>
+            ))}
+          </h1>
+        </div>
+        <Horizon />
+        <section className={`${section} mt-4 lg:mt-8`}>
+          <div className="grid gap-x-16 gap-y-8 lg:grid-cols-2">
             <div className="min-w-0">
-              <h1 className="text-7xl font-bold tracking-display">{t("hero.title")}</h1>
-              <p className="mt-6 max-w-prose text-lg text-muted-foreground max-lg:hidden">{t("hero.lead", { minutes: earlyBy })}</p>
-              <div className="mt-5 lg:hidden">
-                <HeroCard />
-              </div>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2.5 lg:mt-8">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
                 <Button asChild size="lg" className={cta}>
                   <Link href="/try" prefetch={false}>{t("hero.primary")}</Link>
                 </Button>
@@ -39,14 +47,14 @@ export default async function Home() {
                   <Link href="/stage" prefetch={false}>{t("hero.secondary")}</Link>
                 </Button>
               </div>
-              <div className="mt-8 max-w-prose border-l-2 border-primary pl-4">
-                <p>{t("hero.how")}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{t("hero.proofTry")}</p>
-              </div>
+              <p className="mt-6 max-w-prose text-lg text-muted-foreground">{t("hero.lead", { minutes: earlyBy })}</p>
             </div>
-            <HeroPhone />
+            <div className="max-w-prose">
+              <p>{t("hero.how")}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{t("hero.proofTry")}</p>
+            </div>
           </div>
-          <div className="mt-10 border-t border-foreground pt-6 lg:mt-6">
+          <div className="mt-10 border-t border-foreground pt-6">
             <HeroRail />
           </div>
         </section>

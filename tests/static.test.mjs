@@ -46,6 +46,38 @@ test("tokens.css and icon.svg match their sources", () => {
   assert.equal(readFileSync(join(root, "app/icon.svg"), "utf8"), icon, "run: npm run tokens");
 });
 
+test("dark theme: the device rule and the visitor's choice set the same variables, all that light sets", () => {
+  const tokens = json("design/tokens.json");
+  const config = json("kit.config.json");
+  const { css } = build(tokens, { ...config, theme: "auto" });
+  const vars = (selector) => {
+    const from = css.indexOf(`${selector} {`);
+    assert.ok(from >= 0, `${selector} is in tokens.css`);
+    const body = css.slice(from, css.indexOf("}", from));
+    return Object.fromEntries([...body.matchAll(/(--[\w-]+|color-scheme): ([^;]+);/g)].map((m) => [m[1], m[2]]));
+  };
+  const light = vars(":root");
+  const device = vars(":root:not([data-theme=light])");
+  assert.deepEqual(vars(":root[data-theme=dark]"), device);
+  const themed = Object.keys(light).filter((name) => !/^--(font|size|space|content|touch|radius)/.test(name));
+  assert.deepEqual(Object.keys(device), themed);
+  assert.equal(device["--background"], tokens.color.dark.background);
+  // a site locked to one theme emits that one only
+  assert.doesNotMatch(build(tokens, { ...config, theme: "light" }).css, /prefers-color-scheme|data-theme/);
+  // text that cannot be read on the hero sky stops the build, in either theme
+  for (const theme of ["light", "dark"]) {
+    const bad = structuredClone(tokens);
+    bad.color[theme].accentSoft = bad.color[theme].text;
+    assert.throws(() => build(bad, { ...config, theme: "auto" }), new RegExp(`${theme}: text on the soft accent`));
+  }
+});
+
+test("the hero types no clock time and no pace of its own", () => {
+  const source = readFileSync(join(root, "components/product/horizon.tsx"), "utf8");
+  assert.doesNotMatch(source, /\b\d{1,2}:\d{2}\b/, "times come from data/stage.json");
+  assert.doesNotMatch(source, /duration:\s*\d/, "the pace comes from data/demo.json");
+});
+
 test("every language has the same message keys", () => {
   const config = json("kit.config.json");
   const base = keys(json(`messages/${config.defaultLocale}.json`)).sort();

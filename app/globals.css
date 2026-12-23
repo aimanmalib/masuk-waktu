@@ -4,6 +4,18 @@
 /* Values come from app/tokens.css (generated). This file only maps them onto Tailwind names.
    No colour or size literals here or in components: tests/static.test.mjs fails the build if one appears. */
 
+/* `dark:` follows the same two rules as the dark block in tokens.css. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where(:root[data-theme="dark"] *) {
+    @slot;
+  }
+}
+
 @font-face {
   font-family: Figtree;
   font-style: normal;
@@ -40,6 +52,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-frame: var(--frame);
+  --color-strip: var(--strip);
+  --color-strip-foreground: var(--strip-foreground);
 
   --font-sans: var(--font-display);
   --font-mono: var(--font-data);
@@ -60,6 +74,9 @@
   --text-3xl--line-height: 1.1;
   --text-7xl: var(--size-h1);
   --text-7xl--line-height: 0.96;
+  /* The two clocks of the hero: as big as the headline, or as wide as their column allows (needs @container). */
+  --text-clock: min(var(--size-h1), 11cqi);
+  --text-clock--line-height: 1;
   --tracking-display: -0.035em;
   --tracking-stamp: 0.14em;
 

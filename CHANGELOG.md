@@ -9,6 +9,9 @@ releases and are described in the [README](README.md#how-it-works).
   a section on what the golden set missed, including what version 3.1 does worse.
 - The demo film shows Sentry itself: the trace, the tool span with the zone it asked for, Explore and the dashboard. It ends on the
   live agent filmed on a phone screen in one take at its real speed. The narration is the same.
+- The home page plays the wrong answer against a horizon: the sun is still on the line when the agent says it is Maghrib, and
+  under it at the time JAKIM gives. It can be played again.
+- Dark theme: the site follows the device, and a switch in the header overrides it.
 
 ## v0.4.0 (2026-12-24)
 

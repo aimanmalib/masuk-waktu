@@ -1,7 +1,8 @@
 // Generates app/tokens.css (and the favicon app/icon.svg) from design/tokens.json (measured taste values) + kit.config.json (this entry's identity).
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
-// Code reads tokens; code does not store values. One theme is emitted (kit.config.json "theme").
+// Code reads tokens; code does not store values. kit.config.json "theme": "auto" emits both themes (the device's
+// setting, or the visitor's choice in <html data-theme>); "light" or "dark" emits that one only.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -42,20 +43,60 @@ const fluid = (a, b) => {
 };
 const fonts = (list) => list.map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ");
 
-export function build(tokens, config) {
-  const theme = config.theme === "dark" ? "dark" : "light";
+/** The colour variables of one theme, and the contrast checks that must hold in it. */
+function palette(tokens, config, theme) {
   const c = tokens.color[theme];
+  const dark = theme === "dark";
   const accent = config.accent || tokens.color.accent;
   const onAccent = [c.text, c.background].sort((x, y) => contrast(y, accent) - contrast(x, accent))[0];
   const mutedText = mix(c.text, c.background, 0.68);
   const checks = [
     ["text on background", contrast(c.text, c.background), BODY_CONTRAST_MIN],
     ["muted text on background", contrast(mutedText, c.background), BODY_CONTRAST_MIN],
+    ["text on the soft accent (hero sky)", contrast(c.text, c.accentSoft), BODY_CONTRAST_MIN],
+    ["muted text on the soft accent", contrast(mutedText, c.accentSoft), BODY_CONTRAST_MIN],
     ["text on accent", contrast(onAccent, accent), BODY_CONTRAST_MIN],
     ["accent on background (large text, UI)", contrast(accent, c.background), LARGE_CONTRAST_MIN],
-  ];
+  ].map(([name, value, min]) => [`${theme}: ${name}`, value, min]);
   const failed = checks.filter(([, v, min]) => v < min);
   if (failed.length) throw new Error("contrast below floor: " + failed.map(([n, v, m]) => `${n} ${v.toFixed(2)} < ${m}`).join("; "));
+  const vars = [
+    `--background: ${c.background};`,
+    `--foreground: ${c.text};`,
+    `--primary: ${accent};`,
+    `--primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
+    `--accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
+    "--accent-foreground: var(--foreground);",
+    `--border: ${c.border};`,
+    "--input: color-mix(in oklab, var(--foreground) 28%, var(--background));",
+    "--ring: var(--foreground);",
+    "--card: var(--background);",
+    "--card-foreground: var(--foreground);",
+    "--popover: var(--background);",
+    "--popover-foreground: var(--foreground);",
+    `--secondary: color-mix(in oklab, var(--foreground) ${dark ? 12 : 6}%, var(--background));`,
+    "--secondary-foreground: var(--foreground);",
+    `--muted: color-mix(in oklab, var(--foreground) ${dark ? 9 : 4}%, var(--background));`,
+    `--muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* ${contrast(mutedText, c.background).toFixed(1)}:1 */`,
+    "--destructive: var(--primary);",
+    // The strip on top and the device bezel are ink on a light page; on a dark page the same ink would be a white glare.
+    `--strip: ${dark ? "var(--secondary)" : "var(--foreground)"};`,
+    `--strip-foreground: ${dark ? "var(--foreground)" : "var(--background)"};`,
+    `--frame: ${dark ? "var(--input)" : "var(--foreground)"};`,
+    `--frame-shadow: ${dark ? "none" : "0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent)"};`,
+    `color-scheme: ${theme};`,
+  ];
+  return { vars, checks };
+}
+
+const block = (selector, vars, pad = "") => [`${pad}${selector} {`, ...vars.map((v) => `${pad}  ${v}`), `${pad}}`];
+
+export function build(tokens, config) {
+  const auto = config.theme === "auto";
+  const base = config.theme === "dark" ? "dark" : "light";
+  const first = palette(tokens, config, base);
+  const dark = auto ? palette(tokens, config, "dark") : null;
+  const checks = [...first.checks, ...(dark?.checks ?? [])];
 
   const p = tokens.size.phone, d = tokens.size.desktop;
   const geo = (a, b) => Math.sqrt(a * b); // sizes between two measured steps are derived, never picked
@@ -77,31 +118,21 @@ export function build(tokens, config) {
     `  --content-max: ${rem(tokens.space.contentMax)};`,
     `  --touch-min: ${rem(44)}; /* WCAG 2.5.5 target size */`,
     `  --radius: ${rem(config.radius)};`,
-    `  --background: ${c.background};`,
-    `  --foreground: ${c.text};`,
-    `  --primary: ${accent};`,
-    `  --primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
-    `  --accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
-    "  --accent-foreground: var(--foreground);",
-    `  --border: ${c.border};`,
-    "  --input: color-mix(in oklab, var(--foreground) 28%, var(--background));",
-    "  --ring: var(--foreground);",
-    "  --card: var(--background);",
-    "  --card-foreground: var(--foreground);",
-    "  --popover: var(--background);",
-    "  --popover-foreground: var(--foreground);",
-    "  --secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));",
-    "  --secondary-foreground: var(--foreground);",
-    "  --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));",
-    `  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* ${contrast(mutedText, c.background).toFixed(1)}:1 */`,
-    "  --destructive: var(--primary);",
-    "  --frame: var(--foreground);",
-    "  --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent);",
-    `  color-scheme: ${theme};`,
+    ...first.vars.map((v) => `  ${v}`),
     "}",
+    ...(dark
+      ? [
+          "/* Dark: the device asks for it and the visitor has not chosen light, or the visitor chose dark. */",
+          "@media (prefers-color-scheme: dark) {",
+          ...block(":root:not([data-theme=light])", dark.vars, "  "),
+          "}",
+          ...block(":root[data-theme=dark]", dark.vars),
+        ]
+      : []),
   ];
-  // The favicon cannot read CSS variables, so it is generated from the same values.
-  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><circle cx="12" cy="9" r="6" fill="${accent}"/><rect x="3" y="18" width="18" height="3" rx="1.5" fill="${c.text}"/></svg>\n`;
+  // The favicon cannot read CSS variables, so it is generated from the same values. One file for both themes: it carries its own ground.
+  const c = tokens.color[base];
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><circle cx="12" cy="9" r="6" fill="${config.accent || tokens.color.accent}"/><rect x="3" y="18" width="18" height="3" rx="1.5" fill="${c.text}"/></svg>\n`;
   return { css: lines.join("\n") + "\n", icon, checks };
 }
 

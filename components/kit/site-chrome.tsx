@@ -3,6 +3,7 @@ import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { Logo } from "@/components/kit/logo";
 import { LangToggle } from "@/components/kit/lang-toggle";
+import { ThemeToggle } from "@/components/kit/theme-toggle";
 
 // prefetch={false} on every <Link>: a prefetch still in flight when the visitor navigates is reported by WebKit as a
 // page error ("... due to access control checks"). On a demo this small the prefetch buys nothing.
@@ -21,7 +22,7 @@ export async function NoticeBar() {
     { href: config.repo, label: t("notice.source") },
   ].filter((link) => link.href);
   return (
-    <div className="bg-foreground text-background">
+    <div className="bg-strip text-strip-foreground">
       <p className="mx-auto max-w-content px-5 py-2.5 text-sm sm:px-8" data-testid="notice">
         {t("notice.text")}
         {links.map((link) => (
@@ -37,19 +38,27 @@ export async function NoticeBar() {
 export async function SiteHeader() {
   const { t } = await getT();
   return (
-    <header className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-2 sm:px-8 sm:py-3">
-      <Link href="/" prefetch={false} aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
-        <Logo />
-      </Link>
-      <nav className="flex items-center gap-5 text-sm">
-        <Link href="/try" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.primary")}
-        </Link>
-        <Link href="/stage" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.secondary")}
-        </Link>
-        <LangToggle />
-      </nav>
+    <header className="mx-auto max-w-content px-5 py-2 sm:px-8 sm:py-3">
+      {/* on the narrowest phones the mark stands alone: the link keeps its name, and both switches stay reachable */}
+      <div className="@container">
+        <div className="flex items-center justify-between gap-4 @max-xs:[&_[data-wordmark]]:sr-only">
+          <Link href="/" prefetch={false} aria-label={t("nav.home")} className="inline-flex min-h-touch min-w-touch items-center">
+            <Logo />
+          </Link>
+          <nav className="flex items-center gap-5 text-sm">
+            <Link href="/try" prefetch={false} className={`${linkClass} max-md:hidden`}>
+              {t("hero.primary")}
+            </Link>
+            <Link href="/stage" prefetch={false} className={`${linkClass} max-md:hidden`}>
+              {t("hero.secondary")}
+            </Link>
+            <span className="flex items-center gap-1">
+              {config.theme === "auto" && <ThemeToggle />}
+              <LangToggle />
+            </span>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 }

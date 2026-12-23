@@ -13,7 +13,8 @@ export const config = kit as {
   event: string;
   defaultLocale: string;
   locales: string[];
-  theme: "light" | "dark";
+  /** "auto" = the device's setting, with a switch in the header; "light" / "dark" = that one, no switch. */
+  theme: "auto" | "light" | "dark";
   accent: string;
   radius: number;
 };
@@ -43,14 +44,24 @@ const probe = {
 
 // What the pages show (example questions, honest limits) lives in data/demo.json; the recorded run in data/stage.json.
 export const demo = {
-  ...(raw as { examples: { id: string; lang: string }[]; limits: string[] }),
+  ...(raw as {
+    examples: { id: string; lang: string }[];
+    limits: string[];
+    hero: { startDelayMs: number; leadMinutes: number; settleMs: number };
+  }),
   probe: probe as { measuredOn: string; place: string; prayer: string; answer: ZoneTime; truth: ZoneTime; spans: Span[] },
+};
+
+/** "18:58" → minutes since midnight, and back. */
+export const toMinutes = (time: string): number => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+export const toClock = (minutes: number): string => {
+  const m = Math.floor(minutes);
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };
 
 /** Minutes between two "HH:MM" times on the same day (b − a). */
 export function minutesBetween(a: string, b: string): number {
-  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
-  return m(b) - m(a);
+  return toMinutes(b) - toMinutes(a);
 }
 
 /** How many minutes early the recorded wrong answer was (positive = early). */

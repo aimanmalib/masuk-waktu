@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { config, siteUrl } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
+import { getTheme } from "@/lib/theme-server";
 import { Providers } from "@/components/kit/providers";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -30,8 +31,9 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { locale, messages } = await getT();
+  // The choice is read here, so the first paint is already in the right theme and no inline script is needed.
   return (
-    <html lang={locale}>
+    <html lang={locale} data-theme={await getTheme()}>
       <head>
         <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>

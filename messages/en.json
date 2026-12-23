@@ -12,7 +12,9 @@
   "nav": {
     "home": "{name} home",
     "language": "Language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
   },
   "hero": {
     "title": "Every span was green. The prayer time was wrong.",
