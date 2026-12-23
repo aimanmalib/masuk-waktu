@@ -728,3 +728,24 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Explore shot:** requested in `docs/submission/SHOTS.md`. The verdict is stored as a boolean, so the plain search
   `eval.correct:false` finds no span through the API; the list gives the typed form, which finds the wrong answers.
 - **Undo:** revert the commit and deploy; do not bring back shots 02 and 03 as they were.
+
+## D43. The write-up rewritten around the five minutes (23 Dec 2026)
+
+- **Why:** a review against the judging criteria found the old draft slow to say who the agent is for, its headings unlike the
+  template's questions, its two best screenshots far from the claims, and one sentence about other entries that was not true.
+- **What:** `docs/submission/POST.md` has a new title, a reader and a reason in its first section, findings under "How the agent
+  performs", "What went wrong" and "How I fixed it", and a shorter Bonus. The untrue sentence is gone. The front matter
+  carries DEV's disclosure field with the value that matches the last line of Credits; the two change together.
+- **Explore shot:** `masuk-waktu-shot-12-explore-failures.png` is cut from the capture that arrived on 23 Dec. Its counts for
+  `wrong_zone_valid` (139 and 2 and 1) and `invalid_zone` (88) equal those counted from every file in `eval/results/`. Its
+  `error` row for version 1 is larger than the files', because runs from before the harness worked are in Sentry
+  but not in the results; the caption says that harness trials are included.
+- **Filter:** Sentry's search bar shows the boolean verdict as "`eval.correct` is `false`", so the text says it that way.
+  The typed form for the API stays in `docs/submission/SHOTS.md`.
+- **Canary:** reported as measured, 11 of 12 on its first day, with the reason for the twelfth. The count is updated from
+  `docs/MEASUREMENTS.md` when the package is closed.
+- **Length:** the package check counts every token, code and table bars included, and holds the same 1,900 limit as the test
+  here, which skips code and images. The text was shortened to pass both, 1,828 by the stricter count; no exception was added.
+- **No placeholder left:** the section on off-script questions is added when it is measured, after "How I fixed it". It has 72
+  words of room by the stricter count, and has to shorten something else for more.
+- **Undo:** revert the commit; the picture can stay.

@@ -7,6 +7,13 @@ releases and are described in the [README](README.md#how-it-works).
 
 Nothing yet.
 
+## v0.3.8 (2026-12-23)
+
+- The write-up has a new title and says who the agent is for; the findings follow the template's three questions, and two
+  screenshots stand next to the claims they support. The demo video is embedded.
+- A new Sentry picture: every wrong evaluation answer in Explore, grouped by release and by kind of failure.
+- The write-up reports the daily canary, including the question its own cap refused on the first day.
+
 ## v0.3.7 (2026-12-23)
 
 - The write-up's Sentry screenshots are cut to the panel they are about, at most 1,000 px wide, with numbered marks and a

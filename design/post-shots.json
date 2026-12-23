@@ -137,6 +137,20 @@
         { "panel": 2, "box": [299, 445, 600, 472] }
       ],
       "legend": ["JHR01: two islands", "their Maghrib", "JHR02: Johor Bahru", "its Maghrib that day"]
+    },
+    "masuk-waktu-shot-12-explore-failures.png": {
+      "scale": 1.2,
+      "smallest_text": 14,
+      "panels": [
+        { "strips": [[278, 1026]], "y": [57, 98] },
+        { "strips": [[624, 1110], [1420, 1584]], "y": [512, 1089] }
+      ],
+      "marks": [
+        { "panel": 0, "box": [852, 67, 1014, 90] },
+        { "panel": 1, "box": [950, 566, 1081, 587] },
+        { "panel": 1, "box": [950, 663, 1045, 685] }
+      ],
+      "legend": ["only wrong answers", "a real zone, but another place", "a code that does not exist"]
     }
   }
 }
