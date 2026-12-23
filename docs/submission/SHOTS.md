@@ -77,4 +77,7 @@ Eight of the ten, now in `public/post/` and captioned in the write-up. Two were 
 in the `demo` environment, so the alert never sent an e-mail). Sentry no longer has Models and Tools tabs under Agents, so
 `shot-04` is its built-in AI Agents overview and `shot-05` is Explore, Traces grouped by tool name.
 
+`shot-10` was taken on 24 Dec 2026, after version 3.1 raised the first new issue in `demo`. It shows no address. It stands in the section on what
+the golden set missed.
+
 `shot-12` arrived on 23 Dec 2026 with all 11 rows; it stands next to the tag it shows, in the section on tracing.

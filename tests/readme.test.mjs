@@ -12,10 +12,12 @@ const readme = readFileSync(join(root, "README.md"), "utf8");
 const measurements = readFileSync(join(root, "docs", "MEASUREMENTS.md"), "utf8");
 // Numbers in README prose that are not measurements: the judge path length in its heading, and list steps.
 const NOT_MEASURED = new Set(["2"]);
+// The link to the film names the length of the film at that address; it is not a measurement of the agent.
+const FILM_LINK = />▶︎ video, \d+ s<\/a>/;
 const IMAGE_MAX_BYTES = 1_000_000;
 
 test("every measured number in the README prose is in docs/MEASUREMENTS.md", () => {
-  const numbers = proseNumbers(readme).filter((n) => !NOT_MEASURED.has(n));
+  const numbers = proseNumbers(readme.replace(FILM_LINK, ">")).filter((n) => !NOT_MEASURED.has(n));
   assert.ok(numbers.length >= 5, `expected measured numbers in the README, found ${numbers.join(" ")}`);
   const missing = notIn(numbers, measurements);
   assert.deepEqual(missing, [], `README numbers not in docs/MEASUREMENTS.md: ${missing.join(", ")}`);

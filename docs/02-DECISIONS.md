@@ -840,3 +840,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Why not a trace:** the `http.client` spans hold the model provider's address, and the account number is part of it.
 - **The page follows the latest event,** so the link is read again without a login before it goes into the write-up.
 - **Undo:** switch Share off on the issue, and take the line out of the write-up.
+
+## D49. What version 1.0.0 is, and what it leaves as it was (24 Dec 2026)
+
+- **Decision:** `v1.0.0` is the state handed to the judges: code, write-up, README pictures and the deployed site from one commit. Later
+  arrivals (more canary days, the new film's address, the public issue link) change text only and do not move the tag.
+- **The alert e-mail is in the write-up** (`shot-10`), cut to the issue, its release and the name of the alert. Other sentences were
+  shortened to stay under 1,900 words.
+- **README pictures** were taken again from the live site after the new home page (D47); the results table was the same.
+- **The film keeps the earlier home page** for its first eight seconds. The times and the finding on screen are the same, the film
+  is waiting to be uploaded, and a third version would only delay that.
+- **v0.4.0 and v0.5.0 have no git tag.** The changelog names their commits instead of calling every version a tag.
+- **Undo:** `git revert`; `deploy/deploy.sh --rollback` for the site.

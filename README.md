@@ -5,12 +5,12 @@
 <p align="center"><img src="https://img.shields.io/badge/Sentry%20Agent%20Tracing%20Challenge-entry-ff2f00" alt="Sentry Agent Tracing Challenge entry"> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"> <img src="https://img.shields.io/badge/Built%20with-Llama-181818" alt="Built with Llama"></p>
 
 <p align="center"><b>Every span was green. The prayer time was still wrong.</b><br>
-<a href="https://masuk-waktu.sasateguh.com">Live demo</a> · <a href="https://masuk-waktu.sasateguh.com/stage">Three agents, one question</a> · <a href="docs/MEASUREMENTS.md">Measurements</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a><br>
+<a href="https://masuk-waktu.sasateguh.com">Live demo</a> · <a href="https://youtu.be/QQrXkKCJmR4">▶︎ video, 88 s</a> · <a href="https://masuk-waktu.sasateguh.com/stage">Three agents, one question</a> · <a href="docs/MEASUREMENTS.md">Measurements</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://github.com/aimanmalib">Aiman Malib</a></p>
 
 Version 1 answered 34 of 156 golden-set questions right (21.8 %), and 82 of its wrong answers named a real JAKIM zone code for the wrong place.
 
-<p align="center"><img src="docs/images/demo.gif" width="800" alt="The home page replaying a recorded version 1 answer: Maghrib 18:58 for Johor Bahru, beside JAKIM's 19:03, stamped five minutes early"></p>
+<p align="center"><img src="docs/images/demo.gif" width="800" alt="The home page replaying a recorded version 1 answer: the agent says Maghrib is at 18:58 while the sun is still on the horizon; JAKIM's 19:03 follows, and the answer is stamped five minutes early"></p>
 
 Masuk Waktu is a small bilingual (Malay and English) agent that answers prayer-time questions for places in Malaysia. It
 uses JAKIM's public e-Solat data, and it is built on Pydantic AI with Sentry Agent Tracing on every run. It is also a

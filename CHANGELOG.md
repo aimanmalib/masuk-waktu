@@ -1,9 +1,17 @@
 # Changelog
 
-Notable changes to Masuk Waktu. Versions are deploy tags of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
+Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## v1.0.0 (2026-12-24)
+
+- The write-up shows the e-mail Sentry sent when version 3.1 raised its first `AnsweredWithoutTool` issue.
+- The README pictures show the home page as it is now, and the README links the demo video.
+
 ## v0.5.0 (2026-12-24)
+
+Commit `81d91a9`; no git tag.
+
 
 - The off-script questions were asked to version 3 and version 3.1 through the public site: 10 and 16 of 24 right. The write-up has
   a section on what the golden set missed, including what version 3.1 does worse.
@@ -14,6 +22,8 @@ releases and are described in the [README](README.md#how-it-works).
 - Dark theme: the site follows the device, and a switch in the header overrides it.
 
 ## v0.4.0 (2026-12-24)
+
+Commit `52ead48`; no git tag.
 
 - Agent version 3.1, release `masuk-waktu@3.1.0`, is the live demo: an answer with no tool call behind it
   may only ask for a place or decline, anything else becomes a fixed sentence and one Sentry issue; answers follow the

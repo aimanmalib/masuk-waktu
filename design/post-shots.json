@@ -121,6 +121,20 @@
       ],
       "legend": ["the verdict, a tag on every judged trace", "version 2 carries the zone table in its prompt"]
     },
+    "masuk-waktu-shot-10-alert-email.png": {
+      "scale": 1.3,
+      "panels": [
+        { "strips": [[216, 848]], "y": [276, 490] },
+        { "strips": [[216, 848]], "y": [1372, 1416] },
+        { "strips": [[216, 848]], "y": [1528, 1592] }
+      ],
+      "marks": [
+        { "panel": 0, "box": [230, 393, 451, 414] },
+        { "panel": 1, "box": [246, 1377, 490, 1412] },
+        { "panel": 2, "box": [457, 1549, 708, 1571] }
+      ],
+      "legend": ["a new kind of failure", "the release it came from", "the alert that sent it"]
+    },
     "masuk-waktu-shot-11-v1-v3-zone.png": {
       "scale": 1.35,
       "panels": [

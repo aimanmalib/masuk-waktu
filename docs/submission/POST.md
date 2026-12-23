@@ -74,14 +74,14 @@ answer_question v1                 tags: agent.version, model.alias, eval.case, 
    └─ chat                         the answer text
 ```
 
-The integration gives me `invoke_agent`, `chat`, `execute_tool` and the token counts. I add what it cannot know: the version, the model, the golden case and, after scoring, whether the answer was right. That last tag turns "did it crash?" into "was it correct?". I filter for `eval.correct` is `false` and group by `eval.failure`.
+The integration gives me the inner spans and the token counts. I add what it cannot know: the version, the model, the golden case and, after scoring, whether the answer was right. That last tag turns "did it crash?" into "was it correct?".
 
 ![wrong answers by release and eval.failure](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-12-explore-failures.png?v=7a9ae72c99)
 *Wrong answers in every evaluation run, harness trials included, so the counts are larger than in the table below.*
 
 Two things went wrong in the harness first, and the traces showed both:
 
-- **No tool span at all.** The integration adds its hooks when an `Agent` is created. My evaluator created the agent before calling `sentry_sdk.init`, so the first run had no `invoke_agent` or `execute_tool`. A test now pins the order.
+- **No tool span at all.** The integration adds its hooks when an `Agent` is created. My evaluator created the agent before calling `sentry_sdk.init`. A test now pins the order.
 - **Every tool answer failed.** Pydantic AI sends the assistant turn that holds a tool call with `content: null`; Workers AI rejects that with HTTP `400`. A small model subclass sends an empty string instead.
 
 `eval/sentry_pull.py` reads the traces back through the Sentry API: every golden-set trace is there, with the same token counts as my result files.
@@ -121,7 +121,7 @@ It was not one model. Asked directly, all 4 of 4 models got this question wrong:
 
 - **A valid code for the wrong place.** 82 of version 1's wrong answers on the 70B model named a real zone, so JAKIM returned real times.
 - **No record, still HTTP `200`.** An invented code comes back as `NO_RECORD!` with status `200`. In the Langkawi trace (`230c03ec7dd54db2a9dd80a4007dfe59`) the model asked for `LDK01`, got no record, and still wrote a time.
-- **Paying for a year.** JAKIM sends the whole period you ask for, a row for every day, all of it input tokens for the next model call.
+- **Paying for a year.** JAKIM sends a row for every day of the period, all of it input tokens for the next model call.
 
 ![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png?v=557f11e80b)
 *Trace `230c03ec7dd54db2a9dd80a4007dfe59`: a code that does not exist, a green span, and a time in the answer anyway.*
@@ -137,13 +137,16 @@ It was not one model. Asked directly, all 4 of 4 models got this question wrong:
 
 **A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against JAKIM's times for that day: a test suite whose expected values expire every midnight. Day one: 11 of 12. The canary's own Neuron cap, set too low, refused the twelfth.
 
-The verdict tag also answers a cost question. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: mostly on "tomorrow" questions, it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
+The verdict tag also answers a cost question. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were errors, not wrong times: mostly on "tomorrow" questions, it called `get_prayer_times` with `"zone": "find_zone"`, and version 3 refused the call. The live demo stays on the 70B model.
 
 ### 4. What the golden set missed
 
 Every golden question names a town and a prayer. So I asked the live demo 24 off-script questions: no place, a whole state, off topic, orders to ignore its instructions. Version 3 got 10 of 24. It told two jokes and printed its own prompt, in green traces with no `execute_tool` span.
 
 In version 3.1, an answer without a tool call may only ask for a place or decline. Anything else becomes a fixed sentence and a Sentry issue, `AnsweredWithoutTool`, whose first event set off my alert. It got 16 of 24.
+
+![Sentry's alert e-mail for AnsweredWithoutTool](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-10-alert-email.png?v=e4ab63eca2)
+*Sentry's e-mail about that first event.*
 
 It also got worse at one thing: when no town was named, it picked one itself and gave a time, 4 times against version 3's 1.
 
