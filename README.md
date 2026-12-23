@@ -33,7 +33,7 @@ spans carried: the tool's arguments, the bytes it returned and the tokens each m
 3. Open [the stage](https://masuk-waktu.sasateguh.com/stage) and press **Play**. One recorded question goes to all three
    versions side by side, span by span, with the numbers Sentry stored.
 
-No account is needed. The live agent is version 3 only; versions 1 and 2 appear as recorded runs.
+No account is needed. The live agent is version 3.1 only; versions 1, 2 and 3 appear as recorded runs.
 
 <p align="center"><img src="docs/images/home-desktop.png" width="720" alt="Masuk Waktu home page on a desktop browser"> <img src="docs/images/stage-iphone.png" width="240" alt="The stage on an iPhone: version 1's spans for the Johor Bahru question, each with duration, tokens and status ok"></p>
 
@@ -47,6 +47,8 @@ No account is needed. The live agent is version 3 only; versions 1 and 2 appear 
   - *v3* adds `find_zone(place)`, which matches the place to JAKIM's own zone text before any model sees it. The time tool
     then accepts only a zone that lookup returned and sends back one day's row. Last, a grounding check refuses an answer
     whose times did not come from the tool.
+  - *v3.1* (`3.1.0`, the live demo) is version 3 with one more check: an answer with no tool call behind it may only ask for a
+    place or decline. It also answers in the language of the question. It has its own set of off-script questions.
 - **What Sentry sees.** The spans (`invoke_agent`, `chat`, `execute_tool`, token usage) come from the SDK's Pydantic AI
   integration. Our code adds the version, the model, the case and its expected zone to every span. After scoring, it adds
   the verdict, so "right" and "wrong place" can be filtered in Sentry. Failures we raise ourselves are grouped as one

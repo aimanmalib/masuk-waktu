@@ -1,11 +1,13 @@
 # Changelog
 
-Notable changes to Masuk Waktu. Versions are deploy tags of the hosted demo; the agent versions (v1, v2, v3) are Sentry
+Notable changes to Masuk Waktu. Versions are deploy tags of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
-- Agent version 3.1, release `masuk-waktu@3.1.0`, built and tested but not yet the live demo: an answer with no tool call behind it
+## v0.4.0 (2026-12-24)
+
+- Agent version 3.1, release `masuk-waktu@3.1.0`, is the live demo: an answer with no tool call behind it
   may only ask for a place or decline, anything else becomes a fixed sentence and one Sentry issue; answers follow the
   language of the question just asked; a whole state is asked about with one short list of places.
 - Sentry receives a fixed server name instead of the machine's own.
