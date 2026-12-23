@@ -4,7 +4,8 @@
   "versions": {
     "v1": { "release": "1.0.0", "prompt": "v1.md", "model": "70b" },
     "v2": { "release": "2.0.0", "prompt": "v2.md", "model": "70b" },
-    "v3": { "release": "3.0.0", "prompt": "v3.md", "model": "70b" }
+    "v3": { "release": "3.0.0", "prompt": "v3.md", "model": "70b" },
+    "v3.1": { "release": "3.1.0", "prompt": "v3.1.md", "model": "70b" }
   },
   "demo": { "version": "v3", "model": "70b" },
   "temperature": 0,

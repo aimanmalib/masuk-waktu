@@ -19,6 +19,7 @@ class Conversation:
     turns: list[list[ModelMessage]] = field(default_factory=list)  # each turn's own messages, oldest first
     resolved: set[str] = field(default_factory=set)  # zone codes find_zone found in any turn
     last_seen: float = 0.0
+    language: str | None = None  # of the latest question that showed one
 
     def history(self) -> list[ModelMessage]:
         """The messages the model is shown: the latest `max_turns` turns, whole, so no tool result loses its call."""

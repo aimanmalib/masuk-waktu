@@ -5,7 +5,11 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
-Nothing yet.
+- Agent version 3.1, release `masuk-waktu@3.1.0`, built and tested but not yet the live demo: an answer with no tool call behind it
+  may only ask for a place or decline, anything else becomes a fixed sentence and one Sentry issue; answers follow the
+  language of the question just asked; a whole state is asked about with one short list of places.
+- Sentry receives a fixed server name instead of the machine's own.
+- A set of 24 off-script questions and a runner that asks them to the live demo, once per release.
 
 ## v0.3.8 (2026-12-23)
 

@@ -14,6 +14,8 @@ uv run --locked --project agent python -m eval.sentry_pull --check
 uv run --locked --project agent python -m eval.live --check
 # The canary section (the live demo asked every morning) matches the committed eval/canary files.
 uv run --locked --project agent python -m eval.canary --check
+# The off-script section (questions the golden set does not have) matches the committed eval/results/offscript files.
+uv run --locked --project agent python -m eval.offscript --check
 
 [ -d node_modules ] || npm ci --no-audit --no-fund
 npm test

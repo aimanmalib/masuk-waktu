@@ -6,9 +6,9 @@ from datetime import datetime
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
+from . import grounding, language, scope
 from .budget import Budget
 from .conversations import Conversation
-from .grounding import check
 from .jakim import JakimClient
 from .models import MeteredModel, model_settings, workers_ai
 from .observability import annotate
@@ -17,8 +17,9 @@ from .settings import config, prompt
 from .tools import TOOLS, Deps
 from .zones import zone_table
 
-# Output checks per version: version 3 refuses an answer whose times JAKIM did not give (grounding.py).
-VALIDATORS = {"v3": [check]}
+# Output checks per version, in this order: version 3 refuses an answer whose times JAKIM did not give (grounding.py);
+# version 3.1 also one that no tool stands behind (scope.py), and sends back one in the wrong language (language.py).
+VALIDATORS = {"v3": [grounding.check], "v3.1": [grounding.check, scope.check, language.check]}
 
 
 def prayer_names() -> str:
@@ -27,15 +28,16 @@ def prayer_names() -> str:
     return ", ".join(f"{key} ({names['ms']} / {names['en']})" for key, names in prayers.items())
 
 
-def instructions(version: str, now: datetime) -> str:
+def instructions(version: str, now: datetime, lang: str | None = None) -> str:
     """The version's prompt with its placeholders filled in: today in Malaysia, and for some versions the zone
-    table (version 2) or the prayer keys (version 3), written from the data files."""
+    table (version 2), the prayer keys (version 3) or the language to answer in (version 3.1)."""
     text = prompt(config("agent")["versions"][version]["prompt"])
     fill = {
         "{today}": lambda: f"{now:%A, %-d %B %Y}",
         "{today_iso}": lambda: now.date().isoformat(),
         "{zones}": zone_table,
         "{prayers}": prayer_names,
+        "{language}": lambda: language.instruction(lang),
     }
     for name, value in fill.items():
         if name in text:
@@ -70,22 +72,27 @@ class PrayerAgent:
         for validator in VALIDATORS.get(version, []):
             self.agent.output_validator(validator)
 
-    async def ask(self, question: str, run: Run | None = None, conversation: Conversation | None = None) -> Run:
+    async def ask(
+        self, question: str, run: Run | None = None, conversation: Conversation | None = None, page_lang: str | None = None,
+    ) -> Run:
         """Answers one question. Pass your own `run` to keep the record when this raises. With a `conversation` the
-        model sees its earlier turns and may reuse the zones found in them; a failed turn is not added to it."""
+        model sees its earlier turns and may reuse the zones found in them; a failed turn is not added to it. `page_lang` is the
+        language of the page, used when neither the question nor the conversation shows one."""
         run = run or Run()
+        run.language = language.detect(question) or (conversation.language if conversation else None) or page_lang
         started = time.monotonic()
         try:
             result = await self.agent.run(
                 question,
-                deps=Deps(run, self.jakim, conversation.resolved if conversation else set()),
+                deps=Deps(run, self.jakim, conversation.resolved if conversation else set(), language=run.language),
                 model=MeteredModel(self.model, self.alias, self.budget, run),
-                instructions=instructions(self.version, self.jakim.now()),
+                instructions=instructions(self.version, self.jakim.now(), run.language),
                 message_history=conversation.history() if conversation else None,
             )
             run.answer = result.output
             if conversation is not None:
                 conversation.add(result.new_messages(), time.monotonic())
+                conversation.language = run.language
         finally:
             run.latency_ms = round((time.monotonic() - started) * 1000)
             annotate({

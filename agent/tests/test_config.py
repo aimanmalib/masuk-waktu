@@ -11,7 +11,7 @@ from masuk_waktu.settings import CONFIG_DIR, config
 
 def test_every_version_and_the_demo_use_a_known_model():
     agent, models = config("agent"), config("models")["models"]
-    assert set(agent["versions"]) == {"v1", "v2", "v3"}
+    assert set(agent["versions"]) == {"v1", "v2", "v3", "v3.1"}
     assert all(version["model"] in models for version in agent["versions"].values())
     assert agent["demo"]["version"] in agent["versions"] and agent["demo"]["model"] in models
 

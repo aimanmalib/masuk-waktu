@@ -1,5 +1,6 @@
 {
   "_about": "What the Sentry SDK sends. Prompts and answers are on, because the traces need them; visitor data is off.",
+  "server_name": "masuk-waktu",
   "traces_sample_rate": 1.0,
   "data_collection": {
     "gen_ai": {
@@ -31,6 +32,7 @@
     "ToolBudgetExceeded",
     "JakimNoRecord",
     "GroundingFailed",
+    "AnsweredWithoutTool",
     "BudgetExceeded",
     "QuotaReached"
   ],

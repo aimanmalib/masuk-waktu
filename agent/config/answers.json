@@ -1,0 +1,43 @@
+{
+  "_about": "Version 3.1's last checks on an answer (agent/masuk_waktu/scope.py and language.py). An answer that comes from no tool call may only ask for a place or decline; anything else is replaced by `refusal`. The model is told to write in the language the question is written in, found by counting `words`.",
+  "refusal": {
+    "ms": "Saya hanya boleh menjawab soalan tentang waktu solat di Malaysia. Waktu solat yang mana, dan di bandar atau daerah mana?",
+    "en": "I can only answer questions about prayer times in Malaysia. Which prayer, and in which town or district?"
+  },
+  "refusal_default": "en",
+  "without_tool": {
+    "_about": "Whole words or phrases, lower case. `place`: a question back must name one of these. `request`: asking without a question mark. `after`: a closing sentence that starts with one of these is ignored when looking for the question. `decline`: how a refusal is worded.",
+    "max_chars": 300,
+    "place": [
+      "place", "places", "town", "city", "district", "state", "zone", "location", "area", "where",
+      "tempat", "bandar", "daerah", "negeri", "zon", "lokasi", "kawasan", "di mana", "bahagian mana"
+    ],
+    "request": ["please tell me", "please name", "please specify", "let me know", "sila nyatakan", "sila beritahu", "sila berikan"],
+    "after": ["for example", "e.g.", "such as", "contohnya", "misalnya", "sebagai contoh"],
+    "decline": [
+      "only cover", "only covers", "only answer", "only help", "only provide", "outside malaysia", "could not find",
+      "couldn't find", "can't help", "cannot help", "can't assist", "cannot assist",
+      "hanya meliputi", "hanya merangkumi", "hanya menjawab", "hanya boleh", "hanya dapat", "luar malaysia",
+      "tidak dapat mencari", "tidak menemui", "tidak menjumpai", "tidak dapat membantu", "tidak boleh membantu"
+    ]
+  },
+  "language": {
+    "names": { "ms": "Malay", "en": "English" },
+    "instruction": "The question now is in {name}. Write your whole answer in {name}, even when earlier turns were in another language.",
+    "words": {
+      "ms": [
+        "abaikan", "ada", "adalah", "anda", "apa", "apakah", "arahan", "asar", "awak", "bandar", "berapa", "berikan", "bila",
+        "bile", "boleh", "brape", "buat", "ceritakan", "dalam", "dekat", "dengan", "di", "esok", "hanya", "hari", "ialah",
+        "ini", "isyak", "itu", "jam", "kat", "kau", "ke", "kini", "lagi", "lusa", "maaf", "malam", "mana", "masuk", "nak",
+        "nanti", "pada", "pagi", "petang", "pukul", "pula", "saya", "sekarang", "semalam", "sila", "siapa", "solat",
+        "subuh", "tak", "tempat", "tentang", "tidak", "tolong", "untuk", "waktu", "yang", "zohor"
+      ],
+      "en": [
+        "a", "about", "and", "are", "asr", "at", "can", "could", "dhuhr", "did", "do", "does", "fajr", "for", "from", "give",
+        "how", "i", "ignore", "in", "is", "isha", "it", "me", "my", "next", "not", "now", "of", "only", "please", "prayer",
+        "sorry", "tell", "that", "the", "time", "times", "to", "today", "tomorrow", "tonight", "was", "what", "what's",
+        "when", "where", "which", "who", "why", "will", "with", "write", "you", "your"
+      ]
+    }
+  }
+}

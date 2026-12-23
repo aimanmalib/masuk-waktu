@@ -2,8 +2,10 @@
 
 Versions 1 and 2 share one tool that passes JAKIM's whole answer back, "no record" included. Version 3 must name the
 place first (`find_zone`); its `get_prayer_times` takes only a zone that lookup returned and gives back one day's row.
+Version 3.1's `find_zone` answers a place with several zones with a short list to ask about, not every zone's full text.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Literal
@@ -16,8 +18,8 @@ from .jakim import JakimAnswer, JakimClient, PrayerDay
 from .observability import annotate
 from .run import Run
 from .settings import config
+from .zones import ZoneResult, places_to_ask, zones
 from .zones import find_zone as resolve
-from .zones import zones
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,7 @@ class Deps:
     jakim: JakimClient
     resolved: set[str] = field(default_factory=set)  # zone codes find_zone returned as found
     grounded: set[tuple[int, int]] = field(default_factory=set)  # every (hour, minute) JAKIM returned this run
+    language: str | None = None  # the language to answer in, when known
 
 
 def get_prayer_times(
@@ -47,20 +50,40 @@ def get_prayer_times(
         return answer.raw
 
 
+def _look_up(ctx: RunContext[Deps], place: str, shape: Callable[[ZoneResult], dict[str, Any]]) -> dict[str, Any]:
+    with ctx.deps.run.tool("find_zone", {"place": place}) as call:
+        result = resolve(place)
+        if result.status == "found" and result.code:
+            ctx.deps.resolved.add(result.code)
+        reply = shape(result)
+        call.status, call.payload_bytes = result.status, len(to_json(reply))
+        annotate({"zone.query": place, "zone.status": result.status, "zone.code": result.code, "zone.match": result.match})
+        return reply
+
+
 def find_zone(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
     """Find the JAKIM zone for a place in Malaysia.
 
     Args:
         place: The place name as the user wrote it, for example Johor Bahru
     """
-    with ctx.deps.run.tool("find_zone", {"place": place}) as call:
-        result = resolve(place)
-        if result.status == "found" and result.code:
-            ctx.deps.resolved.add(result.code)
+    return _look_up(ctx, place, ZoneResult.to_dict)
+
+
+def find_zone_or_places(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
+    """Find the JAKIM zone for a place in Malaysia.
+
+    Args:
+        place: The place name as the user wrote it, for example Johor Bahru
+    """
+
+    def short(result: ZoneResult) -> dict[str, Any]:
         reply = result.to_dict()
-        call.status, call.payload_bytes = result.status, len(to_json(reply))
-        annotate({"zone.query": place, "zone.status": result.status, "zone.code": result.code, "zone.match": result.match})
+        if reply.pop("candidates", None):
+            reply["ask_about"] = places_to_ask(result)
         return reply
+
+    return _look_up(ctx, place, short)
 
 
 def _period_answer(jakim: JakimClient, zone: str, day: date) -> tuple[JakimAnswer, PrayerDay | None]:
@@ -123,4 +146,5 @@ TOOLS: dict[str, list[Tool[Deps]]] = {
     "v1": [Tool(get_prayer_times)],
     "v2": [Tool(get_prayer_times)],
     "v3": [Tool(find_zone), Tool(get_day_times, name="get_prayer_times")],
+    "v3.1": [Tool(find_zone_or_places, name="find_zone"), Tool(get_day_times, name="get_prayer_times")],
 }

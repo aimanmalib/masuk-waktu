@@ -32,6 +32,8 @@ export type Reply = {
   conversation_id?: string;
   trace_id?: string;
   answer?: string | null;
+  /** The answer is the fixed sentence, not the model's words: it answered without looking anything up. */
+  refused?: boolean;
   card?: Card | null;
   happened?: Happened;
   error?: ErrorCode;

@@ -48,6 +48,7 @@ def init(environment: str, version: str, **options: Any) -> None:
             "dsn": os.environ.get("SENTRY_DSN"),
             "environment": environment,
             "release": release(version),
+            "server_name": settings["server_name"],  # else the SDK sends the machine's own host name
             "traces_sample_rate": settings["traces_sample_rate"],
             "data_collection": settings["data_collection"],
             "ignore_spans": [{"attributes": {"url.path": path}} for path in settings["ignore_paths"]],

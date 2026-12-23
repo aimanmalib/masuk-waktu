@@ -103,6 +103,13 @@ def find_zone(query: str) -> ZoneResult:
     return ZoneResult(query, "not_found", hint=[names[name][0].name for name in near])
 
 
+def places_to_ask(result: ZoneResult) -> list[str]:
+    """One place per zone of an ambiguous result, for the agent to ask about: the zone's first place that finds that zone
+    when the user answers with it. "Bahagian Sandakan" lies in two zones, so it is never offered."""
+    codes = [zone["code"] for zone in result.candidates]
+    return [next(name for name in zones()[code]["places"] if find_zone(name).code == code) for code in codes]
+
+
 def zone_table() -> str:
     """Version 2's prompt table, one zone per line, written from zones.json when the prompt is built."""
     return "\n".join(f"{zone['code']} | {zone['state']} | {zone['text']}" for zone in data("zones"))

@@ -1,0 +1,23 @@
+{
+  "conversation_id": "fixture-conversation-5",
+  "trace_id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+  "answer": "I can only answer questions about prayer times in Malaysia. Which prayer, and in which town or district?",
+  "refused": true,
+  "card": null,
+  "happened": {
+    "steps": [
+      {
+        "kind": "model",
+        "input_tokens": 880,
+        "output_tokens": 19,
+        "ms": 510
+      }
+    ],
+    "tool_calls": [],
+    "model_calls": 1,
+    "input_tokens": 880,
+    "output_tokens": 19,
+    "neurons": 24.453,
+    "latency_ms": 522
+  }
+}

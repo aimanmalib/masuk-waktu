@@ -42,10 +42,14 @@ def paths(value, prefix=""):
     return {prefix}
 
 
+def jokes(messages, info):
+    return ModelResponse([TextPart("Why did the bicycle fall over? It was two-tired!")])
+
+
 @pytest.fixture
 def client(outbox, budget, jakim):
-    def build(model):
-        return TestClient(create_app(PrayerAgent("v1", budget, jakim=jakim, model=FunctionModel(model))))
+    def build(model, version="v1"):
+        return TestClient(create_app(PrayerAgent(version, budget, jakim=jakim, model=FunctionModel(model))))
 
     return build
 
@@ -73,6 +77,13 @@ def test_the_web_fixtures_have_the_shape_the_agent_sends(client, fixture, model,
     expected = json.loads((FIXTURES / f"{fixture}.json").read_text())
     assert response.status_code == status
     assert paths(response.json()) == paths(expected)
+
+
+def test_the_refused_fixture_has_the_shape_and_the_words_the_agent_sends(client):
+    response = client(jokes, "v3.1").post("/ask", json=ASK)
+    expected = json.loads((FIXTURES / "refused.json").read_text())
+    assert response.status_code == 200 and paths(response.json()) == paths(expected)
+    assert (response.json()["refused"], response.json()["answer"]) == (True, expected["answer"])
 
 
 def test_the_budget_fixture_has_the_shape_the_agent_sends(client, budget):

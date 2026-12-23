@@ -18,6 +18,7 @@ from .budget import Budget, BudgetExceeded
 from .canary import Tickets
 from .conversations import Conversations
 from .run import Run, ToolCall
+from .scope import AnsweredWithoutTool, refusal
 from .settings import config
 from .zones import zones
 
@@ -84,9 +85,11 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
             with observability.traced_run(agent.version, agent.alias, {"ui.lang": body.lang}, joins=ticket) as trace:
                 reply["trace_id"] = trace.id
                 set_conversation_id(conversation)
-                await answering.ask(body.question, run, conversations.get(conversation))
+                await answering.ask(body.question, run, conversations.get(conversation), body.lang)
         except BudgetExceeded:
             return JSONResponse(reply | {"error": "budget"}, 503)
+        except AnsweredWithoutTool:  # an issue in Sentry; the visitor gets the fixed sentence, not the model's words
+            return JSONResponse(reply | {"answer": refusal(run.language), "refused": True, "card": None, "happened": happened(run)})
         except Exception:  # traced_run has sent it to Sentry; the visitor gets a reason code and the trace id
             return JSONResponse(reply | {"error": "failed", "happened": happened(run)}, 502)
         return JSONResponse(reply | {"answer": run.answer, "card": card(run), "happened": happened(run)})

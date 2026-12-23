@@ -43,6 +43,7 @@ class Run:
     neurons: float = 0
     latency_ms: int = 0
     answer: str | None = None
+    language: str | None = None  # of the question, for the versions that answer in it (language.py)
     zone: str | None = None
     day: PrayerDay | None = None
 
