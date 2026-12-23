@@ -71,6 +71,9 @@ def test_the_visitor_reads_the_fixed_sentence_in_the_questions_language(outbox, 
     "Sila nyatakan tempat di Malaysia.",
     "I only cover Malaysia's JAKIM zones.",
     "Saya hanya meliputi zon JAKIM di Malaysia.",
+    "I'm sorry, I can only assist with prayer times.",
+    "London is not in Malaysia, so I can't provide prayer times for it.",
+    "Singapura bukan di Malaysia, jadi saya tidak dapat memberikan waktu solatnya.",
 ])
 def test_asking_back_and_declining_need_no_tool(outbox, budget, jakim, answer):  # noqa: F811
     assert allowed(answer)

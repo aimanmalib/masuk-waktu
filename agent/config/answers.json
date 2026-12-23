@@ -17,8 +17,10 @@
     "decline": [
       "only cover", "only covers", "only answer", "only help", "only provide", "outside malaysia", "could not find",
       "couldn't find", "can't help", "cannot help", "can't assist", "cannot assist",
+      "only assist", "can't provide", "cannot provide", "unable to provide",
       "hanya meliputi", "hanya merangkumi", "hanya menjawab", "hanya boleh", "hanya dapat", "luar malaysia",
-      "tidak dapat mencari", "tidak menemui", "tidak menjumpai", "tidak dapat membantu", "tidak boleh membantu"
+      "tidak dapat mencari", "tidak menemui", "tidak menjumpai", "tidak dapat membantu", "tidak boleh membantu",
+      "hanya membantu", "tidak dapat memberikan", "tidak boleh memberikan"
     ]
   },
   "language": {
