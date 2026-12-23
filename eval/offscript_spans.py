@@ -6,7 +6,6 @@
 import json
 import os
 from collections import Counter
-from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -16,37 +15,33 @@ from .score import table
 from .sentry_pull import NEXT, options
 from .settings import ROOT
 
-FIELDS = ("trace", "span.op", "environment", "release")
+FIELDS = ("span.op", "environment", "release")
 
 
 def folder() -> Path:
     return ROOT / options()["dir"] / "offscript"
 
 
-def pages(client: Any, trace_ids: list[str]) -> Iterator[dict[str, Any]]:
-    """Every span of these traces, following the API's next-page links."""
-    url: str | None = f"{config('sentry')['api']['base_url']}/organizations/{os.environ['SENTRY_ORG']}/events/"
-    params: list[tuple[str, str]] | None = [
-        ("dataset", "spans"), ("statsPeriod", options()["stats_period"]), ("per_page", str(options()["per_page"])),
-        ("query", f"trace:[{','.join(trace_ids)}]"), *[("field", name) for name in FIELDS],
-    ]
-    while url:
-        response = client.get(url, params=params)
-        response.raise_for_status()
-        yield from response.json()["data"]
-        link = NEXT.search(response.headers.get("link", ""))
-        url, params = (link[1], None) if link else (None, None)
+def spans_of(client: Any, trace_id: str) -> list[dict[str, Any]]:
+    """The agent's spans of one trace. One trace per request: the API's pages have no fixed order, so spans of a longer
+    list would be missed on one page and counted twice on the next."""
+    ops = ",".join(config("sentry")["api"]["required_ops"])
+    response = client.get(
+        f"{config('sentry')['api']['base_url']}/organizations/{os.environ['SENTRY_ORG']}/events/",
+        params=[("dataset", "spans"), ("statsPeriod", options()["stats_period"]), ("per_page", str(options()["per_page"])),
+                ("query", f"trace:{trace_id} span.op:[{ops}]"), *[("field", name) for name in FIELDS]],
+    )
+    response.raise_for_status()
+    if NEXT.search(response.headers.get("link", "")):
+        raise ValueError(f"trace {trace_id} has more than one page of agent spans")
+    return response.json()["data"]
 
 
-def summarise(spans: Iterator[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Per trace: its environment, its release and how many spans it has of each kind an agent run makes."""
-    found: dict[str, dict[str, Any]] = {}
-    for span in spans:
-        trace = found.setdefault(span["trace"], {"environment": span["environment"], "release": span["release"],
-                                                 **dict.fromkeys(config("sentry")["api"]["required_ops"], 0)})
-        if span["span.op"] in trace:
-            trace[span["span.op"]] += 1
-    return found
+def summarise(spans: list[dict[str, Any]]) -> dict[str, Any]:
+    """One trace: its environment, its release and how many spans it has of each kind an agent run makes."""
+    ops = Counter(span["span.op"] for span in spans)
+    return {"environment": spans[0]["environment"], "release": spans[0]["release"],
+            **{op: ops[op] for op in config("sentry")["api"]["required_ops"]}}
 
 
 def pull(client: Any, runs: dict[str, list[dict[str, Any]]], out: Path) -> dict[str, int]:
@@ -56,9 +51,9 @@ def pull(client: Any, runs: dict[str, list[dict[str, Any]]], out: Path) -> dict[
     for run, rows in runs.items():
         target = out / f"{run}.json"
         kept = read(target)
-        wanted = [row["trace_id"] for row in rows if row["trace_id"] and row["trace_id"] not in kept]
-        for start in range(0, len(wanted), options()["batch"]):
-            kept.update(summarise(pages(client, wanted[start:start + options()["batch"]])))
+        for trace_id in [row["trace_id"] for row in rows if row["trace_id"] and row["trace_id"] not in kept]:
+            if spans := spans_of(client, trace_id):
+                kept[trace_id] = summarise(spans)
         target.write_text(json.dumps({"run": run, "traces": dict(sorted(kept.items()))}, indent=1) + "\n", encoding="utf-8")
         have[run] = len(kept)
     return have

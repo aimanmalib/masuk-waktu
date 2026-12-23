@@ -215,4 +215,10 @@ Questions the golden set does not have, asked to the live demo through the publi
 | short spelling | 3/3 |
 | mixed language | 2/2 |
 | language switch | 2/4 |
+
+Read back from the Sentry API, trace by trace. No tool = the trace has no `gen_ai.execute_tool` span, whatever the visitor was shown; the last column says what those questions called for.
+
+| Run | Release in Sentry | Environment | Traces in Sentry | Traces with no tool | What the question called for |
+| --- | --- | --- | --- | --- | --- |
+| `offscript-v3-20261224` | masuk-waktu@3.0.0 | demo | 24/24 | 7 | decline 7 |
 <!-- OFFSCRIPT:end -->

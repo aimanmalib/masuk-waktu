@@ -160,22 +160,26 @@ def test_the_section_counts_words_shown_without_a_tool_and_answers_the_check_sto
 
 def test_traces_with_no_tool_span_are_counted_from_sentry_not_from_the_file(tmp_path, monkeypatch):
     monkeypatch.setenv("SENTRY_ORG", "org")
-    found = {"a" * 32: ["gen_ai.invoke_agent", "gen_ai.chat"], "b" * 32: ["gen_ai.chat", "gen_ai.execute_tool", "http.client"]}
-    spans = [{"trace": trace, "span.op": op, "environment": "demo", "release": "masuk-waktu@3.0.0"} for trace, ops in found.items() for op in ops]
-    asked = []
+    found = {"a" * 32: ["gen_ai.invoke_agent", "gen_ai.chat"], "b" * 32: ["gen_ai.chat", "gen_ai.execute_tool"], "c" * 32: []}
 
     def handler(request):
-        asked.append(str(request.url))
-        first = "cursor" not in request.url.params
-        link = {"link": '<https://us.sentry.io/next?cursor=1>; rel="next"; results="true"'} if first else {}
-        return httpx.Response(200, json={"data": spans[:2] if first else spans[2:]}, headers=link)
+        [trace] = [t for t in found if t in request.url.params["query"]]  # one trace per request, or pages overlap
+        return httpx.Response(200, json={"data": [{"span.op": op, "environment": "demo", "release": "masuk-waktu@3.0.0"} for op in found[trace]]})
 
     runs = {"offscript-v3-20261216": [{"trace_id": t, "expect": e, "tool_calls": []} for t, e in
-                                     zip([*found, "c" * 32], ["decline", "answer", "ask"], strict=True)]}
+                                     zip(found, ["decline", "answer", "ask"], strict=True)]}
     client = httpx.Client(transport=httpx.MockTransport(handler))
-    assert offscript.spans.pull(client, runs, tmp_path) == {"offscript-v3-20261216": 2} and len(asked) == 2
+    assert offscript.spans.pull(client, runs, tmp_path) == {"offscript-v3-20261216": 2}
     text = "\n".join(offscript.spans.render(runs, tmp_path))
     assert "| `offscript-v3-20261216` | masuk-waktu@3.0.0 | demo | 2/3 | 1 | decline 1 |" in text
+
+
+def test_a_trace_that_needs_a_second_page_stops_the_read(tmp_path, monkeypatch):
+    monkeypatch.setenv("SENTRY_ORG", "org")
+    more = {"link": '<https://us.sentry.io/next>; rel="next"; results="true"'}
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200, json={"data": []}, headers=more)))
+    with pytest.raises(ValueError, match="more than one page"):
+        offscript.spans.pull(client, {"offscript-v3-20261216": [{"trace_id": "a" * 32}]}, tmp_path)
 
 
 def test_committed_section_is_current():
