@@ -1,0 +1,142 @@
+{
+  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `keep_out` lists rows that must never be published: they show the evaluation host's name.",
+  "column_px": 800,
+  "min_text_px": 11,
+  "max_width": 1000,
+  "pad": 12,
+  "panel_gap": 18,
+  "seam": 8,
+  "legend_px": 15,
+  "keep_out": {
+    "masuk-waktu-shot-02-tool-span.png": [[608, 632], [1942, 1986]],
+    "masuk-waktu-shot-03-no-record-200.png": [[608, 632], [1909, 1953]]
+  },
+  "shots": {
+    "masuk-waktu-shot-01-v1-green-trace.png": {
+      "scale": 1.2,
+      "panels": [
+        { "strips": [[280, 760], [1318, 1590]], "y": [58, 122] },
+        { "strips": [[281, 1061]], "y": [259, 451] },
+        { "strips": [[1080, 1570]], "y": [280, 518] }
+      ],
+      "marks": [
+        { "panel": 0, "box": [1529, 64, 1588, 86] },
+        { "panel": 1, "box": [392, 381, 668, 402] },
+        { "panel": 2, "box": [1092, 485, 1370, 511] }
+      ],
+      "legend": ["no issue raised", "the tool call succeeded", "the answer: the Maghrib of another zone"]
+    },
+    "masuk-waktu-shot-02-tool-span.png": {
+      "scale": 1.5,
+      "panels": [
+        { "strips": [[1080, 1570]], "y": [282, 456] },
+        { "strips": [[1080, 1570]], "y": [719, 742] },
+        { "strips": [[1080, 1570]], "y": [897, 940] },
+        { "strips": [[1080, 1570]], "y": [1094, 1377] },
+        { "strips": [[1080, 1570]], "y": [1503, 1568] },
+        { "strips": [[1080, 1570]], "y": [2053, 2140] }
+      ],
+      "marks": [
+        { "panel": 2, "box": [1268, 919, 1312, 939] },
+        { "panel": 3, "box": [1303, 1151, 1392, 1170] },
+        { "panel": 4, "box": [1268, 1525, 1300, 1544] }
+      ],
+      "legend": ["the right zone", "the zone the model asked for", "JAKIM: a real zone, so no error"]
+    },
+    "masuk-waktu-shot-03-no-record-200.png": {
+      "scale": 1.5,
+      "panels": [
+        { "strips": [[1080, 1570]], "y": [282, 456] },
+        { "strips": [[1080, 1570]], "y": [719, 742] },
+        { "strips": [[1080, 1570]], "y": [897, 940] },
+        { "strips": [[1080, 1570]], "y": [1094, 1343] },
+        { "strips": [[1080, 1570]], "y": [1470, 1535] },
+        { "strips": [[1080, 1570]], "y": [2020, 2106] }
+      ],
+      "marks": [
+        { "panel": 1, "box": [1268, 721, 1292, 741] },
+        { "panel": 3, "box": [1303, 1151, 1392, 1170] },
+        { "panel": 4, "box": [1268, 1492, 1348, 1511] }
+      ],
+      "legend": ["the span is ok", "a zone code that does not exist", "JAKIM has no record"]
+    },
+    "masuk-waktu-shot-04-agents-models.png": {
+      "scale": 1.14,
+      "panels": [{ "strips": [[280, 702], [717, 1139]], "y": [402, 795] }],
+      "marks": [
+        { "panel": 0, "box": [450, 418, 500, 438] },
+        { "panel": 0, "box": [841, 418, 921, 438] }
+      ],
+      "legend": ["model calls in the evaluation runs, by model", "tokens, by model"]
+    },
+    "masuk-waktu-shot-05-agents-tools.png": {
+      "scale": 1.0,
+      "smallest_text": 14,
+      "panels": [
+        { "strips": [[650, 1440]], "y": [60, 98] },
+        { "strips": [[624, 1574]], "y": [1442, 1581] }
+      ],
+      "marks": [
+        { "panel": 0, "box": [684, 67, 928, 91] },
+        { "panel": 1, "box": [690, 1448, 822, 1476] },
+        { "panel": 1, "box": [1501, 1494, 1562, 1520], "badge": "left" }
+      ],
+      "legend": ["every tool span", "one row per tool", "failed calls, almost all in one tool"]
+    },
+    "masuk-waktu-shot-06-issue-tool-budget.png": {
+      "scale": 1.3,
+      "panels": [
+        { "strips": [[278, 978]], "y": [58, 142] },
+        { "strips": [[278, 978]], "y": [260, 383] },
+        { "strips": [[788, 1236]], "y": [590, 613] },
+        { "strips": [[316, 1016]], "y": [724, 998] }
+      ],
+      "marks": [
+        { "panel": 1, "box": [292, 274, 357, 319], "badge": "left" },
+        { "panel": 2, "box": [909, 592, 1144, 611] },
+        { "panel": 3, "box": [412, 976, 972, 996] }
+      ],
+      "legend": ["one issue, every event", "the trace behind the latest one", "the limit that raised it"]
+    },
+    "masuk-waktu-shot-08-conversations.png": {
+      "scale": 1.15,
+      "panels": [{ "strips": [[290, 665], [865, 985], [1225, 1557]], "y": [292, 830] }],
+      "marks": [
+        { "panel": 0, "box": [432, 564, 521, 583], "badge": "below" },
+        { "panel": 0, "box": [386, 720, 529, 739] }
+      ],
+      "legend": ["\"Esok?\" (tomorrow) keeps JHR02, no new lookup", "turn three: the small model looks up the wrong place"]
+    },
+    "masuk-waktu-shot-09-dashboard.png": {
+      "scale": 1.15,
+      "panels": [
+        { "strips": [[280, 924]], "y": [251, 478] },
+        { "strips": [[940, 1584]], "y": [251, 480] },
+        { "strips": [[280, 924]], "y": [523, 752] },
+        { "strips": [[940, 1584]], "y": [523, 706] }
+      ],
+      "marks": [
+        { "panel": 0, "box": [494, 312, 586, 332] },
+        { "panel": 1, "box": [1545, 401, 1571, 421], "badge": "left" }
+      ],
+      "legend": ["the verdict, a tag on every judged trace", "version 2 carries the zone table in its prompt"]
+    },
+    "masuk-waktu-shot-11-v1-v3-zone.png": {
+      "scale": 1.35,
+      "panels": [
+        { "source": "masuk-waktu-shot-02-tool-span.png", "strips": [[1080, 1570]], "y": [1117, 1187],
+          "label": "Version 1, Llama 3.3 70B, 17 Dec 2026, trace d4781b7b" },
+        { "source": "masuk-waktu-shot-01-v1-green-trace.png", "strips": [[1080, 1570]], "y": [452, 518] },
+        { "source": "masuk-waktu-shot-08-conversations.png", "strips": [[290, 665], [1225, 1557]], "y": [326, 478],
+          "label": "Version 3, Llama 3.1 8B, 19 Dec 2026, trace bf35a31e" }
+      ],
+      "marks": [
+        { "panel": 0, "box": [1303, 1151, 1392, 1170] },
+        { "panel": 1, "box": [1092, 485, 1370, 511] },
+        { "panel": 2, "box": [432, 407, 521, 426], "badge": "below" },
+        { "panel": 2, "box": [299, 445, 600, 472] }
+      ],
+      "legend": ["JHR01: two islands", "their Maghrib", "JHR02: Johor Bahru", "its Maghrib that day"]
+    }
+  }
+}

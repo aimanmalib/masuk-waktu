@@ -15,6 +15,6 @@ def test_every_trace_id_in_the_shot_list_is_in_a_committed_result_file():
     assert {trace for trace in ids if f'"trace_id": "{trace}"' not in known} == set()
 
 
-def test_shot_files_are_named_for_the_drop_and_between_eight_and_ten():
+def test_shot_files_are_named_for_the_drop_and_between_eight_and_twelve():
     names = re.findall(r"`(masuk-waktu-shot-[a-z0-9-]+\.png)`", SHOTS.read_text(encoding="utf-8"))
-    assert 8 <= len(names) <= 10 and len(set(names)) == len(names)
+    assert 8 <= len(names) <= 12 and len(set(names)) == len(names)

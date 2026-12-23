@@ -3,6 +3,7 @@
 // Placeholders `<<TBD …>>` mark what waits for the version 2 and 3 runs; the length limit applies once none is left.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,7 +64,7 @@ test("every trace id is in a committed result file", () => {
 });
 
 test("images: at most twelve, all from /post/, each already there or on the screenshot list", () => {
-  const images = [...body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
+  const images = [...body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1].split("?")[0]);
   assert.ok(images.length > 0 && images.length <= IMAGES_MAX, `${images.length} images`);
   assert.deepEqual(images.filter((src) => !src.startsWith(SITE)), []);
   const unknown = images.map((src) => src.slice(SITE.length))
@@ -71,6 +72,17 @@ test("images: at most twelve, all from /post/, each already there or on the scre
   assert.deepEqual(unknown, []);
   if (placeholders === 0) {
     assert.deepEqual(images.map((src) => src.slice(SITE.length)).filter((n) => !existsSync(join(root, "public", "post", n))), []);
+  }
+});
+
+// The CDN keeps an image for hours: a changed picture needs a changed address (scripts/post_shots.py stamp).
+test("every image address carries the hash of the file it shows", () => {
+  const images = [...body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => new URL(m[1]))
+    .filter((url) => existsSync(join(root, "public", url.pathname)));
+  assert.ok(images.length > 0);
+  for (const url of images) {
+    const hash = createHash("sha256").update(readFileSync(join(root, "public", url.pathname))).digest("hex");
+    assert.equal(url.searchParams.get("v"), hash.slice(0, 10), `${url.pathname}: run scripts/post_shots.py stamp`);
   }
 });
 

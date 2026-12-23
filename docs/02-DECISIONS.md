@@ -710,3 +710,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   also rewrites the canary section of `docs/MEASUREMENTS.md`; the gate checks that section. Files there are never changed.
 - **Overrides:** the demo cap of D32.
 - **Undo:** remove the `eval.canary` line from `scripts/eval_daily.sh`; set the caps back in `agent/config/limits.json`.
+
+## D42. Screenshots cut to the panel they are about, with numbered marks (23 Dec 2026)
+
+- **Why:** the eight Sentry screenshots were whole 1,600 px pages, two of them over 2,100 px tall. In an 800 px column their
+  text was about 6 px high, and shots 02 and 03 showed the name of the machine the evaluation ran on.
+- **What:** `scripts/post_shots.py cut` makes every published shot from its full capture. `design/post-shots.json` holds the
+  crops, the marks and the one-line legends. A dashed line shows where part of the page was left out. Nothing inside a
+  panel is redrawn. File names are unchanged; the widest is under 1,000 px and the smallest Sentry text is at least 11 px in
+  an 800 px column. Both limits are in the config and held by `agent/tests/test_post_shots.py`.
+- **Host name:** the rows that show it are on a keep-out list; the script refuses a panel that touches one, and so does the test.
+  The full captures are not in the working tree any more. Earlier commits still hold them, and history is not rewritten here.
+- **Version 1 against version 3:** `masuk-waktu-shot-11-v1-v3-zone.png` puts pieces of shots 01, 02 and 08 under each other.
+  The runs differ in model, day and language, so each half is labelled with its version, model, date and trace.
+- **Addresses:** `scripts/post_shots.py stamp` puts the first ten characters of the file's SHA-256 on every image address,
+  because the CDN keeps images for hours. A test compares them with the files.
+- **Explore shot:** requested in `docs/submission/SHOTS.md`. The verdict is stored as a boolean, so the plain search
+  `eval.correct:false` finds no span through the API; the list gives the typed form, which finds the wrong answers.
+- **Undo:** revert the commit and deploy; do not bring back shots 02 and 03 as they were.

@@ -7,6 +7,13 @@ releases and are described in the [README](README.md#how-it-works).
 
 Nothing yet.
 
+## v0.3.7 (2026-12-23)
+
+- The write-up's Sentry screenshots are cut to the panel they are about, at most 1,000 px wide, with numbered marks and a
+  one-line legend; rows that named the evaluation machine are gone.
+- A new picture sets version 1's zone for Johor Bahru above version 3's.
+- Image addresses in the write-up carry the hash of their file, so a changed picture is never served from an old cache.
+
 ## v0.3.6 (2026-12-23)
 
 - The canary's daily cap is 1,600 Neurons, and the demo's 7,600: the first value stopped the last question of the first

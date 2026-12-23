@@ -27,11 +27,26 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 | `masuk-waktu-shot-08-conversations.png` | **later** (after the conversation runs): the Conversations view with one scripted conversation open, three turns under one `gen_ai.conversation.id` ("Maghrib di Johor Bahru hari ini?" → "Esok?" → another place) | Sidebar: Explore → Agents → **Conversations**; environment `eval` |
 | `masuk-waktu-shot-09-dashboard.png` | Custom dashboard "Masuk Waktu by release": the four tables (answers judged correct, average input tokens, p95 invoke_agent duration, tool spans with an error), period 14 days | `https://aimanmalib.sentry.io/dashboard/11120195/?statsPeriod=14d` (sidebar: Dashboards → "Masuk Waktu by release") |
 | `masuk-waktu-shot-10-alert-email.png` | **later**, only if it has been sent: the Sentry e-mail from the alert "Masuk Waktu: new issue in demo", cropped to the message (no inbox list, no addresses) | The mailbox of the Sentry account; search for `Masuk Waktu: new issue in demo` |
+| `masuk-waktu-shot-12-explore-failures.png` | **new, 23 Dec**: Explore, Traces, the wrong answers of the evaluation runs grouped by `release` and `eval.failure`, tab **Aggregates**, with the search bar and the whole table in the frame (11 rows when read through the API on 23 Dec 2026, the largest `1.0.0` / `wrong_zone_valid`) | See "The Explore shot" below |
+
+## The Explore shot
+
+1. Sidebar: Explore → Traces. Project `masuk-waktu-agent`, environment `eval`, period 14D (take it before 30 Dec 2026).
+2. Search: `span.op:function tags[eval.correct,boolean]:false`. The verdict is stored as a boolean, so the plain
+   `eval.correct:false` finds nothing. If the search bar refuses the typed form, `span.op:function has:eval.failure
+   !eval.failure:ok` returns the same rows.
+3. Group By `release`, then Add Group `eval.failure`. Visualize `count` of `spans`. Sort by `count(spans)`, descending.
+4. Open the **Aggregates** tab, wait for the table, and take the whole page at 1600 px wide.
+5. Do not open a span: its attribute list shows the name of the machine the evaluation ran on.
 
 ## After the drop
 
-The builder copies the files into `public/post/`, checks each one against this list and writes the captions (trace id
-and one sentence) into the write-up.
+The builder checks each capture against this list, cuts it to the panel it is about with `scripts/post_shots.py cut
+<captures-dir>` (crops, marks and legends in `design/post-shots.json`), writes the caption into the write-up, and runs
+`scripts/post_shots.py stamp`, which gives every image address the hash of its file. The full captures stay out of the
+repository.
+
+`masuk-waktu-shot-11-v1-v3-zone.png` is not a new capture: it sets pieces of shots 01, 02 and 08 under each other.
 
 ## What arrived (19 Dec 2026)
 

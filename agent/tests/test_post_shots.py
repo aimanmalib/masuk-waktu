@@ -1,0 +1,67 @@
+"""The write-up's screenshots: what design/post-shots.json publishes, and that the committed pictures were cut from it."""
+
+import copy
+import importlib.util
+import struct
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("post_shots", ROOT / "scripts" / "post_shots.py")
+post_shots = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(post_shots)
+CONFIG = post_shots.load()
+SHOTS = CONFIG["shots"]
+
+
+def test_no_panel_shows_a_row_with_the_host_name():
+    assert set(CONFIG["keep_out"]) == {"masuk-waktu-shot-02-tool-span.png", "masuk-waktu-shot-03-no-record-200.png"}
+    assert post_shots.exposed(CONFIG) == []
+
+
+@pytest.mark.parametrize("via_source", [False, True])
+def test_a_panel_over_a_kept_out_row_is_found(via_source):
+    config = copy.deepcopy(CONFIG)
+    owner = "masuk-waktu-shot-02-tool-span.png"
+    name = "masuk-waktu-shot-11-v1-v3-zone.png" if via_source else owner
+    panel = {"strips": [[1080, 1570]], "y": [600, 620]} | ({"source": owner} if via_source else {})
+    config["shots"][name]["panels"].append(panel)
+    assert len(post_shots.exposed(config)) == 1
+
+
+@pytest.mark.parametrize("name", SHOTS)
+def test_the_committed_picture_has_the_size_the_config_gives(name):
+    head = (ROOT / "public" / "post" / name).read_bytes()[:24]
+    assert head[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", head[16:24]) == post_shots.layout(CONFIG, SHOTS[name])["size"]
+
+
+@pytest.mark.parametrize("name", SHOTS)
+def test_width_text_size_and_marks_are_within_the_limits(name):
+    shot = SHOTS[name]
+    plan = post_shots.layout(CONFIG, shot)
+    assert plan["size"][0] <= CONFIG["max_width"]
+    assert post_shots.text_px(CONFIG, shot) >= CONFIG["min_text_px"]
+    assert len(shot["marks"]) == len(shot["legend"]) > 0
+    for mark in shot["marks"]:
+        post_shots.mark_box(shot, plan["places"], mark)
+
+
+def test_every_published_sentry_shot_is_cut_from_the_config():
+    assert {file.name for file in (ROOT / "public" / "post").glob("masuk-waktu-shot-*.png")} == set(SHOTS)
+
+
+def test_a_mark_outside_its_panel_is_refused():
+    shot = copy.deepcopy(SHOTS["masuk-waktu-shot-02-tool-span.png"])
+    shot["marks"][0]["box"] = [1268, 100, 1312, 120]
+    with pytest.raises(ValueError):
+        post_shots.mark_box(shot, post_shots.layout(CONFIG, shot)["places"], shot["marks"][0])
+
+
+def test_stamp_replaces_an_old_hash_and_leaves_other_addresses_alone():
+    name = next(iter(SHOTS))
+    base = f"https://example.org/post/{name}"
+    once = post_shots.stamped(f"![a]({base}?v=0000000000) https://example.org/post/missing.png")
+    assert "0000000000" not in once and f"{name}?v=" in once and once.endswith("/missing.png")
+    assert post_shots.stamped(once) == once

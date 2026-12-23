@@ -2,7 +2,7 @@
 title: Every span was green, and my prayer-times agent still sent Johor Bahru to an island
 published: false
 tags: devchallenge, sentrychallenge, ai, python
-cover_image: https://masuk-waktu.sasateguh.com/post/cover.png
+cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=843318d4b6
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
@@ -13,7 +13,7 @@ Masuk Waktu is a small agent that answers prayer-time questions for places in Ma
 
 It is also a tracing case study. The first version failed most questions while every span stayed green. I built three versions, each a Sentry release, and scored all three on the same 52 questions with an answer key taken from JAKIM's own text.
 
-![the stage after Play: version 1 says Maghrib 18:58 for an island zone, five minutes before JAKIM's 19:03 for Johor Bahru; versions 2 and 3 both match JAKIM on their own day](https://masuk-waktu.sasateguh.com/post/hero-stage.png)
+![the stage after Play: version 1 says Maghrib 18:58 for an island zone, five minutes before JAKIM's 19:03 for Johor Bahru; versions 2 and 3 both match JAKIM on their own day](https://masuk-waktu.sasateguh.com/post/hero-stage.png?v=62ae7693e2)
 
 ## Demo
 
@@ -124,32 +124,35 @@ USD is the Workers Paid rate of $0.011 per 1,000 Neurons; the runs themselves us
 - **Version 3** takes the choice away from the model. `find_zone(place)` matches the place against JAKIM's own zone text (exact, then aliases with a written reason, then a strict fuzzy match) and asks back when a place fits no zone or two. `get_prayer_times(zone, date)` accepts only a zone that lookup returned in this question, refuses a non-existent code with `ModelRetry` before it reaches JAKIM, raises `JakimNoRecord` on "no record", and returns one day's row, at most `600` bytes. A grounding check rejects any answer whose clock times did not come from that row.
 - **Same assertion, new trace.** Johor Bahru on version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`: `find_zone("Johor Bahru")` returns JHR02, `get_prayer_times` asks JAKIM for that zone and that day only, and the answer is 19:04, JAKIM's Maghrib for JHR02 on the day of the run.
 
+![version 1 asks for zone JHR01, version 3 for JHR02](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=41d1f4b433)
+*Same question, both from Sentry: version 1 asks for `JHR01`, version 3 for `JHR02`.*
+
 Other entries compare releases by errors and tokens. What I add is the answer key: every case is checked against an outside official source and the verdict is a tag on the trace, so the release comparison is about correctness. It also answers a cost question: on version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: for "tomorrow" questions it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
 
 ## Traces and Screenshots
 
-![v1 Johor Bahru trace, every span green](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-01-v1-green-trace.png)
+![v1 Johor Bahru trace, every span green](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-01-v1-green-trace.png?v=4863a65839)
 *Version 1, trace `d4781b7b3e384905bab859901ad00dde`: the whole tree is green while the answer is JHR01's Maghrib.*
 
-![the execute_tool span with zone JHR01](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-02-tool-span.png)
+![the execute_tool span with zone JHR01](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-02-tool-span.png?v=225b4cc13e)
 *The same trace, tool span open: the model's argument is `JHR01`, and JAKIM said `OK!`.*
 
-![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png)
+![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png?v=557f11e80b)
 *Trace `230c03ec7dd54db2a9dd80a4007dfe59`: a code that does not exist, a green span, and a time in the answer anyway.*
 
-![AI Agents overview: LLM calls and tokens by model](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-04-agents-models.png)
+![AI Agents overview: LLM calls and tokens by model](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-04-agents-models.png?v=d8e6cbff83)
 *Sentry's own AI Agents overview for the `eval` environment: model calls and tokens per model.*
 
-![tool spans grouped by tool name](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png)
+![tool spans grouped by tool name](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png?v=2acab127b4)
 *Explore, Traces: `gen_ai.execute_tool` spans grouped by `gen_ai.tool.name`, so `get_prayer_times` and `find_zone` each get their calls, durations and failure rate.*
 
-![ToolBudgetExceeded issue](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-06-issue-tool-budget.png)
+![ToolBudgetExceeded issue](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-06-issue-tool-budget.png?v=7bda297aca)
 *`ToolBudgetExceeded`: one issue for every run that went past the tool-call limit, grouped by class. The latest event links to trace `3d6e2b07be8c4517a3a0f56fbe70bd8a`.*
 
-![Conversations view, three turns](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-08-conversations.png)
-*One scripted conversation on version 3 with Llama 3.1 8B: three turns, three traces, one conversation id. "Esok?" keeps JHR02 without a new lookup; on the third turn the small model looked up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`), one reason the demo runs the 70B model.*
+![Conversations view, three turns](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-08-conversations.png?v=36985b26e4)
+*One scripted conversation on version 3 with Llama 3.1 8B: three turns, one conversation id. "Esok?" keeps JHR02 without a new lookup; on the third turn the small model looked up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`).*
 
-![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png)
+![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png?v=0cb08dba43)
 *The dashboard "Masuk Waktu by release": answers judged correct, input tokens, p95 duration and tool errors per release.*
 
 ## Bonus
