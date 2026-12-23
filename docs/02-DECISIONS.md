@@ -828,3 +828,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   inline script. A choice equal to the device's setting is forgotten instead of stored.
 - **Not redrawn yet:** the README pictures and the film's first seconds show the earlier home page.
 - **Undo:** `git revert` this change; for the theme alone, `theme` back to `light` and `npm run tokens`.
+
+## D48. One issue may be public, no trace is (24 Dec 2026)
+
+- **Decision:** the write-up may link to Sentry's public page for one issue, `AnsweredWithoutTool` (`MASUK-WAKTU-AGENT-B`). The account
+  owner's session switches it on by hand (steps in `docs/submission/SHOTS.md`). No link by 26 Dec 2026, 12:00 in Malaysia: the write-up
+  goes out without it, and the screenshots stay the evidence.
+- **What the page gives away, checked first:** Sentry's source (`SharedEventSerializer`) leaves out tags, contexts, user and breadcrumbs.
+  In the issue's latest event, our Cloudflare account number is in the breadcrumbs only; the part that remains has the exception, the
+  stack trace (lines of this repository and its libraries, no variable values) and the container's own `/ask` address. No question, host name or e-mail address.
+- **Why not a trace:** the `http.client` spans hold the model provider's address, and the account number is part of it.
+- **The page follows the latest event,** so the link is read again without a login before it goes into the write-up.
+- **Undo:** switch Share off on the issue, and take the line out of the write-up.

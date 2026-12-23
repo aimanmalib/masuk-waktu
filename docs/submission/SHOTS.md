@@ -50,6 +50,17 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 4. No e-mail there? Take the issue page instead, under the same file name: `https://aimanmalib.sentry.io/issues/7914850002/`, with
    the title, the event count and "First seen" in the frame.
 
+## The shared issue
+
+Optional. Sentry can publish one issue on a page that needs no login, so a judge can open the real thing.
+
+1. Open `https://aimanmalib.sentry.io/issues/7914850002/` (`AnsweredWithoutTool`, short id `MASUK-WAKTU-AGENT-B`). No other issue.
+2. Press **Share** at the top right, switch on the public link ("Share with anyone", "Publish", or similar), and copy that link. It
+   looks like `https://aimanmalib.sentry.io/share/issue/<32 characters>/`. An `/issues/…` address is not the public one.
+3. Open the link in a private window: the title and the stack trace must show without a login.
+4. Put the link, alone on one line, in the file drop as `masuk-waktu-share-issue.txt`. Do not share a trace: its spans carry the model
+   provider's address with our account number in it.
+
 ## After the drop
 
 The builder checks each capture against this list, cuts it to the panel it is about with `scripts/post_shots.py cut
