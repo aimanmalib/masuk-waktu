@@ -694,11 +694,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   `environment` on issues. A second SDK client or a second container was not needed, and the agent under test stays the
   one that serves visitors.
 - **Alert:** none added. The one alert watches `demo`; canary failures are filed under `canary`.
-- **Caps:** the canary has its own 1,200 Neurons a day (12 questions at about 80, plus the guard's reserve for a
-  full-length answer). The demo goes from 9,000 to 8,000 so that all caps still sum to under the free 10,000 (9,700).
+- **Caps:** the canary has its own 1,600 Neurons a day and the demo goes from 9,000 to 7,600, so that all caps still sum
+  to under the free 10,000 (9,700). The first value, 1,200, came from the live check's average of 80 a question and was
+  too small: on the first day three questions cost 117 to 121, and the cap refused the twelfth. A test now holds the
+  cap to the dearest measured question times the number of questions, plus the guard's reserve.
+- **First day (23 Dec 2026, 14:40 UTC, v0.3.5):** 11 of 12 right; the twelfth is that budget refusal, not an answer. It stays
+  in the file and counts as not right, and the section has a column for budget refusals. All 12 agent runs joined their
+  trace; read back from the Sentry API, trace `f9d9d3ac5e5e44de91a2a7a3ec66c247` has the verdict on its root and the
+  agent's spans under it, all in `canary`.
 - **Rate limit:** the canary keeps to the visitor limit in `limits.json`, so 12 questions take a little over ten minutes.
 - **Dashboard:** `scripts/sentry_setup.py` now adds widgets an existing board lacks. "Daily canary on the live demo,
-  judged correct" is the fifth; its id is below. The first widget counts evaluation spans (`span.op:function`), so the
+  judged correct" is the fifth (widget 2528472 on dashboard 11120195). The first widget counts evaluation spans (`span.op:function`), so the
   canary does not mix into the per-release scores.
 - **Evidence:** a day is written to `eval/raw/` and copied to `eval/canary/` by `python -m eval.canary --promote`, which
   also rewrites the canary section of `docs/MEASUREMENTS.md`; the gate checks that section. Files there are never changed.

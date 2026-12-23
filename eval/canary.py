@@ -148,7 +148,7 @@ def render(days: dict[str, list[dict[str, Any]]]) -> str:
     lines += [f"{len(spec()['cases'])} golden-set questions, each for a different zone, asked to the live demo through the "
               "public site and judged against the times JAKIM gives for that day. Every question is one trace in the "
               "Sentry environment `canary`, with the verdict on its root span. Seconds = the whole request, as the asker "
-              "saw it.", "", f"Days: {len(days)}. Right answers: {right} of {len(rows)}.", ""]
+              "saw it. Budget refusals = answers the canary's own daily Neuron cap stopped; they count as not right.", "", f"Days: {len(days)}. Right answers: {right} of {len(rows)}.", ""]
     body = []
     for name, day in days.items():
         seconds, langs = [row["seconds"] for row in day], Counter(row["lang"] for row in day)
@@ -157,10 +157,10 @@ def render(days: dict[str, list[dict[str, Any]]]) -> str:
             f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}", ", ".join(sorted({row["release"] for row in day})),
             f"{sum(row['correct'] for row in day)}/{len(day)}", failures(day), f"{langs['ms']} / {langs['en']}",
             f"{number(percentile(seconds, 0.5), 1)} / {number(percentile(seconds, 0.95), 1)}",
-            f"{sum(row['joined'] for row in day)}/{len(day)}", number(sum(row["neurons"] or 0 for row in day), 1),
+            f"{sum(row['joined'] for row in day)}/{len(day)}", sum(row["error"] == "budget" for row in day), number(sum(row["neurons"] or 0 for row in day), 1),
         ])
     lines += table(["Day (Malaysia)", "Release", "Right", "Failures", "Questions BM / EN", "Seconds p50 / p95",
-                    "Agent spans in the same trace", "Neurons"], body)
+                    "Agent spans in the same trace", "Budget refusals", "Neurons"], body)
     return "\n".join([*lines, END])
 
 

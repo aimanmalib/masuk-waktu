@@ -1,9 +1,10 @@
 {
-  "_about": "The daily canary (eval/canary.py): these golden-set questions go to the live demo once a day, through the public site, and are judged against JAKIM's times for that day. Twelve places in twelve zones, half in each language. Change a value here; no code change.",
+  "_about": "The daily canary (eval/canary.py): these golden-set questions go to the live demo once a day, through the public site, and are judged against JAKIM's times for that day. Twelve places in twelve zones, half in each language. neurons_per_question is the dearest one measured (23 Dec 2026); the canary cap in limits.json must hold that for every question. Change a value here; no code change.",
   "site": "https://masuk-waktu.sasateguh.com",
   "user_agent": "masuk-waktu/1.0",
   "timeout_seconds": 60,
   "rate_retries": 3,
+  "neurons_per_question": 121,
   "raw_prefix": "canary-",
   "results_dir": "eval/canary",
   "cases": [

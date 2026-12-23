@@ -5,6 +5,15 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+Nothing yet.
+
+## v0.3.6 (2026-12-23)
+
+- The canary's daily cap is 1,600 Neurons, and the demo's 7,600: the first value stopped the last question of the first
+  canary day. The measurements show budget refusals in a column of their own.
+
+## v0.3.5 (2026-12-23)
+
 - A daily canary: twelve golden-set questions asked to the live demo every morning and judged against JAKIM's times for
   that day, each one a trace in the Sentry environment `canary` with the verdict on its root span.
 - The canary has its own cap of 1,200 Neurons a day; the demo's goes from 9,000 to 8,000.

@@ -54,4 +54,4 @@ def test_pinned_sentry_records_a_pydantic_ai_run(outbox):
 def test_after_the_last_evaluation_run_the_demo_has_the_cap():
     # PRD 4.5: once the evaluation runs are over, their Neurons go to the demo (D32), less the canary's share (D41).
     caps = json.loads((CONFIG_DIR / "limits.json").read_text(encoding="utf-8"))["daily_neurons"]
-    assert caps["demo"] >= 8000 > caps["canary"] > caps["eval"] == 0
+    assert caps["demo"] > caps["canary"] > caps["eval"] == 0

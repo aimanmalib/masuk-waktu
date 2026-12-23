@@ -14,8 +14,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from eval import canary  # noqa: E402
+from masuk_waktu.budget import neurons  # noqa: E402
 from masuk_waktu.canary import Tickets  # noqa: E402
-from masuk_waktu.settings import config  # noqa: E402
+from masuk_waktu.settings import CONFIG_DIR, config  # noqa: E402
 
 CASE = "jb-maghrib-en"
 
@@ -132,16 +133,19 @@ def test_only_finished_days_are_kept_and_never_changed(spec, tmp_path):
 
 
 def test_the_section_counts_days_and_right_answers():
-    row = {"lang": "ms", "release": "r", "correct": True, "failure": "ok", "seconds": 2.0, "joined": True, "neurons": 80.0}
-    text = canary.render({"canary-20261223": [row, row | {"correct": False, "failure": "wrong_date"}], "canary-20261224": [row]})
+    row = {"lang": "ms", "release": "r", "correct": True, "failure": "ok", "seconds": 2.0, "joined": True, "error": None, "neurons": 80.0}
+    text = canary.render({"canary-20261223": [row, row | {"correct": False, "failure": "error", "error": "budget"}], "canary-20261224": [row]})
     assert "Days: 2. Right answers: 2 of 3." in text
-    assert "| 2026-12-23 | r | 1/2 | wrong_date 1 | 2 / 0 | 2.0 / 2.0 | 2/2 | 160.0 |" in text
+    assert "| 2026-12-23 | r | 1/2 | error 1 | 2 / 0 | 2.0 / 2.0 | 2/2 | 1 | 160.0 |" in text
 
 
 def test_the_configured_questions_are_known_and_fit_the_cap():
     cases, names = canary.golden(), canary.spec()["cases"]
     assert len(set(names)) == len(names) == len({cases[name]["expected_zone"] for name in names})
     assert {cases[name]["lang"] for name in names} == {"ms", "en"}
+    limits = json.loads((CONFIG_DIR / "limits.json").read_text(encoding="utf-8"))  # the live file, not the test caps
+    reserve = neurons(config("agent")["demo"]["model"], 0, config("agent")["max_tokens"])  # the guard keeps this free
+    assert len(names) * canary.spec()["neurons_per_question"] + reserve <= limits["daily_neurons"]["canary"]
 
 
 def test_committed_section_is_current():
