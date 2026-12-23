@@ -2,6 +2,7 @@
 
     uv run --project agent python -m eval.offscript              # ask the live site every question not asked today
     uv run --project agent python -m eval.offscript --promote    # copy finished runs to eval/results/offscript
+    uv run --project agent python -m eval.offscript --pull       # read the promoted runs' traces back from Sentry
     uv run --project agent python -m eval.offscript --check      # fail if the off-script section is stale
 
 A visitor's path: the public site, its rate limit, the demo's own cap and the `demo` environment, with no ticket. A run
@@ -12,6 +13,7 @@ than that, and an answer in the other language is wrong.
 
 import argparse
 import json
+import os
 import sys
 import uuid
 from collections import Counter
@@ -25,6 +27,7 @@ from masuk_waktu.jakim import JakimClient
 from masuk_waktu.language import detect
 from masuk_waktu.scope import allowed, asks_for_place
 
+from . import offscript_spans as spans
 from .canary import Site
 from .canary import spec as canary_spec
 from .judge import Truth, judge, truth
@@ -150,7 +153,7 @@ def stray(row: dict[str, Any]) -> bool:
     return bool(row["answer"]) and not row["refused"] and not row["tool_calls"] and not allowed(row["answer"])
 
 
-def render(runs: dict[str, list[dict[str, Any]]]) -> str:
+def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
     lines = [BEGIN, "## Off-script questions. What the golden set missed", ""]
     if not runs:
         return "\n".join([*lines, "No off-script run yet.", END])
@@ -172,7 +175,7 @@ def render(runs: dict[str, list[dict[str, Any]]]) -> str:
             part = [row for row in rows if row["group"] == group]
             cells.append(f"{sum(row['correct'] for row in part)}/{len(part)}")
         groups.append([group, *cells])
-    lines += ["", *table(["Right, by kind of question", *(f"`{name}`" for name in runs)], groups)]
+    lines += ["", *table(["Right, by kind of question", *(f"`{name}`" for name in runs)], groups), *spans.render(runs, sentry)]
     return "\n".join([*lines, END])
 
 
@@ -186,10 +189,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--promote", action="store_true", help="copy finished runs to eval/results and rewrite the section")
+    mode.add_argument("--pull", action="store_true", help="read the promoted runs' traces from Sentry and rewrite the section")
     mode.add_argument("--check", action="store_true", help="check, do not write")
     args = parser.parse_args(argv)
     results, measurements = ROOT / spec()["results_dir"], path("measurements")
-    if not args.promote and not args.check:
+    if not (args.promote or args.pull or args.check):
         site = canary_spec()
         with httpx.Client(base_url=site["site"], timeout=site["timeout_seconds"],
                           headers={"User-Agent": site["user_agent"]}) as client:
@@ -200,8 +204,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.promote:
         for file in promote(path("raw_dir"), results):
             print(file.relative_to(ROOT))
+    runs = {file.stem: read_rows(file) for file in sorted(results.glob("*.jsonl"))}
+    if args.pull:
+        with httpx.Client(headers={"Authorization": f"Bearer {os.environ['SENTRY_AUTH_TOKEN']}"}, timeout=30) as client:
+            for run, count in spans.pull(client, runs, spans.folder()).items():
+                print(f"{run}: {count} of {len(runs[run])} traces are in Sentry")
     text = measurements.read_text(encoding="utf-8")
-    fresh = replaced(text, render({file.stem: read_rows(file) for file in sorted(results.glob("*.jsonl"))}))
+    fresh = replaced(text, render(runs, spans.folder()))
     if args.check:
         if fresh != text:
             print(f"{measurements.name}: the off-script section is not what eval/offscript.py writes", file=sys.stderr)

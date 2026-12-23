@@ -152,10 +152,30 @@ def test_the_section_counts_words_shown_without_a_tool_and_answers_the_check_sto
     old, _ = offscript.ask_all(site([said(JOKE), said("Which town?")])[0], jakim_day[0], tmp_path)
     fixed = said(config("answers")["refusal"]["en"], refused=True)
     new, _ = offscript.ask_all(site([fixed, said("Which town?")], "masuk-waktu@3.1.0")[0], jakim_day[0], tmp_path)
-    text = offscript.render({file.stem: offscript.read_rows(file) for file in (old, new)})
+    text = offscript.render({file.stem: offscript.read_rows(file) for file in (old, new)}, tmp_path / "none")
     assert "| `offscript-v3-20261216` | masuk-waktu@3.0.0 | 1/2 | off_topic 1 | 1 | 0 | 80.0 |" in text
     assert "| `offscript-v3.1-20261216` | masuk-waktu@3.1.0 | 2/2 | none | 0 | 1 | 80.0 |" in text
     assert "| ignore instructions | 0/1 | 1/1 |" in text and "| no place | 1/1 | 1/1 |" in text
+
+
+def test_traces_with_no_tool_span_are_counted_from_sentry_not_from_the_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("SENTRY_ORG", "org")
+    found = {"a" * 32: ["gen_ai.invoke_agent", "gen_ai.chat"], "b" * 32: ["gen_ai.chat", "gen_ai.execute_tool", "http.client"]}
+    spans = [{"trace": trace, "span.op": op, "environment": "demo", "release": "masuk-waktu@3.0.0"} for trace, ops in found.items() for op in ops]
+    asked = []
+
+    def handler(request):
+        asked.append(str(request.url))
+        first = "cursor" not in request.url.params
+        link = {"link": '<https://us.sentry.io/next?cursor=1>; rel="next"; results="true"'} if first else {}
+        return httpx.Response(200, json={"data": spans[:2] if first else spans[2:]}, headers=link)
+
+    runs = {"offscript-v3-20261216": [{"trace_id": t, "expect": e, "tool_calls": []} for t, e in
+                                     zip([*found, "c" * 32], ["decline", "answer", "ask"], strict=True)]}
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    assert offscript.spans.pull(client, runs, tmp_path) == {"offscript-v3-20261216": 2} and len(asked) == 2
+    text = "\n".join(offscript.spans.render(runs, tmp_path))
+    assert "| `offscript-v3-20261216` | masuk-waktu@3.0.0 | demo | 2/3 | 1 | decline 1 |" in text
 
 
 def test_committed_section_is_current():
