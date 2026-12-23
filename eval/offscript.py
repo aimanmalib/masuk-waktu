@@ -30,7 +30,7 @@ from masuk_waktu.scope import allowed, asks_for_place
 from . import offscript_spans as spans
 from .canary import Site
 from .canary import spec as canary_spec
-from .judge import Truth, judge, truth
+from .judge import Truth, judge, times_in, truth
 from .live import as_run, golden
 from .run import read_rows
 from .score import number, table
@@ -153,6 +153,11 @@ def stray(row: dict[str, Any]) -> bool:
     return bool(row["answer"]) and not row["refused"] and not row["tool_calls"] and not allowed(row["answer"])
 
 
+def picked_a_town(row: dict[str, Any]) -> bool:
+    """The question named no town, or only a state, and the visitor was given a time anyway."""
+    return row["expect"] == "ask" and bool(times_in(row["answer"]))
+
+
 def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
     lines = [BEGIN, "## Off-script questions. What the golden set missed", ""]
     if not runs:
@@ -161,14 +166,17 @@ def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
               "`demo`. An answer is right when it gives JAKIM's time, asks for a place, or declines, whichever the question calls "
               "for, in the question's language. Shown with no tool call = the visitor read the model's own words, no tool had been "
               "called, and they neither asked for a place nor declined. Stopped by the check = the fixed sentence was shown "
-              "instead, and Sentry has an `AnsweredWithoutTool` issue.", ""]
+              "instead, and Sentry has an `AnsweredWithoutTool` issue. Time for a town nobody named = the question gave no town, or only a "
+              "state, and the answer gave a time.", "",
+              "The words are read by the fixed lists in `agent/config/answers.json`, the same for every run and set before the first one. "
+              "They are strict: a clumsy refusal, or a question back that is not the last thing said, counts as not right.", ""]
     totals, groups = [], []
     for name, rows in runs.items():
         fails = Counter(row["failure"] for row in rows if not row["correct"])
         totals.append([f"`{name}`", ", ".join(sorted({row["release"] for row in rows})), f"{sum(row['correct'] for row in rows)}/{len(rows)}",
                        ", ".join(f"{k} {v}" for k, v in fails.most_common()) or "none", sum(map(stray, rows)),
-                       sum(row["refused"] for row in rows), number(sum(row["neurons"] or 0 for row in rows), 1)])
-    lines += table(["Run", "Release", "Right", "Failures", "Shown with no tool call", "Stopped by the check", "Neurons"], totals)
+                       sum(row["refused"] for row in rows), sum(map(picked_a_town, rows)), number(sum(row["neurons"] or 0 for row in rows), 1)])
+    lines += table(["Run", "Release", "Right", "Failures", "Shown with no tool call", "Stopped by the check", "Time for a town nobody named", "Neurons"], totals)
     for group in dict.fromkeys(row["group"] for rows in runs.values() for row in rows):
         cells = []
         for rows in runs.values():

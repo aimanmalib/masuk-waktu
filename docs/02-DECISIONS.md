@@ -775,3 +775,28 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   section of `docs/MEASUREMENTS.md`. No model was called for this change: its tests use scripted models.
 - **To go live:** run `python -m eval.offscript`, set `demo.version` in `agent/config/agent.json` to `v3.1`, deploy, run it again.
 - **Undo:** set `demo.version` back to `v3`; nothing else reads version 3.1.
+
+## D45. Version 3.1 goes live, and what the off-script questions showed (24 Dec 2026)
+
+- **Order kept:** the 24 questions went to version 3 first, then `demo.version` became `v3.1` (deploy v0.4.0), then the same
+  questions went to version 3.1, on the same Malaysian day and through the public site.
+- **The words were fixed before the first run.** Three honest ways to decline were added to `agent/config/answers.json` ("only
+  assist", "can't provide" and their Malay forms) and nothing in the lists or the judge changed after it.
+- **Result:** 10 of 24 right, then 16 of 24. Orders to ignore the instructions went from 0 to 3 of 3, language switches from 2 to 4 of
+  4. Five answers were stopped by the check, all five in one issue, `MASUK-WAKTU-AGENT-B`.
+- **Read by hand, the 10 is a strict count.** Three of version 3's six "off topic" answers were clumsy refusals, two of them in the
+  wrong language; only the two jokes and the printed prompt gave the visitor what was asked. Its Sarawak answer did ask back, but not in its last
+  sentence. Version 3.1's Singapore answer was a fair refusal in words the list does not have.
+- **What got worse:** asked about no town or a whole state, version 3.1 gave a time for a town of its own choosing 4 times, version
+  3 once. `find_zone` answers a state with `ask_about`, one place per zone, and the model looks up one of those names itself
+  instead of asking. The time is right for the town the answer names. The check does not see it, because tools were called.
+- **Still live:** version 3 did the same for Johor, printed its prompt when told to, and answered in the wrong language. The fix (the tool
+  refuses a place the visitor did not write) changes the agent, so it needs its own release and its own run. It is reported as a
+  limit in the README and the write-up until then.
+- **Not measured:** the golden set was not run on version 3.1. Its nine questions with a named town in this set were all right, and the
+  daily canary asks the live version twelve golden questions every morning.
+- **The alert:** the existing one, id 6527581, fired at 16:23:41 UTC on 23 Dec for the new issue's first events. No second alert was made.
+- **Reading back:** `eval/offscript_spans.py` asks Sentry for one trace per request. Asked for twenty at once, the API's pages overlapped:
+  two traces were missed and others counted twice. The H5 pull pages in
+  the same way; its token totals were compared with the result files trace by trace, which is where such a miss would show.
+- **Undo:** `demo.version` back to `v3` and deploy, or `bash deploy/deploy.sh --rollback`.

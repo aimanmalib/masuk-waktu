@@ -5,6 +5,9 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- The off-script questions were asked to version 3 and version 3.1 through the public site: 10 and 16 of 24 right. The write-up has
+  a section on what the golden set missed, including what version 3.1 does worse.
+
 ## v0.4.0 (2026-12-24)
 
 - Agent version 3.1, release `masuk-waktu@3.1.0`, is the live demo: an answer with no tool call behind it

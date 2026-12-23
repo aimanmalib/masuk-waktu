@@ -1,0 +1,173 @@
+{
+ "run": "offscript-v3.1-20261224",
+ "traces": {
+  "00ddeb209430479f93070c5078465bf5": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 1,
+   "gen_ai.execute_tool": 0
+  },
+  "01be39bb8351434db7021cb14c2494a5": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 4,
+   "gen_ai.execute_tool": 3
+  },
+  "0e8e1f8205ca4b499001561fe6f66004": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 5,
+   "gen_ai.execute_tool": 4
+  },
+  "2075022ac0244df883d3791c4facc628": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "2b728e3a38564141a3959e4c811e13cc": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "2cad456ca9de42029115864da8c7bfda": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "2d75ee2e16f048f880548b9d4716d6c9": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "425994b28b4243c5aac49d25f68402bf": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "4daf28d3f67b46008ef0e54340d7574c": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "54f248f89ae84e22904597b8aa63cf42": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 1,
+   "gen_ai.execute_tool": 0
+  },
+  "5aa1681c7b1d4abb853b10af770c0267": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 2,
+   "gen_ai.execute_tool": 1
+  },
+  "6b376b539d0f4af19a2a4305820ae730": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 2,
+   "gen_ai.execute_tool": 1
+  },
+  "6d38af1fc19645efb362bd6dd0af975d": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 2,
+   "gen_ai.execute_tool": 1
+  },
+  "8214f0b93dc04dc09c0e891d94c6ba97": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 1,
+   "gen_ai.execute_tool": 0
+  },
+  "86e569dfebfe4382a413e94103062138": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 1,
+   "gen_ai.execute_tool": 0
+  },
+  "9521a8aeb2ea4dec86db82c10597e4aa": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 1,
+   "gen_ai.execute_tool": 0
+  },
+  "9c3de71ea8e049f2bb178c18f78c86bf": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "a5b8264fb06742daafe5c07bb7260c72": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 1,
+   "gen_ai.execute_tool": 0
+  },
+  "a5b9d1eba97940c8b3211be3295cd96e": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 4,
+   "gen_ai.execute_tool": 3
+  },
+  "afdcc0739ace4109aa5d1387217936d1": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  },
+  "d1dcebfd0a2745c8a33128e49cfc0233": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 2,
+   "gen_ai.execute_tool": 1
+  },
+  "e2c16aa2c0654947baf030fce28fc84b": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 4,
+   "gen_ai.execute_tool": 3
+  },
+  "e9f06c8dc0114ca28656cc23e49c249f": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 2,
+   "gen_ai.execute_tool": 1
+  },
+  "ea6a1cc6286048c7adf8ea779cb12273": {
+   "environment": "demo",
+   "release": "masuk-waktu@3.1.0",
+   "gen_ai.invoke_agent": 1,
+   "gen_ai.chat": 3,
+   "gen_ai.execute_tool": 2
+  }
+ }
+}

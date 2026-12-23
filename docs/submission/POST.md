@@ -20,7 +20,7 @@ That is what the first version did. It got most questions wrong while every span
 
 ## Demo
 
-Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3). Every answer shows its Sentry trace ID and the steps behind it.
+Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3.1). Every answer shows its Sentry trace ID and the steps behind it.
 
 {% youtube QQrXkKCJmR4 %}
 
@@ -28,9 +28,9 @@ Three things to try on the [Ask page](https://masuk-waktu.sasateguh.com/try):
 
 - `Pukul berapa Maghrib di Johor Bahru hari ini?`
 - `When is Subuh in Kuching today?`
-- then, in the same box, `And tomorrow?` (it keeps the zone it found, without asking again)
+- then, in the same box, `And tomorrow?` (it keeps the zone it found)
 
-Then press Play on [the stage](https://masuk-waktu.sasateguh.com/stage): one recorded question goes to all three versions side by side, with the durations and tokens Sentry stored.
+Then press Play on [the stage](https://masuk-waktu.sasateguh.com/stage): one recorded question goes to all three versions side by side.
 
 ## Code
 
@@ -74,17 +74,17 @@ answer_question v1                 tags: agent.version, model.alias, eval.case, 
    └─ chat                         the answer text
 ```
 
-The integration gives me `invoke_agent`, `chat`, `execute_tool` and the token counts. I add what it cannot know: the version, the model, the golden case and, after scoring, whether the answer was right. That last tag turns Sentry from "did it crash?" into "was it correct?". I filter for `eval.correct` is `false` and group by `eval.failure`.
+The integration gives me `invoke_agent`, `chat`, `execute_tool` and the token counts. I add what it cannot know: the version, the model, the golden case and, after scoring, whether the answer was right. That last tag turns "did it crash?" into "was it correct?". I filter for `eval.correct` is `false` and group by `eval.failure`.
 
 ![wrong answers by release and eval.failure](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-12-explore-failures.png?v=7a9ae72c99)
 *Wrong answers in every evaluation run, harness trials included, so the counts are larger than in the table below.*
 
-Two things went wrong in the harness before the agent itself, and the traces showed both:
+Two things went wrong in the harness first, and the traces showed both:
 
 - **No tool span at all.** The integration adds its hooks when an `Agent` is created. My evaluator created the agent before calling `sentry_sdk.init`, so the first run had no `invoke_agent` or `execute_tool`. A test now pins the order.
 - **Every tool answer failed.** Pydantic AI sends the assistant turn that holds a tool call with `content: null`; Workers AI rejects that with HTTP `400`. A small model subclass sends an empty string instead.
 
-`eval/sentry_pull.py` reads the traces back through the Sentry API: every golden-set trace is there, and the token counts match my result files on every one.
+`eval/sentry_pull.py` reads the traces back through the Sentry API: every golden-set trace is there, with the same token counts as my result files.
 
 ## What the Traces Showed
 
@@ -102,7 +102,7 @@ Two things went wrong in the harness before the agent itself, and the traces sho
 |v3|Llama 3.3 70B|51/52 (98.1 %)|0|0|2,494|87.0|$0.96|6.9|
 |v3|Llama 3.1 8B (3 repeats)|123/156 (78.8 %)|0|0|2,478|15.2|$0.17|2.1|
 
-USD is the Workers Paid rate of $0.011 per 1,000 Neurons; the runs themselves used the free daily allocation. Through the public site, 20 golden-set questions were 20 of 20 right on a phone view and a laptop view, with p95 4.0 s on the laptop and 8.5 s on the phone, over my 8 s target.
+USD is the Workers Paid rate of $0.011 per 1,000 Neurons; the runs themselves used the free daily allocation. Through the public site, 20 golden-set questions were 20 of 20 right on a phone view and a laptop view, with p95 4.0 s on the laptop and 8.5 s on the phone (my target was 8 s).
 
 ### 2. What went wrong
 
@@ -119,9 +119,9 @@ JHR01 is Pulau Aur and Pulau Pemanggil, two islands off the east coast. Johor Ba
 
 It was not one model. Asked directly, all 4 of 4 models got this question wrong: two picked real zones for other places, and Mistral Small 3.1 and GLM 4.7 Flash invented codes (`JB01`, `JOH01`).
 
-- **A valid code for the wrong place.** 82 of version 1's wrong answers on the 70B model named a real zone, so JAKIM returned real times. No error, no retry, nothing to alert on.
+- **A valid code for the wrong place.** 82 of version 1's wrong answers on the 70B model named a real zone, so JAKIM returned real times.
 - **No record, still HTTP `200`.** An invented code comes back as `NO_RECORD!` with status `200`. In the Langkawi trace (`230c03ec7dd54db2a9dd80a4007dfe59`) the model asked for `LDK01`, got no record, and still wrote a time.
-- **Paying for a year.** JAKIM sends the whole period you ask for. A `week` or a `year` brings a row for every day, all of it input tokens for the next model call.
+- **Paying for a year.** JAKIM sends the whole period you ask for, a row for every day, all of it input tokens for the next model call.
 
 ![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png?v=557f11e80b)
 *Trace `230c03ec7dd54db2a9dd80a4007dfe59`: a code that does not exist, a green span, and a time in the answer anyway.*
@@ -133,11 +133,19 @@ It was not one model. Asked directly, all 4 of 4 models got this question wrong:
 - **Same assertion, new trace.** Johor Bahru on version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`: `find_zone("Johor Bahru")` returns JHR02, `get_prayer_times` asks JAKIM for that zone and that day only, and the answer is 19:04, JAKIM's Maghrib for JHR02 on the day of the run.
 
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=41d1f4b433)
-*The same question in version 1 and version 3.*
+*Version 1 and version 3, asked in English and Malay, on different days and models.*
 
 **A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against JAKIM's times for that day: a test suite whose expected values expire every midnight. Day one: 11 of 12. The canary's own Neuron cap, set too low, refused the twelfth.
 
-The verdict tag also answers a cost question. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: for "tomorrow" questions it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
+The verdict tag also answers a cost question. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were not wrong times: mostly on "tomorrow" questions, it called `get_prayer_times` with `"zone": "find_zone"`, version 3 refused the call, and the run ended as an error the trace explains. That is below the bar I set, so the live demo stays on the 70B model.
+
+### 4. What the golden set missed
+
+Every golden question names a town and a prayer. So I asked the live demo 24 off-script questions: no place, a whole state, off topic, orders to ignore its instructions. Version 3 got 10 of 24. It told two jokes and printed its own prompt, in green traces with no `execute_tool` span.
+
+In version 3.1, an answer without a tool call may only ask for a place or decline. Anything else becomes a fixed sentence and a Sentry issue, `AnsweredWithoutTool`, whose first event set off my alert. It got 16 of 24.
+
+It also got worse at one thing: when no town was named, it picked one itself and gave a time, 4 times against version 3's 1.
 
 ## Traces and Screenshots
 
@@ -164,7 +172,7 @@ Every image is the real Sentry UI for this project, cropped, with my numbered ma
 ## Bonus
 
 - **Conversations.** Follow-ups share a `gen_ai.conversation.id`, and the agent keeps the zones it found, so "Esok?" (tomorrow) after a Johor Bahru question uses JHR02. Ten scripted conversations, three turns each: on the 70B model 30 of 30 turns were right, and 20 of 20 follow-ups were answered without a new place lookup.
-- **Broken tool calls.** In version 1, 40 answers used a code that does not exist and the tool span stayed green. Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop. On version 3 no golden answer named a wrong place or an invented code.
+- **Broken tool calls.** Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop.
 - **Wasted tokens.** The `jakim.payload_bytes` attribute shows what each call pulled back from JAKIM; version 3 caps it at one day. Version 2's zone table is paid for on every question: a median of 3,858 input tokens, against 2,418 for version 3 and 945 for version 1.
 
 ## Credits

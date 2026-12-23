@@ -26,7 +26,7 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 | `masuk-waktu-shot-07-issue-no-record.png` | **later** (after the v3 runs): the issue `JakimNoRecord`, one issue for every NO_RECORD answer the v3 tool refused to pass on | `https://aimanmalib.sentry.io/issues/?query=JakimNoRecord&statsPeriod=14d`, open the issue |
 | `masuk-waktu-shot-08-conversations.png` | **later** (after the conversation runs): the Conversations view with one scripted conversation open, three turns under one `gen_ai.conversation.id` ("Maghrib di Johor Bahru hari ini?" → "Esok?" → another place) | Sidebar: Explore → Agents → **Conversations**; environment `eval` |
 | `masuk-waktu-shot-09-dashboard.png` | Custom dashboard "Masuk Waktu by release": the four tables (answers judged correct, average input tokens, p95 invoke_agent duration, tool spans with an error), period 14 days | `https://aimanmalib.sentry.io/dashboard/11120195/?statsPeriod=14d` (sidebar: Dashboards → "Masuk Waktu by release") |
-| `masuk-waktu-shot-10-alert-email.png` | **later**, only if it has been sent: the Sentry e-mail from the alert "Masuk Waktu: new issue in demo", cropped to the message (no inbox list, no addresses) | The mailbox of the Sentry account; search for `Masuk Waktu: new issue in demo` |
+| `masuk-waktu-shot-10-alert-email.png` | **new, 24 Dec**: the Sentry e-mail from the alert "Masuk Waktu: new issue in demo" about the issue `AnsweredWithoutTool` (short id `MASUK-WAKTU-AGENT-B`), cropped to the message (no inbox list, no addresses) | See "The alert e-mail" below |
 | `masuk-waktu-shot-12-explore-failures.png` | **new, 23 Dec**: Explore, Traces, the wrong answers of the evaluation runs grouped by `release` and `eval.failure`, tab **Aggregates**, with the search bar and the whole table in the frame (11 rows when read through the API on 23 Dec 2026, the largest `1.0.0` / `wrong_zone_valid`) | See "The Explore shot" below |
 
 ## The Explore shot
@@ -38,6 +38,17 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 3. Group By `release`, then Add Group `eval.failure`. Visualize `count` of `spans`. Sort by `count(spans)`, descending.
 4. Open the **Aggregates** tab, wait for the table, and take the whole page at 1600 px wide.
 5. Do not open a span: its attribute list shows the name of the machine the evaluation ran on.
+
+## The alert e-mail
+
+1. Open the mailbox of the Sentry account and search for `AnsweredWithoutTool`. The alert fired on 23 Dec 2026 at 16:23:41 UTC
+   (24 Dec, 00:23 in Malaysia), so the e-mail is from that minute or shortly after.
+2. Two alerts fired together: ours and Sentry's own "Send a notification for high priority issues". Take the e-mail that names
+   `Masuk Waktu: new issue in demo`; if there is one e-mail for both, take that one.
+3. In the frame: the subject, the issue title and the alert's name. Out of the frame: the inbox list, every e-mail address, the
+   account picture, any unsubscribe link. About 1,000 px wide, light theme.
+4. No e-mail there? Take the issue page instead, under the same file name: `https://aimanmalib.sentry.io/issues/7914850002/`, with
+   the title, the event count and "First seen" in the frame.
 
 ## After the drop
 

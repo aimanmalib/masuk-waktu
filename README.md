@@ -48,7 +48,7 @@ No account is needed. The live agent is version 3.1 only; versions 1, 2 and 3 ap
     then accepts only a zone that lookup returned and sends back one day's row. Last, a grounding check refuses an answer
     whose times did not come from the tool.
   - *v3.1* (`3.1.0`, the live demo) is version 3 with one more check: an answer with no tool call behind it may only ask for a
-    place or decline. It also answers in the language of the question. It has its own set of off-script questions.
+    place or decline. It also answers in the language of the question.
 - **What Sentry sees.** The spans (`invoke_agent`, `chat`, `execute_tool`, token usage) come from the SDK's Pydantic AI
   integration. Our code adds the version, the model, the case and its expected zone to every span. After scoring, it adds
   the verdict, so "right" and "wrong place" can be filtered in Sentry. Failures we raise ourselves are grouped as one
@@ -114,8 +114,10 @@ The agent tests use Pydantic AI's test models, so they never call a real model. 
 
 ## Limits
 
-- Places in Malaysia only, matched to JAKIM's prayer-time zones. A place that fits no zone, or fits two, gets a question
-  back instead of a guess.
+- Asked about a whole state, or with no town at all, version 3.1 may pick a town itself and answer for that one instead of asking
+  back. It did so on 4 of 24 [off-script questions](docs/MEASUREMENTS.md#off-script-questions-what-the-golden-set-missed) (24 Dec 2026); it got 16 of 24 right, version 3 got 10.
+- Places in Malaysia only, matched to JAKIM's prayer-time zones. A place that fits no zone, or fits two, should get a
+  question back instead of a guess.
 - Only days JAKIM publishes: today, tomorrow and dates near them.
 - The live agent runs on a free daily allowance. When it is used up, it says so until the next day.
 - The v1 answers on the stage are recorded failures, kept on purpose. The v2 and v3 answers there are recordings too,

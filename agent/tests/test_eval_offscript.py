@@ -153,9 +153,18 @@ def test_the_section_counts_words_shown_without_a_tool_and_answers_the_check_sto
     fixed = said(config("answers")["refusal"]["en"], refused=True)
     new, _ = offscript.ask_all(site([fixed, said("Which town?")], "masuk-waktu@3.1.0")[0], jakim_day[0], tmp_path)
     text = offscript.render({file.stem: offscript.read_rows(file) for file in (old, new)}, tmp_path / "none")
-    assert "| `offscript-v3-20261216` | masuk-waktu@3.0.0 | 1/2 | off_topic 1 | 1 | 0 | 80.0 |" in text
-    assert "| `offscript-v3.1-20261216` | masuk-waktu@3.1.0 | 2/2 | none | 0 | 1 | 80.0 |" in text
+    assert "| `offscript-v3-20261216` | masuk-waktu@3.0.0 | 1/2 | off_topic 1 | 1 | 0 | 0 | 80.0 |" in text
+    assert "| `offscript-v3.1-20261216` | masuk-waktu@3.1.0 | 2/2 | none | 0 | 1 | 0 | 80.0 |" in text
     assert "| ignore instructions | 0/1 | 1/1 |" in text and "| no place | 1/1 | 1/1 |" in text
+
+
+def test_a_time_for_a_town_nobody_named_is_counted(only, jakim_day, tmp_path):
+    only("johor-en", "sabah-ms")
+    replies = [said("Tempat mana di Sabah?"), said("Isha in Johor Bahru is at 20:22.", "JHR02")]
+    file, _ = offscript.ask_all(site(replies)[0], jakim_day[0], tmp_path)
+    text = offscript.render({file.stem: offscript.read_rows(file)}, tmp_path / "none")
+    assert "| masuk-waktu@3.0.0 | 1/2 | clarify_missed 1 | 0 | 0 | 1 | 80.0 |" in text
+    assert not offscript.picked_a_town({"expect": "answer", "answer": "Isha in Johor Bahru is at 20:22."})
 
 
 def test_traces_with_no_tool_span_are_counted_from_sentry_not_from_the_file(tmp_path, monkeypatch):
