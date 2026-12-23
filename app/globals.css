@@ -4,7 +4,7 @@
 /* Values come from app/tokens.css (generated). This file only maps them onto Tailwind names.
    No colour or size literals here or in components: tests/static.test.mjs fails the build if one appears. */
 
-/* `dark:` follows the same two rules as the dark block in tokens.css. */
+/* `dark:` is true exactly when tokens.css shows the dark side. */
 @custom-variant dark {
   @media (prefers-color-scheme: dark) {
     &:where(:root:not([data-theme="light"]) *) {

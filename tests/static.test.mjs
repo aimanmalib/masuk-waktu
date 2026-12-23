@@ -46,24 +46,22 @@ test("tokens.css and icon.svg match their sources", () => {
   assert.equal(readFileSync(join(root, "app/icon.svg"), "utf8"), icon, "run: npm run tokens");
 });
 
-test("dark theme: the device rule and the visitor's choice set the same variables, all that light sets", () => {
+test("dark theme: every colour that differs has both sides, and the visitor's choice picks one", () => {
   const tokens = json("design/tokens.json");
   const config = json("kit.config.json");
+  const vars = (css) => Object.fromEntries([...css.matchAll(/(--[\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]]));
+  const only = (theme) => vars(build(tokens, { ...config, theme }).css);
+  const [light, dark] = [only("light"), only("dark")];
   const { css } = build(tokens, { ...config, theme: "auto" });
-  const vars = (selector) => {
-    const from = css.indexOf(`${selector} {`);
-    assert.ok(from >= 0, `${selector} is in tokens.css`);
-    const body = css.slice(from, css.indexOf("}", from));
-    return Object.fromEntries([...body.matchAll(/(--[\w-]+|color-scheme): ([^;]+);/g)].map((m) => [m[1], m[2]]));
-  };
-  const light = vars(":root");
-  const device = vars(":root:not([data-theme=light])");
-  assert.deepEqual(vars(":root[data-theme=dark]"), device);
-  const themed = Object.keys(light).filter((name) => !/^--(font|size|space|content|touch|radius)/.test(name));
-  assert.deepEqual(Object.keys(device), themed);
-  assert.equal(device["--background"], tokens.color.dark.background);
+  const both = vars(css.slice(css.indexOf("@supports")));
+  const differing = Object.keys(light).filter((name) => light[name] !== dark[name]);
+  assert.ok(differing.includes("--background"));
+  assert.deepEqual(both, Object.fromEntries(differing.map((name) => [name, `light-dark(${light[name]}, ${dark[name]})`])));
+  // before the block, for a browser without light-dark(): the light theme, complete
+  assert.deepEqual(vars(css.slice(0, css.indexOf("@supports"))), light);
+  for (const theme of ["light", "dark"]) assert.match(css, new RegExp(`\\[data-theme=${theme}\\] \\{ color-scheme: ${theme}; \\}`));
   // a site locked to one theme emits that one only
-  assert.doesNotMatch(build(tokens, { ...config, theme: "light" }).css, /prefers-color-scheme|data-theme/);
+  assert.doesNotMatch(build(tokens, { ...config, theme: "light" }).css, /light-dark|data-theme/);
   // text that cannot be read on the hero sky stops the build, in either theme
   for (const theme of ["light", "dark"]) {
     const bad = structuredClone(tokens);

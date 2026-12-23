@@ -1,8 +1,8 @@
 // Generates app/tokens.css (and the favicon app/icon.svg) from design/tokens.json (measured taste values) + kit.config.json (this entry's identity).
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
-// Code reads tokens; code does not store values. kit.config.json "theme": "auto" emits both themes (the device's
-// setting, or the visitor's choice in <html data-theme>); "light" or "dark" emits that one only.
+// Code reads tokens; code does not store values. kit.config.json "theme": "auto" emits both themes as light-dark()
+// pairs (the device's setting, or the visitor's choice in <html data-theme>); "light" or "dark" emits that one only.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -83,13 +83,35 @@ function palette(tokens, config, theme) {
     `--strip: ${dark ? "var(--secondary)" : "var(--foreground)"};`,
     `--strip-foreground: ${dark ? "var(--foreground)" : "var(--background)"};`,
     `--frame: ${dark ? "var(--input)" : "var(--foreground)"};`,
-    `--frame-shadow: ${dark ? "none" : "0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent)"};`,
+    `--shade: ${dark ? "transparent" : "color-mix(in oklab, var(--foreground) 42%, transparent)"};`,
+    "--frame-shadow: 0 1.5rem 3.5rem -1.5rem var(--shade);",
     `color-scheme: ${theme};`,
   ];
   return { vars, checks };
 }
 
-const block = (selector, vars, pad = "") => [`${pad}${selector} {`, ...vars.map((v) => `${pad}  ${v}`), `${pad}}`];
+/**
+ * Both themes in one list: every variable that differs becomes light-dark(light, dark), and `color-scheme` picks the side.
+ * A browser without light-dark() (Safari before 17.5) skips the block and keeps the light theme.
+ */
+function pairs(light, dark) {
+  const parse = (line) => line.match(/^(--[\w-]+): (.+?);/)?.slice(1);
+  const differing = light.flatMap((line, i) => {
+    const [a, b] = [parse(line), parse(dark[i])];
+    return a && a[1] !== b[1] ? [`    ${a[0]}: light-dark(${a[1]}, ${b[1]});`] : [];
+  });
+  return [
+    "/* Both themes. The device picks, unless the visitor chose one (<html data-theme>). */",
+    "@supports (color: light-dark(red, red)) {",
+    "  :root {",
+    ...differing,
+    "    color-scheme: light dark;",
+    "  }",
+    "  :root[data-theme=light] { color-scheme: light; }",
+    "  :root[data-theme=dark] { color-scheme: dark; }",
+    "}",
+  ];
+}
 
 export function build(tokens, config) {
   const auto = config.theme === "auto";
@@ -120,15 +142,7 @@ export function build(tokens, config) {
     `  --radius: ${rem(config.radius)};`,
     ...first.vars.map((v) => `  ${v}`),
     "}",
-    ...(dark
-      ? [
-          "/* Dark: the device asks for it and the visitor has not chosen light, or the visitor chose dark. */",
-          "@media (prefers-color-scheme: dark) {",
-          ...block(":root:not([data-theme=light])", dark.vars, "  "),
-          "}",
-          ...block(":root[data-theme=dark]", dark.vars),
-        ]
-      : []),
+    ...(dark ? pairs(first.vars, dark.vars) : []),
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values. One file for both themes: it carries its own ground.
   const c = tokens.color[base];

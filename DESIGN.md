@@ -61,7 +61,8 @@ Change the look by editing the two JSON files. Components contain no colour or s
 
 | Strip, bezel | `strip`, `frame` | ink | ink 12 % / 28 % on page | the notice bar and the device frames, so a dark page has no white slab |
 
-Two themes (`kit.config.json` → `theme`: `auto`; `light` or `dark` locks one and removes the switch). `auto` follows the device in CSS.
+Two themes (`kit.config.json` → `theme`: `auto`; `light` or `dark` locks one and removes the switch). `auto` follows the device in CSS: each colour is a
+`light-dark()` pair and `color-scheme` picks the side (Safari before 17.5 stays light, without the switch).
 The switch in the header writes a cookie that the server reads, so the first paint is already right and there is no inline
 script; choosing what the device already asks for forgets the choice. Use the names above and a screen works in both themes;
 `dark:` is for swapping an icon, not a colour. `npm run tokens` stops when a text pair is below 4.5:1 in either theme.

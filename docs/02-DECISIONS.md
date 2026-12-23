@@ -822,7 +822,8 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   scene is the subject itself, and it gives the phone and the laptop the same first screen.
 - **Not an astronomical drawing.** One sun diameter stands for the minutes between the two times, whatever they are. Times, place, zones
   and spans come from `data/stage.json`; the pace on screen is in `data/demo.json` (`hero`). A test fails if the component types either.
-- **Theme:** `kit.config.json` → `theme` is now `auto`. Both sets of colours are generated from `design/tokens.json`; the build
+- **Theme:** `kit.config.json` → `theme` is now `auto`. Both sets of colours are generated from `design/tokens.json` as
+  `light-dark()` pairs (a browser without it, such as Safari before 17.5, keeps the light theme and shows no switch); the build
   stops if text is below 4.5:1 in either. The visitor's choice is a cookie the server reads, so there is no flash and no
   inline script. A choice equal to the device's setting is forgotten instead of stored.
 - **Not redrawn yet:** the README pictures and the film's first seconds show the earlier home page.
