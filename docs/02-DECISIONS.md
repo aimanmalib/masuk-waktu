@@ -800,3 +800,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   two traces were missed and others counted twice. The H5 pull pages in
   the same way; its token totals were compared with the result files trace by trace, which is where such a miss would show.
 - **Undo:** `demo.version` back to `v3` and deploy, or `bash deploy/deploy.sh --rollback`.
+
+## D46. The demo film shows Sentry, and the live agent in real time (24 Dec 2026)
+
+- **Decision:** the scenes that talk about Sentry now show Sentry's own pages (trace, tool span, Explore, dashboard) instead of the
+  site's stage. The narration and its voice files are unchanged; the last two lines start later, and the film is 90 seconds, its own limit.
+- **Sentry pictures** are cut by `video/cuts.py` from the full-size captures, from ranges in `video/cuts.json`. The rows that name the
+  evaluation machine are on the keep-out list of `design/post-shots.json`: the script refuses them and a test checks the ranges.
+- **Two sets of numbers on screen:** Explore and the dashboard count every evaluation run, the cards count the golden set on 70b. The
+  windows are titled "every evaluation run" and "all runs", and the cards name the golden set.
+- **The phone clip is one uncut take.** It starts half a second before the first answer appears, so the first wait is not shown; the
+  second wait is shown whole. `record.json` holds the moments, and a test checks that both answers fall inside the scene.
+- **The clip is not committed** (`video/mentah/`): it is a raw take, and `video/record.mjs` films a new one.
+- **Undo:** `git revert` this change; the previous film stays on YouTube at its own address.

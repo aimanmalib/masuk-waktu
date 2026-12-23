@@ -1,20 +1,29 @@
 {
  "base": "https://masuk-waktu.sasateguh.com",
- "at": "2026-12-17T11:17:46.887Z",
  "stills": {
-  "try-1": {
-   "question": "What time is Maghrib in Johor Bahru today?",
-   "state": "answer",
-   "answer": "The time for Maghrib in Johor Bahru today is 19:03.",
-   "zone": "JHR02",
-   "traceId": "b56bc08eee0a40fca490b0d98813a7c1"
-  },
-  "try-2": {
-   "question": "And tomorrow?",
-   "state": "answer",
-   "answer": "The time for Maghrib in Johor Bahru tomorrow is 19:04.",
-   "zone": "JHR02",
-   "traceId": "7cdaace13a354d09a6baab966ed186a6"
-  }
+  "at": "2026-12-23T16:58:54.660Z"
+ },
+ "phone": {
+  "at": "2026-12-23T16:56:56.021Z",
+  "turns": [
+   {
+    "question": "What time is Maghrib in Johor Bahru today?",
+    "asked_s": 0.47,
+    "answered_s": 4.97,
+    "state": "answer",
+    "answer": "The prayer time for Maghrib in Johor Bahru today is 19:07.",
+    "zone": "JHR02",
+    "traceId": "f75bb85476a04d81b81964920f5a628f"
+   },
+   {
+    "question": "And tomorrow?",
+    "asked_s": 7.43,
+    "answered_s": 10.46,
+    "state": "answer",
+    "answer": "The prayer time for Maghrib in Johor Bahru tomorrow is 19:07.",
+    "zone": "JHR02",
+    "traceId": "f04a7c08da6d4c738d3c43d5136a562a"
+   }
+  ]
  }
 }

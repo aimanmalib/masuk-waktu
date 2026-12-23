@@ -7,6 +7,8 @@ releases and are described in the [README](README.md#how-it-works).
 
 - The off-script questions were asked to version 3 and version 3.1 through the public site: 10 and 16 of 24 right. The write-up has
   a section on what the golden set missed, including what version 3.1 does worse.
+- The demo film shows Sentry itself: the trace, the tool span with the zone it asked for, Explore and the dashboard. It ends on the
+  live agent filmed on a phone screen in one take at its real speed. The narration is the same.
 
 ## v0.4.0 (2026-12-24)
 

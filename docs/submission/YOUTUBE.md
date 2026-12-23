@@ -1,6 +1,6 @@
 # YouTube upload
 
-The file is `video/demo.mp4` (88 seconds, 1920 × 1080). Its hash and loudness are in `video/JANA.json`.
+The file is `video/demo.mp4` (90 seconds, 1920 × 1080). Its hash and loudness are in `video/JANA.json`.
 
 | Field | Value |
 | --- | --- |

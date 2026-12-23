@@ -1,0 +1,11 @@
+{
+ "_about": "Sentry pictures in the demo film, cut from full-size captures by video/cuts.py. x and y are pixel ranges of the capture; several y ranges are stacked with a dashed line where rows were left out. Rows listed in design/post-shots.json keep_out (the evaluation machine's name) are refused. smooth is the enlargement, so the film's camera moves over a picture that was enlarged once, well.",
+ "smooth": 2,
+ "gap": 14,
+ "cuts": {
+  "sentry-trace": { "from": "masuk-waktu-shot-01-v1-green-trace.png", "x": [264, 1600], "y": [[49, 980]] },
+  "sentry-span": { "from": "masuk-waktu-shot-02-tool-span.png", "x": [1076, 1580], "y": [[276, 456], [719, 742], [897, 940], [1094, 1377], [1503, 1568]] },
+  "sentry-explore": { "from": "masuk-waktu-shot-12-explore-failures.png", "x": [264, 1600], "y": [[49, 1100]] },
+  "sentry-dashboard": { "from": "masuk-waktu-shot-09-dashboard.png", "x": [264, 1600], "y": [[104, 800]] }
+ }
+}

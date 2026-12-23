@@ -1,6 +1,6 @@
 {
- "_about": "Values of the film that change without touching code: length, the second each voice line starts, caption length, which measured rows it shows, and the {{key}} texts. The numbers are written by video/facts.mjs from docs/MEASUREMENTS.md and video/assets/record.json; do not type them here.",
- "tempoh": 88.4,
+ "_about": "Values of the film that change without touching code: length, the second each voice line starts, caption length, which measured rows it shows, and the {{key}} texts. The numbers are written by video/facts.mjs from docs/MEASUREMENTS.md, data/stage.json and video/assets/record.json; do not type them here.",
+ "tempoh": 90,
  "sari": {
   "maks_perkataan": 8,
   "tanpa": []
@@ -40,11 +40,11 @@
   },
   {
    "id": "live",
-   "mula": 77.0
+   "mula": 78.4
   },
   {
    "id": "close",
-   "mula": 83.0
+   "mula": 85.2
   }
  ],
  "angka": {
@@ -72,7 +72,10 @@
     "v3",
     "8b"
    ]
-  ]
+  ],
+  "stage_case": "jb-maghrib-en",
+  "stage_version": "v3",
+  "live_lead_s": 0.5
  },
  "teks": {
   "url": "masuk-waktu.sasateguh.com",
@@ -87,21 +90,15 @@
   "r1_model": "70b",
   "r1_traces": "156/156",
   "r1_in": "946 / 946",
-  "r1_out": "47 / 47",
   "r2_model": "70b",
   "r2_traces": "52/52",
   "r2_in": "3,858 / 3,858",
-  "r2_out": "50 / 50",
   "r3_model": "70b",
   "r3_traces": "52/52",
   "r3_in": "2,418 / 2,418",
-  "r3_out": "76 / 76",
   "r4_model": "8b",
   "r4_traces": "156/156",
   "r4_in": "2,410 / 2,410",
-  "r4_out": "70 / 70",
-  "live_trace": "b56bc08eee0a40fca490b0d98813a7c1",
-  "live_zone": "JHR02",
   "v1_right": "34",
   "v1_answers": "156",
   "v1_pct": "21.8 %",
@@ -117,6 +114,9 @@
   "r1_version": "v1",
   "r2_version": "v2",
   "r3_version": "v3",
-  "r4_version": "v3"
+  "r4_version": "v3",
+  "stage_trace": "92593a6d5c2b408abd5ad30b4f7736b6",
+  "stage_zone": "JHR02",
+  "live_from": "4.47"
  }
 }

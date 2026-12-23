@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Source of the demo film. video/index.html is generated from this by the video kit's build step; numbers come from
-     video/filem.json "teks" (written by video/facts.mjs), pictures from video/assets (taken by video/record.mjs). -->
+     video/filem.json "teks" (written by video/facts.mjs), pictures from video/assets (the site: video/record.mjs; Sentry: video/cuts.py). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -18,62 +18,63 @@
 
       /* A browser window around the real site: the URL bar names the live address. */
       .win { position: absolute; border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--bg); }
-      .win .bar { height: 56px; border-bottom: 3px solid var(--ink); display: flex; align-items: center; padding: 0 24px; gap: 16px; font: 500 24px/1 var(--mono); color: var(--soft); }
+      .win .bar { height: 56px; border-bottom: 3px solid var(--ink); display: flex; align-items: center; padding: 0 24px; gap: 16px; font: 500 28px/1 var(--mono); color: var(--soft); }
       .win .bar i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink); }
       .win .view { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
-      .win .view img { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+      /* The camera moves over .cam; its width is the picture's width in page pixels, and marks are placed in those pixels. */
+      .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      .cam img { display: block; width: 100%; }
+      .cam .mark { position: absolute; border: 2.5px solid var(--accent); border-radius: 5px; opacity: 0; }
       .win.big { left: 240px; top: 40px; width: 1440px; height: 866px; }
+      .win.back { left: 790px; top: 40px; width: 1070px; height: 900px; }
       .win.side { left: 800px; top: 56px; width: 1020px; height: 860px; }
 
       .say { position: absolute; left: 100px; top: 150px; width: 640px; }
       .say h2 { font: 800 88px/0.98 var(--sans); letter-spacing: -0.035em; }
       .say p { margin-top: 32px; font: 500 34px/1.3 var(--sans); color: var(--soft); }
-      .say code { display: block; margin-top: 28px; font: 500 26px/1.35 var(--mono); color: var(--ink); word-break: break-all; }
+      .say code { display: block; margin-top: 28px; font: 500 28px/1.35 var(--mono); color: var(--ink); word-break: break-all; }
+
+      /* A card of measured numbers in front of the Sentry window they belong to. */
+      .card { position: absolute; left: 60px; top: 110px; width: 760px; border: 3px solid var(--ink); border-radius: 22px; background: var(--bg); padding: 40px 40px 44px; }
+      .card h2 { font: 800 60px/1.02 var(--sans); letter-spacing: -0.03em; }
+      .card > p { margin-top: 16px; font: 500 28px/1.3 var(--sans); color: var(--soft); }
 
       /* Golden set: one square per answer, in the order right, wrong place, no such zone. */
-      .count { position: absolute; left: 100px; top: 120px; }
-      .count .big { font: 700 220px/0.9 var(--mono); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
-      .count .big small { font-size: 120px; color: var(--soft); }
-      .nowrap { white-space: nowrap; }
-      .count p { margin-top: 28px; font: 600 40px/1.25 var(--sans); max-width: 720px; }
-      .ticks { position: absolute; left: 960px; top: 120px; width: 860px; display: grid; grid-template-columns: repeat(13, 1fr); gap: 12px; }
-      .ticks b { aspect-ratio: 1; border-radius: 8px; border: 3px solid var(--ink); }
+      .count { font: 700 170px/0.86 var(--mono); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+      .count small { font-size: 92px; color: var(--soft); }
+      .ticks { margin-top: 32px; display: grid; grid-template-columns: repeat(26, 1fr); gap: 6px; }
+      .ticks b { aspect-ratio: 1; border-radius: 5px; border: 2px solid var(--ink); }
       .ticks b.right { background: var(--ink); }
       .ticks b.wrong { background: var(--accent); border-color: var(--accent); }
-      .key { position: absolute; left: 100px; top: 640px; display: flex; flex-direction: column; gap: 18px; font: 500 34px/1.2 var(--sans); }
-      .key span { display: flex; align-items: center; gap: 18px; }
-      .key span b { width: 34px; height: 34px; border-radius: 7px; border: 3px solid var(--ink); }
+      .key { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; font: 600 30px/1.2 var(--sans); }
+      .key span { display: flex; align-items: center; gap: 16px; }
+      .key span b { width: 28px; height: 28px; border-radius: 6px; border: 3px solid var(--ink); }
       .key span:nth-child(1) b { background: var(--ink); }
       .key span:nth-child(2) b { background: var(--accent); border-color: var(--accent); }
 
-      /* Same golden set, three versions: one bar per version, filled to its share right, with its cost beside it. */
-      .vers { position: absolute; left: 100px; top: 110px; right: 100px; }
-      .vers h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
-      .vers > p { margin-top: 20px; font: 500 34px/1.3 var(--sans); color: var(--soft); }
-      .vrow { display: grid; grid-template-columns: 250px 1fr 330px 280px; align-items: center; column-gap: 40px; margin-top: 110px; }
-      .vrow + .vrow { margin-top: 72px; }
-      .vrow .name { font: 700 44px/1 var(--sans); }
-      .vrow .track { height: 92px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; }
+      /* Same golden set, three versions: one bar per version, filled to its share right, with its cost under it. */
+      .vrow { display: grid; grid-template-columns: 1fr auto; align-items: end; row-gap: 12px; margin-top: 34px; }
+      .vrow .name { font: 700 36px/1 var(--sans); }
+      .vrow .name small { margin-left: 14px; font: 500 28px/1 var(--sans); color: var(--soft); }
+      .vrow .score { font: 600 60px/0.9 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+      .vrow .score small { font-size: 34px; color: var(--soft); }
+      .vrow .track { grid-column: 1 / -1; height: 48px; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
       .vrow .fill { height: 100%; width: 0; background: var(--ink); }
-      .vrow .score { font: 600 80px/1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; text-align: right; }
-      .vrow .score small { font-size: 40px; color: var(--soft); }
-      .vrow .cost { font: 500 30px/1.25 var(--sans); color: var(--soft); }
-      .vrow .cost b { display: block; font: 600 40px/1.1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 
       /* Read back from Sentry: the measured rows, set as a table. */
-      .pulled { position: absolute; left: 100px; top: 110px; right: 100px; }
-      .pulled h2 { font: 800 88px/1 var(--sans); letter-spacing: -0.035em; }
-      .pulled p { margin-top: 20px; font: 500 34px/1.3 var(--sans); color: var(--soft); max-width: 1300px; }
-      .pulled table { margin-top: 56px; width: 100%; border-collapse: collapse; }
-      .pulled th { text-align: left; font: 600 28px/1.2 var(--sans); color: var(--soft); padding: 0 0 18px; border-bottom: 3px solid var(--ink); }
-      .pulled td { font: 500 48px/1 var(--mono); padding: 26px 0; border-bottom: 2px solid var(--line); font-variant-numeric: tabular-nums; }
+      .card table { margin-top: 30px; width: 100%; border-collapse: collapse; }
+      .card th { text-align: left; font: 600 28px/1.2 var(--sans); color: var(--soft); padding: 0 0 14px; border-bottom: 3px solid var(--ink); }
+      .card td { font: 500 31px/1 var(--mono); padding: 24px 0; border-bottom: 2px solid var(--line); font-variant-numeric: tabular-nums; }
+
+      /* The phone runs off the bottom of the frame, so its text stays large enough to read. */
+      #v-phone { position: absolute; left: 1220px; top: 48px; width: 637px; height: 1341px; border: 16px solid var(--ink); border-radius: 76px; object-fit: cover; background: var(--bg); z-index: 2; }
 
       /* Close: the mark's sun goes down to its horizon. */
       .close { display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
-      .mark { width: 220px; height: 220px; position: relative; margin-bottom: 56px; }
-      .mark .sun { position: absolute; left: 47px; top: 12px; width: 126px; height: 126px; border-radius: 50%; background: var(--accent); }
-      .mark .sea { position: absolute; left: 0; right: 0; top: 160px; bottom: 0; background: var(--bg); }
-      .mark .line { position: absolute; left: 10px; right: 10px; top: 160px; height: 28px; border-radius: 14px; background: var(--ink); }
+      .logo { width: 220px; height: 220px; position: relative; margin-bottom: 56px; }
+      .logo .sun { position: absolute; left: 47px; top: 12px; width: 126px; height: 126px; border-radius: 50%; background: var(--accent); }
+      .logo .sea { position: absolute; left: 0; right: 0; top: 160px; bottom: 0; background: var(--bg); }
+      .logo .line { position: absolute; left: 10px; right: 10px; top: 160px; height: 28px; border-radius: 14px; background: var(--ink); }
       .close h1 { font: 800 200px/0.9 var(--sans); letter-spacing: -0.045em; }
       .close .url { margin-top: 40px; font: 600 52px/1 var(--mono); }
       .close .credit { margin-top: 36px; font: 500 30px/1.3 var(--sans); color: var(--soft); }
@@ -85,58 +86,64 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
       <div id="s-hook" class="clip scene" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics">
-        <div class="win big"><div class="bar"><i></i>{{url}}</div><div class="view"><img id="img-home" src="assets/home.png" alt="" /></div></div>
+        <div class="win big"><div class="bar"><i></i>{{url}}</div><div class="view"><div class="cam" id="cam-home" style="width: 1920px"><img src="assets/home.png" alt="" /></div></div></div>
       </div>
 
-      <div id="s-trace" class="clip scene" data-start="8" data-duration="17.2" data-track-index="1" data-track-kind="graphics">
-        <div class="say" id="say-trace"><h2>Every span: ok.</h2><p>Model call, tool call, answer. No error, no exception.</p></div>
-        <div class="say" id="say-zone"><h2>JHR01 is two islands.</h2><p>A real zone code, for the wrong place.</p></div>
-        <div class="win side"><div class="bar"><i></i>{{url}}/stage</div><div class="view"><img id="img-stage" src="assets/stage.png" alt="" /></div></div>
+      <div id="s-trace" class="clip scene" data-start="8" data-duration="6.6" data-track-index="1" data-track-kind="graphics">
+        <div class="win big"><div class="bar"><i></i>Sentry, the trace of that run</div><div class="view"><div class="cam" id="cam-trace" style="width: 1336px"><img src="assets/sentry-trace.png" alt="" /><div class="mark" id="m-issues" style="left: 1190px; top: 11px; width: 138px; height: 30px"></div><div class="mark" id="m-chat" style="left: 15px; top: 282px; width: 784px; height: 25px"></div><div class="mark" id="m-tool" style="left: 15px; top: 330px; width: 784px; height: 25px"></div><div class="mark" id="m-answer" style="left: 824px; top: 432px; width: 286px; height: 34px"></div></div></div></div>
+      </div>
+
+      <div id="s-zone" class="clip scene" data-start="14.6" data-duration="10.6" data-track-index="1" data-track-kind="graphics">
+        <div class="say"><h2>JHR01 is two islands.</h2><p>A real zone code, for the wrong place.</p></div>
+        <div class="win side"><div class="bar"><i></i>Sentry, the tool span</div><div class="view"><div class="cam" id="cam-span" style="width: 504px"><img src="assets/sentry-span.png" alt="" /><div class="mark" id="m-ok" style="left: 189px; top: 193px; width: 30px; height: 26px"></div><div class="mark" id="m-zone" style="left: 224px; top: 342px; width: 95px; height: 25px"></div><div class="mark" id="m-jakim" style="left: 189px; top: 604px; width: 38px; height: 25px"></div></div></div></div>
       </div>
 
       <div id="s-golden" class="clip scene" data-start="25.2" data-duration="11.8" data-track-index="1" data-track-kind="graphics">
-        <div class="count"><div class="big"><span id="g-right">{{g_right}}</span><small>/{{g_answers}}</small></div><p>right answers from version 1 on {{g_model}}, all 52 golden questions three times <span class="nowrap">({{g_pct}})</span></p></div>
-        <div class="ticks" id="ticks" data-right="{{g_right}}" data-wrong="{{g_wrong}}" data-invalid="{{g_invalid}}" data-all="{{g_answers}}"></div>
-        <div class="key"><span><b></b>{{g_right}} right</span><span><b></b>{{g_wrong}} a real zone, the wrong place</span><span><b></b>{{g_invalid}} no such zone</span></div>
+        <div class="win back"><div class="bar"><i></i>Sentry Explore, wrong answers in every evaluation run</div><div class="view"><div class="cam" id="cam-explore" style="width: 1336px"><img src="assets/sentry-explore.png" alt="" /><div class="mark" id="m-query" style="left: 584px; top: 14px; width: 170px; height: 31px"></div><div class="mark" id="m-row" style="left: 682px; top: 513px; width: 139px; height: 29px"></div></div></div></div>
+        <div class="card">
+          <div class="count"><span id="g-right">{{g_right}}</span><small>/{{g_answers}}</small></div>
+          <p>Right answers from version 1 on {{g_model}}, 52 golden questions asked three times ({{g_pct}}).</p>
+          <div class="ticks" id="ticks" data-right="{{g_right}}" data-wrong="{{g_wrong}}" data-invalid="{{g_invalid}}" data-all="{{g_answers}}"></div>
+          <div class="key"><span><b></b>{{g_right}} right</span><span><b></b>{{g_wrong}} a real zone, the wrong place</span><span><b></b>{{g_invalid}} no such zone</span></div>
+        </div>
       </div>
 
       <div id="s-fix" class="clip scene" data-start="37" data-duration="17" data-track-index="1" data-track-kind="graphics">
         <div class="say" id="say-fix"><h2>Code finds the zone.</h2><p>find_zone matches the town against JAKIM's own list of 60 zones.</p></div>
-        <div class="say" id="say-check"><h2>The answer must quote the tool.</h2><p>Asked live, version 3 traced:</p><code>zone {{live_zone}}<br />trace {{live_trace}}</code></div>
-        <div class="win side"><div class="bar"><i></i>{{url}}/try</div><div class="view"><img id="img-try1" src="assets/try-1.png" alt="" /></div></div>
+        <div class="say" id="say-check"><h2>The answer must quote the tool.</h2><p>The same question to version 3, a day later:</p><code>zone {{stage_zone}}<br />trace<br />{{stage_trace}}</code></div>
+        <div class="win side"><div class="bar"><i></i>{{url}}/stage</div><div class="view"><div class="cam" id="cam-stage" style="width: 1920px"><img src="assets/stage.png" alt="" /></div></div></div>
       </div>
 
-      <div id="s-versions" class="clip scene" data-start="54" data-duration="14.4" data-track-index="1" data-track-kind="graphics">
-        <div class="vers">
+      <div id="s-dash" class="clip scene" data-start="54" data-duration="21.9" data-track-index="1" data-track-kind="graphics">
+        <div class="win back"><div class="bar"><i></i>Sentry dashboard, all runs by release</div><div class="view"><div class="cam" id="cam-dash" style="width: 1336px"><img src="assets/sentry-dashboard.png" alt="" /></div></div></div>
+        <div class="card" id="card-versions">
           <h2>Same 52 questions.</h2>
           <p>Golden-set answers on {{g_model}} (version 1 asked three times), and the median tokens per answer.</p>
-          <div class="vrow"><div class="name">Version 1</div><div class="track"><div class="fill" data-pct="{{v1_pct}}"></div></div><div class="score">{{v1_right}}<small>/{{v1_answers}}</small></div><div class="cost"><b>{{v1_tokens}}</b>tokens an answer</div></div>
-          <div class="vrow"><div class="name">Version 2</div><div class="track"><div class="fill" data-pct="{{v2_pct}}"></div></div><div class="score">{{v2_right}}<small>/{{v2_answers}}</small></div><div class="cost"><b>{{v2_tokens}}</b>tokens an answer</div></div>
-          <div class="vrow"><div class="name">Version 3</div><div class="track"><div class="fill" data-pct="{{v3_pct}}"></div></div><div class="score">{{v3_right}}<small>/{{v3_answers}}</small></div><div class="cost"><b>{{v3_tokens}}</b>tokens an answer</div></div>
+          <div class="vrow"><div class="name">Version 1<small>{{v1_tokens}} tokens an answer</small></div><div class="score">{{v1_right}}<small>/{{v1_answers}}</small></div><div class="track"><div class="fill" data-pct="{{v1_pct}}"></div></div></div>
+          <div class="vrow"><div class="name">Version 2<small>{{v2_tokens}} tokens an answer</small></div><div class="score">{{v2_right}}<small>/{{v2_answers}}</small></div><div class="track"><div class="fill" data-pct="{{v2_pct}}"></div></div></div>
+          <div class="vrow"><div class="name">Version 3<small>{{v3_tokens}} tokens an answer</small></div><div class="score">{{v3_right}}<small>/{{v3_answers}}</small></div><div class="track"><div class="fill" data-pct="{{v3_pct}}"></div></div></div>
         </div>
-      </div>
-
-      <div id="s-pulled" class="clip scene" data-start="68.4" data-duration="8.4" data-track-index="1" data-track-kind="graphics">
-        <div class="pulled">
+        <div class="card" id="card-pulled">
           <h2>Read back from Sentry.</h2>
           <p>Each golden-set trace, fetched from the Sentry API and compared with the run's own result file.</p>
           <table>
-            <tr><th>Version</th><th>Model</th><th>Traces found</th><th>Tokens in, Sentry / file</th><th>Tokens out, Sentry / file</th></tr>
-            <tr class="row"><td>{{r1_version}}</td><td>{{r1_model}}</td><td>{{r1_traces}}</td><td>{{r1_in}}</td><td>{{r1_out}}</td></tr>
-            <tr class="row"><td>{{r2_version}}</td><td>{{r2_model}}</td><td>{{r2_traces}}</td><td>{{r2_in}}</td><td>{{r2_out}}</td></tr>
-            <tr class="row"><td>{{r3_version}}</td><td>{{r3_model}}</td><td>{{r3_traces}}</td><td>{{r3_in}}</td><td>{{r3_out}}</td></tr>
-            <tr class="row"><td>{{r4_version}}</td><td>{{r4_model}}</td><td>{{r4_traces}}</td><td>{{r4_in}}</td><td>{{r4_out}}</td></tr>
+            <tr><th>Version</th><th>Traces found</th><th>Tokens in, Sentry / file</th></tr>
+            <tr class="row"><td>{{r1_version}} {{r1_model}}</td><td>{{r1_traces}}</td><td>{{r1_in}}</td></tr>
+            <tr class="row"><td>{{r2_version}} {{r2_model}}</td><td>{{r2_traces}}</td><td>{{r2_in}}</td></tr>
+            <tr class="row"><td>{{r3_version}} {{r3_model}}</td><td>{{r3_traces}}</td><td>{{r3_in}}</td></tr>
+            <tr class="row"><td>{{r4_version}} {{r4_model}}</td><td>{{r4_traces}}</td><td>{{r4_in}}</td></tr>
           </table>
         </div>
       </div>
 
-      <div id="s-live" class="clip scene" data-start="76.8" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
-        <div class="say" id="say-live"><h2>It keeps the place.</h2><p>Ask in Malay or English, then just ask “And tomorrow?”</p></div>
-        <div class="win side"><div class="bar"><i></i>{{url}}/try</div><div class="view"><img id="img-try2" src="assets/try-2.png" alt="" /></div></div>
+      <div id="s-live" class="clip scene" data-start="75.9" data-duration="8.5" data-track-index="1" data-track-kind="graphics">
+        <div class="say"><h2>It keeps the place.</h2><p>Ask in Malay or English, then just ask “And tomorrow?”</p><p>The live agent, filmed in one take at its real speed.</p></div>
       </div>
 
-      <div id="s-close" class="clip scene close" data-start="82.6" data-duration="5.8" data-track-index="1" data-track-kind="graphics">
-        <div class="mark"><div class="sun" id="sun"></div><div class="sea"></div><div class="line"></div></div>
+      <video id="v-phone" class="clip" src="mentah/try-phone.mp4" data-start="75.9" data-duration="8.5" data-media-start="{{live_from}}" data-track-index="2" muted playsinline></video>
+
+      <div id="s-close" class="clip scene close" data-start="84.4" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
+        <div class="logo"><div class="sun" id="sun"></div><div class="sea"></div><div class="line"></div></div>
         <h1 id="close-title">{{tajuk}}</h1>
         <div class="url" id="close-url">{{url}}</div>
         <div class="credit">{{credit}}</div>
@@ -150,29 +157,46 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // A view of a 1920-wide screenshot inside a window: top-left corner (x, y) in screenshot pixels, zoom 1 = full width.
+      // Where the camera is on a picture: top-left corner (x, y) in the picture's page pixels, zoom 1 = its full width.
       const view = (sel, x, y, zoom) => {
-        const s = (document.querySelector(sel).parentElement.clientWidth / 1920) * zoom;
+        const cam = document.querySelector(sel);
+        const s = (cam.parentElement.clientWidth / cam.offsetWidth) * zoom;
         return { x: -x * s, y: -y * s, scale: s };
       };
-      const pan = (sel, from, to, at, dur) => tl.fromTo(sel, view(sel, ...from), { ...view(sel, ...to), duration: dur, ease: "power2.inOut" }, at);
+      const pan = (sel, from, to, at, dur) => tl.fromTo(sel, view(sel, ...from), { ...view(sel, ...to), duration: dur, ease: "power2.inOut", immediateRender: false }, at);
+      const start = (sel, at) => tl.set(sel, view(sel, ...at), 0);
+      const mark = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power2.out" }, at);
       const swap = (out, inn, at) => {
         tl.to(out, { opacity: 0, y: -24, duration: 0.3, ease: "power2.in" }, at);
         tl.fromTo(inn, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at + 0.3);
       };
 
       // Hook: the first frame is the product's own wrong answer; then closer on the card.
-      tl.set("#img-home", view("#img-home", 0, 0, 1), 0);
-      pan("#img-home", [0, 0, 1], [880, 210, 1.85], 2.2, 3.2);
+      start("#cam-home", [0, 0, 1]);
+      pan("#cam-home", [0, 0, 1], [880, 210, 1.85], 2.2, 3.2);
 
-      // v1 on the stage: the green spans, then the tool span and the zone it names.
-      tl.set("#say-zone", { opacity: 0 }, 8);
-      pan("#img-stage", [0, 560, 1], [20, 930, 1.55], 8.4, 3.4);
-      pan("#img-stage", [20, 930, 1.55], [40, 1110, 2.5], 15.0, 2.6);
-      swap("#say-trace", "#say-zone", 14.9);
-      pan("#img-stage", [40, 1110, 2.5], [40, 1380, 2.5], 20.0, 2.4);
+      // The trace in Sentry: no issues, then each span as it is named, then the answer it gave.
+      start("#cam-trace", [0, 0, 1]);
+      mark("#m-issues", 9.0);
+      pan("#cam-trace", [0, 0, 1], [0, 150, 1.62], 9.7, 1.0);
+      mark("#m-chat", 10.7);
+      mark("#m-tool", 11.6);
+      pan("#cam-trace", [0, 150, 1.62], [511, 150, 1.62], 12.2, 0.8);
+      mark("#m-answer", 12.9);
 
-      // Golden set: the count runs up, then one square per answer.
+      // The tool span: status ok, the zone the model asked for, and JAKIM's own OK.
+      start("#cam-span", [0, 0, 1]);
+      mark("#m-ok", 15.2);
+      pan("#cam-span", [0, 0, 1], [0, 250, 1.15], 15.9, 1.2);
+      mark("#m-zone", 17.2);
+      pan("#cam-span", [0, 250, 1.15], [0, 305, 1.15], 20.2, 1.2);
+      mark("#m-jakim", 21.4);
+
+      // Golden set: Explore's wrong answers behind the count; the count runs up, then one square per answer.
+      start("#cam-explore", [360, 0, 1.39]);
+      pan("#cam-explore", [360, 0, 1.39], [360, 291, 1.39], 27.6, 2.0);
+      mark("#m-query", 25.9);
+      mark("#m-row", 32.0);
       tl.from("#g-right", { textContent: 0, snap: { textContent: 1 }, duration: 1.6, ease: "power1.out" }, 25.6);
       const ticks = document.getElementById("ticks");
       const d = ticks.dataset;
@@ -181,28 +205,30 @@
       tl.from("#ticks b", { scale: 0, duration: 0.25, ease: "back.out(2)", stagger: 4.5 / +d.all }, 26.4);
       tl.from(".key span", { opacity: 0, x: -24, duration: 0.4, stagger: 1.6, ease: "expo.out" }, 29.0);
 
-      // v3, asked live: the answer card, then what happened under it.
+      // The stage: all three runs, then version 3's own steps down to its answer.
       tl.set("#say-check", { opacity: 0 }, 37);
-      pan("#img-try1", [0, 300, 1.2], [0, 430, 1.5], 37.2, 3.0);
+      start("#cam-stage", [0, 870, 1]);
+      pan("#cam-stage", [0, 870, 1], [1270, 1030, 3], 38.4, 2.0);
       swap("#say-fix", "#say-check", 44.8);
-      pan("#img-try1", [0, 430, 1.5], [0, 1170, 1.5], 45.0, 3.2);
+      pan("#cam-stage", [1270, 1030, 3], [1270, 1300, 3], 45.0, 1.8);
+      pan("#cam-stage", [1270, 1300, 3], [1270, 1780, 3], 49.4, 1.8);
 
-      // Versions: each bar fills to its share right, one after another, as the line names them.
-      document.querySelectorAll("#s-versions .fill").forEach((f, i) => {
+      // The dashboard behind both cards: correct answers by release, then tokens by release.
+      tl.set("#card-pulled", { opacity: 0 }, 54);
+      start("#cam-dash", [0, 60, 1.88]);
+      pan("#cam-dash", [0, 60, 1.88], [627, 60, 1.88], 59.4, 2.4);
+      pan("#cam-dash", [627, 60, 1.88], [627, 130, 1.88], 64.4, 1.8);
+      document.querySelectorAll("#card-versions .fill").forEach((f, i) => {
         tl.to(f, { width: `${parseFloat(f.dataset.pct)}%`, duration: 1.2, ease: "expo.out" }, [55.0, 58.6, 61.2][i]);
       });
-      tl.from("#s-versions .vrow", { opacity: 0, y: 24, duration: 0.4, stagger: 0.25, ease: "expo.out" }, 54.4);
-
-      // Read back from Sentry: one row at a time.
-      tl.from("#s-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 70.0);
-
-      // Follow-up: the second turn, same zone.
-      pan("#img-try2", [0, 1150, 1.5], [0, 1380, 1.5], 77.0, 3.6);
+      swap("#card-versions", "#card-pulled", 68.0);
+      pan("#cam-dash", [627, 130, 1.88], [0, 60, 1.88], 68.4, 2.4);
+      tl.from("#card-pulled .row", { opacity: 0, y: 24, duration: 0.4, stagger: 0.7, ease: "expo.out" }, 69.8);
 
       // Close: the sun goes down to the line; the name and address follow.
-      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 83.0);
-      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 82.8);
-      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 83.6);
+      tl.fromTo("#sun", { y: 0 }, { y: 70, duration: 2.4, ease: "power2.inOut" }, 84.8);
+      tl.fromTo("#close-title", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 84.6);
+      tl.fromTo("#close-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 85.4);
 
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;

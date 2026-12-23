@@ -1,11 +1,20 @@
 {
- "_about": "What video/record.mjs takes from the running site. Waits are in milliseconds; questions are asked live, in this order, in one conversation.",
+ "_about": "What video/record.mjs takes from the running site. Waits are in milliseconds. The phone clip asks its questions live, in one conversation, and is kept in real time: hold_ms is how long an answer stays before the next question is typed, key_ms the pause between keys, scroll_ms the time one scroll takes.",
  "stills": {
+  "scale": 3,
   "home": { "settle_ms": 9000 },
-  "stage": { "settle_ms": 16000 },
-  "try": {
-   "questions": ["What time is Maghrib in Johor Bahru today?", "And tomorrow?"],
-   "answer_ms": 60000
-  }
+  "stage": { "settle_ms": 17000 }
+ },
+ "phone": {
+  "viewport": { "width": 390, "height": 844 },
+  "scale": 3,
+  "fps": 30,
+  "lead_ms": 500,
+  "scroll_ms": 450,
+  "hold_ms": 700,
+  "key_ms": 30,
+  "tail_ms": 2500,
+  "answer_ms": 60000,
+  "questions": ["What time is Maghrib in Johor Bahru today?", "And tomorrow?"]
  }
 }

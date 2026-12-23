@@ -62,3 +62,31 @@ test("cues() ends a caption where the next starts and decodes entities", async (
   assert.deepEqual(cues(html), [{ start: 0.5, end: 2, text: "Bahru & JAKIM's" }, { start: 2, end: 3, text: "list." }]);
   assert.match(vtt(cues(html)), /^WEBVTT\n\n1\n00:00:00\.500 --> 00:00:02\.000\nBahru & JAKIM's\n/);
 });
+
+test("the phone clip plays both answers inside its scene, and the film stays within 90 seconds", () => {
+  const clip = read("video", "index.html").match(/<video id="v-phone"[^>]*>/)[0];
+  const at = (name) => Number(clip.match(new RegExp(`data-${name}="([\\d.]+)"`))[1]);
+  const { turns } = JSON.parse(read("video", "assets", "record.json")).phone;
+  assert.equal(turns.length, 2);
+  for (const t of turns) {
+    const shown = t.answered_s - at("media-start");
+    assert.ok(shown >= 0 && shown < at("duration") - 1, `"${t.question}" is answered ${shown.toFixed(2)} s into the scene`);
+    assert.equal(t.zone, "JHR02");
+    assert.match(t.traceId, /^[0-9a-f]{32}$/);
+  }
+  assert.ok(film.tempoh <= 90, `the film is ${film.tempoh} s`);
+});
+
+test("no Sentry picture in the film shows a row that names the evaluation machine", () => {
+  const { cuts } = JSON.parse(read("video", "cuts.json"));
+  const keepOut = JSON.parse(read("design", "post-shots.json")).keep_out;
+  const html = read("video", "index.html");
+  for (const [name, cut] of Object.entries(cuts)) {
+    assert.ok(html.includes(`assets/${name}.png`), `${name} is cut but not used`);
+    for (const [a, b] of cut.y) {
+      for (const [start, end] of keepOut[cut.from] ?? []) assert.ok(b <= start || a >= end, `${name} shows rows ${start}-${end}`);
+    }
+  }
+  const [span, out] = [cuts["sentry-span"], keepOut[cuts["sentry-span"].from]];
+  assert.ok(out?.length && span.y.length > 1, "the tool span capture has rows to keep out");
+});
