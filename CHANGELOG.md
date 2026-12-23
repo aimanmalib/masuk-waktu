@@ -3,7 +3,7 @@
 Notable changes to Masuk Waktu. Versions are deploy tags of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
-## Unreleased
+## v0.5.0 (2026-12-24)
 
 - The off-script questions were asked to version 3 and version 3.1 through the public site: 10 and 16 of 24 right. The write-up has
   a section on what the golden set missed, including what version 3.1 does worse.
