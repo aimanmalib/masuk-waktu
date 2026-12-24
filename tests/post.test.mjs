@@ -47,6 +47,20 @@ test("front matter: unpublished, the challenge tags, a cover from /post/", () =>
   assert.match(frontMatter, new RegExp(`^cover_image: ${SITE}\\S+$`, "m"));
 });
 
+// DEV's editor rejects a front-matter key it does not know, and `ai_disclosure` is not one: the key is `ai_disclosure_level`.
+test("front matter: the AI disclosure under the key DEV accepts, with a level it knows", () => {
+  const keys = [...frontMatter.matchAll(/^([a-z_]+):/gm)].map((m) => m[1]);
+  assert.deepEqual(keys.filter((k) => k.startsWith("ai_")), ["ai_disclosure_level"]);
+  assert.match(frontMatter, /^ai_disclosure_level: (fully_autonomous|some_ai)$/m);
+});
+
+// DEV cannot save a post whose `{% github %}` embed points at a repository it cannot read, and the repository is
+// private until submission day: the code section links to it in plain markdown instead.
+test("no GitHub embed; the repository is a plain link", () => {
+  assert.doesNotMatch(post, /\{%\s*github\b/);
+  assert.match(body, /\[aimanmalib\/masuk-waktu\]\(https:\/\/github\.com\/aimanmalib\/masuk-waktu\)/);
+});
+
 test("the template's sections, in order, and nothing else at that level", () => {
   assert.deepEqual([...body.matchAll(/^## (.+)$/gm)].map((m) => m[1]), SECTIONS);
 });

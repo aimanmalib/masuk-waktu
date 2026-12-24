@@ -852,3 +852,13 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   is waiting to be uploaded, and a third version would only delay that.
 - **v0.4.0 and v0.5.0 have no git tag.** The changelog names their commits instead of calling every version a tag.
 - **Undo:** `git revert`; `deploy/deploy.sh --rollback` for the site.
+
+## D50. The write-up can be saved on DEV: a known disclosure key, no GitHub embed (25 Dec 2026)
+
+- **Decision:** the front matter says `ai_disclosure_level: fully_autonomous`, not `ai_disclosure:`; DEV's editor accepts the first
+  and refuses a post with a key it does not know. The `## Code` section links to the repository in plain markdown instead of
+  `{% github … %}`: DEV fetches the repository to draw that embed, cannot while it is private, and then will not save the post.
+- **Unchanged:** `published: false`, the one disclosure line under `## Credits`, the wording and the images.
+- **Kept by tests** (`tests/post.test.mjs`): exactly one `ai_` key, and it is `ai_disclosure_level` with a level DEV knows; no
+  `{% github` anywhere in the post; the plain link is there.
+- **Undo:** `git revert` this change. The embed can come back once the repository is public, as it draws the same link as a card.

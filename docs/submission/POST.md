@@ -3,7 +3,7 @@ title: Every span was green. The prayer time was five minutes early.
 published: false
 tags: devchallenge, sentrychallenge, ai, python
 cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=843318d4b6
-ai_disclosure: fully_autonomous
+ai_disclosure_level: fully_autonomous
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
@@ -34,7 +34,7 @@ Then press Play on [the stage](https://masuk-waktu.sasateguh.com/stage): one rec
 
 ## Code
 
-{% github aimanmalib/masuk-waktu %}
+[aimanmalib/masuk-waktu](https://github.com/aimanmalib/masuk-waktu)
 
 The agent is `agent/` (FastAPI around a Pydantic AI agent), the evaluator is `eval/`, and the web app is `app/` (Next.js). Every number in this post comes from `docs/MEASUREMENTS.md`, which a script writes from the committed result files.
 
