@@ -4,7 +4,7 @@ The file is `video/demo.mp4` (90 seconds, 1920 × 1080). Its hash and loudness a
 
 | Field | Value |
 | --- | --- |
-| Title | Every span was green. The prayer time was wrong. (Masuk Waktu, Sentry Agent Tracing Challenge) |
+| Title | My prayer-time agent was five minutes early (Masuk Waktu, Sentry Agent Tracing Challenge) |
 | Visibility | Unlisted |
 | Audience | No, it's not made for kids |
 | Altered or synthetic content | Yes (the narration voice is synthesized) |

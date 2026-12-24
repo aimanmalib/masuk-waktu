@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { config, demo, earlyBy } from "@/lib/config";
+import { config, demo } from "@/lib/config";
 import { stage } from "@/lib/stage";
 import { getT } from "@/lib/i18n-server";
 import { Button } from "@/components/ui/button";
@@ -47,7 +47,7 @@ export default async function Home() {
                   <Link href="/stage" prefetch={false}>{t("hero.secondary")}</Link>
                 </Button>
               </div>
-              <p className="mt-6 max-w-prose text-lg text-muted-foreground">{t("hero.lead", { minutes: earlyBy })}</p>
+              <p className="mt-6 max-w-prose text-lg text-muted-foreground">{t("hero.lead", { answer: demo.probe.answer.time, truth: demo.probe.truth.time })}</p>
             </div>
             <div className="max-w-prose">
               <p>{t("hero.how")}</p>

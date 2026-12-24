@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "{name}: every span was green, the prayer time was wrong",
+    "title": "{name}: my prayer-time agent was five minutes early",
     "description": "{name} is a small bilingual agent that answers prayer-time questions for places in Malaysia from JAKIM's public e-Solat data, traced end to end with Sentry."
   },
   "notice": {
@@ -17,8 +17,8 @@
     "toLight": "Switch to light theme"
   },
   "hero": {
-    "title": "Every span was green. The prayer time was wrong.",
-    "lead": "I asked an AI agent for Maghrib in Johor Bahru. It picked a real zone code for two islands, every tool call succeeded, and the answer was {minutes} minutes early.",
+    "title": "My prayer-time agent was five minutes early.",
+    "lead": "I asked an AI agent for Maghrib in Johor Bahru. It picked a real zone code for two islands and said {answer}. JAKIM's time was {truth}. Every tool call had succeeded.",
     "primary": "Ask the agent",
     "secondary": "Watch three agents",
     "how": "How it gets the place right: the town is matched to one of JAKIM's 60 zones by a lookup table before any model sees it, and the answer must quote the time the tool returned.",

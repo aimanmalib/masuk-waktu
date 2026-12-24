@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "{name}: setiap span hijau, waktu solat tetap salah",
+    "title": "{name}: ejen waktu solat saya lima minit terlalu awal",
     "description": "{name} ialah ejen dwibahasa kecil yang menjawab soalan waktu solat bagi tempat di Malaysia daripada data awam e-Solat JAKIM, dijejak sepenuhnya dengan Sentry."
   },
   "notice": {
@@ -17,8 +17,8 @@
     "toLight": "Tukar kepada tema terang"
   },
   "hero": {
-    "title": "Setiap span hijau. Waktu solat tetap salah.",
-    "lead": "Saya bertanya waktu Maghrib di Johor Bahru kepada ejen AI. Ia memilih kod zon yang sah untuk dua buah pulau, setiap panggilan alat berjaya, dan jawapannya {minutes} minit terlalu awal.",
+    "title": "Ejen waktu solat saya lima minit terlalu awal.",
+    "lead": "Saya bertanya waktu Maghrib di Johor Bahru kepada ejen AI. Ia memilih kod zon yang sah untuk dua buah pulau lalu menjawab {answer}. Waktu JAKIM ialah {truth}. Setiap panggilan alat berjaya.",
     "primary": "Tanya ejen",
     "secondary": "Tonton tiga ejen",
     "how": "Cara ia mendapat tempat yang betul: nama tempat dipadankan dengan salah satu daripada 60 zon JAKIM melalui jadual carian sebelum model melihatnya, dan jawapan mesti memetik waktu yang dipulangkan alat.",

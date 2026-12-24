@@ -5,6 +5,8 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- One headline everywhere: "My prayer-time agent was five minutes early." on the home page (both languages), the share card, the
+  write-up and its cover, the README and the video title. The line under it now gives the two times.
 - `eval/incident.py` keeps the runs that failed while JAKIM's weekly timetable was down, as Sentry has them, next to the
   same kind of questions answered after the fix.
 - The Sentry dashboard shows the verdicts of every release without scrolling, evaluation and canary told apart, and the canary

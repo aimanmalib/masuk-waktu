@@ -920,3 +920,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Supersedes:** the shape of the first widget in D20 and of the fifth in D41.
 - **Undo:** put the former `setup.dashboard.widgets` back in `agent/config/sentry.json` with a `layout` for each, keep the script, and run it
   with `--apply`.
+
+## D54. One headline, and it names the subject (25 Dec 2026)
+
+- **Decision:** the write-up is titled "My prayer-time agent was five minutes early. The answer key expires every midnight." Its first
+  sentence is the headline of the home page, the share card, the cover, the README and the video; Malay has its own wording.
+- **Why:** the old title opened with the green spans, and many entries in the challenge gallery tell that same story. What only this entry has is
+  the subject and an official answer key that is new every day. Three surfaces also said it in three different ways.
+- **Checked against the gallery** (one read, 24 Dec 2026, 23:34 UTC, 673 posts): no title starts with "My prayer", and none has
+  "prayer", "midnight", "answer key" or "minutes early" in it.
+- **The line under the headline** no longer repeats the five minutes: it gives the agent's time and JAKIM's, read from the recorded run.
+- **Share card and cover** show those two times under the headline, with the stamp between them; the small paragraph is gone. The home
+  still and the GIF in the README were taken again; the other README pictures did not change.
+- **Held by a test:** `tests/post.test.mjs` fails when one of those texts has another headline.
+- **Supersedes:** the title in D43 and the one in D24. **Undo:** `git revert`, then `npm run og` and `scripts/post_shots.py stamp`.

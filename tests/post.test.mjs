@@ -93,6 +93,16 @@ test("images: at most twelve, all from /post/, each already there or on the scre
   }
 });
 
+// One entry, one sentence: whoever comes from the gallery, the video or a shared link reads the same headline (D54).
+test("the write-up, the home page, the README, the design notes and the video share one headline", () => {
+  const { hero } = JSON.parse(read("messages", "en.json"));
+  const headline = hero.title.replace(/\.$/, "");
+  assert.ok(frontMatter.includes(`\ntitle: ${headline}.`) || frontMatter.startsWith(`title: ${headline}.`), "write-up title");
+  assert.ok(read("README.md").includes(`<b>${headline}.</b>`), "README");
+  assert.ok(read("DESIGN.md").includes(`"${headline}."`), "DESIGN.md");
+  assert.ok(read("docs", "submission", "YOUTUBE.md").includes(`| Title | ${headline} (`), "video title");
+});
+
 // The CDN keeps an image for hours: a changed picture needs a changed address (scripts/post_shots.py stamp).
 test("every image address carries the hash of the file it shows", () => {
   const images = [...body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => new URL(m[1]))

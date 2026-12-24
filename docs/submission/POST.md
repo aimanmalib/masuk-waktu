@@ -1,8 +1,8 @@
 ---
-title: Every span was green. The prayer time was five minutes early.
+title: My prayer-time agent was five minutes early. The answer key expires every midnight.
 published: false
 tags: devchallenge, sentrychallenge, ai, python
-cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=843318d4b6
+cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=1d1e3194f5
 ai_disclosure_level: fully_autonomous
 ---
 
@@ -14,7 +14,7 @@ Masuk Waktu (Malay for "the prayer time has begun") answers one kind of question
 
 It is for people here who would rather ask than open a timetable. They plan the sunset prayer, and in Ramadan the meal that breaks the fast, around that minute. An answer that is five minutes early is wrong, and nobody finds out from an error page.
 
-That is what the first version did. It got most questions wrong while every span stayed green. I built three versions, each a Sentry release, and scored all three on the same 52 questions against an answer key taken from JAKIM's own text.
+That is what the first version did. It got most questions wrong while every span stayed green. I built three versions, each a Sentry release, and scored all three on the same 52 questions against an answer key read from JAKIM's own timetable for that day.
 
 ![the stage: version 1 says Maghrib 18:58, five minutes before JAKIM's 19:03; versions 2 and 3 match JAKIM](https://masuk-waktu.sasateguh.com/post/hero-stage.png?v=62ae7693e2)
 
