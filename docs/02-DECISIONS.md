@@ -905,3 +905,18 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **The canary runs until 8 January 2027:** the winners are announced on 7 January, so the daily check of the live demo
   covers the whole judging period. Same schedule and questions; only its end date moved from 28 December.
 - **Undo:** `git revert`; for the site, `deploy/deploy.sh --rollback`.
+
+## D53. The dashboard shows every release at once, and the canary by day (25 Dec 2026)
+
+- **Why:** the verdict table was three rows tall, so version 1 sat below a scroll bar in the write-up's picture. It also counted
+  evaluation spans only (`span.op:function`), and release 3.1 has only ever been judged by the canary, so it was missing altogether.
+- **Decision:** the table now counts every span with a verdict (`has:eval.failure`) and has `span.op` as a column, so the canary's
+  verdicts (`eval.canary`) are never added to the evaluation's (`function`). It is sorted by release and has room for twelve rows; nine
+  exist today and the first canary on 3.1.1 adds one or two. The canary widget became a bar chart, one bar a day (UTC), split by verdict.
+- **Rows for 3.1.1 are not made up for the picture:** they come from the daily canary at 00:10 UTC on 25 December, so the picture is taken after it.
+- **Same board, same widgets:** `scripts/sentry_setup.py` used to add widgets only. It now also changes one that differs from
+  `agent/config/sentry.json`, sent back under its own id, and leaves a widget it does not know alone. Board 11120195 keeps its five ids.
+- **Three pictures to take** are listed in `docs/submission/SHOTS.md`. The write-up keeps its present pictures until they arrive.
+- **Supersedes:** the shape of the first widget in D20 and of the fifth in D41.
+- **Undo:** put the former `setup.dashboard.widgets` back in `agent/config/sentry.json` with a `layout` for each, keep the script, and run it
+  with `--apply`.

@@ -7,6 +7,8 @@ releases and are described in the [README](README.md#how-it-works).
 
 - `eval/incident.py` keeps the runs that failed while JAKIM's weekly timetable was down, as Sentry has them, next to the
   same kind of questions answered after the fix.
+- The Sentry dashboard shows the verdicts of every release without scrolling, evaluation and canary told apart, and the canary
+  as one bar a day. `scripts/sentry_setup.py --apply` now changes a widget that differs from the config, under its own id.
 
 ## v1.0.1 (2026-12-25)
 

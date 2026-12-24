@@ -71,7 +71,8 @@ End-to-end tests against the deployed site instead of a local build and stub age
 `E2E_BASE_URL=https://… E2E_USER=… E2E_PASS=… npx playwright test judge-path floor` (the real agent answers).
 
 The Sentry issue alert and the "Masuk Waktu by release" dashboard are created by `scripts/sentry_setup.py --apply`
-(found by name, so a second run changes nothing).
+(found by name, so a second run changes nothing). To move, resize or change a widget, edit it in `agent/config/sentry.json` and run the
+script again: without `--apply` it lists what would change.
 
 ## README pictures
 

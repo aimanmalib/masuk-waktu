@@ -1,9 +1,11 @@
-"""Creates the one issue alert and the one dashboard PRD 4.4 asks for, through the Sentry API. Safe to run again.
+"""Creates the one issue alert and the one dashboard the config asks for, through the Sentry API. Safe to run again.
 
-    uv run --project agent python scripts/sentry_setup.py           # what exists, what would be created
-    uv run --project agent python scripts/sentry_setup.py --apply   # create what is missing
+    uv run --project agent python scripts/sentry_setup.py           # what exists, what would change
+    uv run --project agent python scripts/sentry_setup.py --apply   # create what is missing, bring the widgets in line
 
-Both are found by name: an existing alert is left as it is, and an existing dashboard only gets the widgets it lacks. Their shape lives in agent/config/sentry.json "setup".
+Both are found by name. An existing alert is left as it is. On an existing dashboard, widgets are found by title: one it lacks is added,
+one that differs from the config (size, place, query, chart type) is changed in place under its own id, and a widget the config does not
+name is left alone. Their shape lives in agent/config/sentry.json "setup".
 Needs SENTRY_ORG, SENTRY_PROJECT and SENTRY_AUTH_TOKEN (alerts:write, org:write). Prints ids, never the token.
 """
 
@@ -39,29 +41,58 @@ def alert_body(setup: dict[str, Any], detector_id: str) -> dict[str, Any]:
 
 
 def dashboard_body(setup: dict[str, Any], project_id: int) -> dict[str, Any]:
-    """The dashboard: one table widget per number the write-up compares across releases."""
+    """The dashboard: one widget per number the write-up compares across releases, and the canary by day."""
     board = setup["dashboard"]
     widgets = []
-    for index, widget in enumerate(board["widgets"]):
+    for widget in board["widgets"]:
         fields = widget["columns"] + widget["aggregates"]
         widgets.append({
-            "title": widget["title"], "displayType": widget["display"], "widgetType": "spans", "interval": "1h",
-            "layout": {"x": (index % 2) * 3, "y": (index // 2) * 2, "w": 3, "h": 2, "minH": 2},
+            "title": widget["title"], "description": widget.get("description"), "displayType": widget["display"], "widgetType": "spans",
+            "interval": widget.get("interval", board["interval"]), "limit": widget.get("limit"),
+            "layout": {**widget["layout"], "minH": board["min_height"]},
             "queries": [{"name": "", "fields": fields, "columns": widget["columns"], "aggregates": widget["aggregates"],
-                         "conditions": widget["conditions"], "orderby": ""}],
+                         "conditions": widget["conditions"], "orderby": widget.get("orderby", "")}],
         })
     return {"title": board["title"], "projects": [project_id], "period": board["period"], "widgets": widgets}
 
 
-def missing_widgets(board: dict[str, Any], wanted: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """The wanted widgets whose title is not on the board yet."""
-    there = {widget["title"] for widget in board["widgets"]}
-    return [widget for widget in wanted if widget["title"] not in there]
+def same(there: Any, wanted: Any) -> bool:
+    """Whether everything wanted is there already; what the API adds of its own (ids, defaults) does not count as a difference."""
+    if isinstance(wanted, dict):
+        return isinstance(there, dict) and all(same(there.get(key), value) for key, value in wanted.items())
+    if isinstance(wanted, list):
+        return isinstance(there, list) and len(there) == len(wanted) and all(map(same, there, wanted))
+    return (there or None) == (wanted or None)
+
+
+def in_line(there: dict[str, Any], wanted: dict[str, Any]) -> dict[str, Any]:
+    """The widget as the config wants it, under the ids it has: a widget sent without its id would be made anew."""
+    queries = [{**({"id": old["id"]} if "id" in old else {}), **new}
+               for old, new in zip(there["queries"], wanted["queries"], strict=True)]
+    return {"id": there["id"], **wanted, "queries": queries}
+
+
+def plan(board: dict[str, Any], wanted: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """The whole widget list to send, and what happens to each title that changes. The API drops every widget that is not sent."""
+    by_title, there = {widget["title"]: widget for widget in wanted}, {widget["title"] for widget in board["widgets"]}
+    widgets, changes = [], {}
+    for widget in board["widgets"]:
+        target = by_title.get(widget["title"])
+        if target is None or same(widget, target):
+            widgets.append(widget)
+        else:
+            widgets.append(in_line(widget, target))
+            changes[widget["title"]] = "changed"
+    for widget in wanted:
+        if widget["title"] not in there:
+            widgets.append(widget)
+            changes[widget["title"]] = "created"
+    return widgets, changes
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--apply", action="store_true", help="create what is missing")
+    parser.add_argument("--apply", action="store_true", help="create what is missing and change what differs")
     args = parser.parse_args(argv)
     api, setup = config("sentry")["api"]["base_url"], config("sentry")["setup"]
     org, slug = os.environ["SENTRY_ORG"], os.environ["SENTRY_PROJECT"]
@@ -88,13 +119,12 @@ def main(argv: list[str] | None = None) -> int:
             board = call("GET", f"/organizations/{org}/dashboards/{boards[0]['id']}/")
             print(f"dashboard exists  id {board['id']}")
             wanted = dashboard_body(setup, int(project["id"]))["widgets"]
-            if missing := missing_widgets(board, wanted):
-                if args.apply:  # the API replaces the whole list, so the widgets there now are sent back with their ids
-                    board = call("PUT", f"/organizations/{org}/dashboards/{board['id']}/",
-                                 json={"title": board["title"], "widgets": board["widgets"] + missing})
-                ids = {widget["title"]: widget["id"] for widget in board["widgets"]}
-                for title in (widget["title"] for widget in missing):
-                    print(f"widget    created id {ids[title]}  {title}" if args.apply else f"widget    missing  {title}")
+            widgets, changes = plan(board, wanted)
+            if changes and args.apply:
+                board = call("PUT", f"/organizations/{org}/dashboards/{board['id']}/", json={"title": board["title"], "widgets": widgets})
+            ids = {widget["title"]: widget["id"] for widget in board["widgets"]}
+            for title, change in changes.items():
+                print(f"widget    {change} id {ids[title]}  {title}" if args.apply else f"widget    to be {change}  {title}")
         elif args.apply:
             print(f"dashboard created id {call('POST', f'/organizations/{org}/dashboards/', json=dashboard_body(setup, int(project['id'])))['id']}")
         else:

@@ -52,7 +52,7 @@
     ]
   },
   "setup": {
-    "_about": "The one issue alert and the one dashboard scripts/sentry_setup.py creates (PRD 4.4). Found by name, widgets by title, so running it again changes nothing.",
+    "_about": "The one issue alert and the one dashboard scripts/sentry_setup.py creates. Found by name, widgets by title; a widget changed here is changed on the board by the next --apply. The grid is 6 columns wide; a table of height 5 shows 12 rows without scrolling, 3 shows 6, 2 shows 3.",
     "alert": {
       "name": "Masuk Waktu: new issue in demo",
       "environment": "demo",
@@ -66,18 +66,29 @@
     "dashboard": {
       "title": "Masuk Waktu by release",
       "period": "14d",
+      "interval": "1h",
+      "min_height": 2,
       "widgets": [
         {
           "title": "Answers judged correct, by release",
           "display": "table",
-          "conditions": "span.op:function has:eval.failure",
+          "conditions": "has:eval.failure",
           "columns": [
             "release",
+            "span.op",
             "tags[eval.correct,boolean]"
           ],
           "aggregates": [
             "count()"
-          ]
+          ],
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 5
+          },
+          "orderby": "release",
+          "description": "function: the evaluation runs. eval.canary: the daily questions to the live demo."
         },
         {
           "title": "Average input tokens per model call, by release",
@@ -88,7 +99,14 @@
           ],
           "aggregates": [
             "avg(gen_ai.usage.input_tokens)"
-          ]
+          ],
+          "layout": {
+            "x": 3,
+            "y": 0,
+            "w": 3,
+            "h": 3
+          },
+          "orderby": "release"
         },
         {
           "title": "p95 invoke_agent duration, by release",
@@ -99,7 +117,14 @@
           ],
           "aggregates": [
             "p95(span.duration)"
-          ]
+          ],
+          "layout": {
+            "x": 0,
+            "y": 5,
+            "w": 3,
+            "h": 3
+          },
+          "orderby": "release"
         },
         {
           "title": "Tool spans with an error, by tool",
@@ -110,19 +135,35 @@
           ],
           "aggregates": [
             "count()"
-          ]
+          ],
+          "layout": {
+            "x": 3,
+            "y": 5,
+            "w": 3,
+            "h": 3
+          },
+          "orderby": "-count()"
         },
         {
           "title": "Daily canary on the live demo, judged correct",
-          "display": "table",
+          "display": "bar",
           "conditions": "span.op:eval.canary has:eval.failure",
           "columns": [
-            "release",
             "tags[eval.correct,boolean]"
           ],
           "aggregates": [
             "count()"
-          ]
+          ],
+          "layout": {
+            "x": 3,
+            "y": 3,
+            "w": 3,
+            "h": 2
+          },
+          "interval": "1d",
+          "limit": 5,
+          "orderby": "-count()",
+          "description": "One bar a day (UTC), split by verdict."
         }
       ]
     }

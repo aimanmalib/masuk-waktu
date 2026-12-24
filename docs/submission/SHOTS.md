@@ -11,7 +11,8 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 - If a URL below lands on a "page not found", use the sidebar path written next to it; Sentry moves pages now and then.
 - Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
   be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
-- Every trace id below is in a committed result file under `eval/results/` (a test checks this).
+- Every trace id below is in a committed result file under `eval/results/` or `eval/live/` (a test checks this).
+- **Still to take:** only the three in "Three more, 25 Dec 2026". Everything in the first table has arrived or cannot be taken.
 
 ## The shots
 
@@ -28,6 +29,23 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 | `masuk-waktu-shot-09-dashboard.png` | Custom dashboard "Masuk Waktu by release": the four tables (answers judged correct, average input tokens, p95 invoke_agent duration, tool spans with an error), period 14 days | `https://aimanmalib.sentry.io/dashboard/11120195/?statsPeriod=14d` (sidebar: Dashboards → "Masuk Waktu by release") |
 | `masuk-waktu-shot-10-alert-email.png` | **new, 24 Dec**: the Sentry e-mail from the alert "Masuk Waktu: new issue in demo" about the issue `AnsweredWithoutTool` (short id `MASUK-WAKTU-AGENT-B`), cropped to the message (no inbox list, no addresses) | See "The alert e-mail" below |
 | `masuk-waktu-shot-12-explore-failures.png` | **new, 23 Dec**: Explore, Traces, the wrong answers of the evaluation runs grouped by `release` and `eval.failure`, tab **Aggregates**, with the search bar and the whole table in the frame (11 rows when read through the API on 23 Dec 2026, the largest `1.0.0` / `wrong_zone_valid`) | See "The Explore shot" below |
+
+## Three more, 25 Dec 2026
+
+Take them by Sunday 27 Dec, 12:00 in Malaysia; one that arrives alone is still useful. The first needs that day's canary, so take it
+on 25 Dec after 08:30 in Malaysia, or later. All three show pages of the same organisation, light theme, 1600 px wide.
+
+| File | What it must show | Where |
+| --- | --- | --- |
+| `masuk-waktu-shot-jg-dashboard.png` | The dashboard "Masuk Waktu by release" after its new layout: all five widgets in one picture, the first table with **every** release from `1.0.0` to `3.1.1` and no scroll bar, and the canary as one bar a day. Replaces `shot-09` | `https://aimanmalib.sentry.io/dashboard/11120195/?statsPeriod=14d`, all environments. Make the window about 1400 px tall. If the control at the top right (it said "3 hours") offers 1 day, choose that |
+| `masuk-waktu-shot-jg-jakim-error.png` | A real tool failure on the live demo: the span tree with `execute_tool get_prayer_times` red under a green `gen_ai.chat`, that span selected, its side panel showing the error status and the arguments (`JHR02`, `2026-12-26`). Trace `6d06a0abe5804a25b267a0f4d7641e09`, release 3.1.0, environment `demo` | `https://aimanmalib.sentry.io/explore/traces/trace/6d06a0abe5804a25b267a0f4d7641e09/?statsPeriod=14d`; click the red `gen_ai.execute_tool` row |
+| `masuk-waktu-shot-jg-v3-trace.png` | Version 3 on the Johor Bahru question: `find_zone`, then `get_prayer_times`, both in the tree, the second selected, its side panel on the tab **Input** or **Output** with zone `JHR02`. The trace id in the page header must be readable. Trace `92593a6d5c2b408abd5ad30b4f7736b6` | `https://aimanmalib.sentry.io/explore/traces/trace/92593a6d5c2b408abd5ad30b4f7736b6/?statsPeriod=14d`; click the `execute_tool get_prayer_times` row |
+
+- In both traces, never select an `http.client` row to `api.cloudflare.com` and do not widen the tree column: the full address holds
+  our account number. The cut-off text in the narrow column is fine.
+- In the version 3 trace, stay off the tab **Attributes**: it shows the name of the machine the evaluation ran on.
+- While there, look at the issue `https://aimanmalib.sentry.io/issues/7917019788/` (`JakimError`) and only report back: is there a Seer
+  or "Find root cause" button that works without a payment or trial dialog? Do not accept a trial or a plan, and do not share the issue.
 
 ## The Explore shot
 
@@ -79,5 +97,7 @@ in the `demo` environment, so the alert never sent an e-mail). Sentry no longer 
 
 `shot-10` was taken on 24 Dec 2026, after version 3.1 raised the first new issue in `demo`. It shows no address. It stands in the section on what
 the golden set missed.
+
+The dashboard in `shot-09` is from before its new layout; `shot-jg-dashboard` is the same board after it.
 
 `shot-12` arrived on 23 Dec 2026 with all 11 rows; it stands next to the tag it shows, in the section on tracing.
