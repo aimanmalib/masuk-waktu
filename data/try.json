@@ -2,6 +2,8 @@
   "_about": "The /try page, its /api/ask route and /api/healthz (the deploy check). AGENT_URL in the environment overrides agentUrl (tests point it at a stub). The question length and the rate limit are read from agent/config/limits.json, so the agent and the page share one value.",
   "agentUrl": "http://masuk-waktu-agent:8000",
   "timeoutSeconds": 45,
+  "_agentFailureStatus": "The status /api/ask gives a run that failed inside the agent (the agent says 5xx). 503 keeps the JSON body through Cloudflare, which replaces the body of a 502 or 504.",
+  "agentFailureStatus": 503,
   "healthTimeoutSeconds": 5,
   "sourceUrl": "https://www.e-solat.gov.my/"
 }

@@ -14,7 +14,7 @@ from pydantic_ai import ModelRetry, RunContext, Tool
 from pydantic_core import to_json
 
 from .grounding import readings
-from .jakim import JakimAnswer, JakimClient, PrayerDay
+from .jakim import JakimAnswer, JakimClient, JakimError, PrayerDay
 from .observability import annotate
 from .run import Run
 from .settings import config
@@ -86,20 +86,27 @@ def find_zone_or_places(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
     return _look_up(ctx, place, short)
 
 
-def _period_answer(jakim: JakimClient, zone: str, day: date) -> tuple[JakimAnswer, PrayerDay | None]:
-    """The smallest JAKIM period holding `day`, strict: "no record" raises `JakimNoRecord`."""
+def _period_answer(jakim: JakimClient, zone: str, day: date) -> tuple[JakimAnswer | None, PrayerDay | None]:
+    """The first JAKIM period (order from `day_periods` in jakim.json) whose answer holds `day`.
+
+    A period that fails or has no row for the day is passed over for the next. When none holds it: the last error is
+    raised if any period failed (the span stays red), else the last answer comes back with no row (not published yet).
+    """
     today = jakim.now().date()
-    if day == today:
-        periods = ["today"]
-    elif day.year == today.year:
-        periods = ["week", "month" if day.month == today.month else "year"]
-    else:
-        periods = ["week"]
-    for period in periods:
-        answer = jakim.fetch(zone, period, strict=True)
+    order = config("jakim")["day_periods"]
+    kind = "today" if day == today else "this_month" if (day.year, day.month) == (today.year, today.month) else "later"
+    answer, failure = None, None
+    for period in order[kind]:
+        try:
+            answer = jakim.fetch(zone, period, strict=True, day=day)
+        except JakimError as error:
+            failure = error
+            continue
         row = next((row for row in answer.days if row.day == day), None)
         if row:
             return answer, row
+    if failure is not None:
+        raise failure
     return answer, None
 
 
@@ -131,8 +138,8 @@ def get_day_times(ctx: RunContext[Deps], zone: str, date: date) -> dict[str, Any
         if not 0 <= (date - today).days <= reach:
             raise ModelRetry(f"Ask for a date from {today.isoformat()} up to {reach} days later.")
         answer, row = _period_answer(ctx.deps.jakim, code, date)
-        call.status = answer.status
-        if row is None:
+        call.status = answer.status if answer else None
+        if answer is None or row is None:
             raise ModelRetry(f"JAKIM has not published {date.isoformat()} yet; tell the user so and give no time.")
         reply = day_reply(code, row)
         call.payload_bytes = len(to_json(reply))

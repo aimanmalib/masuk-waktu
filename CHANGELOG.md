@@ -3,6 +3,12 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## Unreleased
+
+- Agent version 3.1 is release `masuk-waktu@3.1.1`: a question about tomorrow, or any later day, is answered even while
+  JAKIM's weekly timetable fails. The day is read from the month, or from JAKIM's one-day request, before the week.
+- When a run fails, the site keeps the agent's reply, so the page shows what happened and the trace ID to find it in Sentry.
+
 ## v1.0.0 (2026-12-24)
 
 - The write-up shows the e-mail Sentry sent when version 3.1 raised its first `AnsweredWithoutTool` issue.

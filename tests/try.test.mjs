@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { clientIp, inRange, isCloudflare } from "../lib/client-ip.ts";
 import { SlidingWindow } from "../lib/rate-limit.ts";
-import { callText, focusPrayer, parseQuestion } from "../lib/answer.ts";
+import { callText, focusPrayer, forwardStatus, parseQuestion } from "../lib/answer.ts";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const json = (file) => JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -66,4 +66,11 @@ test("the big clock is a time from JAKIM's row that the answer names", () => {
 test("a tool step reads as the call Sentry shows", () => {
   const step = json("tests/fixtures/ask/answer.json").happened.steps.find((s) => s.kind === "tool");
   assert.equal(callText(step), 'find_zone(place="Johor Bahru")');
+});
+
+test("a failed run goes out as the configured status, so Cloudflare keeps the agent's JSON body", () => {
+  const failure = json("data/try.json").agentFailureStatus;
+  assert.equal(failure, 503);
+  for (const status of [500, 502, 503, 504]) assert.equal(forwardStatus(status, failure), failure);
+  for (const status of [200, 400, 429]) assert.equal(forwardStatus(status, failure), status);
 });

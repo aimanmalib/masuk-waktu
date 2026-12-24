@@ -862,3 +862,31 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Kept by tests** (`tests/post.test.mjs`): exactly one front-matter key beyond DEV's standard ones, named the way DEV's editor
   knows it; no `{% github` anywhere in the post; the plain link is there.
 - **Undo:** `git revert` this change. The embed can come back once the repository is public, as it draws the same link as a card.
+
+## D51. A question about tomorrow no longer depends on JAKIM's `week` period; release 3.1.1 (25 Dec 2026)
+
+- **Why:** on 25 Dec 2026 JAKIM answered `period=week` with HTTP 500 for every zone while `today`, `month` and `duration`
+  answered 200. Version 3 read any later day from `week` first and stopped at its first error, so every question about
+  tomorrow ended in a red span and an error on the site.
+- **Decision:** the periods tried for one day come from `day_periods` in `agent/config/jakim.json`, in order until one holds
+  the day: today → `today`, then `duration`; a later day this month → `month` (kept in the cache to the end of the month),
+  then `duration`, then `week`; a later month or year → `duration`, then `week`. A period that fails, or has no row for the
+  day, is passed over. When none holds it, the last error is raised if any period failed (the span stays red, the issue is
+  the same `JakimError`); otherwise the model is told the day is not published yet, as before.
+- **`duration`:** a POST with `datestart` = `dateend` = the day (field names, method and date format in `jakim.json`), one
+  day back, cached under the day asked for until local midnight. It is listed under `day_only_periods`, not `periods`, so
+  the tool schema of versions 1 and 2 is unchanged and their model cannot ask for it.
+- **`week` is not first:** it is the period that is down, a failed answer is never cached so it would cost a request and
+  the one-second pace on every such question, and `month` is usually in the cache already.
+- **Failures through the site:** `/api/ask` answers a failed agent run (5xx from the agent) as 503 with the agent's JSON
+  (`error`, `happened`, `trace_id`), status from `agentFailureStatus` in `data/try.json`. Cloudflare replaces the body of
+  a 502 or 504, so the page could not show the trace ID. Nothing in the request can force a failure.
+- **Release:** version 3.1 is `masuk-waktu@3.1.1`; prompt and model unchanged. `earlier` in `agent/config/agent.json` keeps
+  `3.1.0` read as version 3.1, so the canary and the off-script runner keep working against the site until it is redeployed,
+  and results already recorded under `3.1.0` keep their version. Version 3 shares the tool and reads days the new way too;
+  its release stays `3.0.0` because it is not deployed and its measured runs stay as they were.
+- **Kept by tests:** `agent/tests/test_jakim_fallback.py` replays JAKIM's raw bodies from that morning (the `week` 500 page
+  and `duration` for 1 and 31 January 2027) with the clock on 31 December 2026 and 1 January 2027; `tests/try.test.mjs` and
+  `tests/e2e/try.spec.ts` hold the 503 and the trace ID on the page.
+- **Supersedes:** the order of periods in D15 ("`today`, then `week`, then `month` or `year`").
+- **Undo:** `git revert`; with the site redeployed, `deploy/deploy.sh --rollback`.

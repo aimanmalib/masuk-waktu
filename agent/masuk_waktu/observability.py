@@ -25,6 +25,12 @@ def release(version: str) -> str:
     return agent["release_prefix"] + agent["versions"][version]["release"]
 
 
+def releases(version: str) -> list[str]:
+    """The release a version runs as now, then the ones it ran as before (`earlier` in agent.json)."""
+    agent = config("agent")
+    return [release(version), *(agent["release_prefix"] + old for old in agent["versions"][version].get("earlier", []))]
+
+
 def one_issue_per_class(event: dict[str, Any], hint: dict[str, Any]) -> dict[str, Any]:
     """Groups our own failures by class, so a hundred loops are one issue and not a hundred."""
     kind = hint["exc_info"][0] if hint.get("exc_info") else None

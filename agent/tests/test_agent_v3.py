@@ -127,10 +127,11 @@ def test_v3_finds_the_zone_then_reads_one_day(outbox, budget, jakim):
     assert {"zone.resolved_by": "find_zone", "jakim.status": "OK!"}.items() <= tools[1].items()
 
 
-@pytest.mark.parametrize("day, index, period", [("2026-12-17", 1, "week"), ("2026-12-30", 29, "month")])
-def test_a_later_day_comes_from_the_smallest_period_that_holds_it(budget, jakim, day, index, period):
+@pytest.mark.parametrize("day, index, period", [("2026-12-17", 16, "month"), ("2026-12-30", 29, "month")])
+def test_a_later_day_this_month_comes_from_the_month(budget, jakim, day, index, period):
     run = ask(happy(jakim, day, index, period), budget, jakim)
     assert run.day.day.isoformat() == day and run.answer.endswith(f"{maghrib(jakim, period, index)}.")
+    assert "week" not in jakim.requests
 
 
 def test_every_day_fits_the_payload_limit_for_every_zone(jakim):

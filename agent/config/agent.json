@@ -1,11 +1,12 @@
 {
   "_about": "How each agent version is built. Changing a value here needs no code change.",
   "release_prefix": "masuk-waktu@",
+  "_earlier": "earlier: releases a version had before (same prompt and model), still read as that version in results and on the live site until it is redeployed.",
   "versions": {
     "v1": { "release": "1.0.0", "prompt": "v1.md", "model": "70b" },
     "v2": { "release": "2.0.0", "prompt": "v2.md", "model": "70b" },
     "v3": { "release": "3.0.0", "prompt": "v3.md", "model": "70b" },
-    "v3.1": { "release": "3.1.0", "prompt": "v3.1.md", "model": "70b" }
+    "v3.1": { "release": "3.1.1", "earlier": ["3.1.0"], "prompt": "v3.1.md", "model": "70b" }
   },
   "demo": { "version": "v3.1", "model": "70b" },
   "temperature": 0,

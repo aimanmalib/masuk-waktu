@@ -38,7 +38,9 @@ def test_jakim_is_asked_politely_and_without_identity():
     jakim = config("jakim")
     assert jakim["user_agent"] == "masuk-waktu/1.0"
     assert jakim["min_interval_seconds"] >= 1
-    assert set(jakim["cache_valid_until"]) == set(jakim["periods"])
+    assert set(jakim["cache_valid_until"]) == {*jakim["periods"], *jakim["day_only_periods"]}
+    every = {*jakim["periods"], *jakim["day_only_periods"]}
+    assert all(order and set(order) <= every for order in jakim["day_periods"].values())
     assert all(set(names) == {"ms", "en"} for names in jakim["prayers"].values())
 
 

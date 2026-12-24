@@ -3,7 +3,7 @@ import web from "@/data/try.json";
 import ranges from "@/data/cloudflare-ips.json";
 import { clientIp } from "@/lib/client-ip";
 import { SlidingWindow } from "@/lib/rate-limit";
-import { parseQuestion, type Reply } from "@/lib/answer";
+import { forwardStatus, parseQuestion, type Reply } from "@/lib/answer";
 
 // The browser never talks to the Python agent: this route checks the question, applies the per-visitor limit and
 // forwards it inside the Docker network. The agent itself is not reachable from outside.
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
     if (response.status === 422) return reply({ error: "invalid" }, 400);
-    return reply((await response.json()) as Reply, response.status);
+    return reply((await response.json()) as Reply, forwardStatus(response.status, web.agentFailureStatus));
   } catch {
     return reply({ error: "unavailable" }, 503);
   }

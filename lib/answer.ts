@@ -77,3 +77,12 @@ export function parseQuestion(
     ...(lang === "ms" || lang === "en" ? { lang } : {}),
   };
 }
+
+/**
+ * The status /api/ask answers with when the agent replied `status`. A run that failed (5xx) goes out as `failure` (503 in
+ * data/try.json): Cloudflare puts its own page in place of a 502 or 504 body, and the page needs the agent's JSON (what
+ * happened, the trace ID) to say what went wrong.
+ */
+export function forwardStatus(status: number, failure: number): number {
+  return status >= 500 ? failure : status;
+}

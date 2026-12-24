@@ -79,9 +79,13 @@ test("a question without a place is asked back, with no card", async ({ page }) 
 
 test("failures say what happened and what to do next", async ({ page }) => {
   await page.goto("/try");
-  // a run that failed shows how far it got, the failed step named
+  // a run that failed shows how far it got, the failed step named, and the trace ID to find it in Sentry; the route
+  // sends it as 503 with the agent's JSON (Cloudflare replaces the body of a 502)
+  const failedResponse = page.waitForResponse((response) => response.url().endsWith("/api/ask"));
   await ask(page, "loop please");
+  expect((await failedResponse).status()).toBe(503);
   await expect(page.getByTestId("error")).toHaveText(en.try.errors.failed);
+  await expect(page.locator("[data-state=error]").getByTestId("trace-id")).toHaveText(fixture("failed").trace_id);
   await expect(page.getByTestId("happened").locator("[data-failed]")).toContainText("ModelRetry");
 
   await ask(page, "budget please");

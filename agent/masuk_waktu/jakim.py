@@ -2,7 +2,8 @@
 
 Address, user agent, pace, timeout, cache rules, month names and prayer names all come from agent/config/jakim.json.
 JAKIM answers an unknown zone with HTTP 200 and status "NO_RECORD!"; every answer says whether that happened, and only
-a caller that asks for it (`strict=True`, version 3) gets `JakimNoRecord` raised.
+a caller that asks for it (`strict=True`, version 3) gets `JakimNoRecord` raised. The `duration` period (version 3's
+one-day lookup only) is a POST for a single day, filed in the cache under the day asked for.
 """
 
 import json
@@ -112,25 +113,40 @@ class JakimClient:
     def now(self) -> datetime:
         return datetime.fromtimestamp(self.clock(), local_tz())
 
-    def fetch(self, zone: str, period: str = "today", strict: bool = False) -> JakimAnswer:
-        """The full answer for `period` as JAKIM gives it. `strict` turns "no record" into `JakimNoRecord`."""
+    def fetch(self, zone: str, period: str = "today", strict: bool = False, day: date | None = None) -> JakimAnswer:
+        """The full answer for `period` as JAKIM gives it. `strict` turns "no record" into `JakimNoRecord`.
+
+        `day` is read only by the `duration` period: the one day to ask for (today when not given).
+        """
         jakim = config("jakim")
-        if period not in jakim["periods"]:
-            raise ValueError(f"period must be one of {jakim['periods']}, not {period!r}")
+        allowed = [*jakim["periods"], *jakim["day_only_periods"]]
+        if period not in allowed:
+            raise ValueError(f"period must be one of {allowed}, not {period!r}")
         zone = zone.strip().upper()
         now = self.now()
-        day = key_day(period, now.date())
-        body = self.cache.get(zone, period, day, now.timestamp())
-        answer = parse_answer(body, zone, period, True) if body is not None else self._download(zone, period, day, now)
+        single = period in jakim["day_only_periods"]
+        filed = (day or now.date()) if single else key_day(period, now.date())
+        body = self.cache.get(zone, period, filed, now.timestamp())
+        if body is not None:
+            answer = parse_answer(body, zone, period, True)
+        else:
+            answer = self._download(zone, period, filed, now, single)
         if answer.no_record and strict:
             raise JakimNoRecord(f"JAKIM has no record for zone {zone!r}, period {period!r}")
         return answer
 
-    def _download(self, zone: str, period: str, day: date, now: datetime) -> JakimAnswer:
+    def _download(self, zone: str, period: str, day: date, now: datetime, single: bool) -> JakimAnswer:
         jakim = config("jakim")
+        params = {"r": jakim["route"], "period": period, "zone": zone}
         wait_for_slot(self.cache, self.clock, self.sleep)
         try:
-            response = self.http.get(jakim["url"], params={"r": jakim["route"], "period": period, "zone": zone})
+            if single:
+                shape = jakim["duration"]
+                when = day.strftime(shape["date_format"])
+                form = {shape["start_field"]: when, shape["end_field"]: when}
+                response = self.http.request(shape["method"], jakim["url"], params=params, data=form)
+            else:
+                response = self.http.get(jakim["url"], params=params)
             response.raise_for_status()
         except httpx.HTTPError as error:
             raise JakimError(f"JAKIM could not be read: {error}") from error

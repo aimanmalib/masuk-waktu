@@ -54,7 +54,7 @@ class Site:
     def live(self) -> tuple[str, str, str]:
         """Version, model alias and release that answer now, from the site's own health check."""
         agent = self.client.get("/api/healthz").raise_for_status().json()["agent"]
-        found = [name for name in config("agent")["versions"] if observability.release(name) == agent["release"]]
+        found = [name for name in config("agent")["versions"] if agent["release"] in observability.releases(name)]
         if not found:
             raise SystemExit(f"the site runs {agent['release']}, which agent.json does not name")
         return found[0], agent["model"], agent["release"]

@@ -193,3 +193,8 @@ def test_a_trace_that_needs_a_second_page_stops_the_read(tmp_path, monkeypatch):
 
 def test_committed_section_is_current():
     assert offscript.main(["--check"]) == 0
+
+
+@pytest.mark.parametrize("release", ["masuk-waktu@3.1.1", "masuk-waktu@3.1.0"])
+def test_the_site_is_read_as_version_3_1_before_and_after_its_redeploy(release):
+    assert site([], release)[0].live() == ("v3.1", "70b", release)
