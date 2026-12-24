@@ -1,0 +1,27 @@
+{
+  "_about": "The morning JAKIM's `week` period failed (25 Dec 2026, D51). `before`: the failed runs as Sentry kept them, all asked by our own check. `conversations`: the questions asked to the live demo once the fix was deployed, today's first and then tomorrow's. Read by eval/incident.py; change a value here, no code change.",
+  "results_dir": "eval/live/incident",
+  "raw_prefix": "incident-after-",
+  "stats_period": "14d",
+  "before": {
+    "issue": "7917019788",
+    "alert": "6527581",
+    "traces": [
+      "96918db65b43459ba658dd52bd5f938e", "e68e1595a4c14f58b7cd444c81cedc6c",
+      "6d06a0abe5804a25b267a0f4d7641e09", "6278febf9ecc4bbd97c5685dd40d9801"
+    ]
+  },
+  "truth_periods": ["month", "duration"],
+  "conversations": [
+    { "lang": "en", "turns": [
+      { "id": "jb-maghrib-today-en", "question": "What time is Maghrib in Johor Bahru today?", "expected_zone": "JHR02", "prayer": "maghrib", "day_offset": 0 },
+      { "id": "jb-maghrib-tomorrow-en", "question": "And tomorrow?", "expected_zone": "JHR02", "prayer": "maghrib", "day_offset": 1 }
+    ] },
+    { "lang": "ms", "turns": [
+      { "id": "gua-musang-fajr-tomorrow-ms", "question": "Subuh di Gua Musang esok pukul berapa?", "expected_zone": "KTN02", "prayer": "fajr", "day_offset": 1 }
+    ] },
+    { "lang": "ms", "turns": [
+      { "id": "george-town-dhuhr-tomorrow-ms", "question": "Pukul berapa Zohor di George Town esok?", "expected_zone": "PNG01", "prayer": "dhuhr", "day_offset": 1 }
+    ] }
+  ]
+}

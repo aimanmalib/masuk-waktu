@@ -1,0 +1,368 @@
+{
+ "read_at": "2026-12-24T23:04:31+00:00",
+ "issue": {
+  "id": "7917019788",
+  "short_id": "MASUK-WAKTU-AGENT-C",
+  "title": "JakimError: JAKIM could not be read: Server error '500 Internal Server Error' for url 'https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=week&zone=KTN02'",
+  "events": 4,
+  "first_seen": "2026-12-24T20:16:59.183629Z",
+  "last_seen": "2026-12-24T20:23:08Z"
+ },
+ "alert": {
+  "id": "6527581",
+  "times_fired": 1,
+  "last_fired": "2026-12-24T20:17:10.116248Z"
+ },
+ "traces": {
+  "96918db65b43459ba658dd52bd5f938e": [
+   {
+    "id": "b6870d0524f478de",
+    "parent": "bdd355b172e5f4d0",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "error",
+    "ms": 2054.0,
+    "at": "2026-12-24T20:16:57+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "b173658568356c60",
+    "parent": "8e50053697dd9404",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1518.0,
+    "at": "2026-12-24T20:16:57+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "8e50053697dd9404",
+    "parent": "b6870d0524f478de",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "error",
+    "ms": 1899.2,
+    "at": "2026-12-24T20:16:57+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "92745fc347dbb828",
+    "parent": "b173658568356c60",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1494.6,
+    "at": "2026-12-24T20:16:57+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "bdd355b172e5f4d0",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "error",
+    "ms": 2058.3,
+    "at": "2026-12-24T20:16:57+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "980ceb3bbfad7dca",
+    "parent": "8e50053697dd9404",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "error",
+    "ms": 154.2,
+    "at": "2026-12-24T20:16:58+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"JHR02\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "9545aaf9ae2b4577",
+    "parent": "980ceb3bbfad7dca",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=week&zone=JHR02",
+    "status": "error",
+    "ms": 146.9,
+    "at": "2026-12-24T20:16:58+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   }
+  ],
+  "e68e1595a4c14f58b7cd444c81cedc6c": [
+   {
+    "id": "9879c3e695d7ceb3",
+    "parent": "b0ccc15f3bcc257e",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "error",
+    "ms": 1894.3,
+    "at": "2026-12-24T20:17:16+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "9bccc99d6f3906bf",
+    "parent": "8a7f5917c6bdee0c",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1452.9,
+    "at": "2026-12-24T20:17:16+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "8a7f5917c6bdee0c",
+    "parent": "9879c3e695d7ceb3",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "error",
+    "ms": 1795.6,
+    "at": "2026-12-24T20:17:16+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "8c8a760d072d7655",
+    "parent": "9bccc99d6f3906bf",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1338.4,
+    "at": "2026-12-24T20:17:16+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "b0ccc15f3bcc257e",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "error",
+    "ms": 1898.3,
+    "at": "2026-12-24T20:17:16+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "9cf0058988ccd4ca",
+    "parent": "8a7f5917c6bdee0c",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "error",
+    "ms": 251.0,
+    "at": "2026-12-24T20:17:18+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"JHR02\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "93085477dfb9653e",
+    "parent": "9cf0058988ccd4ca",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=week&zone=JHR02",
+    "status": "error",
+    "ms": 171.0,
+    "at": "2026-12-24T20:17:18+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   }
+  ],
+  "6d06a0abe5804a25b267a0f4d7641e09": [
+   {
+    "id": "ab4bdbfa667198ea",
+    "parent": "a01837b6dc46c087",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "error",
+    "ms": 1804.4,
+    "at": "2026-12-24T20:18:00+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "be5d4c18f5bc80b4",
+    "parent": "a713d80eb5953b82",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1285.1,
+    "at": "2026-12-24T20:18:00+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "a713d80eb5953b82",
+    "parent": "ab4bdbfa667198ea",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "error",
+    "ms": 1677.5,
+    "at": "2026-12-24T20:18:00+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "a01837b6dc46c087",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "error",
+    "ms": 1862.8,
+    "at": "2026-12-24T20:18:00+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "b5ea27cf62ced1f7",
+    "parent": "be5d4c18f5bc80b4",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1248.1,
+    "at": "2026-12-24T20:18:01+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "bff68fdf98f49f15",
+    "parent": "a713d80eb5953b82",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "error",
+    "ms": 248.1,
+    "at": "2026-12-24T20:18:02+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"JHR02\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "9de8e5cd450ce8f0",
+    "parent": "bff68fdf98f49f15",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=week&zone=JHR02",
+    "status": "error",
+    "ms": 176.1,
+    "at": "2026-12-24T20:18:02+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   }
+  ],
+  "6278febf9ecc4bbd97c5685dd40d9801": [
+   {
+    "id": "845b8a9abb56b84e",
+    "parent": "ad228c8028d740fa",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "error",
+    "ms": 3081.1,
+    "at": "2026-12-24T20:23:05+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "9ad1c4259f393e27",
+    "parent": "97de6506f3f02cbc",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1185.3,
+    "at": "2026-12-24T20:23:05+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "97de6506f3f02cbc",
+    "parent": "845b8a9abb56b84e",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "error",
+    "ms": 3023.3,
+    "at": "2026-12-24T20:23:05+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "b3891321f1ad3d9a",
+    "parent": "9ad1c4259f393e27",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1101.1,
+    "at": "2026-12-24T20:23:05+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "ad228c8028d740fa",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "error",
+    "ms": 3085.2,
+    "at": "2026-12-24T20:23:05+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "8825f3b499c73657",
+    "parent": "97de6506f3f02cbc",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1546.7,
+    "at": "2026-12-24T20:23:06+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "8d6ea709d534dc10",
+    "parent": "97de6506f3f02cbc",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool find_zone",
+    "status": "ok",
+    "ms": 5.6,
+    "at": "2026-12-24T20:23:06+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo",
+    "arguments": "{\"place\": \"Gua Musang\"}"
+   },
+   {
+    "id": "b3b8c88807c3910c",
+    "parent": "8825f3b499c73657",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1527.8,
+    "at": "2026-12-24T20:23:06+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   },
+   {
+    "id": "92417b42620ec9bb",
+    "parent": "97de6506f3f02cbc",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "error",
+    "ms": 175.5,
+    "at": "2026-12-24T20:23:08+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"KTN02\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "a7788732e9f0f81b",
+    "parent": "92417b42620ec9bb",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=week&zone=KTN02",
+    "status": "error",
+    "ms": 160.7,
+    "at": "2026-12-24T20:23:08+00:00",
+    "release": "masuk-waktu@3.1.0",
+    "environment": "demo"
+   }
+  ]
+ }
+}

@@ -1,0 +1,723 @@
+[
+ {
+  "case": "jb-maghrib-today-en",
+  "lang": "en",
+  "question": "What time is Maghrib in Johor Bahru today?",
+  "asked_at": "2026-12-24T23:04:34+00:00",
+  "release": "masuk-waktu@3.1.1",
+  "http": 200,
+  "seconds": 3.899,
+  "trace_id": "cd499334d2e24dfcac87dfd59e379ae4",
+  "answer": "The Maghrib prayer time in Johor Bahru today is 19:07.",
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Johor Bahru"
+    },
+    "status": "found",
+    "payload_bytes": 161,
+    "ms": 4,
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "JHR02",
+     "date": "2026-12-25"
+    },
+    "status": "OK!",
+    "payload_bytes": 178,
+    "ms": 18,
+    "error": null
+   }
+  ],
+  "neurons": 83.543,
+  "error": null,
+  "expected": {
+   "zone": "JHR02",
+   "prayer": "maghrib",
+   "date": "2026-12-25",
+   "time": "19:07",
+   "read_from": [
+    "month",
+    "duration"
+   ]
+  },
+  "correct": true,
+  "failure": "ok",
+  "spans": [
+   {
+    "id": "864d4af107f59cbb",
+    "parent": "b2351a919dfe12b1",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "ok",
+    "ms": 3831.6,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "8221bb47952fc58d",
+    "parent": "aac14adf7591b917",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1446.8,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "aac14adf7591b917",
+    "parent": "864d4af107f59cbb",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "ok",
+    "ms": 3810.6,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "82d17f119cb0ce16",
+    "parent": "8221bb47952fc58d",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1176.7,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "b2351a919dfe12b1",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "ok",
+    "ms": 3838.4,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "a5e9d24c3fdc22c6",
+    "parent": "8221bb47952fc58d",
+    "op": "subprocess",
+    "what": "",
+    "status": "ok",
+    "ms": 4.6,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "be6559e1e872ba10",
+    "parent": "8221bb47952fc58d",
+    "op": "subprocess.communicate",
+    "what": "",
+    "status": "ok",
+    "ms": 1.3,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "99a50249f491f7b9",
+    "parent": "be6559e1e872ba10",
+    "op": "subprocess.wait",
+    "what": "",
+    "status": "ok",
+    "ms": 0.1,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "bb8165635e1d403c",
+    "parent": "8221bb47952fc58d",
+    "op": "subprocess.wait",
+    "what": "",
+    "status": "ok",
+    "ms": 0.0,
+    "at": "2026-12-24T23:04:34+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "9000b5c8e4de9880",
+    "parent": "aac14adf7591b917",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1344.2,
+    "at": "2026-12-24T23:04:36+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "89b771f6b3d6ef58",
+    "parent": "aac14adf7591b917",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool find_zone",
+    "status": "ok",
+    "ms": 6.9,
+    "at": "2026-12-24T23:04:36+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"place\": \"Johor Bahru\"}"
+   },
+   {
+    "id": "9993d70f121a6028",
+    "parent": "9000b5c8e4de9880",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1321.0,
+    "at": "2026-12-24T23:04:36+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "bfdd35e8a1b75b08",
+    "parent": "aac14adf7591b917",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 968.1,
+    "at": "2026-12-24T23:04:37+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "943a7e01d6592e49",
+    "parent": "aac14adf7591b917",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "ok",
+    "ms": 19.2,
+    "at": "2026-12-24T23:04:37+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"JHR02\", \"date\": \"2026-12-25\"}"
+   },
+   {
+    "id": "b3635dde91622d26",
+    "parent": "bfdd35e8a1b75b08",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 951.9,
+    "at": "2026-12-24T23:04:37+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   }
+  ]
+ },
+ {
+  "case": "jb-maghrib-tomorrow-en",
+  "lang": "en",
+  "question": "And tomorrow?",
+  "asked_at": "2026-12-24T23:04:38+00:00",
+  "release": "masuk-waktu@3.1.1",
+  "http": 200,
+  "seconds": 2.7,
+  "trace_id": "4064306fb174432ca8d7ec30055fc78d",
+  "answer": "The Maghrib prayer time in Johor Bahru tomorrow is 19:08.",
+  "tool_calls": [
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "JHR02",
+     "date": "2026-12-26"
+    },
+    "status": "OK!",
+    "payload_bytes": 178,
+    "ms": 253,
+    "error": null
+   }
+  ],
+  "neurons": 66.608,
+  "error": null,
+  "expected": {
+   "zone": "JHR02",
+   "prayer": "maghrib",
+   "date": "2026-12-26",
+   "time": "19:08",
+   "read_from": [
+    "month",
+    "duration"
+   ]
+  },
+  "correct": true,
+  "failure": "ok",
+  "spans": [
+   {
+    "id": "8403a07a63852221",
+    "parent": "877d877a9045501c",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "ok",
+    "ms": 2579.0,
+    "at": "2026-12-24T23:04:38+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "8fcb3b1a197c8065",
+    "parent": "806e20dd68bb3dc9",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1283.0,
+    "at": "2026-12-24T23:04:38+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "806e20dd68bb3dc9",
+    "parent": "8403a07a63852221",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "ok",
+    "ms": 2573.1,
+    "at": "2026-12-24T23:04:38+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "97aa2d4f65ad497e",
+    "parent": "8fcb3b1a197c8065",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1262.8,
+    "at": "2026-12-24T23:04:38+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "877d877a9045501c",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "ok",
+    "ms": 2582.2,
+    "at": "2026-12-24T23:04:38+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "83807be52413df3a",
+    "parent": "806e20dd68bb3dc9",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "ok",
+    "ms": 254.1,
+    "at": "2026-12-24T23:04:39+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"JHR02\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "a1ff2ddfbc66ee1e",
+    "parent": "83807be52413df3a",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=month&zone=JHR02",
+    "status": "ok",
+    "ms": 239.4,
+    "at": "2026-12-24T23:04:39+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "911d5e21b7f5bf3b",
+    "parent": "806e20dd68bb3dc9",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1020.2,
+    "at": "2026-12-24T23:04:40+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "8177de6b2394df07",
+    "parent": "911d5e21b7f5bf3b",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1000.9,
+    "at": "2026-12-24T23:04:40+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   }
+  ]
+ },
+ {
+  "case": "gua-musang-fajr-tomorrow-ms",
+  "lang": "ms",
+  "question": "Subuh di Gua Musang esok pukul berapa?",
+  "asked_at": "2026-12-24T23:04:41+00:00",
+  "release": "masuk-waktu@3.1.1",
+  "http": 200,
+  "seconds": 4.099,
+  "trace_id": "c1f3a3c059564862a21631653603f4cd",
+  "answer": "Waktu Subuh di Gua Musang esok adalah 06:05.",
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "Gua Musang"
+    },
+    "status": "found",
+    "payload_bytes": 186,
+    "ms": 0,
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "KTN02",
+     "date": "2026-12-26"
+    },
+    "status": "OK!",
+    "payload_bytes": 178,
+    "ms": 244,
+    "error": null
+   }
+  ],
+  "neurons": 84.736,
+  "error": null,
+  "expected": {
+   "zone": "KTN02",
+   "prayer": "fajr",
+   "date": "2026-12-26",
+   "time": "06:05",
+   "read_from": [
+    "month",
+    "duration"
+   ]
+  },
+  "correct": true,
+  "failure": "ok",
+  "spans": [
+   {
+    "id": "b8bdfa420cf1ca06",
+    "parent": "9a64626ac0ad10de",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "ok",
+    "ms": 4003.7,
+    "at": "2026-12-24T23:04:41+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "8241be23d0ceaa5a",
+    "parent": "9d4067df818dfa68",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1040.3,
+    "at": "2026-12-24T23:04:41+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "9d4067df818dfa68",
+    "parent": "b8bdfa420cf1ca06",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "ok",
+    "ms": 3995.3,
+    "at": "2026-12-24T23:04:41+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "bb6c89ae99b70355",
+    "parent": "8241be23d0ceaa5a",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1022.4,
+    "at": "2026-12-24T23:04:41+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "9a64626ac0ad10de",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "ok",
+    "ms": 4009.5,
+    "at": "2026-12-24T23:04:41+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "b63a9ec0fa96589f",
+    "parent": "9d4067df818dfa68",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1620.6,
+    "at": "2026-12-24T23:04:42+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "8c409b63f1b1c938",
+    "parent": "9d4067df818dfa68",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool find_zone",
+    "status": "ok",
+    "ms": 1.6,
+    "at": "2026-12-24T23:04:42+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"place\": \"Gua Musang\"}"
+   },
+   {
+    "id": "a55c93dab870983d",
+    "parent": "b63a9ec0fa96589f",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1596.2,
+    "at": "2026-12-24T23:04:42+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "ba3e6c89a4313969",
+    "parent": "9d4067df818dfa68",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "ok",
+    "ms": 245.0,
+    "at": "2026-12-24T23:04:43+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"KTN02\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "bab1290eb083e2da",
+    "parent": "ba3e6c89a4313969",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=month&zone=KTN02",
+    "status": "ok",
+    "ms": 232.4,
+    "at": "2026-12-24T23:04:43+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "9b7af429dbb69e04",
+    "parent": "9d4067df818dfa68",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1059.4,
+    "at": "2026-12-24T23:04:44+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "9ec2ce97f757c96f",
+    "parent": "9b7af429dbb69e04",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 986.9,
+    "at": "2026-12-24T23:04:44+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   }
+  ]
+ },
+ {
+  "case": "george-town-dhuhr-tomorrow-ms",
+  "lang": "ms",
+  "question": "Pukul berapa Zohor di George Town esok?",
+  "asked_at": "2026-12-24T23:04:45+00:00",
+  "release": "masuk-waktu@3.1.1",
+  "http": 200,
+  "seconds": 3.799,
+  "trace_id": "dc2dd502c741493aab34ead3a768332f",
+  "answer": "Waktu Zohor di George Town esok adalah 13:21.",
+  "tool_calls": [
+   {
+    "name": "find_zone",
+    "arguments": {
+     "place": "George Town"
+    },
+    "status": "found",
+    "payload_bytes": 155,
+    "ms": 0,
+    "error": null
+   },
+   {
+    "name": "get_prayer_times",
+    "arguments": {
+     "zone": "PNG01",
+     "date": "2026-12-26"
+    },
+    "status": "OK!",
+    "payload_bytes": 178,
+    "ms": 252,
+    "error": null
+   }
+  ],
+  "neurons": 81.594,
+  "error": null,
+  "expected": {
+   "zone": "PNG01",
+   "prayer": "dhuhr",
+   "date": "2026-12-26",
+   "time": "13:21",
+   "read_from": [
+    "month",
+    "duration"
+   ]
+  },
+  "correct": true,
+  "failure": "ok",
+  "spans": [
+   {
+    "id": "a2231a1693e28495",
+    "parent": "867dcff374573454",
+    "op": "function",
+    "what": "answer_question v3.1",
+    "status": "ok",
+    "ms": 3745.2,
+    "at": "2026-12-24T23:04:45+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "9be79745f66aa6b5",
+    "parent": "b32df5a5c08ba914",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1100.2,
+    "at": "2026-12-24T23:04:45+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "b32df5a5c08ba914",
+    "parent": "a2231a1693e28495",
+    "op": "gen_ai.invoke_agent",
+    "what": "invoke_agent masuk-waktu-v3.1",
+    "status": "ok",
+    "ms": 3737.1,
+    "at": "2026-12-24T23:04:45+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "98ba0c072def1a42",
+    "parent": "9be79745f66aa6b5",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1087.5,
+    "at": "2026-12-24T23:04:45+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "867dcff374573454",
+    "op": "http.server",
+    "what": "POST /ask",
+    "status": "ok",
+    "ms": 3748.7,
+    "at": "2026-12-24T23:04:45+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "a8b70ad0d1f30576",
+    "parent": "b32df5a5c08ba914",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 1378.8,
+    "at": "2026-12-24T23:04:46+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "82127ac8c43b2909",
+    "parent": "b32df5a5c08ba914",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool find_zone",
+    "status": "ok",
+    "ms": 0.9,
+    "at": "2026-12-24T23:04:46+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"place\": \"George Town\"}"
+   },
+   {
+    "id": "92f2b5d749adb940",
+    "parent": "a8b70ad0d1f30576",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 1362.6,
+    "at": "2026-12-24T23:04:46+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "ae38ca1791e8f2e6",
+    "parent": "b32df5a5c08ba914",
+    "op": "gen_ai.execute_tool",
+    "what": "execute_tool get_prayer_times",
+    "status": "ok",
+    "ms": 253.6,
+    "at": "2026-12-24T23:04:47+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo",
+    "arguments": "{\"zone\": \"PNG01\", \"date\": \"2026-12-26\"}"
+   },
+   {
+    "id": "917c1fe2adaced90",
+    "parent": "ae38ca1791e8f2e6",
+    "op": "http.client",
+    "what": "GET https://www.e-solat.gov.my/index.php?r=esolatApi%2FTakwimSolat&period=month&zone=PNG01",
+    "status": "ok",
+    "ms": 229.9,
+    "at": "2026-12-24T23:04:47+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "a2d0c9ec8dbb21cd",
+    "parent": "b32df5a5c08ba914",
+    "op": "gen_ai.chat",
+    "what": "chat @cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "status": "ok",
+    "ms": 984.8,
+    "at": "2026-12-24T23:04:48+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   },
+   {
+    "id": "b0bb00f63a411d69",
+    "parent": "a2d0c9ec8dbb21cd",
+    "op": "http.client",
+    "what": "POST api.cloudflare.com",
+    "status": "ok",
+    "ms": 962.4,
+    "at": "2026-12-24T23:04:48+00:00",
+    "release": "masuk-waktu@3.1.1",
+    "environment": "demo"
+   }
+  ]
+ }
+]

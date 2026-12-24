@@ -890,3 +890,18 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   `tests/e2e/try.spec.ts` hold the 503 and the trace ID on the page.
 - **Supersedes:** the order of periods in D15 ("`today`, then `week`, then `month` or `year`").
 - **Undo:** `git revert`; with the site redeployed, `deploy/deploy.sh --rollback`.
+
+## D52. The morning JAKIM's `week` period failed is kept as evidence, before and after (25 Dec 2026)
+
+- **Decision:** `eval/incident.py` keeps two files in `eval/live/incident/`, which are never rewritten. `before.json` is what
+  Sentry holds of the four runs that failed on release `3.1.0`: every span, the issue `MASUK-WAKTU-AGENT-C` (`JakimError`) and
+  the alert. `after-<UTC time>.json` is four questions put to the public site on release `3.1.1`, three about tomorrow, each
+  with its answer, JAKIM's time and the spans of its trace. Questions, trace ids and folder are in `eval/incident.json`.
+- **Who asked:** all eight runs are our own checks. The issue has four events, the four runs in `before.json`.
+- **The right time** is read from JAKIM by the script, with an empty cache, in two periods (`month` and `duration`) that must
+  give the same minute. `week` still answered 500 when the fix went live, so the site was answering without it.
+- **The alert went off by itself:** the existing one, id 6527581, about eleven seconds after the first failed run.
+- **Left out of the files:** the address of the model provider, which holds an account id; only the host name is kept.
+- **The canary runs until 8 January 2027:** the winners are announced on 7 January, so the daily check of the live demo
+  covers the whole judging period. Same schedule and questions; only its end date moved from 28 December.
+- **Undo:** `git revert`; for the site, `deploy/deploy.sh --rollback`.

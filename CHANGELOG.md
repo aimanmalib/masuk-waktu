@@ -5,6 +5,13 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- `eval/incident.py` keeps the runs that failed while JAKIM's weekly timetable was down, as Sentry has them, next to the
+  same kind of questions answered after the fix.
+
+## v1.0.1 (2026-12-25)
+
+Commit `0f92905`; no git tag.
+
 - Agent version 3.1 is release `masuk-waktu@3.1.1`: a question about tomorrow, or any later day, is answered even while
   JAKIM's weekly timetable fails. The day is read from the month, or from JAKIM's one-day request, before the week.
 - When a run fails, the site keeps the agent's reply, so the page shows what happened and the trace ID to find it in Sentry.
