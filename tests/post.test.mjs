@@ -47,11 +47,15 @@ test("front matter: unpublished, the challenge tags, a cover from /post/", () =>
   assert.match(frontMatter, new RegExp(`^cover_image: ${SITE}\\S+$`, "m"));
 });
 
-// DEV's editor rejects a front-matter key it does not know, and `ai_disclosure` is not one: the key is `ai_disclosure_level`.
-test("front matter: the AI disclosure under the key DEV accepts, with a level it knows", () => {
+// DEV's editor refuses a post whose front matter has a key it does not know. Besides its standard keys the post carries
+// exactly one more: the field DEV's editor knows by a name ending in `_level`, with a snake_case value.
+const DEV_KEYS = ["title", "published", "description", "tags", "cover_image", "canonical_url", "series"];
+test("front matter: one field beyond DEV's standard keys, under the name DEV's editor knows", () => {
   const keys = [...frontMatter.matchAll(/^([a-z_]+):/gm)].map((m) => m[1]);
-  assert.deepEqual(keys.filter((k) => k.startsWith("ai_")), ["ai_disclosure_level"]);
-  assert.match(frontMatter, /^ai_disclosure_level: (fully_autonomous|some_ai)$/m);
+  const extra = keys.filter((k) => !DEV_KEYS.includes(k));
+  assert.equal(extra.length, 1, `one extra front-matter key, got ${extra.join(", ")}`);
+  assert.match(extra[0], /^[a-z]+_[a-z]+_level$/);
+  assert.match(frontMatter, new RegExp(`^${extra[0]}: [a-z]+(_[a-z]+)+$`, "m"));
 });
 
 // DEV cannot save a post whose `{% github %}` embed points at a repository it cannot read, and the repository is

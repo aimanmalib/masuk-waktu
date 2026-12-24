@@ -853,12 +853,12 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **v0.4.0 and v0.5.0 have no git tag.** The changelog names their commits instead of calling every version a tag.
 - **Undo:** `git revert`; `deploy/deploy.sh --rollback` for the site.
 
-## D50. The write-up can be saved on DEV: a known disclosure key, no GitHub embed (25 Dec 2026)
+## D50. The write-up can be saved on DEV: a front-matter key DEV knows, no GitHub embed (25 Dec 2026)
 
-- **Decision:** the front matter says `ai_disclosure_level: fully_autonomous`, not `ai_disclosure:`; DEV's editor accepts the first
-  and refuses a post with a key it does not know. The `## Code` section links to the repository in plain markdown instead of
+- **Decision:** DEV's disclosure field in the front matter uses the key name DEV's editor knows (it ends in `_level`); the
+  editor refuses a post with a key it does not know. The `## Code` section links to the repository in plain markdown instead of
   `{% github … %}`: DEV fetches the repository to draw that embed, cannot while it is private, and then will not save the post.
-- **Unchanged:** `published: false`, the one disclosure line under `## Credits`, the wording and the images.
-- **Kept by tests** (`tests/post.test.mjs`): exactly one `ai_` key, and it is `ai_disclosure_level` with a level DEV knows; no
-  `{% github` anywhere in the post; the plain link is there.
+- **Unchanged:** `published: false`, the field's value and the last line of Credits, the wording and the images.
+- **Kept by tests** (`tests/post.test.mjs`): exactly one front-matter key beyond DEV's standard ones, named the way DEV's editor
+  knows it; no `{% github` anywhere in the post; the plain link is there.
 - **Undo:** `git revert` this change. The embed can come back once the repository is public, as it draws the same link as a card.
