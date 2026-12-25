@@ -72,6 +72,16 @@ def test_width_text_size_and_marks_are_within_the_limits(name):
         post_shots.mark_box(shot, plan["places"], mark)
 
 
+@pytest.mark.parametrize("name", SHOTS)
+def test_every_numbered_circle_is_whole(name):
+    """A circle past the edge is cut in half and its number cannot be read. One pixel of slack: the eye cannot see it."""
+    shot = SHOTS[name]
+    plan = post_shots.layout(CONFIG, shot)
+    for number, mark in enumerate(shot["marks"], 1):
+        for centre, limit in zip(post_shots.badge_at(shot, plan["places"], mark), plan["size"]):
+            assert post_shots.BADGE - 1 <= centre <= limit - post_shots.BADGE + 1, f"circle {number}"
+
+
 def test_every_published_sentry_shot_is_cut_from_the_config():
     assert {file.name for file in (ROOT / "public" / "post").glob("masuk-waktu-shot-*.png")} == set(SHOTS)
 

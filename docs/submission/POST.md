@@ -166,7 +166,7 @@ answer_question v3.1                                      error  1,804 ms
 
 The model call is green, with the right zone and date; the tool span failed. All 4 failed runs were my own checks. Sentry filed them as one `JakimError` issue, and the alert fired 11 seconds after the first event.
 
-![the failed trace in Sentry: Tool Error on get_prayer_times](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-jg-jakim-error.png?v=7af9483a3a)
+![the failed trace in Sentry: Tool Error on get_prayer_times](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-jg-jakim-error.png?v=5644e5c646)
 *The same trace in Sentry.*
 
 My web app passed the failure on as a `502` and lost the trace ID. It now sends a `503` that carries it, proven only in tests.

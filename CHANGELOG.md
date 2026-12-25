@@ -5,6 +5,11 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+## v1.0.7 (2026-12-25)
+
+- The write-up's picture of the failed `get_prayer_times` call shows its fourth number whole; it was cut in half at the right edge. A test
+  now refuses any numbered circle that does not fit in its picture.
+
 ## v1.0.6 (2026-12-25)
 
 - The write-up's pictures: the Sentry dashboard after its new layout, with every release from 1.0.0 to 3.2.0 and the canary by day;

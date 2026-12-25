@@ -73,6 +73,13 @@ def mark_box(shot: dict[str, Any], places: list[dict[str, Any]], mark: dict[str,
     raise ValueError(f"mark {mark['box']} is outside panel {mark['panel']}")
 
 
+def badge_at(shot: dict[str, Any], places: list[dict[str, Any]], mark: dict[str, Any]) -> tuple[float, float]:
+    """Centre of the mark's numbered circle on the canvas."""
+    x0, y0, x1, y1 = mark_box(shot, places, mark)
+    side = mark.get("badge", "right")
+    return x0 - BADGE - 5 if side == "left" else x1 + BADGE + 5, y1 + 4 if side == "below" else (y0 + y1) / 2
+
+
 def cut(captures: Path) -> None:
     from PIL import Image, ImageDraw, ImageFont
 
@@ -120,9 +127,7 @@ def cut(captures: Path) -> None:
         for number, mark in enumerate(shot["marks"], 1):
             x0, y0, x1, y1 = mark_box(shot, plan["places"], mark)
             draw.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), radius=5, outline=accent, width=2)
-            side = mark.get("badge", "right")
-            x = {"right": x1 + BADGE + 5, "left": x0 - BADGE - 5, "below": x1 + BADGE + 5}[side]
-            badge(x, y1 + 4 if side == "below" else (y0 + y1) / 2, number)
+            badge(*badge_at(shot, plan["places"], mark), number)
 
         x, y, face = config["pad"], height - config["pad"] - LEGEND_ROW / 2 + 6, font(config["legend_px"], 600)
         for number, words in enumerate(shot["legend"], 1):
