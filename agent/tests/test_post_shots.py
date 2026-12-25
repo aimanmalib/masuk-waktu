@@ -20,6 +20,14 @@ def test_no_panel_shows_a_row_with_the_host_name():
     assert post_shots.exposed(CONFIG) == []
 
 
+def test_the_unreadable_bearing_row_is_left_out():
+    config = copy.deepcopy(CONFIG)
+    name = "masuk-waktu-shot-02-tool-span.png"
+    [[top, bottom]] = config["left_out"][name]
+    config["shots"][name]["panels"].append({"strips": [[1080, 1570]], "y": [top - 5, bottom + 5]})
+    assert len(post_shots.exposed(config)) == 1
+
+
 @pytest.mark.parametrize("via_source", [False, True])
 def test_a_panel_over_a_kept_out_row_is_found(via_source):
     config = copy.deepcopy(CONFIG)

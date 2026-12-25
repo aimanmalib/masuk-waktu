@@ -109,6 +109,8 @@ def test_sentry_gets_every_span_with_the_tags_and_the_verdict(outbox, budget, ja
     expected = {"zone.code": "JHR02", "zone.official": True, "zone.resolved_by": "model", "jakim.status": "OK!",
                 "jakim.payload_bytes": run.tool_calls[0].payload_bytes}
     assert expected.items() <= tool["attributes"].items()
+    recorded = tool["attributes"]["gen_ai.tool.call.result"]
+    assert "bearing" in recorded and "&#" not in recorded
     chats = [span["attributes"] for span in spans["gen_ai.chat"]]
     assert sum(chat["gen_ai.usage.input_tokens"] for chat in chats) == run.input_tokens > 0
     assert QUESTION in chats[0]["gen_ai.request.messages"]

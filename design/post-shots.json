@@ -1,5 +1,5 @@
 {
-  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `keep_out` lists rows that must never be published: they show the evaluation host's name.",
+  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `keep_out` lists rows that must never be published: they show the evaluation host's name. `left_out` lists rows the write-up's pictures skip because their text is unreadable: JAKIM's bearing with its HTML entities, as spans recorded it until 25 Dec 2026.",
   "column_px": 800,
   "min_text_px": 11,
   "max_width": 1000,
@@ -10,6 +10,9 @@
   "keep_out": {
     "masuk-waktu-shot-02-tool-span.png": [[608, 632], [1942, 1986]],
     "masuk-waktu-shot-03-no-record-200.png": [[608, 632], [1909, 1953]]
+  },
+  "left_out": {
+    "masuk-waktu-shot-02-tool-span.png": [[1208, 1238]]
   },
   "shots": {
     "masuk-waktu-shot-01-v1-green-trace.png": {
@@ -32,14 +35,15 @@
         { "strips": [[1080, 1570]], "y": [282, 456] },
         { "strips": [[1080, 1570]], "y": [719, 742] },
         { "strips": [[1080, 1570]], "y": [897, 940] },
-        { "strips": [[1080, 1570]], "y": [1094, 1377] },
+        { "strips": [[1080, 1570]], "y": [1094, 1207] },
+        { "strips": [[1080, 1570]], "y": [1239, 1377] },
         { "strips": [[1080, 1570]], "y": [1503, 1568] },
         { "strips": [[1080, 1570]], "y": [2053, 2140] }
       ],
       "marks": [
         { "panel": 2, "box": [1268, 919, 1312, 939] },
         { "panel": 3, "box": [1303, 1151, 1392, 1170] },
-        { "panel": 4, "box": [1268, 1525, 1300, 1544] }
+        { "panel": 5, "box": [1268, 1525, 1300, 1544] }
       ],
       "legend": ["the right zone", "the zone the model asked for", "JAKIM: a real zone, so no error"]
     },

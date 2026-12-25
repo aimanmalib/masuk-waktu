@@ -3,6 +3,12 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## v1.0.3 (2026-12-25)
+
+- JAKIM's `bearing` reaches the model and Sentry with its degree and minute signs, not with HTML entities.
+- The write-up's picture of the version 1 tool span no longer shows those entities, and the caption under the comparison of
+  versions 1 and 3 names the version 3 trace in the picture.
+
 ## v1.0.2 (2026-12-25)
 
 - The write-up tells how JAKIM's weekly timetable failed: the trace as Sentry has it, the alert, the fix and the same questions

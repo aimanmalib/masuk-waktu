@@ -112,7 +112,7 @@ USD is the Workers Paid rate of $0.011 per 1,000 Neurons. Through the public sit
 2. The `execute_tool` span is green. JAKIM answered `OK!` with HTTP `200`.
 3. The second `chat` span writes "Maghrib is at 18:58 in Johor Bahru today."
 
-![the execute_tool span with zone JHR01](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-02-tool-span.png?v=225b4cc13e)
+![the execute_tool span with zone JHR01](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-02-tool-span.png?v=b3cb4a9d6e)
 *Its tool span: the model's argument is `JHR01`, and JAKIM said `OK!`.*
 
 JHR01 is Pulau Aur and Pulau Pemanggil, two islands off the east coast. Johor Bahru is JHR02, where Maghrib that day was 19:03. Nothing was red. You had to compare the tool call's argument with the place in the question.
@@ -132,7 +132,7 @@ It was not one model: 4 of 4 got this question wrong. Two picked real zones for 
 - **Same assertion, new trace.** On version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`, `find_zone("Johor Bahru")` returns JHR02, and the answer is 19:04, JAKIM's Maghrib there on the day of the run.
 
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=41d1f4b433)
-*Version 1 and version 3, asked in English and Malay, on different days and models.*
+*Top: version 1. Bottom: version 3 on Llama 3.1 8B two days later, trace `bf35a31ed1b6412c8763d080fb5125ff`.*
 
 **A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. Day one got 11 of 12 (its own Neuron cap, set too low, refused the twelfth), day two 12 of 12.
 

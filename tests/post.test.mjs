@@ -101,6 +101,20 @@ test("images: at most twelve, all from /post/, each already there or on the scre
   }
 });
 
+// A label drawn on a picture names the start of a trace id: a reader must find that id in the text around the picture.
+test("every trace named on a picture is named in full in the write-up, the version 3 one in the caption", () => {
+  const { shots: cuts } = JSON.parse(read("design", "post-shots.json"));
+  const labelled = Object.entries(cuts).flatMap(([name, shot]) =>
+    shot.panels.flatMap(({ label }) => [...(label ?? "").matchAll(/trace ([0-9a-f]{8})/g)].map((m) => [name, m[1], label])));
+  assert.ok(labelled.length > 0);
+  for (const [name, start, label] of labelled) {
+    assert.match(body, new RegExp(`\\b${start}[0-9a-f]{24}\\b`), `${name}: ${start}`);
+    if (!label.startsWith("Version 3")) continue;
+    const caption = body.slice(body.indexOf(`/post/${name}`)).split("\n")[1];
+    assert.ok(caption.includes(start), `${name}: the caption does not name ${start}`);
+  }
+});
+
 // One entry, one sentence: whoever comes from the gallery, the video or a shared link reads the same headline (D54).
 test("the write-up, the home page, the README, the design notes and the video share one headline", () => {
   const { hero } = JSON.parse(read("messages", "en.json"));

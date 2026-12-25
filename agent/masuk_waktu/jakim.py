@@ -6,6 +6,7 @@ a caller that asks for it (`strict=True`, version 3) gets `JakimNoRecord` raised
 one-day lookup only) is a POST for a single day, filed in the cache under the day asked for.
 """
 
+import html
 import json
 import time
 from collections.abc import Callable
@@ -65,10 +66,21 @@ class JakimAnswer:
     from_cache: bool
 
 
+def plain(value: Any) -> Any:
+    """JAKIM writes the degree and minute signs of its `bearing` as HTML entities; the model and Sentry get the signs."""
+    if isinstance(value, str):
+        return html.unescape(value)
+    if isinstance(value, list):
+        return [plain(item) for item in value]
+    if isinstance(value, dict):
+        return {key: plain(item) for key, item in value.items()}
+    return value
+
+
 def parse_answer(body: str, zone: str, period: str, from_cache: bool) -> JakimAnswer:
     jakim = config("jakim")
     try:
-        raw = json.loads(body)
+        raw = plain(json.loads(body))
         status = raw["status"]
     except (ValueError, KeyError, TypeError) as error:
         raise JakimError("JAKIM's answer is not the expected JSON") from error

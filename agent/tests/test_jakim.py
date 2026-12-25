@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import httpx
 import pytest
 
-from masuk_waktu.jakim import JakimClient, JakimError, JakimNoRecord, parse_day, prayer_name
+from masuk_waktu.jakim import JakimClient, JakimError, JakimNoRecord, parse_day, plain, prayer_name
 from masuk_waktu.jakim_cache import Cache, default_path
 from masuk_waktu.settings import config
 
@@ -81,6 +81,17 @@ def test_ok_answer_is_read_in_local_time(client, jakim):
     assert day.times["maghrib"] == local(2026, 12, 16, 19, 3)
     assert day.times["maghrib"].utcoffset().total_seconds() == 8 * 3600
     assert answer.raw["prayerTime"][0]["dhuha"] == "07:27:00"  # fields the client does not name stay in the raw answer
+
+
+@pytest.mark.parametrize("period", ["today", "week", "month"])
+def test_html_entities_are_decoded_fresh_and_from_the_cache(client, period):
+    fresh, kept = client.fetch("JHR02", period), client.fetch("JHR02", period)
+    assert kept.from_cache and fresh.raw == kept.raw
+    assert fresh.raw["bearing"] == "292\N{DEGREE SIGN} 54\N{PRIME} 30\N{DOUBLE PRIME}"
+
+
+def test_entities_are_decoded_at_any_depth_and_other_values_stay():
+    assert plain({"a": [{"b": "1&#176;"}, 2, None, True], "c": "R&amp;D"}) == {"a": [{"b": "1\N{DEGREE SIGN}"}, 2, None, True], "c": "R&D"}
 
 
 def test_request_is_polite_and_complete(client, jakim):

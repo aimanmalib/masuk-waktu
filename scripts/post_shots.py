@@ -27,12 +27,13 @@ def load() -> dict[str, Any]:
 
 
 def exposed(config: dict[str, Any]) -> list[str]:
-    """Panels that would publish a row on the keep-out list."""
+    """Panels that would publish a row on the keep-out list, or one left out as unreadable."""
     found = []
     for name, shot in config["shots"].items():
         for index, panel in enumerate(shot["panels"]):
             top, bottom = panel["y"]
-            rows = config["keep_out"].get(panel.get("source", name), [])
+            source = panel.get("source", name)
+            rows = config["keep_out"].get(source, []) + config["left_out"].get(source, [])
             if any(top < end and start < bottom for start, end in rows):
                 found.append(f"{name} panel {index}")
     return found
@@ -77,7 +78,7 @@ def cut(captures: Path) -> None:
 
     config = load()
     if bad := exposed(config):
-        sys.exit(f"these panels show the host name: {', '.join(bad)}")
+        sys.exit(f"these panels show a row the config keeps out: {', '.join(bad)}")
     colour = json.loads((ROOT / "design" / "tokens.json").read_text(encoding="utf-8"))["color"]
     accent, ink, rule = colour["accent"], colour["light"]["text"], colour["light"]["border"]
 

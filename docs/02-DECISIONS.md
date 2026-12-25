@@ -959,3 +959,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   an answer is right does not depend on the period.
 - **The day's canary** was started again by hand the same morning, after the fix, with the same script cron runs.
 - **Undo:** `git revert`.
+
+## D57. A picture and the text around it name the same trace; JAKIM's entities are decoded (25 Dec 2026)
+
+- **Caption:** the write-up cites version 3 trace `92593a6d5c2b408abd5ad30b4f7736b6`, but the picture below it shows another run,
+  `bf35a31ed1b6412c8763d080fb5125ff`. The caption now says so, with its model and day. A test ties every trace label drawn on a
+  picture to a full id in the write-up. If the capture of `92593a6d…` arrives it replaces the lower half.
+- **Entities:** JAKIM sends `"bearing": "292&#176; 54&#8242; 30&#8243;"`. `plain` in `agent/masuk_waktu/jakim.py` decodes every text value
+  as the answer is parsed, before the model or a span gets it. Only versions 1 and 2 pass that field on; version 3 never did, so its
+  release stays 3.1.1. A later run of version 1 or 2 would send a few characters fewer per answer than the committed ones.
+- **The old picture:** its trace keeps what was recorded, so `left_out` in `design/post-shots.json` skips that row, with a dashed line
+  where it was. The film shows the same capture for a moment and was not rendered again: its file is the one already waiting for upload.
+- **Dashboard:** `shot-jg-dashboard` had not arrived, so `shot-09` stays; its panel positions fit the old layout only.
+- **Undo:** `git revert`, then `scripts/post_shots.py cut` and `stamp`; for the site, `deploy/deploy.sh --rollback`.

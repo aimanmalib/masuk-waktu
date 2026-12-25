@@ -86,7 +86,10 @@ The builder checks each capture against this list, cuts it to the panel it is ab
 `scripts/post_shots.py stamp`, which gives every image address the hash of its file. The full captures stay out of the
 repository.
 
-`masuk-waktu-shot-11-v1-v3-zone.png` is not a new capture: it sets pieces of shots 01, 02 and 08 under each other.
+`masuk-waktu-shot-11-v1-v3-zone.png` is not a new capture: it sets pieces of shots 01, 02 and 08 under each other. Its caption names
+the version 3 trace it shows, `bf35a31ed1b6412c8763d080fb5125ff`; `92593a6d…` in the text above it is another run.
+
+`shot-02` skips the row `bearing`, which that trace recorded with raw HTML entities. Spans recorded since 25 Dec 2026 have the signs.
 
 ## What arrived (19 Dec 2026)
 
@@ -98,6 +101,6 @@ in the `demo` environment, so the alert never sent an e-mail). Sentry no longer 
 `shot-10` was taken on 24 Dec 2026, after version 3.1 raised the first new issue in `demo`. It shows no address. It stands in the section on what
 the golden set missed.
 
-The dashboard in `shot-09` is from before its new layout; `shot-jg-dashboard` is the same board after it.
+The dashboard in `shot-09` is from before its new layout; `shot-jg-dashboard` is the same board after it. Until that capture arrives the write-up keeps `shot-09`.
 
 `shot-12` arrived on 23 Dec 2026 with all 11 rows; it stands next to the tag it shows, in the section on tracing.
