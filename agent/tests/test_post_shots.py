@@ -28,6 +28,22 @@ def test_the_unreadable_bearing_row_is_left_out():
     assert len(post_shots.exposed(config)) == 1
 
 
+def test_the_calls_to_the_model_provider_are_left_out():
+    """Their address holds an account number: one such row in the failed trace, three in the version 3 trace."""
+    assert len(CONFIG["left_out"]["masuk-waktu-shot-jg-jakim-error.png"]) == 1
+    assert len(CONFIG["left_out"]["masuk-waktu-shot-jg-v3-trace.png"]) == 3
+
+
+ROWS = [(source, row) for rows in (CONFIG["keep_out"], CONFIG["left_out"]) for source in rows for row in rows[source]]
+
+
+@pytest.mark.parametrize(("source", "row"), ROWS)
+def test_a_panel_over_any_listed_row_is_refused(source, row):
+    config = copy.deepcopy(CONFIG)
+    config["shots"][next(iter(SHOTS))]["panels"].append({"source": source, "strips": [[281, 671]], "y": [row[0] - 5, row[0] + 5]})
+    assert len(post_shots.exposed(config)) == 1
+
+
 @pytest.mark.parametrize("via_source", [False, True])
 def test_a_panel_over_a_kept_out_row_is_found(via_source):
     config = copy.deepcopy(CONFIG)

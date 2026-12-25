@@ -131,8 +131,8 @@ It was not one model: 4 of 4 got this question wrong. Two picked real zones for 
 - **Version 3** takes the choice away from the model. `find_zone(place)` matches the place against JAKIM's own zone text and asks back when a place fits no zone or two. `get_prayer_times(zone, date)` accepts only a zone that lookup returned in this question, refuses a non-existent code with `ModelRetry` before it reaches JAKIM, raises `JakimNoRecord` on "no record", and returns one day's row, at most `600` bytes. A grounding check rejects any answer whose clock times did not come from that row.
 - **Same assertion, new trace.** On version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`, `find_zone("Johor Bahru")` returns JHR02, and the answer is 19:04, JAKIM's Maghrib there on the day of the run.
 
-![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=41d1f4b433)
-*Top: version 1. Bottom: version 3 on Llama 3.1 8B two days later, trace `bf35a31ed1b6412c8763d080fb5125ff`.*
+![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=62e77cfd48)
+*Top: version 1. Bottom: version 3, trace `92593a6d`, same question and model, a day later.*
 
 **A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. Day one got 11 of 12 (its Neuron cap was too low), day two 12 of 12.
 
@@ -164,7 +164,10 @@ answer_question v3.1                                      error  1,804 ms
       └─ GET www.e-solat.gov.my period=week               error    176 ms
 ```
 
-The model call is green, with the right zone and date; the tool span is red. All 4 failed runs were my own checks. Sentry filed them as one `JakimError` issue, and the alert fired 11 seconds after the first event.
+The model call is green, with the right zone and date; the tool span failed. All 4 failed runs were my own checks. Sentry filed them as one `JakimError` issue, and the alert fired 11 seconds after the first event.
+
+![the failed trace in Sentry: Tool Error on get_prayer_times](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-jg-jakim-error.png?v=7af9483a3a)
+*The same trace in Sentry.*
 
 My web app passed the failure on as a `502` and lost the trace ID. It now sends a `503` that carries it, proven only in tests.
 
@@ -179,9 +182,6 @@ Every image is the real Sentry UI, cropped, with my numbered marks.
 ![v1 Johor Bahru trace, every span green](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-01-v1-green-trace.png?v=4863a65839)
 *Trace `d4781b7b3e384905bab859901ad00dde`: all green, and the answer is JHR01's Maghrib.*
 
-![calls and tokens by model](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-04-agents-models.png?v=d8e6cbff83)
-*Sentry's AI Agents overview, environment `eval`.*
-
 ![tool spans grouped by tool name](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png?v=2acab127b4)
 *Explore: `gen_ai.execute_tool` spans grouped by `gen_ai.tool.name`.*
 
@@ -191,8 +191,8 @@ Every image is the real Sentry UI, cropped, with my numbered marks.
 ![Conversations view, three turns](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-08-conversations.png?v=36985b26e4)
 *Version 3 with Llama 3.1 8B: "Esok?" keeps JHR02 without a new lookup; on the third turn it looked up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`).*
 
-![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png?v=0cb08dba43)
-*Correct answers, input tokens, p95 duration and tool errors per release.*
+![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png?v=38d82afc4f)
+*Three of its five widgets, evaluation and canary runs together.*
 
 ## Bonus
 

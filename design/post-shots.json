@@ -1,5 +1,5 @@
 {
-  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `keep_out` lists rows that must never be published: they show the evaluation host's name. `left_out` lists rows the write-up's pictures skip because their text is unreadable: JAKIM's bearing with its HTML entities, as spans recorded it until 25 Dec 2026.",
+  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `keep_out` lists rows that must never be published: they show the evaluation host's name. `left_out` lists rows the write-up's pictures skip: JAKIM's bearing with its raw HTML entities (shot 02), and the calls to the model provider, whose address holds an account number.",
   "column_px": 800,
   "min_text_px": 11,
   "max_width": 1000,
@@ -12,7 +12,9 @@
     "masuk-waktu-shot-03-no-record-200.png": [[608, 632], [1909, 1953]]
   },
   "left_out": {
-    "masuk-waktu-shot-02-tool-span.png": [[1208, 1238]]
+    "masuk-waktu-shot-02-tool-span.png": [[1208, 1238]],
+    "masuk-waktu-shot-jg-jakim-error.png": [[380, 402]],
+    "masuk-waktu-shot-jg-v3-trace.png": [[356, 378], [428, 450], [500, 522]]
   },
   "shots": {
     "masuk-waktu-shot-01-v1-green-trace.png": {
@@ -64,15 +66,6 @@
       ],
       "legend": ["the span is ok", "a zone code that does not exist", "JAKIM has no record"]
     },
-    "masuk-waktu-shot-04-agents-models.png": {
-      "scale": 1.14,
-      "panels": [{ "strips": [[280, 702], [717, 1139]], "y": [402, 795] }],
-      "marks": [
-        { "panel": 0, "box": [450, 418, 500, 438] },
-        { "panel": 0, "box": [841, 418, 921, 438] }
-      ],
-      "legend": ["model calls in the evaluation runs, by model", "tokens, by model"]
-    },
     "masuk-waktu-shot-05-agents-tools.png": {
       "scale": 1.0,
       "smallest_text": 14,
@@ -112,18 +105,19 @@
       "legend": ["\"Esok?\" (tomorrow) keeps JHR02, no new lookup", "turn three: the small model looks up the wrong place"]
     },
     "masuk-waktu-shot-09-dashboard.png": {
-      "scale": 1.15,
+      "scale": 1.1,
+      "smallest_text": 11,
       "panels": [
-        { "strips": [[280, 924]], "y": [251, 478] },
-        { "strips": [[940, 1584]], "y": [251, 480] },
-        { "strips": [[280, 924]], "y": [523, 752] },
-        { "strips": [[940, 1584]], "y": [523, 706] }
+        { "source": "masuk-waktu-shot-jg-dashboard.png", "strips": [[280, 924]], "y": [191, 784] },
+        { "source": "masuk-waktu-shot-jg-dashboard.png", "strips": [[940, 1584]], "y": [191, 557] },
+        { "source": "masuk-waktu-shot-jg-dashboard.png", "strips": [[940, 1584]], "y": [599, 855] }
       ],
       "marks": [
-        { "panel": 0, "box": [494, 312, 586, 332] },
-        { "panel": 1, "box": [1545, 401, 1571, 421], "badge": "left" }
+        { "panel": 0, "box": [612, 251, 704, 273] },
+        { "panel": 1, "box": [1544, 341, 1571, 361], "badge": "left" },
+        { "panel": 2, "box": [1447, 674, 1478, 688], "badge": "left" }
       ],
-      "legend": ["the verdict, a tag on every judged trace", "version 2 carries the zone table in its prompt"]
+      "legend": ["the verdict tag", "zone table in the prompt", "one miss on day one"]
     },
     "masuk-waktu-shot-10-alert-email.png": {
       "scale": 1.3,
@@ -145,16 +139,19 @@
         { "source": "masuk-waktu-shot-02-tool-span.png", "strips": [[1080, 1570]], "y": [1117, 1187],
           "label": "Version 1, Llama 3.3 70B, 17 Dec 2026, trace d4781b7b" },
         { "source": "masuk-waktu-shot-01-v1-green-trace.png", "strips": [[1080, 1570]], "y": [452, 518] },
-        { "source": "masuk-waktu-shot-08-conversations.png", "strips": [[290, 665], [1225, 1557]], "y": [326, 478],
-          "label": "Version 3, Llama 3.1 8B, 19 Dec 2026, trace bf35a31e" }
+        { "source": "masuk-waktu-shot-jg-v3-trace.png", "strips": [[281, 671]], "y": [259, 283],
+          "label": "Version 3, Llama 3.3 70B, 18 Dec 2026, trace 92593a6d" },
+        { "source": "masuk-waktu-shot-jg-v3-trace.png", "strips": [[281, 671]], "y": [379, 403] },
+        { "source": "masuk-waktu-shot-jg-v3-trace.png", "strips": [[281, 671]], "y": [451, 475] },
+        { "source": "masuk-waktu-shot-jg-v3-trace.png", "strips": [[1080, 1570]], "y": [530, 604] }
       ],
       "marks": [
         { "panel": 0, "box": [1303, 1151, 1392, 1170] },
         { "panel": 1, "box": [1092, 485, 1370, 511] },
-        { "panel": 2, "box": [432, 407, 521, 426], "badge": "below" },
-        { "panel": 2, "box": [299, 445, 600, 472] }
+        { "panel": 3, "box": [388, 382, 670, 401] },
+        { "panel": 5, "box": [1130, 563, 1230, 582] }
       ],
-      "legend": ["JHR01: two islands", "their Maghrib", "JHR02: Johor Bahru", "its Maghrib that day"]
+      "legend": ["JHR01: two islands", "their Maghrib", "looked up first", "JHR02: Johor Bahru"]
     },
     "masuk-waktu-shot-12-explore-failures.png": {
       "scale": 1.2,
@@ -169,6 +166,24 @@
         { "panel": 1, "box": [950, 663, 1045, 685] }
       ],
       "legend": ["only wrong answers", "a real zone, but another place", "a code that does not exist"]
+    },
+    "masuk-waktu-shot-jg-jakim-error.png": {
+      "scale": 1.2,
+      "panels": [
+        { "strips": [[280, 790], [1318, 1590]], "y": [58, 122] },
+        { "strips": [[281, 1061]], "y": [259, 379] },
+        { "strips": [[281, 1061]], "y": [403, 451] },
+        { "strips": [[1080, 1570]], "y": [280, 360] },
+        { "strips": [[1080, 1570]], "y": [403, 500] },
+        { "strips": [[1080, 1570]], "y": [580, 656] }
+      ],
+      "marks": [
+        { "panel": 1, "box": [430, 358, 670, 377] },
+        { "panel": 4, "box": [1090, 445, 1390, 490] },
+        { "panel": 5, "box": [1130, 597, 1270, 633] },
+        { "panel": 0, "box": [1530, 64, 1588, 86] }
+      ],
+      "legend": ["the model call worked", "the tool call failed", "right day, right zone", "one issue, filed on the run"]
     }
   }
 }

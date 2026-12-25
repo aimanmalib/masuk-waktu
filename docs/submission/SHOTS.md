@@ -12,7 +12,7 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 - Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
   be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
 - Every trace id below is in a committed result file under `eval/results/` or `eval/live/` (a test checks this).
-- **Still to take:** only the three in "Three more, 25 Dec 2026". Everything in the first table has arrived or cannot be taken.
+- **Still to take:** nothing. Everything in both tables has arrived or cannot be taken.
 
 ## The shots
 
@@ -86,8 +86,8 @@ The builder checks each capture against this list, cuts it to the panel it is ab
 `scripts/post_shots.py stamp`, which gives every image address the hash of its file. The full captures stay out of the
 repository.
 
-`masuk-waktu-shot-11-v1-v3-zone.png` is not a new capture: it sets pieces of shots 01, 02 and 08 under each other. Its caption names
-the version 3 trace it shows, `bf35a31ed1b6412c8763d080fb5125ff`; `92593a6d…` in the text above it is another run.
+`masuk-waktu-shot-11-v1-v3-zone.png` is not a new capture: it sets pieces of shots 01, 02 and `jg-v3-trace` under each other. Its
+caption names the version 3 trace it shows, `92593a6d…`, the one cited in the text above it.
 
 `shot-02` skips the row `bearing`, which that trace recorded with raw HTML entities. Spans recorded since 25 Dec 2026 have the signs.
 
@@ -101,6 +101,10 @@ in the `demo` environment, so the alert never sent an e-mail). Sentry no longer 
 `shot-10` was taken on 24 Dec 2026, after version 3.1 raised the first new issue in `demo`. It shows no address. It stands in the section on what
 the golden set missed.
 
-The dashboard in `shot-09` is from before its new layout; `shot-jg-dashboard` is the same board after it. Until that capture arrives the write-up keeps `shot-09`.
+The three captures of 25 Dec 2026 arrived that day. `shot-09` keeps its name but is now cut from `jg-dashboard`: the verdicts of every release
+from 1.0.0 to 3.2.0, input tokens, and the canary by day. `jg-v3-trace` is the lower half of `shot-11`. `jg-jakim-error` stands in the
+section on JAKIM's failure and took the place of `shot-04`, which the write-up no longer uses: the limit is twelve pictures. In that
+capture Sentry draws the failed tool row in its usual colour; "Tool Error" in the side panel is what marks it, and the issue hangs on the
+agent's run. The rows with the model provider's address are cut out of both traces (`left_out` in `design/post-shots.json`).
 
 `shot-12` arrived on 23 Dec 2026 with all 11 rows; it stands next to the tag it shows, in the section on tracing.

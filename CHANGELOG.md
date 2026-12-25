@@ -5,6 +5,11 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+## v1.0.6 (2026-12-25)
+
+- The write-up's pictures: the Sentry dashboard after its new layout, with every release from 1.0.0 to 3.2.0 and the canary by day;
+  version 3 on the very trace the text cites; and the failed `get_prayer_times` call from the day JAKIM's weekly timetable was down.
+
 ## v1.0.5 (2026-12-25)
 
 - Under an answer on `/try`, "The time is right" / "The time is wrong" with an optional short note. It reaches Sentry as User Feedback on

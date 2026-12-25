@@ -1050,3 +1050,20 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   ledger stood at 9,723.9 of 10,000 Neurons. It is done after the allowance starts again at 00:00 UTC; until then the write-up does not
   mention feedback.
 - **Undo:** `enabled: false` in `agent/config/feedback.json`, or `deploy/deploy.sh --rollback`.
+
+## D63. The three Sentry captures of 25 December are in the write-up (25 Dec 2026)
+
+- **Dashboard:** `shot-09` is now cut from the capture of the new layout: verdicts of all six releases, average input tokens, and the canary by
+  day. The p95 and tool-error tables are left out, because five widgets at a readable size make a picture more than twice as tall; the caption
+  says three of five. Its counts cover every run in the project, trials included, so they are larger than the results table.
+- **Version 1 against version 3:** the lower half of `shot-11` is now trace `92593a6d5c2b408abd5ad30b4f7736b6`, the run the text cites, with the same
+  question and model as the upper half. This replaces the caption fix of D57. The capture shows the lookup and the zone, not the answer;
+  the answer, 19:04, is in the text and in the committed result file.
+- **JAKIM's failure:** the capture of trace `6d06a0ab…` joins the quoted spans in section 5. The quote stays, since it shows `period=week`, which the
+  picture cuts off. It took the place of `shot-04` (calls and tokens by model), the picture the text leaned on least; twelve is the limit.
+- **Wording:** the write-up said the tool span "is red". In Sentry's tree that row keeps its normal colour and the side panel says "Tool Error",
+  so the sentence now says it failed.
+- **Kept out:** the rows of calls to the model provider, whose address holds an account number, are on the `left_out` list and a test refuses a
+  panel over any row on either list.
+- **Not changed:** the film still shows the old dashboard for a moment; its file is the one waiting for upload.
+- **Undo:** `git revert`; for the site, `deploy/deploy.sh --rollback`.
