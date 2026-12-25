@@ -1029,3 +1029,24 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Not yet checked:** that the free Sentry plan accepts and shows this feedback is checked on the live site in the next step. If it does not,
   `enabled: false` in `agent/config/feedback.json` hides the buttons and the agent refuses feedback.
 - **Undo:** `enabled: false`, or `deploy/deploy.sh --rollback`.
+
+## D61. Sentry's Seer is left out of the write-up (25 Dec 2026)
+
+- **Why it was considered:** one honest sentence on what Seer says about the `JakimError` issue, if it could be asked without a payment dialog.
+- **What was found:** the issue page has "Autofix" and "Ask Seer", and no payment dialog was seen, but the panel first asks to finish the
+  setup by connecting a GitHub account to Sentry. The buttons were not pressed, so there is no answer from Seer to report.
+- **Decision:** not used. Connecting the repository would give a third party access to it for one sentence, and the cause is already known from
+  the trace (D51, D55). The write-up says nothing about Seer.
+- **Undo:** nothing was changed.
+
+## D62. The feedback form is live; its first click on the public site waits for the model allowance (25 Dec 2026)
+
+- **Live:** deploy v1.0.5. Feedback that could not be sent can now be sent again: the agent used to forget the answer before sending.
+- **Sentry takes it:** one feedback sent by hand from the running agent container, through the same code, on the trace of that morning's canary
+  question (`f9aa1ccf39fc4d43b90457d05eea4ee3`). Read back from the API it is feedback `1fa6b3318cea429c85fec2e0a8ddcd36` on that trace, with
+  zone, date and verdict as tags. User ID, name, e-mail, IP address and contact e-mail are empty. Sentry adds a rough location of the sender;
+  the sender is our server, not the visitor. The Sentry organisation was on its trial that day, so this does not yet show the free plan.
+- **Not shown yet:** a visitor's click on `/try`. Both questions asked for it got the allowance message: Cloudflare refused although the
+  ledger stood at 9,723.9 of 10,000 Neurons. It is done after the allowance starts again at 00:00 UTC; until then the write-up does not
+  mention feedback.
+- **Undo:** `enabled: false` in `agent/config/feedback.json`, or `deploy/deploy.sh --rollback`.
