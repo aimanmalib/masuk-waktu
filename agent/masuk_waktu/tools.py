@@ -3,8 +3,12 @@
 Versions 1 and 2 share one tool that passes JAKIM's whole answer back, "no record" included. Version 3 must name the
 place first (`find_zone`); its `get_prayer_times` takes only a zone that lookup returned and gives back one day's row.
 Version 3.1's `find_zone` answers a place with several zones with a short list to ask about, not every zone's full text.
+Version 3.2's `find_zone` looks up only a place the visitor wrote, and ends the run with a question back when that place is
+not one zone (asking.py); a call it already made with the same arguments is answered from that call, not run again.
 """
 
+import functools
+import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
@@ -13,6 +17,7 @@ from typing import Any, Literal
 from pydantic_ai import ModelRetry, RunContext, Tool
 from pydantic_core import to_json
 
+from . import asking
 from .grounding import readings
 from .jakim import JakimAnswer, JakimClient, JakimError, PrayerDay
 from .observability import annotate
@@ -29,6 +34,8 @@ class Deps:
     resolved: set[str] = field(default_factory=set)  # zone codes find_zone returned as found
     grounded: set[tuple[int, int]] = field(default_factory=set)  # every (hour, minute) JAKIM returned this run
     language: str | None = None  # the language to answer in, when known
+    said: tuple[str, ...] = ()  # what the visitor wrote: earlier turns, then this question
+    done: dict[tuple[str, str], Any] = field(default_factory=dict)  # version 3.2: each finished call's reply, by arguments
 
 
 def get_prayer_times(
@@ -84,6 +91,47 @@ def find_zone_or_places(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
         return reply
 
     return _look_up(ctx, place, short)
+
+
+def find_zone_named(ctx: RunContext[Deps], place: str) -> dict[str, Any]:
+    """Find the JAKIM zone for a place in Malaysia.
+
+    Args:
+        place: The place name as the user wrote it, for example Johor Bahru
+    """
+    if not asking.accepts(place, ctx.deps.said):
+        with ctx.deps.run.tool("find_zone", {"place": place}) as call:
+            call.status = "not_named"
+            ctx.deps.run.ask_back = asking.for_unnamed(ctx.deps.said, ctx.deps.language)
+            annotate({"zone.query": place, "zone.status": call.status, "answer.ask_back": call.status})
+            return {"query": place, "status": call.status}
+
+    def ask_back(result: ZoneResult) -> dict[str, Any]:
+        if (question := asking.for_result(result, ctx.deps.language)) is not None:
+            ctx.deps.run.ask_back = question
+            annotate({"answer.ask_back": result.status})
+        return result.to_dict()
+
+    return _look_up(ctx, place, ask_back)
+
+
+def once(function: Callable[..., dict[str, Any]], name: str) -> Callable[..., dict[str, Any]]:
+    """`function` as a tool that does not run twice with the same arguments: the repeat gets the first reply back and is
+    kept in the run as a call with status "repeat", so a model that repeats itself still reaches `max_tool_calls`."""
+
+    @functools.wraps(function)
+    def tool(ctx: RunContext[Deps], **arguments: Any) -> dict[str, Any]:
+        key = (name, json.dumps(arguments, sort_keys=True, default=str))
+        if key in ctx.deps.done:
+            with ctx.deps.run.tool(name, {arg: str(value) for arg, value in arguments.items()}) as call:
+                call.status = "repeat"
+                annotate({"tool.repeat": True})
+            return ctx.deps.done[key]
+        reply = function(ctx, **arguments)
+        ctx.deps.done[key] = reply
+        return reply
+
+    return tool
 
 
 def _period_answer(jakim: JakimClient, zone: str, day: date) -> tuple[JakimAnswer | None, PrayerDay | None]:
@@ -154,4 +202,8 @@ TOOLS: dict[str, list[Tool[Deps]]] = {
     "v2": [Tool(get_prayer_times)],
     "v3": [Tool(find_zone), Tool(get_day_times, name="get_prayer_times")],
     "v3.1": [Tool(find_zone_or_places, name="find_zone"), Tool(get_day_times, name="get_prayer_times")],
+    "v3.2": [
+        Tool(once(find_zone_named, "find_zone"), name="find_zone"),
+        Tool(once(get_day_times, "get_prayer_times"), name="get_prayer_times"),
+    ],
 }

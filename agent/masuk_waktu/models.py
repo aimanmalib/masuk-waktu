@@ -6,7 +6,7 @@ from typing import Any
 
 import httpx2
 from pydantic_ai.exceptions import ModelHTTPError
-from pydantic_ai.messages import ModelMessage, ModelMessagesTypeAdapter, ModelResponse
+from pydantic_ai.messages import ModelMessage, ModelMessagesTypeAdapter, ModelResponse, TextPart
 from pydantic_ai.models import Model, ModelRequestParameters
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.models.wrapper import WrapperModel
@@ -69,7 +69,8 @@ def model_settings() -> ModelSettings:
 
 
 class MeteredModel(WrapperModel):
-    """Refuses a request that would pass the day's cap, then writes what each answer cost to the ledger and the run."""
+    """Refuses a request that would pass the day's cap, then writes what each answer cost to the ledger and the run. Once a
+    tool has set the run's question back, the model is not asked again: that sentence is the reply."""
 
     def __init__(self, wrapped: Model, alias: str, budget: Budget, run: Run):
         super().__init__(wrapped)
@@ -86,6 +87,8 @@ class MeteredModel(WrapperModel):
         model_settings: ModelSettings | None,
         model_request_parameters: ModelRequestParameters,
     ) -> ModelResponse:
+        if self.run.ask_back is not None:  # a tool has ended the run with a question back (asking.py): no model call
+            return ModelResponse([TextPart(self.run.ask_back)], model_name=self.model_name)
         self.budget.check(expected=self.estimate(messages))
         started = time.monotonic()
         try:

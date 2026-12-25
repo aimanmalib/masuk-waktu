@@ -5,6 +5,26 @@
     "en": "I can only answer questions about prayer times in Malaysia. Which prayer, and in which town or district?"
   },
   "refusal_default": "en",
+  "ask_back": {
+    "_about": "Version 3.2's question back (agent/masuk_waktu/asking.py), shown in place of the model's words when the place is not one zone, was never named, or is missing. {zones} = JAKIM's own text of each zone, joined by zone_separator. Each sentence must end by asking for a place, carry no time and no zone code.",
+    "zone_separator": "; ",
+    "zones": {
+      "ms": "Tempat itu meliputi lebih daripada satu zon waktu solat JAKIM: {zones}. Di bandar atau daerah mana anda berada?",
+      "en": "That place covers more than one JAKIM prayer-time zone: {zones}. Which town or district are you in?"
+    },
+    "near": {
+      "ms": "Saya tidak menemui tempat itu dalam zon JAKIM di Malaysia. Zon yang namanya hampir: {zones}. Di bandar atau daerah mana anda berada?",
+      "en": "I could not find that place among JAKIM's zones in Malaysia. Zones with a close name: {zones}. Which town or district do you mean?"
+    },
+    "not_found": {
+      "ms": "Saya tidak menemui tempat itu dalam zon JAKIM di Malaysia. Di bandar atau daerah mana di Malaysia anda berada?",
+      "en": "I could not find that place among JAKIM's zones in Malaysia. Which town or district in Malaysia do you mean?"
+    },
+    "no_place": {
+      "ms": "Waktu solat berbeza ikut zon JAKIM. Di bandar atau daerah mana anda berada?",
+      "en": "Prayer times differ from one JAKIM zone to the next. Which town or district are you in?"
+    }
+  },
   "without_tool": {
     "_about": "Whole words or phrases, lower case. `place`: a question back must name one of these. `request`: asking without a question mark. `after`: a closing sentence that starts with one of these is ignored when looking for the question. `decline`: how a refusal is worded.",
     "max_chars": 300,

@@ -46,6 +46,7 @@ class Run:
     language: str | None = None  # of the question, for the versions that answer in it (language.py)
     zone: str | None = None
     day: PrayerDay | None = None
+    ask_back: str | None = None  # version 3.2: the fixed question back that ends this run (asking.py)
 
     def start_tool(self, name: str, arguments: dict[str, Any]) -> ToolCall:
         call = ToolCall(name, arguments)

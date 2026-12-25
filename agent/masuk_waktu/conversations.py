@@ -9,7 +9,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from pydantic_ai.messages import ModelMessage
+from pydantic_ai.messages import ModelMessage, ModelRequest, UserPromptPart
 
 from .settings import config
 
@@ -25,6 +25,11 @@ class Conversation:
         """The messages the model is shown: the latest `max_turns` turns, whole, so no tool result loses its call."""
         keep = config("agent")["conversation"]["max_turns"]
         return [message for turn in self.turns[-keep:] for message in turn]
+
+    def questions(self) -> tuple[str, ...]:
+        """What the visitor wrote in the turns the model is shown, oldest first."""
+        return tuple(part.content for message in self.history() if isinstance(message, ModelRequest)
+                     for part in message.parts if isinstance(part, UserPromptPart) and isinstance(part.content, str))
 
     def add(self, messages: list[ModelMessage], at: float) -> None:
         keep = config("agent")["conversation"]["max_turns"]

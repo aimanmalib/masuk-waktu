@@ -972,3 +972,24 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   where it was. The film shows the same capture for a moment and was not rendered again: its file is the one already waiting for upload.
 - **Dashboard:** `shot-jg-dashboard` had not arrived, so `shot-09` stays; its panel positions fit the old layout only.
 - **Undo:** `git revert`, then `scripts/post_shots.py cut` and `stamp`; for the site, `deploy/deploy.sh --rollback`.
+
+## D58. Version 3.2: the question back is decided by code, not by the model (25 Dec 2026)
+
+- **Why:** off script, version 3.1 was right on 16 of 24 questions; four of the eight misses were `clarify_missed`, and four answers
+  gave a time for a town nobody named (`docs/MEASUREMENTS.md`, off-script table): asked about a whole state, or about no place, the model
+  picked a town itself.
+- **Decision:** a new version `v3.2` = release `masuk-waktu@3.2.0`, same prompt (`v3.1.md`) and model; v3.1 stays as measured and is
+  still the demo (`demo.version`) until v3.2 has been measured. The change is in the harness (`agent/masuk_waktu/asking.py`):
+  - `find_zone` runs only for a place the visitor wrote, in this question or an earlier turn of the conversation, or for one that finds
+    the same single zone as something they wrote ("kat jb" lets "Johor Bahru" through). A string check alone would have broken the short
+    spellings that are right today (`short-jb-ms`, `short-kk-en`, `short-kl-ms`). Any other place is refused and finds no zone.
+  - A place with several zones, a place JAKIM does not have, a refused place, or a question back the model wrote without a tool ends the
+    run with a fixed sentence from `ask_back` in `agent/config/answers.json` (Malay and English). It lists the zones by JAKIM's own text:
+    those of the place looked up, or of a state the visitor wrote, or the zones with a close name; with no list it is a general sentence.
+    No time, no zone code. Once a tool has set that sentence, the model is not asked again (`MeteredModel`), so it costs no Neurons and
+    is not a failure in Sentry; the span carries `answer.ask_back`. A decline the model wrote without a tool keeps its words, as in 3.1.
+  - A tool call repeated with the same arguments is not run again: it gets the first reply back and is kept as a call with status
+    `repeat`, so a model that repeats itself still reaches `max_tool_calls`.
+- **Next (JG3b):** off-script 24, golden 52 and 10 conversations on v3.2 within the daily Neuron cap; `demo.version` becomes `v3.2` only
+  at ≥ 51 / 52 golden and 30 / 30 conversation turns, else v3.1 stays and the write-up does not change.
+- **Undo:** `git revert`; nothing live changes until `demo.version` does.

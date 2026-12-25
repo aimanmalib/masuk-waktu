@@ -6,7 +6,7 @@ from datetime import datetime
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
-from . import grounding, language, scope
+from . import asking, grounding, language, scope
 from .budget import Budget
 from .conversations import Conversation
 from .jakim import JakimClient
@@ -18,8 +18,13 @@ from .tools import TOOLS, Deps
 from .zones import zone_table
 
 # Output checks per version, in this order: version 3 refuses an answer whose times JAKIM did not give (grounding.py);
-# version 3.1 also one that no tool stands behind (scope.py), and sends back one in the wrong language (language.py).
-VALIDATORS = {"v3": [grounding.check], "v3.1": [grounding.check, scope.check, language.check]}
+# version 3.1 also one that no tool stands behind (scope.py), and sends back one in the wrong language (language.py);
+# version 3.2 puts its fixed question back in place of the model's (asking.py).
+VALIDATORS = {
+    "v3": [grounding.check],
+    "v3.1": [grounding.check, scope.check, language.check],
+    "v3.2": [grounding.check, asking.check, language.check],
+}
 
 
 def prayer_names() -> str:
@@ -82,9 +87,10 @@ class PrayerAgent:
         run.language = language.detect(question) or (conversation.language if conversation else None) or page_lang
         started = time.monotonic()
         try:
+            said = (*(conversation.questions() if conversation else ()), question)
             result = await self.agent.run(
                 question,
-                deps=Deps(run, self.jakim, conversation.resolved if conversation else set(), language=run.language),
+                deps=Deps(run, self.jakim, conversation.resolved if conversation else set(), language=run.language, said=said),
                 model=MeteredModel(self.model, self.alias, self.budget, run),
                 instructions=instructions(self.version, self.jakim.now(), run.language),
                 message_history=conversation.history() if conversation else None,
