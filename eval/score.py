@@ -79,6 +79,14 @@ def table(head: list[str], body: list[list[Any]]) -> list[str]:
             *("| " + " | ".join(str(cell) for cell in row) + " |" for row in body)]
 
 
+def put_section(text: str, section: str) -> str:
+    """`text` with the section between the section's own first and last line replaced, or added at the end."""
+    begin, end = section.split("\n", 1)[0], section.rsplit("\n", 1)[1]
+    if begin not in text:
+        return text.rstrip("\n") + "\n\n" + section + "\n"
+    return text[: text.index(begin)] + section + text[text.index(end) + len(end):]
+
+
 def failures(rows: list[dict[str, Any]]) -> str:
     counts = Counter(row["failure"] for row in rows if row["failure"] != "ok")
     order = settings()["failure_classes"]

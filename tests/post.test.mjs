@@ -15,6 +15,7 @@ const post = read("docs", "submission", "POST.md");
 const measurements = read("docs", "MEASUREMENTS.md");
 const shots = read("docs", "submission", "SHOTS.md");
 const results = readdirSync(join(root, "eval", "results")).filter((f) => f.endsWith(".jsonl")).map((f) => read("eval", "results", f)).join("");
+const incident = readdirSync(join(root, "eval", "live", "incident")).map((f) => read("eval", "live", "incident", f)).join("");
 
 // The template's sections (contest page, prefilled post), then our credits.
 const SECTIONS = ["What I Built", "Demo", "Code", "How I Traced My Agent with Sentry", "What the Traces Showed",
@@ -78,7 +79,14 @@ test("every measured number in the prose is in docs/MEASUREMENTS.md", () => {
 test("every trace id is in a committed result file", () => {
   const ids = new Set(post.match(/\b[0-9a-f]{32}\b/g) ?? []);
   assert.ok(ids.size > 0);
-  assert.deepEqual([...ids].filter((id) => !results.includes(`"trace_id": "${id}"`)), []);
+  assert.deepEqual([...ids].filter((id) => !results.includes(`"trace_id": "${id}"`) && !incident.includes(`"${id}"`)), []);
+});
+
+// The failed run is quoted span by span: the quote is the one eval/incident.py writes from what Sentry returned.
+test("the quoted trace is the one in docs/MEASUREMENTS.md, word for word", () => {
+  const quotes = body.match(/^```\ntrace [\s\S]*?\n```$/gm) ?? [];
+  assert.equal(quotes.length, 1);
+  assert.ok(measurements.includes(quotes[0]), "run eval.incident --write and copy the block");
 });
 
 test("images: at most twelve, all from /post/, each already there or on the screenshot list", () => {

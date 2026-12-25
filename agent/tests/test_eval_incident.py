@@ -13,6 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from eval import incident  # noqa: E402
+from eval.score import put_section  # noqa: E402
 from masuk_waktu.jakim import JakimAnswer, PrayerDay  # noqa: E402
 
 KL = ZoneInfo("Asia/Kuala_Lumpur")
@@ -118,3 +119,42 @@ def test_the_kept_evidence_says_what_it_is_cited_for():
         assert all(row["correct"] and row["http"] == 200 and incident.whole(row) for row in rows)
         asked = [datetime.fromisoformat(row["asked_at"]).astimezone(KL).date().isoformat() for row in rows]
         assert sum(row["expected"]["date"] > day for row, day in zip(rows, asked, strict=True)) >= 3
+
+
+def test_the_section_says_which_period_was_read_and_when_the_alert_fired():
+    text = incident.section()
+    failed = [line for line in text.splitlines() if "| masuk-waktu@3.1.0 |" in line]
+    assert len(failed) == 4 and all("| week | error |" in line for line in failed)
+    assert [line.split(" | ")[-2] for line in text.splitlines() if "| masuk-waktu@3.1.1 |" in line] == ["cache"] + ["month"] * 3
+    assert "11 seconds after the first event" in text
+
+
+def test_the_section_follows_the_kept_spans():
+    folder = ROOT / incident.spec()["results_dir"]
+    kept = {file.stem: json.loads(file.read_text(encoding="utf-8")) for file in folder.glob("*.json")}
+    before = kept.pop("before")
+    quoted = before["traces"][incident.spec()["before"]["quoted"]]
+    chat = next(span for span in quoted if span["op"] == "gen_ai.chat")
+    chat["status"], chat["ms"] = "error", 4321.0
+    rows = next(iter(kept.values()))
+    rows[0].update(correct=False, http=503)
+    text = incident.render(before, kept)
+    assert re.search(r"chat \S+ +error +4,321 ms", text)
+    assert "| 0/1 |" in text and "| 503 | no |" in text
+
+
+def test_only_the_section_is_replaced():
+    fresh = "<!-- X:begin -->\nnew\n<!-- X:end -->"
+    assert put_section("a\n<!-- X:begin -->\nold\n<!-- X:end -->\nb\n", fresh) == f"a\n{fresh}\nb\n"
+    assert put_section("a\n", fresh) == f"a\n\n{fresh}\n"
+
+
+def test_check_fails_on_a_stale_section(tmp_path, monkeypatch):
+    page = tmp_path / "MEASUREMENTS.md"
+    page.write_text("# M\n", encoding="utf-8")
+    monkeypatch.setattr(incident, "path", lambda name: page)
+    assert incident.main(["--check"]) == 1
+    assert incident.main(["--write"]) == 0
+    assert incident.main(["--check"]) == 0
+    page.write_text(page.read_text(encoding="utf-8").replace("| week |", "| today |", 1), encoding="utf-8")
+    assert incident.main(["--check"]) == 1

@@ -934,3 +934,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   still and the GIF in the README were taken again; the other README pictures did not change.
 - **Held by a test:** `tests/post.test.mjs` fails when one of those texts has another headline.
 - **Supersedes:** the title in D43 and the one in D24. **Undo:** `git revert`, then `npm run og` and `scripts/post_shots.py stamp`.
+
+## D55. JAKIM's failed morning is in the write-up, quoted from the kept files (25 Dec 2026)
+
+- **Decision:** the write-up has a section on the failure that came from JAKIM, not from the agent: what Sentry showed, what the
+  page failed to show, the fix and the same kind of question afterwards. The paragraph on what the 8B model costs is shorter for it.
+- **No number typed by hand:** `eval/incident.py --write` makes the incident section of `docs/MEASUREMENTS.md` from the files D52
+  keeps, the quoted trace included, and `--check` is part of the gate. A test holds the quote in the write-up to that section,
+  word for word, and finds every trace id in a kept file.
+- **A quote instead of a picture:** the capture of this trace has not arrived. When it does, it can take the place of the quote or
+  of another picture; the limit of twelve stays.
+- **Said plainly:** every failed run was our own check; why JAKIM answered 500 is not known; the 503 that keeps the trace ID is
+  proven in tests only, because nothing in the site can force a failure.
+- **Undo:** `git revert`; for the site, `deploy/deploy.sh --rollback`.

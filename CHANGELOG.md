@@ -3,8 +3,10 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
-## Unreleased
+## v1.0.2 (2026-12-25)
 
+- The write-up tells how JAKIM's weekly timetable failed: the trace as Sentry has it, the alert, the fix and the same questions
+  afterwards. `eval/incident.py --write` puts those numbers in the measurements page, and the gate checks them.
 - One headline everywhere: "My prayer-time agent was five minutes early." on the home page (both languages), the share card, the
   write-up and its cover, the README and the video title. The line under it now gives the two times.
 - `eval/incident.py` keeps the runs that failed while JAKIM's weekly timetable was down, as Sentry has them, next to the

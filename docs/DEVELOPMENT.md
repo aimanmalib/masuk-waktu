@@ -26,6 +26,7 @@ Node 22 or newer. `npm run dev` for development.
 | Daily canary: its questions, the site it asks; its Sentry environment and ticket life | `eval/canary.json`; `agent/config/canary.json` |
 | What version 3.1 may say without a tool call, its fixed sentence, how it tells Malay from English | `agent/config/answers.json` |
 | Off-script questions asked before and after a new version | `eval/offscript.json` |
+| The morning JAKIM's `week` period failed: trace ids, the one quoted, the questions asked after the fix | `eval/incident.json` → `python -m eval.incident --write` |
 | What Sentry receives, which failures are grouped | `agent/config/sentry.json` |
 | What each agent version is told | `agent/prompts/` |
 | JAKIM address, request pace, cache lifetime, prayer names | `agent/config/jakim.json` |

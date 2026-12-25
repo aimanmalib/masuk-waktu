@@ -137,7 +137,7 @@ It was not one model. Asked directly, all 4 of 4 models got this question wrong:
 
 **A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against JAKIM's times for that day: a test suite whose expected values expire every midnight. Day one: 11 of 12. The canary's own Neuron cap, set too low, refused the twelfth.
 
-The verdict tag also answers a cost question. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats. Its misses were errors, not wrong times: mostly on "tomorrow" questions, it called `get_prayer_times` with `"zone": "find_zone"`, and version 3 refused the call. The live demo stays on the 70B model.
+The verdict tag also prices the models. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats: it called `get_prayer_times` with `"zone": "find_zone"`, and version 3 refused. The live demo stays on the 70B model.
 
 ### 4. What the golden set missed
 
@@ -149,6 +149,26 @@ In version 3.1, an answer without a tool call may only ask for a place or declin
 *Sentry's e-mail about that first event.*
 
 It also got worse at one thing: when no town was named, it picked one itself and gave a time, 4 times against version 3's 1.
+
+### 5. The failure that was not the agent's
+
+On the morning of 25 December I checked the live demo, and every question about tomorrow failed. JAKIM's `week` period was answering HTTP `500`. I don't know why.
+
+```
+trace 6d06a0abe5804a25b267a0f4d7641e09 (masuk-waktu@3.1.0, demo)
+answer_question v3.1                                      error  1,804 ms
+└─ invoke_agent masuk-waktu-v3.1                          error  1,678 ms
+   ├─ chat llama-3.3-70b-instruct-fp8-fast                ok     1,285 ms
+   └─ execute_tool get_prayer_times                       error    248 ms
+      │  {"zone": "JHR02", "date": "2026-12-26"}
+      └─ GET www.e-solat.gov.my period=week               error    176 ms
+```
+
+The model call is green, with the right zone and date. The tool span and the JAKIM request under it are red. All 4 failed runs were my own checks; Sentry filed them as one `JakimError` issue, and the alert fired 11 seconds after the first event.
+
+The page told me less than the trace did. My web app passed the failure on as a `502`, which lost the trace ID on the way to the browser. That one is my bug. It now sends a `503` with the ID in it, so far proven only in tests.
+
+Release 3.1.1 looks for the day in JAKIM's month first, then asks for that single day, and only then tries `week`. I asked again while `week` was still failing: 3 of 3 questions about tomorrow got JAKIM's time.
 
 ## Traces and Screenshots
 
@@ -175,7 +195,7 @@ Every image is the real Sentry UI for this project, cropped, with my numbered ma
 ## Bonus
 
 - **Conversations.** Follow-ups share a `gen_ai.conversation.id`, and the agent keeps the zones it found, so "Esok?" (tomorrow) after a Johor Bahru question uses JHR02. Ten scripted conversations, three turns each: on the 70B model 30 of 30 turns were right, and 20 of 20 follow-ups were answered without a new place lookup.
-- **Broken tool calls.** Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop.
+- **Broken tool calls.** Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop. The one that broke for real was `JakimError`, in section 5 above.
 - **Wasted tokens.** The `jakim.payload_bytes` attribute shows what each call pulled back from JAKIM; version 3 caps it at one day. Version 2's zone table is paid for on every question: a median of 3,858 input tokens, against 2,418 for version 3 and 945 for version 1.
 
 ## Credits
