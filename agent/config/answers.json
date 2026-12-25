@@ -8,6 +8,11 @@
   "ask_back": {
     "_about": "Version 3.2's question back (agent/masuk_waktu/asking.py), shown in place of the model's words when the place is not one zone, was never named, or is missing. {zones} = JAKIM's own text of each zone, joined by zone_separator. Each sentence must end by asking for a place, carry no time and no zone code.",
     "zone_separator": "; ",
+    "everyday": {
+      "_about": "Places whose name is also an everyday word (\"belum\" = not yet). In a longer text the word names the place only right after one of `after`.",
+      "words": ["belum"],
+      "after": ["di", "kat", "dekat", "sekitar", "untuk", "in", "at", "near", "for", "hutan", "lembah", "royal", "temengor", "zon"]
+    },
     "zones": {
       "ms": "Tempat itu meliputi lebih daripada satu zon waktu solat JAKIM: {zones}. Di bandar atau daerah mana anda berada?",
       "en": "That place covers more than one JAKIM prayer-time zone: {zones}. Which town or district are you in?"

@@ -211,6 +211,8 @@ def test_the_scorer_reports_each_run_and_rejects_bad_rows(setup, tmp_path):
     assert any("correct and failure disagree" in line for line in found)
     assert any("appears 2 times" in line for line in found)
     assert any("name is not" in line for line in found)
+    minor = {"v3.2-70b-202612250200.jsonl": [row | {"version": "v3.2", "run": "v3.2-70b-202612250200"} for row in written]}
+    assert score.problems(minor) == []
 
 
 def test_the_committed_measurements_match_the_committed_results():

@@ -1,5 +1,5 @@
 {
-  "_about": "Evaluation runs in the order of PRD 4.5. eval/run.py --queue works down this list, one result file per item, and picks up where it stopped. The conversations run uses 8b, the demo model candidate run just before it (D17).",
+  "_about": "Evaluation runs in the order of PRD 4.5. eval/run.py --queue works down this list, one result file per item, and picks up where it stopped. The conversations run uses 8b, the demo model candidate run just before it (D17). Version 3.2 was added for D58: golden set and conversations before it may be the demo.",
   "items": [
     { "version": "v1", "alias": "70b", "set": "golden", "repeat": 1 },
     { "version": "v1", "alias": "70b", "set": "golden", "repeat": 2 },
@@ -16,6 +16,8 @@
     { "version": "v1", "alias": "70b", "set": "special", "repeat": 1 },
     { "version": "v2", "alias": "70b", "set": "special", "repeat": 1 },
     { "version": "v3", "alias": "70b", "set": "special", "repeat": 1 },
-    { "version": "v3", "alias": "70b", "set": "conversations", "repeat": 1 }
+    { "version": "v3", "alias": "70b", "set": "conversations", "repeat": 1 },
+    { "version": "v3.2", "alias": "70b", "set": "golden", "repeat": 1 },
+    { "version": "v3.2", "alias": "70b", "set": "conversations", "repeat": 1 }
   ]
 }

@@ -91,6 +91,21 @@ def test_a_place_the_question_does_not_lead_to_is_refused(place):
     assert not accepts(place, ("Subuh di Selangor esok pukul berapa?",))
 
 
+@pytest.mark.parametrize("place", ["belum", "Belum", "Temengor", "PRK04"])
+def test_an_everyday_word_that_is_also_a_place_is_not_looked_up(budget, jakim, place):  # noqa: F811
+    model = script(tool("find_zone", place=place), tool("get_prayer_times", zone="PRK04", date="2026-12-16"), text("Asar 16:30."))
+    run = ask(model, budget, jakim, "Dah masuk waktu Asar ke belum?")
+    assert run.answer == WORDS["no_place"]["ms"] and clock_times(run.answer) == []
+    assert [call.status for call in run.tool_calls] == ["not_named"]
+
+
+@pytest.mark.parametrize("said", ["Pukul berapa Asar di Belum hari ini?", "When is Asr in Belum today?", "Belum", "Asar kat Temengor?"])
+def test_belum_the_place_is_still_found(budget, jakim, said):  # noqa: F811
+    assert accepts("Belum", (said,)) and accepts("Belum", (said, "Dah masuk waktu Asar ke belum?"))
+    run = ask(script(tool("find_zone", place="Belum"), text("Belum.")), budget, jakim, said)
+    assert [call.status for call in run.tool_calls] == ["found"]
+
+
 def test_jb_is_answered_from_jakim(budget, jakim):  # noqa: F811
     time = maghrib(jakim)
     model = script(tool("find_zone", place="Johor Bahru"), tool("get_prayer_times", zone="JHR02", date="2026-12-16"),

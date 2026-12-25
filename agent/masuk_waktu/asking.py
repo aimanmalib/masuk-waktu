@@ -31,12 +31,21 @@ def phrases(text: str) -> list[str]:
             if start + size <= len(words)]
 
 
+def named(text: str) -> set[str]:
+    """The phrases of `text` that may name a place. A place whose name is also an everyday word (`everyday` in answers.json:
+    "belum" is "not yet") counts only right after one of its `after` words ("di Belum"), or as the whole text."""
+    rule, words = config("answers")["ask_back"]["everyday"], normalise(text).split()
+    pairs = set(zip(words, words[1:], strict=False))
+    unnamed = {word for word in rule["words"] if words != [word] and not any((before, word) in pairs for before in rule["after"])}
+    return set(phrases(text)) - unnamed
+
+
 def accepts(place: str, said: tuple[str, ...]) -> bool:
     """Whether `find_zone(place)` may run: the visitor wrote `place`, or wrote something that finds the same one zone."""
     key = normalise(place)
     if not key:
         return False
-    written = {phrase for text in said for phrase in phrases(text)}
+    written = {phrase for text in said for phrase in named(text)}
     if key in written:
         return True
     target = _resolve(key)
