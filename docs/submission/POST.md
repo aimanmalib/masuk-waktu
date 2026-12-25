@@ -135,7 +135,7 @@ It was not one model. Asked directly, all 4 of 4 models got this question wrong:
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=41d1f4b433)
 *Version 1 and version 3, asked in English and Malay, on different days and models.*
 
-**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against JAKIM's times for that day: a test suite whose expected values expire every midnight. Day one: 11 of 12. The canary's own Neuron cap, set too low, refused the twelfth.
+**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against JAKIM's times for that day: a test suite whose expected values expire every midnight. Day one got 11 of 12; the canary's own Neuron cap, set too low, refused the twelfth. Day two got 12 of 12.
 
 The verdict tag also prices the models. On version 3, Llama 3.1 8B costs 15.2 Neurons per right answer against 87.0 for the 70B model, but it got 41 of 52 in each of three repeats: it called `get_prayer_times` with `"zone": "find_zone"`, and version 3 refused. The live demo stays on the 70B model.
 
@@ -169,6 +169,8 @@ The model call is green, with the right zone and date. The tool span and the JAK
 The page told me less than the trace did. My web app passed the failure on as a `502`, which lost the trace ID on the way to the browser. That one is my bug. It now sends a `503` with the ID in it, so far proven only in tests.
 
 Release 3.1.1 looks for the day in JAKIM's month first, then asks for that single day, and only then tries `week`. I asked again while `week` was still failing: 3 of 3 questions about tomorrow got JAKIM's time.
+
+The same fault had stopped my canary before its first question that morning: it read its right answers from `week` and nowhere else. With that fixed too, I started it again and it got 12 of 12 on release 3.1.1, three of them about tomorrow.
 
 ## Traces and Screenshots
 
