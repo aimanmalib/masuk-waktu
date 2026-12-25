@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from masuk_waktu.jakim import JakimAnswer, JakimError
+from masuk_waktu.jakim import JakimAnswer, JakimClient, JakimError
 from masuk_waktu.run import Run
 from masuk_waktu.zones import zones
 
@@ -42,6 +42,17 @@ def truth(case: dict[str, Any], answer: JakimAnswer, today: date) -> Truth:
     if wanted not in found:
         raise JakimError(f"JAKIM's {answer.period} answer for {answer.zone} has no {wanted}")
     return Truth(wanted, found[wanted], frozenset(time for day, time in found.items() if day != wanted) - {found[wanted]})
+
+
+def right_time(case: dict[str, Any], jakim: JakimClient, today: date) -> Truth:
+    """JAKIM's time for the case, from the first of `truth_periods` that answers and holds the day asked."""
+    wanted, failure = date.fromordinal(today.toordinal() + case["day_offset"]), None
+    for period in settings()["truth_periods"]:
+        try:
+            return truth(case, jakim.fetch(case["expected_zone"], period, day=wanted), today)
+        except JakimError as error:
+            failure = error
+    raise failure
 
 
 def _suffix(rest: str, words: list[str]) -> bool:

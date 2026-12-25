@@ -947,3 +947,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Said plainly:** every failed run was our own check; why JAKIM answered 500 is not known; the 503 that keeps the trace ID is
   proven in tests only, because nothing in the site can force a failure.
 - **Undo:** `git revert`; for the site, `deploy/deploy.sh --rollback`.
+
+## D56. The evaluator reads the right time from the first JAKIM period that answers (25 Dec 2026)
+
+- **Why:** the canary of 25 December stopped before its first question. The live demo no longer depended on JAKIM's `week` period
+  (D51), but the evaluator still read its own right times from `week` and nothing else, so it could not say whether the demo worked.
+- **Decision:** `truth_periods` in `eval/eval.json` is `week`, then `month`, then `duration`; `right_time` in `eval/judge.py` takes the
+  first that answers and holds the day. All four evaluators use it. When none answers, the run stops with JAKIM's error as before.
+- **`week` stays first here,** unlike in the agent: every earlier result was judged with it, and a wrong answer is called `wrong_date`
+  when its time is JAKIM's for another day of the same period. From `month` more days count for that name; from `duration` none do. Whether
+  an answer is right does not depend on the period.
+- **The day's canary** was started again by hand the same morning, after the fix, with the same script cron runs.
+- **Undo:** `git revert`.

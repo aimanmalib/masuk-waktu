@@ -33,7 +33,7 @@ from masuk_waktu.conversations import Conversation
 from masuk_waktu.jakim import JakimClient, JakimError
 from masuk_waktu.run import Run
 
-from .judge import judge, truth
+from .judge import judge, right_time
 from .settings import path, settings
 
 DONE, PAUSED, NOT_BUILT, DROPPED = "done", "paused", "not built", "dropped"
@@ -166,7 +166,7 @@ class Evaluator:
         today = self.jakim.now().date()
         right = None
         if case.get("expect", "answer") == "answer":
-            right = truth(case, self.jakim.fetch(case["expected_zone"], settings()["truth_period"]), today)
+            right = right_time(case, self.jakim, today)
         run, error = Run(), None
         asked_at = datetime.fromtimestamp(self.clock(), UTC).isoformat(timespec="seconds")
         tags = {"eval.case": case["id"], "eval.lang": case["lang"], "expected.zone": case.get("expected_zone"),

@@ -7,6 +7,7 @@ releases and are described in the [README](README.md#how-it-works).
 
 - The write-up tells how JAKIM's weekly timetable failed: the trace as Sentry has it, the alert, the fix and the same questions
   afterwards. `eval/incident.py --write` puts those numbers in the measurements page, and the gate checks them.
+- The daily canary, and every other evaluation, reads the right time from another JAKIM period when the weekly one fails.
 - One headline everywhere: "My prayer-time agent was five minutes early." on the home page (both languages), the share card, the
   write-up and its cover, the README and the video title. The line under it now gives the two times.
 - `eval/incident.py` keeps the runs that failed while JAKIM's weekly timetable was down, as Sentry has them, next to the

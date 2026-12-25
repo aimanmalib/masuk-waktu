@@ -19,7 +19,7 @@ KL = ZoneInfo("Asia/Kuala_Lumpur")
 class FakeJakim:
     """JAKIM's week for any zone: Maghrib 19:03 on 21 Dec 2026, 19:04 on 22 Dec."""
 
-    def fetch(self, zone: str, period: str = "today", strict: bool = False) -> JakimAnswer:
+    def fetch(self, zone: str, period: str = "today", strict: bool = False, day: date | None = None) -> JakimAnswer:
         days = [PrayerDay(date(2026, 12, d), "", {"maghrib": datetime(2026, 12, d, 19, m, tzinfo=KL)})
                 for d, m in ((21, 3), (22, 4))]
         return JakimAnswer(zone, period, "OK!", False, days, {}, False)
