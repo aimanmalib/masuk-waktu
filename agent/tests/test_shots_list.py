@@ -9,7 +9,7 @@ SHOTS = ROOT / "docs" / "submission" / "SHOTS.md"
 
 def test_every_trace_id_in_the_shot_list_is_in_a_committed_result_file():
     text = SHOTS.read_text(encoding="utf-8")
-    ids = set(re.findall(r"\b[0-9a-f]{32}\b", text))
+    ids = set(re.findall(r"(?<!/share/issue/)\b[0-9a-f]{32}\b", text))  # a share address is not a trace
     known = "".join(file.read_text(encoding="utf-8") for file in (*(ROOT / "eval" / "results").glob("*.jsonl"), *(ROOT / "eval" / "live").rglob("*.json")))
     assert ids, "the shot list names no trace"
     assert {trace for trace in ids if f'"{trace}"' not in known} == set()
