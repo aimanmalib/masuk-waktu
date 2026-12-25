@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import httpx
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -53,10 +54,27 @@ def test_pull_follows_next_pages_and_keeps_only_numbers(tmp_path, monkeypatch):
 
     client = httpx.Client(transport=httpx.MockTransport(answer))
     looked = pull(client, {"v1-70b-202612161010.jsonl": [row("a")]}, tmp_path)
-    assert looked == {"v1-70b-202612161010": 1} and len(asked) == 2 and "trace:[a]" in asked[0]
+    assert looked == {"v1-70b-202612161010": 1} and len(asked) == 2 and asked[0].endswith("trace:a")
     stored = json.loads((tmp_path / "v1-70b-202612161010.json").read_text())
     assert stored["traces"]["a"] == {"chat_spans": 1, "tokens_in": 900, "tokens_out": 50, "invoke_ms": 1990.0}
     assert pull(client, {"v1-70b-202612161010.jsonl": [row("a")]}, tmp_path) == {"v1-70b-202612161010": 0}
+
+
+def test_a_partly_scanned_answer_is_refused_and_each_trace_is_asked_alone(tmp_path, monkeypatch):
+    monkeypatch.setenv("SENTRY_ORG", "org")
+    scanned, asked = {"dataScanned": "full"}, []
+
+    def answer(request):
+        asked.append(request.url.params["query"].rsplit("trace:", 1)[1])
+        return httpx.Response(200, json={"data": [span(asked[-1], "gen_ai.chat", 5, 900, 50)], "meta": scanned})
+
+    client, runs = httpx.Client(transport=httpx.MockTransport(answer)), {"v1-70b-202612161010.jsonl": [row("a"), row("b")]}
+    pull(client, runs, tmp_path / "full")
+    assert asked == ["a", "b"]
+    scanned["dataScanned"] = "partial"
+    with pytest.raises(ValueError, match="only part"):
+        pull(client, runs, tmp_path / "partial")
+    assert not (tmp_path / "partial" / "v1-70b-202612161010.json").exists()
 
 
 def test_the_section_marks_flagged_and_unpulled_runs(tmp_path):

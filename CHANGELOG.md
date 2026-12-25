@@ -7,7 +7,8 @@ releases and are described in the [README](README.md#how-it-works).
 
 - Agent version 3.2, release `masuk-waktu@3.2.0`, is the live demo. Asked about a whole state, or with no town, it asks back with a
   fixed sentence that lists JAKIM's zones, instead of picking a town itself. It looks up only a place the visitor wrote.
-- Measured before the switch: 52 of 52 on the golden set and 30 of 30 conversation turns.
+- Measured before the switch: 52 of 52 on the golden set and 30 of 30 conversation turns. Asked through the public site after it: 24 of 24
+  off-script questions, the set whose misses it was built against.
 
 ## v1.0.3 (2026-12-25)
 

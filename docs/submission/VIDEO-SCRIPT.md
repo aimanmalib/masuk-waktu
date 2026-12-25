@@ -22,4 +22,4 @@ The pictures of the product are the running site, taken by a real browser with `
 2. `node video/facts.mjs` writes the measured numbers, the recorded run's zone and trace, and the clip's start into `video/filem.json`.
 3. The video kit turns `video/index.tmpl` into `video/index.html`, renders it with Hyperframes, sets loudness to −16.5 LUFS and writes `video/JANA.json` (hashes of the film and each voice line, and the loudness measured).
 
-The film shows version 1's golden-set results, the same golden set for versions 1, 2 and 3 on 70b, a recorded version 3 run, and the live agent (version 3.1) answering. Every measured number on the cards comes from `docs/MEASUREMENTS.md`.
+The film shows version 1's golden-set results, the same golden set for versions 1, 2 and 3 on 70b, a recorded version 3 run, and the live agent (version 3.1 when it was filmed) answering. Every measured number on the cards comes from `docs/MEASUREMENTS.md`.

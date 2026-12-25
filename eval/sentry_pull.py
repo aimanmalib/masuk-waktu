@@ -52,13 +52,14 @@ def summarise(spans: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return found
 
 
-def fetch(client: Any, trace_ids: list[str]) -> list[dict[str, Any]]:
-    """All invoke_agent and chat spans of these traces, following the API's next-page links."""
+def fetch(client: Any, trace_id: str) -> list[dict[str, Any]]:
+    """All invoke_agent and chat spans of one trace, following the API's next-page links. One trace per request: asked for
+    several at once, the API can scan only part of the data and leave spans out without an error (D59)."""
     o = options()
     url: str | None = f"{config('sentry')['api']['base_url']}/organizations/{os.environ['SENTRY_ORG']}/events/"
     params: list[tuple[str, str]] | None = [
         ("dataset", "spans"), ("statsPeriod", o["stats_period"]), ("per_page", str(o["per_page"])),
-        ("query", f"span.op:[{','.join(o['ops'])}] trace:[{','.join(trace_ids)}]"),
+        ("query", f"span.op:[{','.join(o['ops'])}] trace:{trace_id}"),
         *[("field", name) for name in ("trace", "span.op", "span.duration",
                                         "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens")],
     ]
@@ -66,7 +67,10 @@ def fetch(client: Any, trace_ids: list[str]) -> list[dict[str, Any]]:
     while url:
         response = client.get(url, params=params)
         response.raise_for_status()
-        rows += response.json()["data"]
+        body = response.json()
+        if body.get("meta", {}).get("dataScanned", "full") != "full":
+            raise ValueError(f"Sentry scanned only part of the data for trace {trace_id}; pull again")
+        rows += body["data"]
         link = NEXT.search(response.headers.get("link", ""))
         url, params = (link[1], None) if link else (None, None)
     return rows
@@ -81,8 +85,8 @@ def pull(client: Any, runs: dict[str, list[dict[str, Any]]], out: Path) -> dict[
         target = out / f"{run}.json"
         kept = json.loads(target.read_text(encoding="utf-8"))["traces"] if target.exists() else {}
         wanted = [row["trace_id"] for row in rows if row["trace_id"] and row["trace_id"] not in kept]
-        for start in range(0, len(wanted), options()["batch"]):
-            kept.update(summarise(fetch(client, wanted[start:start + options()["batch"]])))
+        for trace_id in wanted:
+            kept.update(summarise(fetch(client, trace_id)))
         looked[run] = len(wanted)
         target.write_text(json.dumps({"run": run, "traces": dict(sorted(kept.items()))}, indent=1) + "\n",
                           encoding="utf-8")

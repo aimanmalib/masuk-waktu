@@ -993,3 +993,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Next (JG3b):** off-script 24, golden 52 and 10 conversations on v3.2 within the daily Neuron cap; `demo.version` becomes `v3.2` only
   at ≥ 51 / 52 golden and 30 / 30 conversation turns, else v3.1 stays and the write-up does not change.
 - **Undo:** `git revert`; nothing live changes until `demo.version` does.
+
+## D59. Version 3.2 is the live agent (25 Dec 2026)
+
+- **Measured first, then switched:** golden set 52 of 52 (`v3.2-70b-202612250211`) and 30 of 30 conversation turns
+  (`v3.2-70b-202612250216`), over the bar set in D58 (≥ 51 / 52 and 30 / 30). `demo.version` is `v3.2` from deploy v1.0.4. The off-script set asks
+  the public site, so it ran after the switch: 24 of 24 (`offscript-v3.2-20261225`), against 16 of 24 for version 3.1.
+- **Not a fresh exam:** version 3.2 was built against version 3.1's misses on that same set, so its 24 of 24 shows no regression, not how it
+  does on questions nobody has tried. The write-up and the README say so.
+- **"belum":** Malay for "not yet", and also a place in Perak. "Dah masuk waktu Asar ke belum?" names no place, so for the words in
+  `ask_back.everyday` (`agent/config/answers.json`) the place counts only right after a word such as "di", or as the whole text.
+- **Neurons, lent for one morning:** for the two evaluation runs `eval` in `agent/config/limits.json` was raised from 0 to 7,000 and then
+  7,600 in the working copy only, with `demo` lowered to match, and put back before the commit. The deployed demo kept its cap of 7,600.
+  The day's total over all environments stayed under the free 10,000: 9,723.9 by the ledger when the off-script run ended.
+- **Reading traces back:** two of the 82 new traces stayed missing although Sentry had them. Asked for several traces in one request, the API
+  answered `dataScanned: partial` and left spans out without an error. `eval/sentry_pull.py` now asks for one trace at a time and stops on
+  a partial scan; `batch` in `eval/eval.json` is gone. The traces kept earlier all have the token counts of their result files.
+- **What it does not do:** with no town and no state in the question there is no list to give, so the question back is the general one.
+- **Undo:** set `demo.version` back to `v3.1` and deploy, or `deploy/deploy.sh --rollback`.

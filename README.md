@@ -118,8 +118,9 @@ The agent tests use Pydantic AI's test models, so they never call a real model. 
 
 ## Limits
 
-- Asked about a whole state, or with no town at all, version 3.1 may pick a town itself and answer for that one instead of asking
-  back. It did so on 4 of 24 [off-script questions](docs/MEASUREMENTS.md#off-script-questions-what-the-golden-set-missed) (24 Dec 2026); it got 16 of 24 right, version 3 got 10.
+- On 24 [off-script questions](docs/MEASUREMENTS.md#off-script-questions-what-the-golden-set-missed) (a whole state, no town, off topic) version 3 got 10 right, version 3.1
+  16 and version 3.2 all 24. Version 3.2 was built against the misses of 3.1, so for it that set is a regression test: questions
+  nobody has tried yet may still go wrong.
 - Places in Malaysia only, matched to JAKIM's prayer-time zones. A place that fits no zone, or fits two, should get a
   question back instead of a guess.
 - Only days JAKIM publishes: today, tomorrow and dates near them.

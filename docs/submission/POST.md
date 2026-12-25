@@ -20,7 +20,7 @@ That is what the first version did. It got most questions wrong while every span
 
 ## Demo
 
-Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3.1). Every answer shows its Sentry trace ID and the steps behind it.
+Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3.2). Every answer shows its Sentry trace ID and the steps behind it.
 
 {% youtube QQrXkKCJmR4 %}
 
@@ -36,7 +36,7 @@ Then press Play on [the stage](https://masuk-waktu.sasateguh.com/stage): one rec
 
 [aimanmalib/masuk-waktu](https://github.com/aimanmalib/masuk-waktu)
 
-The agent is `agent/` (FastAPI around a Pydantic AI agent), the evaluator is `eval/`, and the web app is `app/` (Next.js). Every number in this post comes from `docs/MEASUREMENTS.md`, which a script writes from the committed result files.
+The agent is `agent/` (FastAPI around a Pydantic AI agent), the evaluator is `eval/`, and the web app is `app/` (Next.js). Every number here comes from `docs/MEASUREMENTS.md`, written by a script from the committed result files.
 
 ## How I Traced My Agent with Sentry
 
@@ -134,9 +134,9 @@ It was not one model: 4 of 4 got this question wrong. Two picked real zones for 
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=41d1f4b433)
 *Top: version 1. Bottom: version 3 on Llama 3.1 8B two days later, trace `bf35a31ed1b6412c8763d080fb5125ff`.*
 
-**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. Day one got 11 of 12 (its own Neuron cap, set too low, refused the twelfth), day two 12 of 12.
+**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. Day one got 11 of 12 (its Neuron cap was too low), day two 12 of 12.
 
-Llama 3.1 8B costs 15.2 Neurons per right answer on version 3 against the 70B model's 87.0, but it got 41 of 52 in each of three repeats. The live demo stays on the 70B model.
+Llama 3.1 8B costs 15.2 Neurons per right answer on version 3 against 87.0 on 70B, but got 41 of 52 in each of three repeats. The live demo stays on 70B.
 
 ### 4. What the golden set missed
 
@@ -146,7 +146,9 @@ In version 3.1, an answer without a tool call may only ask for a place or declin
 
 ![Sentry's alert e-mail for AnsweredWithoutTool](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-10-alert-email.png?v=e4ab63eca2)
 
-It got worse at one thing: with no town named, it picked one and gave a time, 4 times against version 3's 1.
+But with no town named, it picked one and gave a time, 4 times against version 3's 1.
+
+In version 3.2, now live, code asks back and lists a state's zones: 24 of 24, and still 52 of 52 on the golden set. I built it against those misses, so that is a regression test.
 
 ### 5. The failure that was not the agent's
 
@@ -164,11 +166,11 @@ answer_question v3.1                                      error  1,804 ms
 
 The model call is green, with the right zone and date; the tool span is red. All 4 failed runs were my own checks. Sentry filed them as one `JakimError` issue, and the alert fired 11 seconds after the first event.
 
-The page told me less: my web app passed the failure on as a `502` and lost the trace ID on the way. It now sends a `503` that carries it, so far proven only in tests.
+My web app passed the failure on as a `502` and lost the trace ID. It now sends a `503` that carries it, proven only in tests.
 
 Release 3.1.1 reads JAKIM's month first, then that single day, then `week`. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
 
-My canary had stopped too: it read its right answers only from `week`. Fixed and started again, it got 12 of 12.
+My canary had stopped too: it read its right answers only from `week`. Fixed, it got 12 of 12.
 
 ## Traces and Screenshots
 

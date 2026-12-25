@@ -33,7 +33,6 @@
     "_about": "H5 (PRD 3): eval/sentry_pull.py reads every trace of the committed result files back from the Sentry API and compares its tokens and invoke_agent duration with the result file. Pulled numbers are kept in `dir`, because the free plan keeps traces for 30 days.",
     "dir": "eval/sentry",
     "stats_period": "30d",
-    "batch": 20,
     "per_page": 100,
     "ops": ["gen_ai.invoke_agent", "gen_ai.chat"],
     "tolerance_share": 0.01

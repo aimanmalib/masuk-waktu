@@ -97,6 +97,12 @@
    "tokens_out": 51,
    "invoke_ms": 2086.5
   },
+  "a59f9ed94437449ea9d84750f962f939": {
+   "chat_spans": 3,
+   "tokens_in": 2560,
+   "tokens_out": 78,
+   "invoke_ms": 3773.5
+  },
   "b7163d4501cf4023845378ebcc47a478": {
    "chat_spans": 3,
    "tokens_in": 2565,
@@ -126,6 +132,12 @@
    "tokens_in": 3906,
    "tokens_out": 68,
    "invoke_ms": 7980.7
+  },
+  "e28d23baf0e348b3899a56b8f1ab4de0": {
+   "chat_spans": 3,
+   "tokens_in": 3984,
+   "tokens_out": 68,
+   "invoke_ms": 2950.6
   },
   "eb2b42cd4611455386775bd283fdc86e": {
    "chat_spans": 2,
