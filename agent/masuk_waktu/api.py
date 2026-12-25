@@ -117,7 +117,8 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
         if answered is None:
             return JSONResponse({"error": "unknown"}, 404)
         feedback_id = feedback.send(answered, body.verdict, body.message)
-        if feedback_id is None:
+        if feedback_id is None:  # nothing was sent, so the visitor may send it again
+            answers.remember(answered)
             return JSONResponse({"error": "unavailable"}, 503)
         return JSONResponse({"ok": True, "feedback_id": feedback_id})
 

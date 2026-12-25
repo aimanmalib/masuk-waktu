@@ -120,3 +120,13 @@ def test_without_a_dsn_nothing_is_sent_and_the_visitor_is_told(budget, jakim):
     app = TestClient(create_app(PrayerAgent("v1", budget, jakim=jakim, model=FunctionModel(answers))))
     trace = app.post("/ask", json=ASK).json()["trace_id"]
     assert app.post("/feedback", json={"trace_id": trace, "verdict": "wrong"}).status_code == 503
+
+
+def test_feedback_that_could_not_be_sent_can_be_sent_again(client, outbox, monkeypatch):
+    app = client()
+    body = {"trace_id": app.post("/ask", json=ASK).json()["trace_id"], "verdict": "wrong"}
+    with monkeypatch.context() as down:
+        down.setattr(feedback, "send", lambda *_: None)
+        assert app.post("/feedback", json=body).status_code == 503
+    assert app.post("/feedback", json=body).status_code == 200
+    assert len(feedbacks(outbox)) == 1

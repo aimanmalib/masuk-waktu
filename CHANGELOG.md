@@ -5,8 +5,11 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+## v1.0.5 (2026-12-25)
+
 - Under an answer on `/try`, "The time is right" / "The time is wrong" with an optional short note. It reaches Sentry as User Feedback on
   that answer's trace, with the zone and date; only an answer the agent gave takes it, once, and no name, e-mail or IP is sent.
+- When that feedback cannot be sent, "Send it again" works: the agent no longer forgets the answer before Sentry has been given it.
 
 ## v1.0.4 (2026-12-25)
 
