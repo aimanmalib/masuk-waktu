@@ -1,7 +1,13 @@
 # Changelog
 
-Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1) are Sentry
+Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
+
+## v1.0.4 (2026-12-25)
+
+- Agent version 3.2, release `masuk-waktu@3.2.0`, is the live demo. Asked about a whole state, or with no town, it asks back with a
+  fixed sentence that lists JAKIM's zones, instead of picking a town itself. It looks up only a place the visitor wrote.
+- Measured before the switch: 52 of 52 on the golden set and 30 of 30 conversation turns.
 
 ## v1.0.3 (2026-12-25)
 

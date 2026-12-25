@@ -4,7 +4,7 @@
     "description": "{name} ialah ejen dwibahasa kecil yang menjawab soalan waktu solat bagi tempat di Malaysia daripada data awam e-Solat JAKIM, dijejak sepenuhnya dengan Sentry."
   },
   "notice": {
-    "text": "Penyertaan untuk {event}. Ejen langsung ialah versi 3.1; pentas memainkan semula larian yang dirakam.",
+    "text": "Penyertaan untuk {event}. Ejen langsung ialah versi 3.2; pentas memainkan semula larian yang dirakam.",
     "slides": "Slaid",
     "video": "Video demo",
     "source": "Kod sumber"
@@ -169,7 +169,7 @@
       "zones": "Hanya tempat di Malaysia, dipadankan dengan salah satu daripada 60 zon waktu solat JAKIM. Tempat di luarnya akan ditanya semula, bukan diteka.",
       "days": "Hanya hari yang JAKIM terbitkan: hari ini, esok dan tarikh berhampiran.",
       "allowance": "Ejen langsung memakai peruntukan model percuma harian. Apabila habis, ejen memaklumkannya sehingga 8:00 pagi waktu Malaysia.",
-      "recorded": "Jawapan v1 di pentas ialah kegagalan yang dirakam, disimpan dengan sengaja. Hanya versi 3.1 menjawab secara langsung.",
+      "recorded": "Jawapan v1 di pentas ialah kegagalan yang dirakam, disimpan dengan sengaja. Hanya versi 3.2 menjawab secara langsung.",
       "partial": "Beberapa larian set emas masih berjalan, jadi sebahagian jadual di pentas menyatakannya."
     }
   },

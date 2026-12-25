@@ -33,7 +33,7 @@ spans carried: the tool's arguments, the bytes it returned and the tokens each m
 3. Open [the stage](https://masuk-waktu.sasateguh.com/stage) and press **Play**. One recorded question goes to all three
    versions side by side, span by span, with the numbers Sentry stored.
 
-No account is needed. The live agent is version 3.1 only; versions 1, 2 and 3 appear as recorded runs.
+No account is needed. The live agent is version 3.2 only; versions 1, 2 and 3 appear as recorded runs.
 
 <p align="center"><img src="docs/images/home-desktop.png" width="720" alt="Masuk Waktu home page on a desktop browser"> <img src="docs/images/stage-iphone.png" width="240" alt="The stage on an iPhone: version 1's spans for the Johor Bahru question, each with duration, tokens and status ok"></p>
 
@@ -47,8 +47,10 @@ No account is needed. The live agent is version 3.1 only; versions 1, 2 and 3 ap
   - *v3* adds `find_zone(place)`, which matches the place to JAKIM's own zone text before any model sees it. The time tool
     then accepts only a zone that lookup returned and sends back one day's row. Last, a grounding check refuses an answer
     whose times did not come from the tool.
-  - *v3.1* (`3.1.0`, the live demo) is version 3 with one more check: an answer with no tool call behind it may only ask for a
+  - *v3.1* (`3.1.0`, then `3.1.1`) is version 3 with one more check: an answer with no tool call behind it may only ask for a
     place or decline. It also answers in the language of the question.
+  - *v3.2* (`3.2.0`, the live demo) looks up only a place the visitor wrote. For a whole state, an unknown place or no place,
+    code ends the run with a fixed question back that lists JAKIM's zones, without a second model call.
 - **What Sentry sees.** The spans (`invoke_agent`, `chat`, `execute_tool`, token usage) come from the SDK's Pydantic AI
   integration. Our code adds the version, the model, the case and its expected zone to every span. After scoring, it adds
   the verdict, so "right" and "wrong place" can be filtered in Sentry. Failures we raise ourselves are grouped as one
@@ -79,9 +81,11 @@ gives JAKIM's time for the prayer and day asked, and the last tool call was for 
   of 156 (78.8 %), and all 33 misses were errors, so the live demo runs the 70B model.
 - **Conversations.** Version 3 on the 70B model got 30 of 30 turns right over 10 three-turn conversations, including 20 of
   20 follow-ups answered without a new place lookup.
+- **Version 3.2, before it went live:** 52 of 52 right on the golden set at 86.3 Neurons per answer, and 30 of 30 conversation
+  turns.
 - **Sentry agrees with our own files.** Every evaluation trace was read back from the Sentry API (`eval/sentry_pull.py`).
-  Token counts match the result files on every trace. Over 520 golden-set traces the result file's time is a median
-  4.1 ms longer than the `invoke_agent` span, the largest gap 364.6 ms, and the gap is reported, not hidden.
+  Token counts match the result files on every trace. Over 572 golden-set traces the result file's time is a median
+  4.2 ms longer than the `invoke_agent` span, the largest gap 364.6 ms, and the gap is reported, not hidden.
 - **The live site.** 20 golden-set questions asked through the public site, on a phone view (WebKit) and a laptop view
   (Chromium): 20 of 20 right on each, p95 4.0 s on the laptop and 8.5 s on the phone, above our 8 s target.
 

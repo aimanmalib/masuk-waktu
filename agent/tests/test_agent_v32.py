@@ -162,7 +162,7 @@ def test_every_question_back_asks_for_a_place_in_its_language_with_no_time_or_co
         assert (clock_times(words), CODE.search(words)) == ([], None), words
 
 
-def test_version_3_2_is_its_own_release_and_the_demo_stays_on_3_1(budget, jakim):  # noqa: F811
-    assert release("v3.2") == "masuk-waktu@3.2.0" and config("agent")["demo"]["version"] == "v3.1"
+def test_version_3_2_is_its_own_release_and_the_demo_and_3_1_keeps_its_behaviour(budget, jakim):  # noqa: F811
+    assert release("v3.2") == "masuk-waktu@3.2.0" and config("agent")["demo"]["version"] == "v3.2"
     model = script(tool("find_zone", place="Gombak"), text("Which town?"))
     assert [call.status for call in ask(model, budget, jakim, "When is Isha in Selangor today?", version="v3.1").tool_calls] == ["found"]
