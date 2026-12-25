@@ -1067,3 +1067,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   panel over any row on either list.
 - **Not changed:** the film still shows the old dashboard for a moment; its file is the one waiting for upload.
 - **Undo:** `git revert`; for the site, `deploy/deploy.sh --rollback`.
+
+## D64. The new film and the public issue are in the write-up (25 Dec 2026)
+
+- **Film:** the write-up and the README now show `lSMxflsQs68`, the upload of the film from D46; the recorded hash of the uploaded file is the
+  one in `video/JANA.json`. The earlier upload keeps its address and nothing links to it. A test ties the address, the hash and the length together.
+- **Public issue:** Sentry's share link for `AnsweredWithoutTool` arrived and was read without a login: the error and its stack trace, with
+  no breadcrumbs, account number, host name or e-mail address. It is linked where the issue is told and above the screenshots. A test allows
+  no other Sentry address in the write-up. The page follows the issue's latest event, so it is read again before the last hand-over.
+- **Canary:** "35 of 36 in three days and three releases" replaces the two single days. The one miss was the canary's own Neuron cap. A test
+  compares the sentence with the generated total, so a new day's promotion changes both in one commit.
+- **Taken out for length:** why prompts are recorded, a repeated status code, and the pointer to `THIRD_PARTY.md`, which the repository keeps.
+- **Undo:** `git revert`, and switch Share off on the issue.

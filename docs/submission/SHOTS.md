@@ -79,6 +79,9 @@ Optional. Sentry can publish one issue on a page that needs no login, so a judge
 4. Put the link, alone on one line, in the file drop as `masuk-waktu-share-issue.txt`. Do not share a trace: its spans carry the model
    provider's address with our account number in it.
 
+Arrived 25 Dec 2026: `https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/`. Read without a login the same day:
+the error and its stack trace, and none of breadcrumbs, account number, host name or e-mail address. The write-up links to it (D64).
+
 ## After the drop
 
 The builder checks each capture against this list, cuts it to the panel it is about with `scripts/post_shots.py cut

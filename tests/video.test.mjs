@@ -77,6 +77,19 @@ test("the phone clip plays both answers inside its scene, and the film stays wit
   assert.ok(film.tempoh <= 90, `the film is ${film.tempoh} s`);
 });
 
+// A second upload has a new address: the record of the upload names the film's hash, and everything that links follows it.
+test("the write-up and the README show the upload of the film described in JANA.json", () => {
+  const made = JSON.parse(read("video", "JANA.json"));
+  const upload = read("docs", "submission", "YOUTUBE.md");
+  const ids = (text) => [...text.matchAll(/youtu\.be\/([\w-]{11})|\{% youtube ([\w-]{11}) %\}/g)].map((m) => m[1] ?? m[2]);
+  const [id] = ids(upload);
+  assert.ok(id, "YOUTUBE.md names the address");
+  assert.ok(upload.includes(made.sha256_mp4), "YOUTUBE.md names another file: upload the current film and record it");
+  assert.deepEqual(ids(read("docs", "submission", "POST.md")), [id]);
+  assert.deepEqual(ids(read("README.md")), [id]);
+  assert.ok(read("README.md").includes(`video, ${Math.round(made.ukur.tempoh_video)} s<`), "README names the film's length");
+});
+
 test("no Sentry picture in the film shows a row that names the evaluation machine", () => {
   const { cuts } = JSON.parse(read("video", "cuts.json"));
   const keepOut = JSON.parse(read("design", "post-shots.json")).keep_out;

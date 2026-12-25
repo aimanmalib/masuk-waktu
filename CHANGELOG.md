@@ -5,6 +5,9 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+- The write-up and the README link to the new film (90 seconds, real Sentry screens and one unedited take of the live demo).
+- The write-up links to Sentry's public page for the `AnsweredWithoutTool` issue, and counts three days of the canary: 35 of 36.
+
 ## v1.0.7 (2026-12-25)
 
 - The write-up's picture of the failed `get_prayer_times` call shows its fourth number whole; it was cut in half at the right edge. A test

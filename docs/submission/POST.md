@@ -22,7 +22,7 @@ That is what the first version did. It got most questions wrong while every span
 
 Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3.2). Every answer shows its Sentry trace ID and the steps behind it.
 
-{% youtube QQrXkKCJmR4 %}
+{% youtube lSMxflsQs68 %}
 
 Three things to try on the [Ask page](https://masuk-waktu.sasateguh.com/try):
 
@@ -42,7 +42,7 @@ The agent is `agent/` (FastAPI around a Pydantic AI agent), the evaluator is `ev
 
 Malaysia has 60 prayer-time zones. A question names a town; JAKIM's API wants a zone code such as `JHR02`. Version 1 gives the model one tool, `get_prayer_times(zone, period)`, and lets it pick the code.
 
-One release per agent version, prompts and answers on (the traces need them), visitor data off. Condensed from `agent/masuk_waktu/observability.py` and `eval/run.py`:
+One release per agent version, prompts and answers on, visitor data off. Condensed from `agent/masuk_waktu/observability.py` and `eval/run.py`:
 
 ```python
 sentry_sdk.init(
@@ -120,7 +120,7 @@ JHR01 is Pulau Aur and Pulau Pemanggil, two islands off the east coast. Johor Ba
 It was not one model: 4 of 4 got this question wrong. Two picked real zones for other places; Mistral Small 3.1 and GLM 4.7 Flash invented codes (`JB01`, `JOH01`).
 
 - **A valid code for the wrong place.** 82 of version 1's wrong answers on the 70B model named a real zone, so JAKIM returned real times.
-- **No record, still HTTP `200`.** An invented code comes back as `NO_RECORD!` with status `200`. In the Langkawi trace (`230c03ec7dd54db2a9dd80a4007dfe59`) the model asked for `LDK01`, got no record, and still wrote a time.
+- **No record, still HTTP `200`.** An invented code comes back as `NO_RECORD!`. In the Langkawi trace (`230c03ec7dd54db2a9dd80a4007dfe59`) the model asked for `LDK01`, got no record, and still wrote a time.
 
 ![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png?v=557f11e80b)
 *The Langkawi trace: no such code, and a green span.*
@@ -134,7 +134,7 @@ It was not one model: 4 of 4 got this question wrong. Two picked real zones for 
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=62e77cfd48)
 *Top: version 1. Bottom: version 3, trace `92593a6d`, same question and model, a day later.*
 
-**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. Day one got 11 of 12 (its Neuron cap was too low), day two 12 of 12.
+**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. In three days and three releases it got 35 of 36; the miss was its own Neuron cap.
 
 Llama 3.1 8B costs 15.2 Neurons per right answer on version 3 against 87.0 on 70B, but got 41 of 52 in each of three repeats. The live demo stays on 70B.
 
@@ -142,7 +142,7 @@ Llama 3.1 8B costs 15.2 Neurons per right answer on version 3 against 87.0 on 70
 
 Every golden question names a town and a prayer. So I asked the live demo 24 off-script questions: no place, a whole state, off topic, orders to ignore its instructions. Version 3 got 10 of 24. It told two jokes and printed its own prompt, in green traces with no `execute_tool` span.
 
-In version 3.1, an answer without a tool call may only ask for a place or decline. Anything else becomes a fixed sentence and a Sentry issue, `AnsweredWithoutTool`, whose first event set off my alert. It got 16 of 24.
+In version 3.1, an answer without a tool call may only ask for a place or decline. Anything else becomes a fixed sentence and a Sentry issue, [`AnsweredWithoutTool`](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/), whose first event set off my alert. It got 16 of 24.
 
 ![Sentry's alert e-mail for AnsweredWithoutTool](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-10-alert-email.png?v=e4ab63eca2)
 
@@ -177,7 +177,7 @@ My canary had stopped too: it read its right answers only from `week`. Fixed, it
 
 ## Traces and Screenshots
 
-Every image is the real Sentry UI, cropped, with my numbered marks.
+Every image is the real Sentry UI, cropped, with numbered marks. One issue is public: [open `AnsweredWithoutTool` in Sentry](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/), no login.
 
 ![v1 Johor Bahru trace, every span green](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-01-v1-green-trace.png?v=4863a65839)
 *Trace `d4781b7b3e384905bab859901ad00dde`: all green, and the answer is JHR01's Maghrib.*
@@ -205,5 +205,5 @@ Every image is the real Sentry UI, cropped, with my numbered marks.
 - Prayer times: JAKIM's public e-Solat data. Masuk Waktu is not an official JAKIM service and is not endorsed by JAKIM; it does not issue religious rulings.
 - Tracing: Sentry and its Pydantic AI integration. Agent framework: Pydantic AI.
 - Models on Cloudflare Workers AI: Llama 3.3 70B and Llama 3.1 8B (Built with Llama), Mistral Small 3.1, GLM 4.7 Flash.
-- Web app: my own starter kit and a few shadcn/ui components (MIT). Fonts: Figtree and Geist Mono (SIL OFL 1.1). Details in `THIRD_PARTY.md`.
+- Web app: my own starter kit and a few shadcn/ui components (MIT). Fonts: Figtree and Geist Mono (SIL OFL 1.1).
 - AI disclosure: the code and this post were produced with an AI coding agent under my direction. The runs, the traces and every number are real and come from the committed result files.

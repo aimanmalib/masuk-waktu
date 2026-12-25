@@ -2,6 +2,10 @@
 
 The file is `video/demo.mp4` (90 seconds, 1920 × 1080). Its hash and loudness are in `video/JANA.json`.
 
+Uploaded 25 Dec 2026: https://youtu.be/lSMxflsQs68, from the file with sha256
+`a3661121e5935ca858a222bd0465e328e85282fe3841ac091a036c52c6d9453f`. The write-up and the README link to this one. The earlier film stays
+at its old address, and nothing links to it.
+
 | Field | Value |
 | --- | --- |
 | Title | My prayer-time agent was five minutes early (Masuk Waktu, Sentry Agent Tracing Challenge) |

@@ -77,7 +77,7 @@ test("every measured number in the prose is in docs/MEASUREMENTS.md", () => {
 });
 
 test("every trace id is in a committed result file", () => {
-  const ids = new Set(post.match(/\b[0-9a-f]{32}\b/g) ?? []);
+  const ids = new Set(post.match(/(?<!\/share\/issue\/)\b[0-9a-f]{32}\b/g) ?? []); // a share address is not a trace
   assert.ok(ids.size > 0);
   assert.deepEqual([...ids].filter((id) => !results.includes(`"trace_id": "${id}"`) && !incident.includes(`"${id}"`)), []);
 });
@@ -140,6 +140,22 @@ test("length: within the gallery's range once no placeholder is left, never over
   const count = words(body);
   assert.ok(count <= WORDS[1], `${count} words, over ${WORDS[1]}`);
   if (placeholders === 0) assert.ok(count >= WORDS[0], `${count} words, under ${WORDS[0]}`);
+});
+
+// D48: one issue may be public; a trace never is, and an /issues/ address asks the judge for a login.
+test("Sentry links: only the public page of the one shared issue, as recorded in SHOTS.md", () => {
+  const links = [...new Set(post.match(/https:\/\/[a-z0-9.-]*sentry\.io[^\s)]*/g) ?? [])];
+  assert.equal(links.length, 1, links.join(" "));
+  assert.match(links[0], /\/share\/issue\/[0-9a-f]{32}\/$/);
+  assert.ok(shots.includes(`\`${links[0]}\``), "not the link SHOTS.md records");
+});
+
+// The canary grows by a day at a time: its count in the prose is the total eval/canary.py wrote.
+test("the canary's count is the generated total", () => {
+  const [, days, right] = measurements.match(/^Days: (\d+)\. Right answers: (\d+ of \d+)\.$/m);
+  const names = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const canary = body.split("\n").find((line) => line.startsWith("**A daily canary.**"));
+  assert.ok(canary.includes(`${names[days] ?? days} days`) && canary.includes(right), `the measurements say ${days} days, ${right}`);
 });
 
 test("the wording the project promised about JAKIM is there", () => {
