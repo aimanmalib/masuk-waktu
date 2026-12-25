@@ -1,0 +1,16 @@
+{
+  "_about": "The two buttons under an answer on /try (\"The time is right\" / \"The time is wrong\") and what they send to Sentry as User Feedback on that answer's trace. enabled false hides the buttons and the agent refuses feedback. The agent accepts feedback only for a trace it answered with a card in the last remember_seconds, once per trace. The web route uses the question's rate limit (limits.json rate_limit) with a window of its own.",
+  "enabled": true,
+  "max_message_chars": 200,
+  "remember_answers": 2000,
+  "remember_seconds": 3600,
+  "verdicts": {
+    "right": "The visitor says the time is right.",
+    "wrong": "The visitor says the time is wrong."
+  },
+  "_redact": "Anything in the visitor's note that looks like an e-mail address is replaced before it is sent; the form asks for no name or e-mail, and no IP is sent.",
+  "redact": {
+    "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+    "with": "[e-mail removed]"
+  }
+}

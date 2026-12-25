@@ -5,5 +5,6 @@
   "_agentFailureStatus": "The status /api/ask gives a run that failed inside the agent (the agent says 5xx). 503 keeps the JSON body through Cloudflare, which replaces the body of a 502 or 504.",
   "agentFailureStatus": 503,
   "healthTimeoutSeconds": 5,
+  "feedbackTimeoutSeconds": 10,
   "sourceUrl": "https://www.e-solat.gov.my/"
 }

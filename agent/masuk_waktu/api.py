@@ -12,11 +12,12 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sentry_sdk.ai import set_conversation_id
 
-from . import observability
+from . import feedback, observability
 from .agent import PrayerAgent
 from .budget import Budget, BudgetExceeded
 from .canary import Tickets
 from .conversations import Conversations
+from .feedback import Answered, Answers
 from .run import Run, ToolCall
 from .scope import AnsweredWithoutTool, refusal
 from .settings import config
@@ -27,6 +28,12 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=config("limits")["max_question_chars"])
     conversation_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{8,64}$")
     lang: Literal["ms", "en"] | None = None
+
+
+class Feedback(BaseModel):
+    trace_id: str = Field(pattern=r"^[0-9a-f]{32}$")
+    verdict: feedback.Verdict
+    message: str | None = Field(default=None, max_length=config("feedback")["max_message_chars"])
 
 
 def card(run: Run) -> dict[str, Any] | None:
@@ -65,7 +72,7 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
     # The same agent under the canary's own cap, for questions that carry a ticket (canary.py).
     tickets, canary_environment = Tickets(agent.budget.path), config("canary")["environment"]
     canary = PrayerAgent(agent.version, Budget(canary_environment, agent.budget.path), agent.alias, agent.jakim, agent.model)
-    conversations = Conversations()
+    conversations, answers = Conversations(), Answers()
     app = FastAPI(title="Masuk Waktu agent", docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.get("/healthz")
@@ -86,12 +93,32 @@ def create_app(agent: PrayerAgent | None = None) -> FastAPI:
                 reply["trace_id"] = trace.id
                 set_conversation_id(conversation)
                 await answering.ask(body.question, run, conversations.get(conversation), body.lang)
+                span_id = trace.span.span_id
         except BudgetExceeded:
             return JSONResponse(reply | {"error": "budget"}, 503)
         except AnsweredWithoutTool:  # an issue in Sentry; the visitor gets the fixed sentence, not the model's words
             return JSONResponse(reply | {"answer": refusal(run.language), "refused": True, "card": None, "happened": happened(run)})
         except Exception:  # traced_run has sent it to Sentry; the visitor gets a reason code and the trace id
             return JSONResponse(reply | {"error": "failed", "happened": happened(run)}, 502)
-        return JSONResponse(reply | {"answer": run.answer, "card": card(run), "happened": happened(run)})
+        answer_card = card(run)
+        if answer_card:  # only an answer with a card shows the feedback buttons, so only it may take feedback
+            answers.remember(Answered(
+                trace.id, span_id, answer_card["zone"], answer_card["date"], agent.version,
+                observability.release(agent.version), canary_environment if ticket else None, answers.clock(),
+            ))
+        return JSONResponse(reply | {"answer": run.answer, "card": answer_card, "happened": happened(run)})
+
+    @app.post("/feedback")
+    async def give_feedback(body: Feedback) -> JSONResponse:
+        """User Feedback on an answer this agent gave, filed in Sentry on that answer's trace."""
+        if not config("feedback")["enabled"]:
+            return JSONResponse({"error": "off"}, 404)
+        answered = answers.take(body.trace_id)
+        if answered is None:
+            return JSONResponse({"error": "unknown"}, 404)
+        feedback_id = feedback.send(answered, body.verdict, body.message)
+        if feedback_id is None:
+            return JSONResponse({"error": "unavailable"}, 503)
+        return JSONResponse({"ok": True, "feedback_id": feedback_id})
 
     return app

@@ -8,6 +8,7 @@ import { en, expectFloor, fill, ownVisitor, visitorIp, watch } from "./helpers";
 const fixture = (name: string) => JSON.parse(readFileSync(join(__dirname, "..", "fixtures", "ask", `${name}.json`), "utf8"));
 const answer = fixture("answer");
 const limits = JSON.parse(readFileSync(join(__dirname, "..", "..", "agent", "config", "limits.json"), "utf8"));
+const feedbackSettings = JSON.parse(readFileSync(join(__dirname, "..", "..", "agent", "config", "feedback.json"), "utf8"));
 
 test.beforeEach(({ page }) => ownVisitor(page));
 
@@ -39,6 +40,61 @@ test("an answer shows JAKIM's row, the trace ID and every step with its own numb
   await expect(page.getByRole("heading", { name: en.try.agent })).toBeFocused();
   await expectFloor(page);
   log.expectClean();
+});
+
+test("feedback on an answer is sent with that answer's trace ID, a verdict and the note", async ({ page }) => {
+  const log = watch(page);
+  const max = feedbackSettings.max_message_chars;
+  await page.goto("/try");
+  await ask(page, "When is Maghrib in Johor Bahru today?");
+  const form = page.getByTestId("feedback");
+  await expect(form.getByRole("group", { name: en.try.feedback.question })).toBeVisible();
+  const wrong = form.getByRole("button", { name: en.try.feedback.wrong });
+  await wrong.click();
+  await expect(wrong).toHaveAttribute("aria-pressed", "true");
+  await expect(form.getByRole("button", { name: en.try.feedback.right })).toHaveAttribute("aria-pressed", "false");
+  const note = form.getByLabel(en.try.feedback.note);
+  await expect(note).toHaveAttribute("maxlength", String(max));
+  await note.fill("JAKIM's site says 19:05");
+  await expect(form).toContainText(fill(en.try.feedback.count, { used: 23, max }));
+  await expectFloor(page);
+
+  const sent = page.waitForRequest((r) => r.url().endsWith("/api/feedback"));
+  await form.getByRole("button", { name: en.try.feedback.send }).click();
+  expect((await sent).postDataJSON()).toEqual({ trace_id: answer.trace_id, verdict: "wrong", message: "JAKIM's site says 19:05" });
+  await expect(form).toHaveAttribute("data-state", "sent");
+  await expect(page.getByRole("status").filter({ hasText: en.try.feedback.sent })).toBeVisible();
+  log.expectClean();
+});
+
+test("feedback that fails says so and can be sent again", async ({ page }) => {
+  await page.goto("/try");
+  await ask(page, "When is Maghrib in Johor Bahru today?");
+  const form = page.getByTestId("feedback");
+  await page.route("**/api/feedback", (route) =>
+    route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable" }) }),
+  );
+  await form.getByRole("button", { name: en.try.feedback.right }).click();
+  await form.getByRole("button", { name: en.try.feedback.send }).click();
+  await expect(page.getByTestId("feedback-error")).toHaveText(en.try.feedback.errors.unavailable);
+  await page.unroute("**/api/feedback");
+  const again = page.waitForRequest((r) => r.url().endsWith("/api/feedback"));
+  await form.getByRole("button", { name: en.try.feedback.send }).click();
+  expect((await again).postDataJSON()).toEqual({ trace_id: answer.trace_id, verdict: "right" });
+  await expect(form).toHaveAttribute("data-state", "sent");
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expectFloor(page);
+});
+
+test("the feedback route refuses a malformed body or a trace that is not an answer of ours", async ({ request }) => {
+  const bad = await request.post("/api/feedback", { data: { trace_id: "not-a-trace", verdict: "wrong" } });
+  expect(bad.status()).toBe(400);
+  const long = await request.post("/api/feedback", {
+    data: { trace_id: answer.trace_id, verdict: "wrong", message: "x".repeat(feedbackSettings.max_message_chars + 1) },
+  });
+  expect(long.status()).toBe(400);
+  const other = await request.post("/api/feedback", { data: { trace_id: "0123456789abcdef0123456789abcdef", verdict: "wrong" } });
+  expect((await other.json()).error).toBe("unknown");
 });
 
 test("a follow-up is sent in the same conversation, and a new conversation forgets it", async ({ page }) => {

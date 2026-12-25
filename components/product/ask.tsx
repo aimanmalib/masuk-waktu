@@ -64,7 +64,7 @@ function TurnView({ turn, latest }: { turn: Turn; latest: boolean }) {
               )}
             </p>
           )}
-          {reply.card && <AnswerCard card={reply.card} answer={reply.answer} />}
+          {reply.card && <AnswerCard card={reply.card} answer={reply.answer} traceId={reply.trace_id} />}
           {reply.trace_id && <TraceId id={reply.trace_id} />}
           {reply.happened && <Happened record={reply.happened} open={latest} />}
         </div>

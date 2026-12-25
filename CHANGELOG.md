@@ -3,6 +3,11 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## Unreleased
+
+- Under an answer on `/try`, "The time is right" / "The time is wrong" with an optional short note. It reaches Sentry as User Feedback on
+  that answer's trace, with the zone and date; only an answer the agent gave takes it, once, and no name, e-mail or IP is sent.
+
 ## v1.0.4 (2026-12-25)
 
 - Agent version 3.2, release `masuk-waktu@3.2.0`, is the live demo. Asked about a whole state, or with no town, it asks back with a

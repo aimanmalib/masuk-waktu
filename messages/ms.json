@@ -92,7 +92,26 @@
       "invalid": "Tulis soalan tidak lebih daripada {max} aksara."
     },
     "stage": "Tonton tiga ejen",
-    "stepBytes": "{bytes} bait dipulangkan"
+    "stepBytes": "{bytes} bait dipulangkan",
+    "feedback": {
+      "question": "Betulkah waktu ini?",
+      "right": "Waktu ini betul",
+      "wrong": "Waktu ini salah",
+      "note": "Tambah nota (pilihan)",
+      "notePlaceholder": "Waktu apa yang anda jangka, dan dari mana?",
+      "count": "{used} daripada {max} aksara",
+      "send": "Hantar maklum balas",
+      "sending": "Menghantar",
+      "sent": "Terima kasih. Maklum balas anda direkodkan dalam Sentry bersama ID trace jawapan ini.",
+      "privacy": "Tiada nama, e-mel atau IP dihantar.",
+      "errors": {
+        "rate": "Anda telah menghantar banyak dalam beberapa minit. Cuba lagi dalam kira-kira {wait} min.",
+        "unknown": "Jawapan ini sudah terlalu lama untuk dinilai. Tanya semula dan nilai jawapan baharu.",
+        "off": "Maklum balas dimatikan buat masa ini.",
+        "unavailable": "Maklum balas anda tidak sampai kepada ejen. Hantar sekali lagi.",
+        "invalid": "Tulis nota sehingga {max} aksara."
+      }
+    }
   },
   "stage": {
     "title": "Satu soalan, tiga ejen",

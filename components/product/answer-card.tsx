@@ -5,6 +5,7 @@ import jakim from "@/agent/config/jakim.json";
 import web from "@/data/try.json";
 import { focusPrayer, type Card } from "@/lib/answer";
 import { useT } from "@/components/kit/providers";
+import { Feedback } from "@/components/product/feedback";
 
 const prayers = jakim.prayers as Record<string, { ms: string; en: string }>;
 
@@ -12,7 +13,7 @@ const prayers = jakim.prayers as Record<string, { ms: string; en: string }>;
  * One answer, as JAKIM's row for the zone the agent used: the asked time as a big clock, the zone, both calendars and
  * the whole day as a strip. The model's words sit above it; the numbers here never come from the model.
  */
-export function AnswerCard({ card, answer }: { card: Card; answer?: string | null }) {
+export function AnswerCard({ card, answer, traceId }: { card: Card; answer?: string | null; traceId?: string }) {
   const { t, locale } = useT();
   const focus = focusPrayer(answer, card.times);
   const name = (key: string) => prayers[key]?.[locale] ?? key;
@@ -62,6 +63,7 @@ export function AnswerCard({ card, answer }: { card: Card; answer?: string | nul
       >
         {t("try.source")}
       </a>
+      {traceId && <Feedback traceId={traceId} />}
     </article>
   );
 }

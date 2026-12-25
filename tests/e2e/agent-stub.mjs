@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const dir = join(fileURLToPath(import.meta.url), "..", "..", "fixtures", "ask");
 const fixture = (name) => JSON.parse(readFileSync(join(dir, `${name}.json`), "utf8"));
+// /feedback: the answer fixture's trace takes it (tests/fixtures/feedback/sent.json); any other trace is not ours.
+const sent = JSON.parse(readFileSync(join(dir, "..", "feedback", "sent.json"), "utf8"));
 const STATUS = { answer: 200, clarify: 200, failed: 502, budget: 503 };
 
 /** Which reply a question gets: a place in it is answered, "loop" fails, "budget" is refused, anything else is asked back. */
@@ -27,7 +29,13 @@ createServer((request, response) => {
   let body = "";
   request.on("data", (chunk) => (body += chunk));
   request.on("end", () => {
-    const { question = "", conversation_id } = JSON.parse(body || "{}");
+    const parsed = JSON.parse(body || "{}");
+    if (request.url === "/feedback") {
+      const ours = parsed.trace_id === fixture("answer").trace_id;
+      response.writeHead(ours ? 200 : 404, { "Content-Type": "application/json" }).end(JSON.stringify(ours ? sent : { error: "unknown" }));
+      return;
+    }
+    const { question = "", conversation_id } = parsed;
     const name = pick(question);
     const reply = { ...fixture(name), ...(conversation_id ? { conversation_id } : {}) };
     response.writeHead(STATUS[name], { "Content-Type": "application/json" }).end(JSON.stringify(reply));

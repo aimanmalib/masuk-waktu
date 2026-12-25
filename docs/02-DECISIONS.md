@@ -1011,3 +1011,21 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   a partial scan; `batch` in `eval/eval.json` is gone. The traces kept earlier all have the token counts of their result files.
 - **What it does not do:** with no town and no state in the question there is no list to give, so the question back is the general one.
 - **Undo:** set `demo.version` back to `v3.1` and deploy, or `deploy/deploy.sh --rollback`.
+
+## D60. "Is this time right?": User Feedback on the answer's trace (25 Dec 2026)
+
+- **What:** under an answer card on `/try`, two buttons ("The time is right" / "The time is wrong", Malay and English in `messages/`) and an
+  optional note of up to 200 characters. `/api/feedback` checks the body and forwards it to the agent's `POST /feedback`, which files it in
+  Sentry as User Feedback on that answer's trace, with the verdict, zone, date and agent version as tags. Settings: `agent/config/feedback.json`.
+- **SDK:** the pinned `sentry-sdk` 3.1.0 has no feedback function. `agent/masuk_waktu/feedback.py` builds the envelope item that Sentry's
+  feedback spec describes (https://develop.sentry.dev/sdk/telemetry/feedbacks/): item type `feedback`, `contexts.feedback.message`, and the
+  answer's `trace_id` and run span in `contexts.trace`. It is sent through the SDK's own transport, so the DSN stays in the agent.
+- **Only our own answers:** the agent remembers, in memory, the traces it answered with a card (newest 2,000, for one hour). A trace ID must be
+  32 hex characters and one of those, and each takes feedback once; anything else gets 404 and nothing is sent. Asked-back and failed runs show
+  no buttons and take no feedback. The web route applies the question's rate limit (`limits.json`) in a window of its own, so rating an answer
+  does not use up questions.
+- **No visitor data:** the form asks for no name or e-mail, no user or request is attached, and anything in the note that looks like an e-mail
+  address is replaced before sending.
+- **Not yet checked:** that the free Sentry plan accepts and shows this feedback is checked on the live site in the next step. If it does not,
+  `enabled: false` in `agent/config/feedback.json` hides the buttons and the agent refuses feedback.
+- **Undo:** `enabled: false`, or `deploy/deploy.sh --rollback`.

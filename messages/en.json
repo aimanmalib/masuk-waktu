@@ -92,7 +92,26 @@
       "invalid": "Write a question of up to {max} characters."
     },
     "stage": "Watch three agents",
-    "stepBytes": "{bytes} bytes back"
+    "stepBytes": "{bytes} bytes back",
+    "feedback": {
+      "question": "Is this time right?",
+      "right": "The time is right",
+      "wrong": "The time is wrong",
+      "note": "Add a note (optional)",
+      "notePlaceholder": "What did you expect, and from where?",
+      "count": "{used} of {max} characters",
+      "send": "Send feedback",
+      "sending": "Sending",
+      "sent": "Thanks. Your feedback is filed in Sentry with this answer's trace ID.",
+      "privacy": "No name, e-mail or IP is sent.",
+      "errors": {
+        "rate": "You have sent a lot in a few minutes. Try again in about {wait} min.",
+        "unknown": "This answer is too old to rate. Ask again and rate the new answer.",
+        "off": "Feedback is switched off right now.",
+        "unavailable": "Your feedback did not reach the agent. Send it again.",
+        "invalid": "Write a note of up to {max} characters."
+      }
+    }
   },
   "stage": {
     "title": "One question, three agents",
