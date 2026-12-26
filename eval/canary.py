@@ -149,6 +149,10 @@ def render(days: dict[str, list[dict[str, Any]]]) -> str:
               "public site and judged against the times JAKIM gives for that day. Every question is one trace in the "
               "Sentry environment `canary`, with the verdict on its root span. Seconds = the whole request, as the asker "
               "saw it. Budget refusals = answers the canary's own daily Neuron cap stopped; they count as not right.", "", f"Days: {len(days)}. Right answers: {right} of {len(rows)}.", ""]
+    since = spec()["reads_since"]
+    if fixed := [row for name, day in days.items() if name.removeprefix(spec()["raw_prefix"]) >= since.replace("-", "") for row in day]:
+        lines += [f"Since JAKIM's weekly timetable failed and the canary stopped depending on it ({since}): "
+                  f"{sum(row['correct'] for row in fixed)} of {len(fixed)}.", ""]
     body = []
     for name, day in days.items():
         seconds, langs = [row["seconds"] for row in day], Counter(row["lang"] for row in day)

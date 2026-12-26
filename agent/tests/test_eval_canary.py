@@ -137,6 +137,15 @@ def test_the_section_counts_days_and_right_answers():
     text = canary.render({"canary-20261223": [row, row | {"correct": False, "failure": "error", "error": "budget"}], "canary-20261224": [row]})
     assert "Days: 2. Right answers: 2 of 3." in text
     assert "| 2026-12-23 | r | 1/2 | error 1 | 2 / 0 | 2.0 / 2.0 | 2/2 | 1 | 160.0 |" in text
+    assert "Since JAKIM" not in text
+
+
+def test_the_days_since_jakims_week_failed_are_counted_apart(monkeypatch):
+    row = {"correct": True, "failure": "ok", "error": None, "seconds": 4.0, "joined": True, "neurons": 80.0, "lang": "en",
+           "release": "masuk-waktu@3.2.0"}
+    monkeypatch.setattr(canary, "spec", lambda: {"cases": ["a"], "raw_prefix": "canary-", "reads_since": "2026-12-25"})
+    text = canary.render({"canary-20261224": [row | {"correct": False}], "canary-20261225": [row], "canary-20261226": [row, row]})
+    assert "(2026-12-25): 3 of 3." in text
 
 
 def test_the_configured_questions_are_known_and_fit_the_cap():

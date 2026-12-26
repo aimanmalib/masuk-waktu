@@ -1095,3 +1095,14 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Still open:** the Sentry organisation is on its trial, so the free plan is checked after the trial ends. If it refuses feedback, set
   `enabled: false` in `agent/config/feedback.json` and take the sentence out.
 - **Undo:** `git revert` for the text; the buttons as in D60.
+
+## D66. Four days of the canary in the write-up (26 Dec 2026)
+
+- **The day:** the canary of 26 December got 12 of 12 on `masuk-waktu@3.2.0`, the first day on that release. It is promoted unchanged to
+  `eval/canary/`, and the write-up now says "In four days and four releases it got 47 of 48".
+- **After JAKIM's failure:** the write-up said the fixed canary "got 12 of 12". It now says "Since the fix: 24 of 24", the two days since the
+  canary stopped depending on JAKIM's `week` period (D51). `eval/canary.py` writes that count, from `reads_since` in `eval/canary.json`.
+- **Tied by a test:** days, releases, the total and the count since the fix in the write-up are compared with the generated section, so a
+  day cannot be promoted without the text.
+- **Public issue page:** read again the same day without a login: still open, with no account number, host name, breadcrumbs or e-mail.
+- **Undo:** `git revert`. The kept day stays; results are never removed.

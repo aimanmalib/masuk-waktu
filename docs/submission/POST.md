@@ -134,7 +134,7 @@ It was not one model: 4 of 4 got this question wrong. Two picked real zones for 
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=62e77cfd48)
 *Top: version 1. Bottom: version 3, trace `92593a6d`, same question and model, a day later.*
 
-**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. In three days and three releases it got 35 of 36; the miss was its own Neuron cap.
+**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. In four days and four releases it got 47 of 48; the miss was its own Neuron cap.
 
 Under an answer, "The time is wrong" files Sentry User Feedback on that answer's trace; the records so far are my own tests.
 
@@ -175,7 +175,7 @@ My web app passed the failure on as a `502` and lost the trace ID. It now sends 
 
 Release 3.1.1 reads JAKIM's month first, then that single day, then `week`. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
 
-My canary had stopped too: it read its right answers only from `week`. Fixed, it got 12 of 12.
+My canary had stopped too: it read its right answers only from `week`. Since the fix: 24 of 24.
 
 ## Traces and Screenshots
 

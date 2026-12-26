@@ -156,6 +156,11 @@ test("the canary's count is the generated total", () => {
   const names = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
   const canary = body.split("\n").find((line) => line.startsWith("**A daily canary.**"));
   assert.ok(canary.includes(`${names[days] ?? days} days`) && canary.includes(right), `the measurements say ${days} days, ${right}`);
+  const releases = new Set(measurements.match(/^\| \d{4}-\d\d-\d\d \| masuk-waktu@[\d.]+ \|/gm).map((row) => row.split("|")[2].trim())).size;
+  assert.ok(canary.includes(`${names[releases] ?? releases} releases`), `the measurements name ${releases} releases`);
+  const [, since] = measurements.match(/^Since JAKIM's weekly timetable failed.*: (\d+ of \d+)\.$/m);
+  const stopped = body.split("\n").find((line) => line.startsWith("My canary had stopped too"));
+  assert.ok(stopped.includes(`Since the fix: ${since}.`), `the measurements say ${since} since the fix`);
 });
 
 // D65: the sentence quotes a button that feedback.json can hide, and must keep saying whose records they are.
