@@ -7,6 +7,7 @@ releases and are described in the [README](README.md#how-it-works).
 
 - The write-up and the README link to the new film (90 seconds, real Sentry screens and one unedited take of the live demo).
 - The write-up links to Sentry's public page for the `AnsweredWithoutTool` issue, and counts three days of the canary: 35 of 36.
+- The write-up says in one sentence that "The time is wrong" reaches Sentry on the answer's trace, and that the records so far are our tests.
 
 ## v1.0.7 (2026-12-25)
 

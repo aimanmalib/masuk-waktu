@@ -113,7 +113,7 @@ USD is the Workers Paid rate of $0.011 per 1,000 Neurons. Through the public sit
 3. The second `chat` span writes "Maghrib is at 18:58 in Johor Bahru today."
 
 ![the execute_tool span with zone JHR01](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-02-tool-span.png?v=b3cb4a9d6e)
-*Its tool span: the model's argument is `JHR01`, and JAKIM said `OK!`.*
+*Its tool span.*
 
 JHR01 is Pulau Aur and Pulau Pemanggil, two islands off the east coast. Johor Bahru is JHR02, where Maghrib that day was 19:03. Nothing was red. You had to compare the tool call's argument with the place in the question.
 
@@ -135,6 +135,8 @@ It was not one model: 4 of 4 got this question wrong. Two picked real zones for 
 *Top: version 1. Bottom: version 3, trace `92593a6d`, same question and model, a day later.*
 
 **A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. In three days and three releases it got 35 of 36; the miss was its own Neuron cap.
+
+Under an answer, "The time is wrong" files Sentry User Feedback on that answer's trace; the records so far are my own tests.
 
 Llama 3.1 8B costs 15.2 Neurons per right answer on version 3 against 87.0 on 70B, but got 41 of 52 in each of three repeats. The live demo stays on 70B.
 
@@ -177,7 +179,7 @@ My canary had stopped too: it read its right answers only from `week`. Fixed, it
 
 ## Traces and Screenshots
 
-Every image is the real Sentry UI, cropped, with numbered marks. One issue is public: [open `AnsweredWithoutTool` in Sentry](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/), no login.
+Every image is the real Sentry UI, cropped, with numbered marks. [`AnsweredWithoutTool`](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/) opens without login.
 
 ![v1 Johor Bahru trace, every span green](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-01-v1-green-trace.png?v=4863a65839)
 *Trace `d4781b7b3e384905bab859901ad00dde`: all green, and the answer is JHR01's Maghrib.*
@@ -197,7 +199,7 @@ Every image is the real Sentry UI, cropped, with numbered marks. One issue is pu
 ## Bonus
 
 - **Conversations.** Follow-ups share a `gen_ai.conversation.id`, and the agent keeps the zones it found, so "Esok?" (tomorrow) after Johor Bahru uses JHR02. On the 70B model 30 of 30 scripted turns were right, and 20 of 20 follow-ups needed no new lookup.
-- **Broken tool calls.** Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop. The real one was `JakimError`, in section 5.
+- **Broken tool calls.** Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop.
 - **Wasted tokens.** JAKIM sends a row for every day of the period, all of it input tokens; `jakim.payload_bytes` shows it, and version 3 caps it at one day.
 
 ## Credits

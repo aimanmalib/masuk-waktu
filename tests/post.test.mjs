@@ -158,6 +158,15 @@ test("the canary's count is the generated total", () => {
   assert.ok(canary.includes(`${names[days] ?? days} days`) && canary.includes(right), `the measurements say ${days} days, ${right}`);
 });
 
+// D65: the sentence quotes a button that feedback.json can hide, and must keep saying whose records they are.
+test("the feedback sentence quotes the button as it is, only while it is on, and says the records are our own tests", () => {
+  const { enabled } = JSON.parse(read("agent", "config", "feedback.json"));
+  const label = read("messages", "en.json").match(/"wrong": "(The time is [^"]+)"/)[1];
+  const sentence = body.split("\n").find((line) => line.includes("User Feedback"));
+  assert.equal(Boolean(sentence), enabled, "feedback.json and the write-up disagree on whether there are buttons");
+  if (sentence) assert.ok(sentence.includes(`"${label}"`) && sentence.includes("are my own tests"), sentence);
+});
+
 test("the wording the project promised about JAKIM is there", () => {
   assert.match(post, /JAKIM's public e-Solat data/);
   assert.match(post, /not an official JAKIM service and is not endorsed by JAKIM/);

@@ -1079,3 +1079,19 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   compares the sentence with the generated total, so a new day's promotion changes both in one commit.
 - **Taken out for length:** why prompts are recorded, a repeated status code, and the pointer to `THIRD_PARTY.md`, which the repository keeps.
 - **Undo:** `git revert`, and switch Share off on the issue.
+
+## D65. A click on "The time is wrong" reaches Sentry on the answer's trace (26 Dec 2026)
+
+- **The click:** on the live `/try` (v1.0.7, WebKit, iPhone 13 size), "When is Maghrib in Johor Bahru today?" got 19:08 for JHR02 on trace
+  `f109e1c93bad4e0493ad024b43db12d6`. "The time is wrong" was pressed, with the note "Our own test of this form, not a visitor." The answer
+  itself was right; the press tests the form.
+- **In Sentry:** the API returns feedback `f41c452d950c45b8933a8768be499c08` on the same trace, release `masuk-waktu@3.2.0`, environment `demo`,
+  with verdict, zone and date as tags. It was not in the feedback list right after the click and was there minutes later.
+- **No personal data:** in the full event, user ID, name, username, e-mail and IP address are empty, there is no contact e-mail, and no
+  value looks like an IP or e-mail address. The rough location Sentry adds is our server's, as in D62.
+- **Asking back works too:** "What time is Isyak in Selangor tonight?" got HTTP 200 and a question listing Selangor's zones, with no time.
+- **Write-up:** one sentence after the canary, which says the records so far are our own tests. To stay within 1,900 words, a caption that
+  repeated the list above it, a pointer to section 5 and part of the line about the public issue went out.
+- **Still open:** the Sentry organisation is on its trial, so the free plan is checked after the trial ends. If it refuses feedback, set
+  `enabled: false` in `agent/config/feedback.json` and take the sentence out.
+- **Undo:** `git revert` for the text; the buttons as in D60.
