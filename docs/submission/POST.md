@@ -48,7 +48,7 @@ Three things to try on the [Ask page](https://masuk-waktu.sasateguh.com/try):
 - then, in the same box, `And tomorrow?` (it keeps the zone it found)
 - `What time is Fajr in Sarawak tomorrow?` (a state has many zones, so it asks back)
 
-[The stage](https://masuk-waktu.sasateguh.com/stage) plays one recorded question through all three versions side by side.
+[The stage](https://masuk-waktu.sasateguh.com/stage) plays two recorded questions, Langkawi among them, through all three versions.
 
 ## Code
 
