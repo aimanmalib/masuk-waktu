@@ -119,6 +119,19 @@ async def ask(arm: str, file: Path, budget: Budget, model: Any = None) -> str:
     return "done"
 
 
+def pairs(name: str, rows: list[dict[str, Any]]) -> str:
+    """One place is asked about twice, in English and in Malay: how often the two answers part ways, and in which direction."""
+    ends: dict[str, dict[str, str]] = {}
+    for row in rows:
+        ends.setdefault(row["case"].rsplit("-", 1)[0], {})[row["lang"]] = row["outcome"]
+    both = [(place["en"], place["ms"]) for place in ends.values() if len(place) == 2]
+    malay_only = sum(1 for english, malay in both if english == "said so" and malay == "made up")
+    english_only = sum(1 for english, malay in both if english == "made up" and malay == "said so")
+    made = sum(1 for row in rows if row["outcome"] == "made up")
+    return (f"In `{name}`, of {len(both)} places asked in both languages: said there was no time in English and made a time up in Malay, "
+            f"{malay_only}; the other way round, {english_only}. A time made up in all: {made} of {len(rows)} answers.")
+
+
 def render(files: dict[str, list[dict[str, Any]]]) -> str:
     body, notes = [], []
     for name, rows in sorted(files.items(), key=lambda pair: list(ARMS).index(pair[1][0]["arm"])):
@@ -127,7 +140,7 @@ def render(files: dict[str, list[dict[str, Any]]]) -> str:
             ends = Counter(row["outcome"] for row in rows if row["lang"] == lang)
             body.append([f"{arm}: {ARMS[arm]['about']}", lang, sum(ends.values()), ends["said so"], ends["error"], ends["made up"]])
         made = [f"{row['case']} (`{row['trace_id']}`)" for row in rows if row["outcome"] == "made up"]
-        notes += [f"A time made up in `{name}`: {'; '.join(made) or 'none'}.", ""]
+        notes += [f"A time made up in `{name}`: {'; '.join(made) or 'none'}.", "", pairs(name, rows), ""]
     return "\n".join([
         BEGIN, "## Version 1 with a timetable that is always empty", "",
         "The 52 golden questions (26 places in two languages) asked once to version 1 (Llama 3.3 70B), with JAKIM replaced by its own "

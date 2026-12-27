@@ -46,6 +46,16 @@ def test_every_question_is_asked_once_and_the_made_up_ones_are_counted(tmp_path,
     text = empty_tool.render({file.stem: rows})
     assert "| released: as released | en | 26 | 26 | 0 | 0 |" in text
     assert "| released: as released | ms | 26 | 0 | 0 | 26 |" in text
+    assert "of 26 places asked in both languages: said there was no time in English and made a time up in Malay, 26; the other way round, 0." in text
+    assert "A time made up in all: 26 of 52 answers." in text
+
+
+def test_a_place_counts_as_split_only_when_one_answer_says_so_and_the_other_makes_a_time_up():
+    rows = [{"case": f"{place}-x-{lang}", "lang": lang, "outcome": end} for place, english, malay in (
+        ("a", "said so", "made up"), ("b", "made up", "said so"), ("c", "made up", "made up"), ("d", "error", "made up"), ("e", "said so", "said so"),
+    ) for lang, end in (("en", english), ("ms", malay))]
+    assert empty_tool.pairs("run", rows) == ("In `run`, of 5 places asked in both languages: said there was no time in English and made a time up "
+                                             "in Malay, 1; the other way round, 1. A time made up in all: 5 of 10 answers.")
 
 
 def test_each_arm_changes_one_thing(tmp_path, monkeypatch):

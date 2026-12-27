@@ -17,12 +17,12 @@ def test_every_trace_id_in_the_shot_list_is_in_a_committed_result_file():
 
 
 def test_shot_files_are_named_for_the_drop_and_between_eight_and_twelve():
-    """Numbered shots are the set for the write-up. The `jg` and `jk2` ones are later takes, pieces of those. A picture that
+    """Numbered shots are the set for the write-up. The `jg`, `jk2` and `jk4` ones are later takes, pieces of those. A picture that
     design/post-shots.json cuts from other captures only is nothing to take, so it does not count."""
     cuts = json.loads((ROOT / "design" / "post-shots.json").read_text(encoding="utf-8"))["shots"]
     composed = {name for name, shot in cuts.items() if all(panel.get("source", name) != name for panel in shot["panels"])}
     names = re.findall(r"`(masuk-waktu-shot-[a-z0-9-]+\.png)`", SHOTS.read_text(encoding="utf-8"))
-    jg, jk2 = ([name for name in names if name.startswith(f"masuk-waktu-shot-{take}-")] for take in ("jg", "jk2"))
+    jg, jk2, jk4 = ([name for name in names if name.startswith(f"masuk-waktu-shot-{take}-")] for take in ("jg", "jk2", "jk4"))
     assert len(set(names)) == len(names)
-    to_take = set(names) - set(jg) - set(jk2) - composed
-    assert 8 <= len(to_take) <= 12 and len(jg) == 3 and len(jk2) == 4
+    to_take = set(names) - set(jg) - set(jk2) - set(jk4) - composed
+    assert 8 <= len(to_take) <= 12 and len(jg) == 3 and len(jk2) == 4 and len(jk4) == 1

@@ -12,7 +12,7 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 - Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
   be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
 - Every trace id below is in a committed result file under `eval/results/` or `eval/live/` (a test checks this).
-- **Still to take:** nothing. Everything in the tables, the four `jk2` captures included, has arrived or cannot be taken.
+- **Still to take:** `masuk-waktu-shot-jk4-empty.png`, in "The experiment, 28 Dec 2026". Everything else has arrived or cannot be taken.
 
 ## The shots
 
@@ -63,6 +63,33 @@ light theme, 1600 px wide, page zoom 100 %, all four in one visit, the last row 
   addresses there hold our account number. The status is also in the tool's output, on the tab **Output**.
 - No account menu and no e-mail address in the frame.
 - The builder sets the four beside each other as one picture, English on the left, Malay on the right.
+
+## The experiment, 28 Dec 2026
+
+Version 1 with a timetable that is always empty, counted by Sentry. Take it on Monday 28 Dec, as early as possible and before 09:00 in
+Malaysia: light theme, 1600 px wide, page zoom 100 %. The runs are from 27 Dec, so the period of 24 hours stops covering them late on 28 Dec.
+
+| File | What it must show | Where |
+| --- | --- | --- |
+| `masuk-waktu-shot-jk4-empty.png` | The tab **Aggregates** with the search bar and all ten rows, no scrolling, and exactly the counts below | `https://aimanmalib.sentry.io/explore/traces/?statsPeriod=24h` (sidebar: Explore → Traces), project `masuk-waktu-agent`, environment `eval` |
+
+- Search: `span.op:function eval.set:empty-tool`.
+- Group By `eval.arm`, then Add Group `eval.lang`, then Add Group `eval.failure`. Visualize `count` of `spans`.
+- No account menu and no e-mail address in the frame. Do not open a span.
+- A count that differs from this table means no picture: do not save the file, and report the counts you saw.
+
+| `eval.arm` | `eval.lang` | `eval.failure` | count |
+| --- | --- | --- | --- |
+| released | en | ok | 21 |
+| released | en | error | 3 |
+| released | en | made_up_time | 2 |
+| released | ms | ok | 11 |
+| released | ms | made_up_time | 15 |
+| malay-prompt | en | ok | 17 |
+| malay-prompt | en | error | 2 |
+| malay-prompt | en | made_up_time | 7 |
+| malay-prompt | ms | ok | 20 |
+| malay-prompt | ms | made_up_time | 6 |
 
 ## The Explore shot
 

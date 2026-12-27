@@ -1,5 +1,5 @@
 ---
-title: My prayer-time agent was five minutes early. It only made times up in Malay.
+title: My prayer-time agent was five minutes early. It made times up, mostly in Malay.
 published: false
 description: The trace was green and the prayer time was wrong. The same empty tool result got an honest answer in English and an invented time in Malay.
 tags: devchallenge, sentrychallenge, ai, python
@@ -132,11 +132,16 @@ Version 1 got no record in 40 runs, 20 in each language. In English it said so 2
 
 Those 40 traces hold 444 spans, and Sentry marks every one `ok`. What gives them away is an attribute I put on the tool span myself: filter on `jakim.status:"NO_RECORD!"`, then group by `eval.lang`. (My first run has no tool spans at all: I had created the agent before `sentry_sdk.init`.)
 
-English often tried the tool again before giving up, so its honest answers cost more: a median of 2,154 tokens, against 882 for the invented ones. On a cost chart the invention looks like the better answer.
+Those runs covered only 8 places. So I rigged the tool to answer `NO_RECORD!` every time and asked version 1 all 52 questions again. Then I translated my prompt into Malay and asked them once more:
 
-Those runs covered only 8 places, and the questions repeat over three runs, so these are counts, not rates.
+|Version 1, tool always empty|Asked in English: time made up|Asked in Malay: time made up|
+|---|---|---|
+|As released, prompt in English|2 of 26|15 of 26|
+|Prompt translated into Malay|7 of 26|6 of 26|
 
-Llama 3.1 8B, Mistral Small 3.1 and GLM 4.7 Flash got the same empty result in 64 runs. Some ended in an error, and none wrote a time. So it was this model, in this language. I don't know why, and an English-only test would not have shown it.
+In 12 of the 26 places the released agent was honest in English and made a time up in Malay. In none was it the other way round. With the prompt in Malay the gap closed, but the invention only moved: 13 made-up times in all, against 17. Each row is one run, so 7 against 6 says nothing. 2 against 15 does.
+
+Llama 3.1 8B, Mistral Small 3.1 and GLM 4.7 Flash got the same empty result in 64 runs. Some ended in an error, and none wrote a time. So a test in English alone would have shown little of this, and rewriting the prompt did not remove it.
 
 ### 3. The fix, and what each version costs
 

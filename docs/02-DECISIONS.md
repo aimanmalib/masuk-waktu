@@ -1209,3 +1209,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Tags:** each new annotated tag is on the first commit whose changelog names that version. That is not always the
   commit of the deployed images: v1.0.7 was built from `63a7818`, and v1.0.1 went live minutes before its changelog entry was committed. Tags that existed were not moved, and the new ones carry the date they were made.
 - **Undo:** `git revert` for the text and pictures.
+
+## D76. The title says "mostly", and the write-up shows both arms, the one that got worse included (28 Dec 2026)
+
+- **Why:** the title said version 1 "only" made times up in Malay. The run of D73 has 2 made-up times in English, so our own data refuted it.
+- **Decision:** the title ends "It made times up, mostly in Malay.", the words `python -m eval.empty_tool --post` prints for these counts. The
+  write-up gets the two finished arms as a table now instead of waiting for `malay-reply`. Replaces: the second half of the title in D72,
+  and the wait in D73.
+- **What the text must not hide:** translating the prompt lowered Malay from 15 to 6 and raised English from 2 to 7. In all, 17 made-up times
+  became 13. So the write-up says that the invention moved, not that the prompt fixed it.
+- **New numbers:** `pairs()` in `eval/empty_tool.py` compares the two answers about each place and counts which way they part. As released: 12
+  places honest in English and invented in Malay, none the other way round. With the prompt in Malay: 2 and 3.
+- **One word:** a test in English alone "would have shown little of this", not "none": it would have met the 2 made-up times in English.
+- **Taken out:** the paragraph on the token cost of the honest answers. It is true, and still in `docs/MEASUREMENTS.md`, but not the point here.
+- **Undo:** `git revert`.
