@@ -1,7 +1,7 @@
 ---
 title: My prayer-time agent was five minutes early. It only made times up in Malay.
 published: false
-description: Every span was green and the prayer time was wrong. The same empty tool result got an honest answer in English and an invented time in Malay.
+description: The trace was green and the prayer time was wrong. The same empty tool result got an honest answer in English and an invented time in Malay.
 tags: devchallenge, sentrychallenge, ai, python
 cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=1d1e3194f5
 ai_disclosure_level: fully_autonomous
