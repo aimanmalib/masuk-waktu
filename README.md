@@ -72,7 +72,7 @@ Every number here and on the site comes from [the measurements page](docs/MEASUR
 file from the result files in `eval/results/`, and the gate fails if the two disagree. A case is right when the answer
 gives JAKIM's time for the prayer and day asked, and the last tool call was for the expected zone.
 
-<p align="center"><img src="docs/images/home-versions.png" width="800" alt="The home page's results: version 1 right on 34 of 156 answers (21.8 %), version 2 on 52 of 52, version 3 on 51 of 52 (98.1 %), with Neurons per answer and p95 seconds for each"></p>
+<p align="center"><img src="docs/images/home-versions.png" width="800" alt="The home page's results: version 1 right on 34 of 156 answers (21.8 %), version 2 on 52 of 52, version 3 on 51 of 52 (98.1 %), with Neurons per answer and p95 seconds for each; under them, version 2 gave a time for 3 of 3 questions that have no answer and version 3 for none"></p>
 
 - **Version 1, Llama 3.3 70B, three repeats:** 34 right out of 156 answers (21.8 %). Of the wrong ones, 82 used a real
   zone code for the wrong place and 40 used a code that does not exist. Other models on the same 52 questions: Llama 3.1 8B
