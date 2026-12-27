@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { cn } from "cn";
 import { demo, earlyBy } from "@/lib/config";
-import { useRun, type RunState } from "@/lib/run";
+import { rested, useRun, type RunState } from "@/lib/run";
 import { useT } from "@/components/kit/providers";
 import { Button } from "@/components/ui/button";
 import { Stamp } from "@/components/kit/stamp";
@@ -26,9 +26,9 @@ export const useHero = () => {
   return value;
 };
 
-/** One recorded run shared by the horizon and the rail. It plays once on load: the single unprompted motion on the page. */
+/** One recorded run shared by the horizon and the rail. The page opens on its end state, then plays it once: the single unprompted motion. */
 export function HeroRun({ children }: { children: ReactNode }) {
-  const run = useRun();
+  const run = useRun(probe.spans, rested());
   const reduce = useReducedMotion();
   const [skipped, setSkipped] = useState(false);
   const { dispatch } = run;

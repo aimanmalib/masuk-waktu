@@ -1149,3 +1149,14 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Not known yet:** none of these jobs has run on GitHub, macOS with bash 3.2 included. The same gate passes on Linux outside GitHub.
 - **Release:** `v1.0.0` gets a GitHub release from its existing tag, with its section of `CHANGELOG.md` as the notes. The tag does not move.
 - **Undo:** `git revert`; `gh release delete v1.0.0` removes the release and leaves the tag.
+
+## D71. The home page opens on its finding; the replay moves the sun, not the words (27 Dec 2026)
+
+- **Why:** the scene of D47 started empty. On a phone, "18:58", "5 min early" and "19:03" came between second 4 and second 8, and at second 1
+  the sun lay across the last line of the headline. A short look, or a screenshot taken on load, saw half a screen of nothing.
+- **Decision:** the server sends the end state, so the finding is there before any script runs. The page's own run then turns the clock back and
+  plays once with the words in place. A replay the visitor asks for still starts empty, and the recorded span times are unchanged.
+- **Pace:** `data/demo.json` → `hero` has a new `rewindMs`. `leadMinutes` goes from 3 to 0.5, because at 3 the sun reaches the headline.
+- **Tests:** `tests/e2e/home-hero.spec.ts` reads the page with scripts off, then samples the whole first run at 320, 360 and 390 px in both
+  languages: the finding is readable in every sample, and no text or sun touches another text.
+- **Undo:** `git revert`.

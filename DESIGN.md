@@ -9,8 +9,9 @@ A stranger decides in the first screen whether to keep looking. It carries five 
 1. **One sentence that names the problem.** Not the product, not the technology. `hero.title` in `messages/*.json`.
    Here: "My prayer-time agent was five minutes early." If a stranger cannot say what is wrong in the world after reading it, rewrite it.
 2. **What the product is, for whom**, in one sentence (`hero.lead`).
-3. **The product itself**, playing one recorded run on load (`Horizon`). It is the logo at full size: a sun over a line, with the
-   clock on the sun. While the spans run the sun comes down. At the agent's time it rests on the line and the answer appears
+3. **The product itself**, drawn in its end state on the first paint, then playing one recorded run (`Horizon`). It is the logo at full size: a sun over a line, with the
+   clock on the sun. The first run moves only the sun; the words stay, so a two-second look or a screenshot has the whole finding.
+   A replay the visitor asks for starts empty. While the spans run the sun comes down. At the agent's time it rests on the line and the answer appears
    above it; the clock goes on, the sun goes under, and JAKIM's time for the place asked appears below the line with the stamp.
    The distance between the two suns is the minutes between the two times. It is a diagram, not an astronomical drawing.
    Same composition on a phone and a laptop, above the button.
@@ -98,7 +99,7 @@ Flat surfaces: a border OR the one frame shadow, never both, and no card inside 
 ## Motion
 
 - Animate `transform` and `opacity` only. No animated `filter: blur` or `backdrop-filter` (it crashes WebKit), no glass header.
-- One unprompted moment per page: the hero run plays once. Everything else answers an action.
+- One unprompted moment per page: the hero run plays once, over an end state that is already there. Everything else answers an action.
 - The wow is something that moves and means something: several devices in one screen, a stepper against a clock, a total that climbs.
 - `prefers-reduced-motion`: transforms are dropped and the hero shows its end state. State still changes.
 

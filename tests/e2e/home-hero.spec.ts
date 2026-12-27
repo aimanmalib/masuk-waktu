@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { en, expectFloor, fill, ms, probe, tokens, watch } from "./helpers";
+import { demo, en, expectFloor, fill, ms, probe, tokens, watch } from "./helpers";
 
 // The home page hero plays the recorded wrong answer against the horizon; the header switch changes the theme.
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
@@ -12,24 +12,112 @@ const LIGHT = rgb(tokens.color.light.background);
 const DARK = rgb(tokens.color.dark.background);
 const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-test("hero: the agent answers first, JAKIM's time lands later, and it can be played again", async ({ page }) => {
+/** The whole finding: what the agent said, how early that is, and JAKIM's time. True only when a person can read all of it. */
+const evidence = (page: Page, copy = en) =>
+  hero(page).evaluate(
+    (el, wanted) =>
+      wanted.every((text) =>
+        [...el.querySelectorAll("p, [data-stamp]")].some((n) => {
+          if (n.textContent !== text) return false;
+          for (let up: Element | null = n; up; up = up.parentElement) {
+            const css = getComputedStyle(up);
+            if (css.visibility === "hidden" || Number(css.opacity) < 1) return false;
+          }
+          return n.getBoundingClientRect().height > 0;
+        }),
+      ),
+    [copy.probe.agentSaid, probe.answer.time, fill(copy.probe.early, { minutes: early }), probe.truth.time],
+  );
+
+/** Pairs of texts that touch, headline and the clock on the sun included; text cut away by a clipping parent does not count. */
+const overlaps = (page: Page) =>
+  page.evaluate(() => {
+    const scene = document.querySelector("[data-testid=horizon]")!;
+    const nodes = [document.querySelector("h1")!, ...scene.querySelectorAll("p, [data-stamp], span")];
+    const boxes = nodes
+      .filter((n) => getComputedStyle(n).visibility !== "hidden" && n.textContent && !(n.tagName === "SPAN" && n.closest("p")))
+      .flatMap((n) => {
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        let clip = { top: -Infinity, bottom: Infinity };
+        for (let up = n.parentElement; up; up = up.parentElement) {
+          if (getComputedStyle(up).opacity === "0") return [];
+          if (getComputedStyle(up).overflowY !== "hidden") continue;
+          const r = up.getBoundingClientRect();
+          clip = { top: Math.max(clip.top, r.top), bottom: Math.min(clip.bottom, r.bottom) };
+        }
+        // line by line: a wrapped headline leaves free space after its last word
+        return [...range.getClientRects()]
+          .map((r) => ({ of: n, text: n.textContent, left: r.left, right: r.right, top: Math.max(r.top, clip.top), bottom: Math.min(r.bottom, clip.bottom) }))
+          .filter((r) => r.bottom - r.top > 1);
+      });
+    // the sun itself must stay clear of the headline, not only the clock on it
+    const sun = scene.querySelector(".rounded-full:has(> span)")!.getBoundingClientRect();
+    const line = scene.querySelector(".border-b-2")!.getBoundingClientRect().bottom;
+    const title = boxes.filter((b) => b.of.tagName === "H1");
+    const touched = title.some((r) => sun.top < line && r.left < sun.right && sun.left < r.right && sun.top < r.bottom - 1 && r.top < sun.bottom);
+    const pairs = boxes.flatMap((a, i) =>
+      boxes
+        .slice(i + 1)
+        .filter((b) => a.of !== b.of && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
+        .map((b) => `${a.text} | ${b.text}`),
+    );
+    return touched ? [...pairs, "headline | sun"] : pairs;
+  });
+
+test("hero: the finding is in the page before any script runs", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  expect(await evidence(page)).toBe(true);
+  await context.close();
+});
+
+test("hero: a replay the visitor asks for starts empty, the agent answers first and JAKIM's time lands later", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
-  const agent = hero(page).getByText(en.probe.agentSaid).locator("..");
   const stamp = hero(page).locator("[data-stamp]");
+  const agent = hero(page).getByText(en.probe.agentSaid).locator("..");
+  const replay = page.getByRole("button", { name: en.hero.replay });
+  // the page's own run first: the button is away while it plays
+  await expect(replay).toBeHidden();
+  await expect(replay).toBeVisible();
+  await replay.click();
   await expect(stamp).toHaveCount(0);
+  await expect(agent).toHaveCSS("opacity", "0");
   await expect(agent).toHaveCSS("opacity", "1");
-  await expect(agent).toContainText(probe.answer.time);
-  await expect(ended(page)).toBeVisible();
-  await expect(hero(page)).toContainText(probe.truth.time);
-  await expect(stamp).toHaveText(fill(en.probe.early, { minutes: early }));
-  await page.getByRole("button", { name: en.hero.replay }).click();
   await expect(stamp).toHaveCount(0);
   await expect(ended(page)).toBeVisible();
+  await expect.poll(() => evidence(page)).toBe(true);
   log.expectClean();
 });
 
 for (const width of [320, 360, 390]) {
+  test(`hero: while the page's own run plays at ${width} px the finding stays readable and nothing touches it, in both languages`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 664 });
+    for (const [code, copy] of [["EN", en], ["BM", ms]] as const) {
+      await page.goto("/");
+      if (code === "BM") {
+        await page.getByRole("button", { name: code, exact: true }).click();
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(copy.hero.title);
+        await page.goto("/");
+      }
+      const loaded = Date.now();
+      const clocks = new Set<string>();
+      const bad = new Set<string>();
+      const playing = demo.hero.startDelayMs + probe.spans.reduce((sum: number, s: { paceMs: number }) => sum + s.paceMs, 0) + demo.hero.settleMs;
+      while (Date.now() - loaded < playing + 500) {
+        if (!(await evidence(page, copy))) bad.add("finding not readable");
+        for (const pair of await overlaps(page)) bad.add(pair);
+        clocks.add((await hero(page).locator(".rounded-full > span").first().textContent()) ?? "");
+        await page.waitForTimeout(60);
+      }
+      expect([...bad]).toEqual([]);
+      // it did play: the clock went back before the agent's time
+      expect([...clocks].some((c) => minutes(c) < minutes(probe.answer.time))).toBe(true);
+    }
+  });
+
   test(`hero: nothing overflows or overlaps at ${width} px at rest, in both languages`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height: 664 });
@@ -39,18 +127,7 @@ for (const width of [320, 360, 390]) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(copy.hero.title);
       await expect(ended(page)).toBeVisible();
       await expectFloor(page);
-      const overlaps = await hero(page).evaluate((el) => {
-        const boxes = [...el.querySelectorAll("p, [data-stamp]")]
-          .filter((n) => getComputedStyle(n).visibility !== "hidden" && n.textContent)
-          .map((n) => {
-            const range = document.createRange();
-            range.selectNodeContents(n);
-            return { text: n.textContent, box: range.getBoundingClientRect() };
-          });
-        const hit = (a: DOMRect, b: DOMRect) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-        return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => hit(a.box, b.box)).map((b) => `${a.text} | ${b.text}`));
-      });
-      expect(overlaps).toEqual([]);
+      expect(await overlaps(page)).toEqual([]);
     }
   });
 }

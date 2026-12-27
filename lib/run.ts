@@ -33,8 +33,11 @@ export function reduce(state: RunState, action: RunAction, spans: Span[] = demo.
   }
 }
 
-export function useRun(spans: Span[] = demo.probe.spans) {
-  const [state, dispatch] = useReducer((s: RunState, a: RunAction) => reduce(s, a, spans), idle);
+/** The state a finished run rests in, before anything has played: what the hero shows on its first paint. */
+export const rested = (spans: Span[] = demo.probe.spans): RunState => ({ ...idle, phase: "done", step: spans.length });
+
+export function useRun(spans: Span[] = demo.probe.spans, start: RunState = idle) {
+  const [state, dispatch] = useReducer((s: RunState, a: RunAction) => reduce(s, a, spans), start);
   useEffect(() => {
     if (state.phase !== "running" || !state.auto) return;
     const timer = setTimeout(() => dispatch({ type: "tick" }), spans[state.step].ms);

@@ -1,5 +1,5 @@
 {
-  "_about": "What the pages show besides the recorded runs (those are in data/stage.json, generated). Change a value here; no code change. `limits` are the honest limits listed on the home page, in order; `partial` only shows while a version on the stage has no measurements yet. `hero` paces the home page replay: the wait before it starts, how many minutes before the agent's time the clock starts, and how long the last minutes to JAKIM's time take on screen.",
+  "_about": "What the pages show besides the recorded runs (those are in data/stage.json, generated). Change a value here; no code change. `limits` are the honest limits listed on the home page, in order; `partial` only shows while a version on the stage has no measurements yet. `hero` paces the home page replay: the wait before it starts, how long the clock takes to turn back, how many minutes before the agent's time the clock starts (0.5 keeps the sun clear of the headline), and how long the last minutes to JAKIM's time take on screen.",
   "examples": [
     {
       "id": "jbMaghrib",
@@ -27,7 +27,8 @@
   ],
   "hero": {
     "startDelayMs": 700,
-    "leadMinutes": 3,
+    "rewindMs": 500,
+    "leadMinutes": 0.5,
     "settleMs": 2200
   }
 }

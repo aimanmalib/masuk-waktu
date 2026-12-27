@@ -28,7 +28,7 @@ export default async function Home() {
     <>
       <HeroRun>
         <div className="bg-accent text-accent-foreground">
-          {/* above the sun, which comes from behind the headline */}
+          {/* above the sun, should `hero.leadMinutes` ever send it this high */}
           <h1 className={`${section} relative z-1 pt-4 text-7xl font-bold tracking-display lg:pt-8`}>
             {sentences.map((sentence) => (
               <span key={sentence} className="lg:block">{sentence}</span>

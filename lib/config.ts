@@ -47,7 +47,7 @@ export const demo = {
   ...(raw as {
     examples: { id: string; lang: string }[];
     limits: string[];
-    hero: { startDelayMs: number; leadMinutes: number; settleMs: number };
+    hero: { startDelayMs: number; rewindMs: number; leadMinutes: number; settleMs: number };
   }),
   probe: probe as { measuredOn: string; place: string; prayer: string; answer: ZoneTime; truth: ZoneTime; spans: Span[] },
 };

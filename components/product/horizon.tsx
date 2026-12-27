@@ -34,32 +34,38 @@ function Sun({ minute, below = false }: { minute: MotionValue<number>; below?: b
 }
 
 /**
- * The recorded wrong answer, played against the sky: while the spans run the sun comes down, the agent answers with the
- * sun still on the line, and the clock goes on to the time JAKIM gives for the place that was asked. It rests on the conflict.
+ * The recorded wrong answer, played against the sky. The page opens on the conflict, already drawn, and the first run only
+ * moves the sun; the words stay. A replay the visitor asks for starts empty: while the spans run the sun comes down, the
+ * agent answers with the sun still on the line, and the clock goes on to the time JAKIM gives for the place that was asked.
  * Every value comes from data/stage.json; the drawing shows the order and the minutes between, not an astronomical height.
  */
 export function Horizon() {
   const { t } = useT();
   const { state, skipped } = useHero();
-  const [landed, setLanded] = useState(false);
-  const minute = useMotionValue(said - hero.leadMinutes);
-  const answered = state.phase === "done";
+  const [landed, setLanded] = useState(true);
+  const minute = useMotionValue(truth);
+  const answered = state.phase === "done" || landed;
+  const opening = state.runId <= 1;
 
   useEffect(() => {
-    if (state.phase === "idle") return;
+    if (state.runId === 0) return;
     if (skipped) {
       minute.set(truth);
       setLanded(true);
       return;
     }
-    setLanded(false);
-    if (state.phase === "running") minute.set(said - hero.leadMinutes);
+    if (!opening) setLanded(false);
+    // the clock is turned back, then runs down to the agent's time while the spans play
     const run =
       state.phase === "running"
-        ? animate(minute, said, { duration: replayMs / 1000, ease: "linear" })
+        ? animate(minute, [truth, said - hero.leadMinutes, said], {
+            duration: replayMs / 1000,
+            times: [0, hero.rewindMs / replayMs, 1],
+            ease: "linear",
+          })
         : animate(minute, truth, { duration: hero.settleMs / 1000, ease: "linear", onComplete: () => setLanded(true) });
     return () => run.stop();
-  }, [state.phase, state.runId, skipped, minute]);
+  }, [state.phase, state.runId, opening, skipped, minute]);
 
   const span = probe.spans[state.step];
   return (
@@ -77,7 +83,7 @@ export function Horizon() {
                 </div>
               </div>
               <div className="relative self-stretch">
-                {/* taller than its row, so the sun can come from behind the headline; clipped only at the line */}
+                {/* taller than its row, so the sun can stand a little above its place; clipped only at the line */}
                 <div className="absolute inset-x-0 bottom-0 flex h-[200%] flex-col justify-end overflow-hidden">
                   <Sun minute={minute} />
                 </div>
@@ -90,7 +96,13 @@ export function Horizon() {
         </div>
         <div className="mx-auto max-w-content px-5 sm:px-8">
           <div className="@container grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-2 lg:gap-x-10">
-            <div className="pt-4 lg:pt-8">{landed && <Stamp className="text-xs lg:text-xl">{t("probe.early", { minutes: earlyBy })}</Stamp>}</div>
+            <div className="pt-4 lg:pt-8">
+              {landed && (
+                <Stamp still={state.runId === 0} className="text-xs lg:text-xl">
+                  {t("probe.early", { minutes: earlyBy })}
+                </Stamp>
+              )}
+            </div>
             <div className="overflow-hidden">
               <Sun minute={minute} below />
             </div>
