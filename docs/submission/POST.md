@@ -23,6 +23,9 @@ Then I found a stranger one. I had asked for Maghrib in Langkawi three times in 
 
 The official time was 19:11. All six traces are green from top to bottom.
 
+![the second Langkawi run, English and Malay](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-14-langkawi-pair.png?v=4d580f2f43)
+*The second run, English and Malay. The tool spans say the same; the last `chat` spans don't.*
+
 ## What I Built
 
 Masuk Waktu (Malay for "the prayer time has begun") answers one kind of question, in Malay or English: what time is this prayer in this town, today or tomorrow?
