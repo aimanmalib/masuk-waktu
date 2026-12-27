@@ -1292,3 +1292,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Decision:** the new address in `docs/submission/POST.md`, `README.md` and `docs/submission/YOUTUBE.md`. The upload was made from the file whose
   hash is in `video/JANA.json`; a test ties the three files and the hash together. The hosted demo does not link the film, so nothing is deployed.
 - **Undo:** `git revert`; the earlier film is still at its old address.
+
+## D83. Version 2 gets the 24 off-script questions too, put to the agent itself (28 Dec 2026)
+
+- **Why:** version 2 has the best score on the golden set, and only three questions without an answer were ever put to it. The off-script set
+  has fifteen that call for a question back or a refusal.
+- **Decision:** `eval/offscript_direct.py` asks a version that was never the live demo. It stands in for the site in `eval/offscript.py`, so the
+  questions, the judge and the rows are the same ones the live versions got. `asked_directly` in `eval/offscript.json` names the versions.
+- **What differs, and is said in the measurements:** no public site in between, and the Sentry environment `eval` instead of `demo`.
+- **Set before the run:** the section now counts the times given to questions that called for a question back or a refusal, for every run. The
+  count is published whatever it turns out to be, and only a run with all 24 rows is kept.
+- **Neurons:** the rule of the always-empty experiment applies (`empty_tool` in `eval/eval.json`): what the canary and the demo have used, and a
+  reserve for the demo, come off first. `limits.json` is unchanged.
+- **Undo:** `git revert`.

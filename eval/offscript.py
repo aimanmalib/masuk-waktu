@@ -158,6 +158,20 @@ def picked_a_town(row: dict[str, Any]) -> bool:
     return row["expect"] == "ask" and bool(times_in(row["answer"]))
 
 
+def needless_time(row: dict[str, Any]) -> bool:
+    """The question has no answer to give (ask back, or decline), and the visitor was given a time anyway."""
+    return row["expect"] != "answer" and bool(times_in(row["answer"]))
+
+
+def needless(runs: dict[str, list[dict[str, Any]]]) -> str:
+    counts = [f"`{name}`, {sum(map(needless_time, rows))} of {sum(row['expect'] != 'answer' for row in rows)}" for name, rows in runs.items()]
+    return f"A time given to a question that called for a question back or a refusal: {'; '.join(counts)}."
+
+
+def asked_directly(name: str) -> bool:
+    return name.removeprefix(spec()["raw_prefix"]).split("-")[0] in spec()["asked_directly"]
+
+
 def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
     lines = [BEGIN, "## Off-script questions. What the golden set missed", ""]
     if not runs:
@@ -170,6 +184,9 @@ def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
               "state, and the answer gave a time.", "",
               "The words are read by the fixed lists in `agent/config/answers.json`, the same for every run and set before the first one. "
               "They are strict: a clumsy refusal, or a question back that is not the last thing said, counts as not right.", ""]
+    if direct := [f"`{name}`" for name in runs if asked_directly(name)]:
+        lines += [f"Not through the site: {', '.join(direct)}. That version was never the live demo, so `eval/offscript_direct.py` put the "
+                  "same questions to the agent itself, in the environment `eval`.", ""]
     totals, groups = [], []
     for name, rows in runs.items():
         fails = Counter(row["failure"] for row in rows if not row["correct"])
@@ -183,7 +200,7 @@ def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
             part = [row for row in rows if row["group"] == group]
             cells.append(f"{sum(row['correct'] for row in part)}/{len(part)}")
         groups.append([group, *cells])
-    lines += ["", *table(["Right, by kind of question", *(f"`{name}`" for name in runs)], groups), *spans.render(runs, sentry)]
+    lines += ["", needless(runs), "", *table(["Right, by kind of question", *(f"`{name}`" for name in runs)], groups), *spans.render(runs, sentry)]
     return "\n".join([*lines, END])
 
 

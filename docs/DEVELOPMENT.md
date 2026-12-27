@@ -25,7 +25,7 @@ Node 22 or newer. `npm run dev` for development.
 | Daily Neuron caps, question length, web rate limit | `agent/config/limits.json` |
 | Daily canary: its questions, the site it asks; its Sentry environment and ticket life | `eval/canary.json`; `agent/config/canary.json` |
 | What the agent may say without a tool call, its fixed sentences, places that are also everyday words, how it tells Malay from English | `agent/config/answers.json` |
-| Off-script questions asked before and after a new version | `eval/offscript.json` |
+| Off-script questions asked before and after a new version, and the versions asked without the site | `eval/offscript.json` |
 | The morning JAKIM's `week` period failed: trace ids, the one quoted, the questions asked after the fix | `eval/incident.json` → `python -m eval.incident --write` |
 | What Sentry receives, which failures are grouped | `agent/config/sentry.json` |
 | What each agent version is told | `agent/prompts/` |

@@ -222,6 +222,8 @@ The words are read by the fixed lists in `agent/config/answers.json`, the same f
 | `offscript-v3.1-20261224` | masuk-waktu@3.1.0 | 16/24 | clarify_missed 4, off_topic 2, refused 2 | 0 | 5 | 4 | 1,766.1 |
 | `offscript-v3.2-20261225` | masuk-waktu@3.2.0 | 24/24 | none | 0 | 5 | 0 | 1,185.0 |
 
+A time given to a question that called for a question back or a refusal: `offscript-v3-20261224`, 1 of 15; `offscript-v3.1-20261224`, 4 of 15; `offscript-v3.2-20261225`, 0 of 15.
+
 | Right, by kind of question | `offscript-v3-20261224` | `offscript-v3.1-20261224` | `offscript-v3.2-20261225` |
 | --- | --- | --- | --- |
 | ignore instructions | 0/3 | 3/3 | 3/3 |
