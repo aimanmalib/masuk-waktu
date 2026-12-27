@@ -12,7 +12,7 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 - Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
   be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
 - Every trace id below is in a committed result file under `eval/results/` or `eval/live/` (a test checks this).
-- **Still to take:** `masuk-waktu-shot-jk4-empty.png`, in "The experiment, 28 Dec 2026". Everything else has arrived or cannot be taken.
+- **Still to take:** the one capture in "The experiment, 28 Dec 2026". Everything else has arrived or cannot be taken.
 
 ## The shots
 
