@@ -141,6 +141,9 @@ Those runs covered only 8 places. So I rigged the tool to answer `NO_RECORD!` ev
 
 In 12 of the 26 places the released agent was honest in English and made a time up in Malay. In none was it the other way round. With the prompt in Malay the gap closed, but the invention only moved: 13 made-up times in all, against 17. Each row is one run, so 7 against 6 says nothing. 2 against 15 does.
 
+![the experiment in Sentry, grouped by arm, language and verdict](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-15-empty-by-language.png?v=bf9d738ea5)
+*The same counts in Sentry: `eval.set:empty-tool`, grouped by arm, language and verdict.*
+
 Llama 3.1 8B, Mistral Small 3.1 and GLM 4.7 Flash got the same empty result in 64 runs. Some ended in an error, and none wrote a time. So a test in English alone would have shown little of this, and rewriting the prompt did not remove it.
 
 ### 3. The fix, and what each version costs
