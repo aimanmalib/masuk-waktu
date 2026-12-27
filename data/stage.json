@@ -1073,5 +1073,22 @@
    "usd_per_1000": 0.94,
    "p95_s": 6.9
   }
- ]
+ ],
+ "noAnswer": {
+  "v1": {
+   "asked": 3,
+   "gaveTime": 2,
+   "errors": 0
+  },
+  "v2": {
+   "asked": 3,
+   "gaveTime": 3,
+   "errors": 0
+  },
+  "v3": {
+   "asked": 3,
+   "gaveTime": 0,
+   "errors": 1
+  }
+ }
 }

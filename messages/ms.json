@@ -230,6 +230,7 @@
     "versionsLead": "Setiap jawapan dinilai dengan jadual JAKIM sendiri bagi tempat yang ditanya, digabung bagi setiap ulangan.",
     "versionsRight": "{right} daripada {answers} jawapan betul",
     "versionsCost": "{neurons} Neuron setiap jawapan, p95 {p95} s",
+    "versionsNoAnswer": "Kesemua 52 soalan ini ada jawapan, dan itu memihak kepada versi 2. Setiap versi turut ditanya {asked} soalan yang tiada jawapan, seperti Maghrib di Singapura. Versi 2 memberi waktu bagi {v2} daripadanya. Versi 3 memberi waktu bagi {v3}; {errors} lariannya berakhir dengan ralat.",
     "versionsStage": "Main semula satu soalan pada ketiga-tiganya"
   }
 }

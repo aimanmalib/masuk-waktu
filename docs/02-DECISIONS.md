@@ -1273,3 +1273,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Two statuses, side by side:** the tool span is `status ok` and JAKIM's reply inside it is `NO_RECORD!`. The step now prints both.
 - **"Made up", not "19 min late":** the rule is the one in `eval/unsourced.py`, so the page and the measurements cannot disagree.
 - **Undo:** `git revert`, or remove the two cases from the spec and run `python -m eval.export_stage`.
+
+## D81. The home page says what version 2's 100 % leaves out (28 Dec 2026)
+
+- **Why:** the results section shows version 3 at 98.1 % under version 2 at 100 %, with no reason to prefer version 3. The reason was only in the
+  write-up and in `docs/MEASUREMENTS.md`.
+- **Decision:** one paragraph under the three bars, in both languages. It counts the special questions that have no answer (a place outside
+  Malaysia, a district in two zones, no place at all): asked, given a time anyway, ended in an error. Version 3's error is said too.
+- **From the files:** `eval/export_stage.py` writes the counts to `data/stage.json` (`noAnswer`); the message holds placeholders. If the two
+  versions were not asked the same number of questions, the paragraph is not shown.
+- **Title on a phone:** a word with a hyphen no longer breaks at the hyphen. "prayer-time" is 272 px wide at the title's size and the narrowest
+  phone we test leaves 280 px.
+- **Undo:** `git revert`, then `python -m eval.export_stage`.

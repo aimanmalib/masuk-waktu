@@ -5,6 +5,21 @@ import { demo, en, expectFloor, fill, ms, probe, tokens, watch } from "./helpers
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 const early = minutes(probe.truth.time) - minutes(probe.answer.time);
 const hero = (page: Page) => page.getByTestId("horizon");
+// Hyphenated words of the title whose letters sit on more than one line.
+const brokenWords = (page: Page) =>
+  page.getByRole("heading", { level: 1 }).evaluate((h1) => {
+    const text = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    const broken: string[] = [];
+    for (let node = text.nextNode(); node; node = text.nextNode()) {
+      for (const word of (node.textContent ?? "").matchAll(/\S+-\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) broken.push(word[0]);
+      }
+    }
+    return broken;
+  });
 const ended = (page: Page) => hero(page).locator("[data-outcome=wrong]");
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
@@ -127,6 +142,7 @@ for (const width of [320, 360, 390]) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(copy.hero.title);
       await expect(ended(page)).toBeVisible();
       await expectFloor(page);
+      expect(await brokenWords(page), "a hyphenated word of the title is split over two lines").toEqual([]);
       expect(await overlaps(page)).toEqual([]);
     }
   });

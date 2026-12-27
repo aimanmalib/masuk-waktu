@@ -37,6 +37,8 @@ test("first screen: one sentence names the problem, one primary action, the reco
   const recordedRows = stage.table.filter((row: { pending?: boolean }) => !row.pending);
   await expect(versions.locator("ol > li")).toHaveCount(recordedRows.length);
   for (const row of recordedRows) await expect(versions.getByText(fill(en.home.versionsRight, { right: row.right, answers: row.answers }))).toBeVisible();
+  const { v2, v3 } = stage.noAnswer;
+  await expect(versions.getByTestId("no-answer")).toHaveText(fill(en.home.versionsNoAnswer, { asked: v2.asked, v2: v2.gaveTime, v3: v3.gaveTime, errors: v3.errors }));
   await expect(versions.getByRole("link", { name: en.home.versionsStage })).toHaveAttribute("href", "/stage");
   await expect(page.getByTestId("llama")).toHaveText(en.about.llama);
   await expect(page.getByTestId("limits").locator("li").first()).toHaveText(en.about.limits[demo.limits[0]]);

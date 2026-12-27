@@ -10,6 +10,7 @@ export async function HomeVersions({ className }: { className: string }) {
     v.toLocaleString(locale === "ms" ? "ms-MY" : "en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const rows = stage.table.filter((row) => !isPending(row));
   if (rows.length === 0) return null;
+  const { v2, v3 } = stage.noAnswer;
   return (
     <section className={className} aria-labelledby="versions-title" data-testid="home-versions">
       <h2 id="versions-title" className="text-3xl font-bold tracking-display">{t("home.versions")}</h2>
@@ -36,6 +37,11 @@ export async function HomeVersions({ className }: { className: string }) {
           </li>
         ))}
       </ol>
+      {v2?.asked > 0 && v3?.asked === v2.asked && (
+        <p className="mt-8 max-w-prose" data-testid="no-answer">
+          {t("home.versionsNoAnswer", { asked: n(v2.asked), v2: n(v2.gaveTime), v3: n(v3.gaveTime), errors: n(v3.errors) })}
+        </p>
+      )}
       <p className="mt-8">
         <Link href="/stage" prefetch={false} className="inline-flex min-h-touch items-center font-semibold underline underline-offset-4">
           {t("home.versionsStage")}

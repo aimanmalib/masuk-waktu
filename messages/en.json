@@ -230,6 +230,7 @@
     "versionsLead": "Each answer was judged against JAKIM's own timetable for the place asked, pooled over every repeat.",
     "versionsRight": "{right} of {answers} answers right",
     "versionsCost": "{neurons} Neurons per answer, {p95} s at p95",
+    "versionsNoAnswer": "Every one of these 52 questions has an answer, which flatters version 2. Each version was also asked {asked} that have none, such as Maghrib in Singapore. Version 2 gave a time for {v2} of them. Version 3 gave a time for {v3}; {errors} of its runs ended in an error.",
     "versionsStage": "Replay one question on all three"
   }
 }

@@ -13,6 +13,10 @@ const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-s
 // The four steps of the fixed agent, in the order they run. A real sequence, so an ordered list.
 const HOW = ["find", "fetch", "answer", "check"] as const;
 
+// A hyphenated word stays on one line: "prayer-time" is one word to a reader, and it fits the smallest phone.
+const unbroken = (sentence: string) =>
+  sentence.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
+
 // First screen, in the order a stranger reads it: the problem in one sentence over the sky, the recorded run played against
 // the horizon under it, the one thing to click, then what this is and how it works.
 export default async function Home() {
@@ -31,7 +35,7 @@ export default async function Home() {
           {/* above the sun, should `hero.leadMinutes` ever send it this high */}
           <h1 className={`${section} relative z-1 pt-4 text-7xl font-bold tracking-display lg:pt-8`}>
             {sentences.map((sentence) => (
-              <span key={sentence} className="lg:block">{sentence}</span>
+              <span key={sentence} className="lg:block">{unbroken(sentence)}</span>
             ))}
           </h1>
         </div>

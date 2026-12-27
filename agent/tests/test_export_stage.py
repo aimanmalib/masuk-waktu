@@ -125,3 +125,15 @@ def test_each_run_is_judged_against_jakim_on_its_own_day(tmp_path):
     assert second["truth"] == {"zone": "JHR02", "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
                                "time": "19:04", "date": "2026-12-18"}
     assert second["answerTime"] == second["truth"]["time"]
+
+
+def test_questions_without_an_answer_are_counted_apart_from_the_golden_set():
+    def special(run: str, version: str, expect: str, answer: str | None, failure: str):
+        return {**row(run, version), "set": "special", "expected": {"expect": expect}, "answer": answer, "failure": failure}
+
+    counted = export_stage.no_answer(runs(
+        special("a", "v2", "ask", "Isha is at 19:15.", "clarify_missed"), special("b", "v2", "answer", "It is 16:36.", "ok"),
+        row("c", "v2"), special("d", "v3", "decline", "I only cover Malaysia.", "ok"), special("e", "v3", "ask", None, "error"),
+    ))
+    assert counted["v2"] == {"asked": 1, "gaveTime": 1, "errors": 0}
+    assert counted["v3"] == {"asked": 2, "gaveTime": 0, "errors": 1}

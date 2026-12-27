@@ -64,7 +64,10 @@ export type TableRow =
       p95_s: number;
     };
 
-export const stage = raw as unknown as { cases: StageCase[]; table: TableRow[] };
+/** Per version, the special questions that have no answer: how many got a time anyway, how many runs ended in an error. */
+export type NoAnswer = Record<string, { asked: number; gaveTime: number; errors: number }>;
+
+export const stage = raw as unknown as { cases: StageCase[]; table: TableRow[]; noAnswer: NoAnswer };
 
 export const isPending = <T extends { pending?: boolean }>(row: T | Pending): row is Pending => row.pending === true;
 

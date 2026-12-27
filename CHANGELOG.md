@@ -3,6 +3,12 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## v1.0.12 (2026-12-28)
+
+- On a phone the home page title keeps "prayer-time" on one line. A test measures the title at 320, 360 and 390 px.
+- The home page says what the 100 % of version 2 leaves out: asked three questions that have no answer, it gave a time for all three. Version 3
+  gave none, and one of its runs ended in an error. `eval/export_stage.py` counts this from the committed runs.
+
 ## v1.0.11 (2026-12-28)
 
 - The stage has a second question, Maghrib in Langkawi, in English and in Malay. It replays the two traces the write-up quotes: JAKIM has no
