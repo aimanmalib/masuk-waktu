@@ -105,7 +105,8 @@ test("images: at most twelve, all from /post/, each already there or on the scre
 test("every trace named on a picture is named in full in the write-up, the version 3 one in the caption", () => {
   const { shots: cuts } = JSON.parse(read("design", "post-shots.json"));
   const labelled = Object.entries(cuts).flatMap(([name, shot]) =>
-    shot.panels.flatMap(({ label }) => [...(label ?? "").matchAll(/trace ([0-9a-f]{8})/g)].map((m) => [name, m[1], label])));
+    shot.panels.flatMap(({ label }) => [label ?? ""].flat().flatMap((words) =>
+      [...words.matchAll(/trace ([0-9a-f]{8})/g)].map((m) => [name, m[1], words]))));
   assert.ok(labelled.length > 0);
   for (const [name, start, label] of labelled) {
     assert.match(body, new RegExp(`\\b${start}[0-9a-f]{24}\\b`), `${name}: ${start}`);

@@ -1188,3 +1188,11 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Decision:** the write-up stays as it is until the third arm, `malay-reply`, has run. Then `--post` writes the table, the sentences and the
   second half of the title from the counts. With English above zero that half becomes "It made times up, mostly in Malay."
 - **Undo:** `git revert`; the result files stay, because they are only ever added to.
+
+## D74. The Langkawi pair is one picture, English left and Malay right (28 Dec 2026)
+
+- **Why:** the strongest finding of the write-up, one empty tool result and two different answers, stood only in text. `shot-03` shows half of it.
+- **Decision:** `shot-14` is cut from four captures of two traces. A panel in `design/post-shots.json` may now name one capture for each strip.
+  Each column shows the tool span's output and the last `chat` span's response, and nothing of the span tree.
+- **Order:** the picture goes live first (v1.0.9), and the write-up links to it only after its address answers with HTTP 200.
+- **Undo:** `git revert`; the write-up is complete without the picture.

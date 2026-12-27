@@ -93,6 +93,36 @@ def test_a_mark_outside_its_panel_is_refused():
         post_shots.mark_box(shot, post_shots.layout(CONFIG, shot)["places"], shot["marks"][0])
 
 
+PAIR = "masuk-waktu-shot-14-langkawi-pair.png"
+
+
+def test_a_pair_is_checked_against_the_rows_of_both_captures():
+    config = copy.deepcopy(CONFIG)
+    owner = "masuk-waktu-shot-02-tool-span.png"
+    for sources in ([owner, "other.png"], ["other.png", owner]):
+        config["shots"][PAIR]["panels"] = [{"source": sources, "strips": [[1080, 1200], [1080, 1200]], "y": [600, 620]}]
+        assert post_shots.exposed(config) == [f"{PAIR} panel 0"]
+
+
+def test_a_pair_needs_one_capture_for_each_strip():
+    with pytest.raises(ValueError):
+        post_shots.per_strip({"source": ["one.png"], "strips": [[0, 10], [0, 10]]}, "source")
+
+
+def test_a_mark_on_the_second_capture_lands_in_the_second_column():
+    shot = SHOTS[PAIR]
+    places = post_shots.layout(CONFIG, shot)["places"]
+    english, malay = (post_shots.mark_box(shot, places, mark) for mark in shot["marks"][:2])
+    assert english[0] < places[0]["lefts"][1] <= malay[0]
+    assert english[1] == malay[1]
+
+
+def test_the_pair_shows_only_the_side_panel():
+    """Left of it is the span tree, whose rows carry the model provider's address with an account number in it."""
+    for panel in SHOTS[PAIR]["panels"]:
+        assert all(left >= 1062 for left, _ in panel["strips"])
+
+
 def test_stamp_replaces_an_old_hash_and_leaves_other_addresses_alone():
     name = next(iter(SHOTS))
     base = f"https://example.org/post/{name}"

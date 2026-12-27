@@ -109,6 +109,10 @@ repository.
 `masuk-waktu-shot-11-v1-v3-zone.png` is not a new capture: it sets pieces of shots 01, 02 and `jg-v3-trace` under each other. Its
 caption names the version 3 trace it shows, `92593a6d…`, the one cited in the text above it.
 
+`masuk-waktu-shot-14-langkawi-pair.png` sets the four `jk2` captures next to each other: English on the left, Malay on the right, the tool
+span above and the last `chat` span below. Only Sentry's side panel is used, because the span tree shows the model provider's address. The
+English run called the tool three times and got the same reply each time; the picture shows the first call.
+
 `shot-02` skips the row `bearing`, which that trace recorded with raw HTML entities. Spans recorded since 25 Dec 2026 have the signs.
 
 ## What arrived (19 Dec 2026)

@@ -3,14 +3,15 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
-## Unreleased
+## v1.0.9 (2026-12-28)
 
+- New picture for the write-up, `masuk-waktu-shot-14-langkawi-pair.png`: the same question in English and in Malay, the same empty tool
+  result, and two different answers. `scripts/post_shots.py` can now set two captures side by side.
 - The write-up has a new second half to its title and a new finding: with the same empty tool result, version 1 said so in English and made up
   a time in 11 of 20 Malay runs. `eval/argument.py` writes the counts into `docs/MEASUREMENTS.md`, from the committed runs.
 - `eval/sentry_cost.py` compares the cost Sentry shows for the evaluation's model calls with Cloudflare's rates for the same tokens.
 - `eval/empty_tool.py` asked version 1 all 52 questions with a timetable that is always empty. As released it made up a time for 15 of 26 Malay
   questions and 2 of 26 English ones. With its prompt in Malay it was 6 and 7. The third arm, JAKIM's sentence in Malay, has not been run yet.
-- `docs/submission/SHOTS.md` lists four captures of the Langkawi pair, the same question in English and in Malay.
 
 ## v1.0.8 (2026-12-27)
 

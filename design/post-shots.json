@@ -1,5 +1,5 @@
 {
-  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `keep_out` lists rows that must never be published: they show the evaluation host's name. `left_out` lists rows the write-up's pictures skip: JAKIM's bearing with its raw HTML entities (shot 02), and the calls to the model provider, whose address holds an account number.",
+  "_note": "How the Sentry screenshots in public/post/ are cut from the full-size captures. Read by scripts/post_shots.py. Coordinates are pixels of the capture. `strips` are x ranges set side by side (a dashed line marks what was left out), `y` is the row range. `source` and `label` may be lists, one value for each strip: two captures side by side. `keep_out` lists rows that must never be published: they show the evaluation host's name. `left_out` lists rows the write-up's pictures skip: JAKIM's bearing with its raw HTML entities (shot 02), and the calls to the model provider, whose address holds an account number.",
   "column_px": 800,
   "min_text_px": 11,
   "max_width": 1000,
@@ -184,6 +184,23 @@
         { "panel": 0, "box": [1530, 64, 1588, 86] }
       ],
       "legend": ["the model call worked", "the tool call failed", "right day, right zone", "one issue, filed on the run"]
+    },
+    "masuk-waktu-shot-14-langkawi-pair.png": {
+      "scale": 1.148,
+      "panels": [
+        { "source": ["masuk-waktu-shot-jk2-en-tool.png", "masuk-waktu-shot-jk2-ms-tool.png"], "label": ["English, trace 3f8441ae", "Malay, trace 230c03ec"], "strips": [[1076, 1494], [1076, 1494]], "y": [282, 326] },
+        { "source": ["masuk-waktu-shot-jk2-en-tool.png", "masuk-waktu-shot-jk2-ms-tool.png"], "strips": [[1076, 1494], [1076, 1494]], "y": [398, 424] },
+        { "source": ["masuk-waktu-shot-jk2-en-tool.png", "masuk-waktu-shot-jk2-ms-tool.png"], "strips": [[1076, 1494], [1076, 1494]], "y": [560, 768] },
+        { "source": ["masuk-waktu-shot-jk2-en-chat.png", "masuk-waktu-shot-jk2-ms-chat.png"], "strips": [[1076, 1494], [1076, 1494]], "y": [282, 326] },
+        { "source": ["masuk-waktu-shot-jk2-en-chat.png", "masuk-waktu-shot-jk2-ms-chat.png"], "strips": [[1076, 1494], [1076, 1494]], "y": [572, 632] }
+      ],
+      "marks": [
+        { "panel": 2, "strip": 0, "box": [1188, 714, 1284, 731] },
+        { "panel": 2, "strip": 1, "box": [1188, 714, 1284, 731] },
+        { "panel": 4, "strip": 0, "box": [1096, 608, 1484, 628], "badge": "left" },
+        { "panel": 4, "strip": 1, "box": [1096, 608, 1431, 628], "badge": "left" }
+      ],
+      "legend": ["no record", "the same", "so it says there is no time", "but it writes a time: 19:30"]
     }
   }
 }

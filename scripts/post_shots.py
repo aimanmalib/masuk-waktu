@@ -26,14 +26,24 @@ def load() -> dict[str, Any]:
     return json.loads((ROOT / "design" / "post-shots.json").read_text(encoding="utf-8"))
 
 
+def per_strip(panel: dict[str, Any], key: str, default: str = "") -> list[str]:
+    """`source` and `label` hold one value for the panel, or a list with one for each strip (two captures side by side)."""
+    value = panel.get(key, default)
+    if isinstance(value, str):
+        return [value] * len(panel["strips"])
+    if len(value) != len(panel["strips"]):
+        raise ValueError(f"{key} has {len(value)} values for {len(panel['strips'])} strips")
+    return value
+
+
 def exposed(config: dict[str, Any]) -> list[str]:
     """Panels that would publish a row on the keep-out list, or one left out as unreadable."""
     found = []
     for name, shot in config["shots"].items():
         for index, panel in enumerate(shot["panels"]):
             top, bottom = panel["y"]
-            source = panel.get("source", name)
-            rows = config["keep_out"].get(source, []) + config["left_out"].get(source, [])
+            rows = [row for source in set(per_strip(panel, "source", name))
+                    for row in config["keep_out"].get(source, []) + config["left_out"].get(source, [])]
             if any(top < end and start < bottom for start, end in rows):
                 found.append(f"{name} panel {index}")
     return found
@@ -62,12 +72,12 @@ def text_px(config: dict[str, Any], shot: dict[str, Any]) -> float:
 
 
 def mark_box(shot: dict[str, Any], places: list[dict[str, Any]], mark: dict[str, Any]) -> tuple[float, ...]:
-    """The mark's box on the canvas. It must sit inside one strip of its panel."""
+    """The mark's box on the canvas. It must sit inside one strip of its panel; `strip` says which when two captures share x."""
     panel, place = shot["panels"][mark["panel"]], places[mark["panel"]]
     x0, y0, x1, y1 = mark["box"]
     top, bottom = panel["y"]
-    for (left, right), at in zip(panel["strips"], place["lefts"]):
-        if left <= x0 and x1 <= right and top <= y0 and y1 <= bottom:
+    for number, ((left, right), at) in enumerate(zip(panel["strips"], place["lefts"])):
+        if mark.get("strip", number) == number and left <= x0 and x1 <= right and top <= y0 and y1 <= bottom:
             s = shot["scale"]
             return at + (x0 - left) * s, place["top"] + (y0 - top) * s, at + (x1 - left) * s, place["top"] + (y1 - top) * s
     raise ValueError(f"mark {mark['box']} is outside panel {mark['panel']}")
@@ -107,22 +117,26 @@ def cut(captures: Path) -> None:
             draw.text((x, y), str(number), font=font(15, 800), fill="white", anchor="mm")
 
         for index, (panel, place) in enumerate(zip(shot["panels"], plan["places"])):
-            source = Image.open(captures / panel.get("source", name)).convert("RGB")
+            sources = per_strip(panel, "source", name)
+            paired = isinstance(panel.get("source"), list)
             (y0, y1), top = panel["y"], place["top"]
             tall = round((y1 - y0) * shot["scale"])
             for number, ((x0, x1), left) in enumerate(zip(panel["strips"], place["lefts"])):
+                source = Image.open(captures / sources[number]).convert("RGB")
                 piece = source.crop((x0, y0, x1, y1)).resize((round((x1 - x0) * shot["scale"]), tall), Image.LANCZOS)
                 canvas.paste(piece, (left, top))
                 if number:
                     x = left - config["seam"] // 2
                     for y in range(top, top + tall, 8):
-                        draw.line((x, y, x, min(y + 4, top + tall)), fill=accent)
+                        draw.line((x, y, x, min(y + 4, top + tall)), fill=rule if paired else accent)
             if index:
                 y = top - (LABEL_ROW if "label" in panel else 0) - config["panel_gap"] // 2
                 for x in range(0, width, 8):
                     draw.line((x, y, x + 4, y), fill=ink if "label" in panel else rule)
             if "label" in panel:
-                draw.text((config["pad"], top - LABEL_ROW / 2), panel["label"], font=font(17, 700), fill=ink, anchor="lm")
+                labels = per_strip(panel, "label") if isinstance(panel["label"], list) else [panel["label"]]
+                for words, left in zip(labels, place["lefts"]):
+                    draw.text((left, top - LABEL_ROW / 2), words, font=font(17, 700), fill=ink, anchor="lm")
 
         for number, mark in enumerate(shot["marks"], 1):
             x0, y0, x1, y1 = mark_box(shot, plan["places"], mark)
