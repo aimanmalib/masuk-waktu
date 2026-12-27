@@ -1106,3 +1106,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   day cannot be promoted without the text.
 - **Public issue page:** read again the same day without a login: still open, with no account number, host name, breadcrumbs or e-mail.
 - **Undo:** `git revert`. The kept day stays; results are never removed.
+
+## D67. Sentry's free plan takes the feedback too; the buttons and the sentence stay (27 Dec 2026)
+
+- **Plan:** Sentry's API says the organisation is off its trial (`onTrialPlan` false, last trial end 2026-12-27). D65 left this check open.
+- **The click again:** at 00:36 UTC, on the live `/try` (v1.0.7, WebKit, iPhone 13 size), "When is Maghrib in Johor Bahru today?" got 19:08 for
+  JHR02 on trace `77a308ab70ca4aa7a1a304060ebde152`. "The time is wrong" was pressed, with the same note that this is our own test.
+- **In Sentry:** the API returns feedback `9aa05fdda4004dc0812ec25c35d7e76a` on the same trace, release `masuk-waktu@3.2.0`, environment `demo`.
+  Sentry's usage statistics for that hour count one feedback accepted, none refused, and the spans accepted. User ID, name, username,
+  e-mail and IP address are empty.
+- **The rest of what the write-up shows:** the dashboard still has its five widgets and their queries return data; the public issue page opens
+  without a login, with no account number, host name, breadcrumbs or e-mail. The one alert (6527581) is on, and it went off for this feedback.
+- **So:** `enabled` stays `true` in `agent/config/feedback.json`, and the write-up does not change.
+- **Undo:** as in D65.
