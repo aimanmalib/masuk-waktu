@@ -1129,3 +1129,13 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **No new number:** every figure in the list was already in the write-up and is in `docs/MEASUREMENTS.md`.
 - **Length:** the test's limit of 1,900 words stays.
 - **Undo:** `git revert`.
+
+## D69. The canary's fifth day; Sentry does price these model calls, so no sentence says otherwise (27 Dec 2026)
+
+- **Canary:** the run of 27 Dec, 12 of 12 on `masuk-waktu@3.2.0`, is kept in `eval/canary/`. The write-up now says "In five days and four
+  releases it got 59 of 60" and "Since the fix: 36 of 36". Both come from the generated section, and the test of D66 ties them to it.
+- **Cost, measured first:** a sentence was drafted for the write-up saying that Sentry's spans carry no cost for these Workers AI models. Read
+  through Sentry's API, 386 of the 405 `gen_ai.chat` spans of release 3.2.0 do have `gen_ai.cost.total_tokens`. Of the newest 20, 17 have it and
+  the other three count zero input tokens. The sentence would be false and is not in the write-up.
+- **The dollar column stays** as it is: Neurons at the Workers Paid rate, worked out by `eval/score.py`.
+- **Undo:** `git revert`. The kept day stays; results are never removed.

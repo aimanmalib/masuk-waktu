@@ -7,8 +7,8 @@ releases and are described in the [README](README.md#how-it-works).
 
 - The write-up opens with the wrong answer and a four-line summary, before "What I Built", and has a one-line description for link previews.
 - The write-up and the README link to the new film (90 seconds, real Sentry screens and one unedited take of the live demo).
-- The write-up links to Sentry's public page for the `AnsweredWithoutTool` issue, and counts four days of the canary: 47 of 48,
-  24 of 24 of them since JAKIM's weekly timetable failed.
+- The write-up links to Sentry's public page for the `AnsweredWithoutTool` issue, and counts five days of the canary: 59 of 60,
+  36 of 36 of them since JAKIM's weekly timetable failed.
 - The write-up says in one sentence that "The time is wrong" reaches Sentry on the answer's trace, and that the records so far are our tests.
 
 ## v1.0.7 (2026-12-25)
