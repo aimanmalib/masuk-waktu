@@ -35,6 +35,18 @@ test("every voice line is timed in the film and written in VIDEO-SCRIPT.md", () 
   }
 });
 
+// "Many of yesterday's right answers are wrong today": the expected times of two mornings in a row, from the committed runs.
+test("from one canary morning to the next, at least a third of the expected times change", () => {
+  const expected = (day) => new Map(read("eval", "canary", `canary-${day.replaceAll("-", "")}.jsonl`).trim().split("\n")
+    .map((l) => JSON.parse(l)).map((r) => [r.case, r.expected.time]));
+  const days = film.angka.canary.map(expected);
+  assert.ok(days.length > 1);
+  for (let i = 1; i < days.length; i++) {
+    const changed = [...days[i]].filter(([k, t]) => days[i - 1].has(k) && days[i - 1].get(k) !== t).length;
+    assert.ok(changed * 3 >= days[i].size, `${film.angka.canary[i]}: only ${changed} of ${days[i].size} changed`);
+  }
+});
+
 test("table() reads a markdown table by its first header and a column it must have", async () => {
   const { table } = await import("../video/facts.mjs");
   const md = "x\n| Version | Model | Answers |\n| --- | --- | --- |\n| v1 | 70b | 156 |\n\nafter";

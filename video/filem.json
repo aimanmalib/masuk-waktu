@@ -7,40 +7,44 @@
  },
  "suara": [
   {
+   "id": "open",
+   "mula": 0.3
+  },
+  {
    "id": "hook",
-   "mula": 0.4
+   "mula": 9.5
   },
   {
    "id": "trace",
-   "mula": 8.2
+   "mula": 17.3
   },
   {
    "id": "zone",
-   "mula": 14.8
+   "mula": 21.1
   },
   {
    "id": "golden",
-   "mula": 25.6
+   "mula": 29.9
   },
   {
    "id": "fix",
-   "mula": 37.4
+   "mula": 41.3
   },
   {
    "id": "check",
-   "mula": 45
+   "mula": 48.6
   },
   {
    "id": "versions",
-   "mula": 54.2
+   "mula": 57.5
   },
   {
-   "id": "pulled",
-   "mula": 68.6
+   "id": "canary",
+   "mula": 71.2
   },
   {
    "id": "live",
-   "mula": 78.4
+   "mula": 79
   },
   {
    "id": "close",
@@ -55,27 +59,16 @@
    "v2",
    "v3"
   ],
-  "pulled": [
-   [
-    "v1",
-    "70b"
-   ],
-   [
-    "v2",
-    "70b"
-   ],
-   [
-    "v3",
-    "70b"
-   ],
-   [
-    "v3",
-    "8b"
-   ]
-  ],
   "stage_case": "jb-maghrib-en",
   "stage_version": "v3",
-  "live_lead_s": 0.5
+  "live_lead_s": 0.5,
+  "canary": [
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27"
+  ]
  },
  "teks": {
   "url": "masuk-waktu.sasateguh.com",
@@ -87,18 +80,6 @@
   "g_pct": "21.8 %",
   "g_wrong": "82",
   "g_invalid": "40",
-  "r1_model": "70b",
-  "r1_traces": "156/156",
-  "r1_in": "946 / 946",
-  "r2_model": "70b",
-  "r2_traces": "52/52",
-  "r2_in": "3,858 / 3,858",
-  "r3_model": "70b",
-  "r3_traces": "52/52",
-  "r3_in": "2,418 / 2,418",
-  "r4_model": "8b",
-  "r4_traces": "156/156",
-  "r4_in": "2,410 / 2,410",
   "v1_right": "34",
   "v1_answers": "156",
   "v1_pct": "21.8 %",
@@ -111,12 +92,23 @@
   "v3_answers": "52",
   "v3_pct": "98.1 %",
   "v3_tokens": "2,494",
-  "r1_version": "v1",
-  "r2_version": "v2",
-  "r3_version": "v3",
-  "r4_version": "v3",
   "stage_trace": "92593a6d5c2b408abd5ad30b4f7736b6",
   "stage_zone": "JHR02",
-  "live_from": "4.47"
+  "live_from": "4.47",
+  "c1_day": "23 Dec",
+  "c1_release": "3.0.0",
+  "c1_right": "11/12",
+  "c2_day": "24 Dec",
+  "c2_release": "3.1.0",
+  "c2_right": "12/12",
+  "c3_day": "25 Dec",
+  "c3_release": "3.1.1",
+  "c3_right": "12/12",
+  "c4_day": "26 Dec",
+  "c4_release": "3.2.0",
+  "c4_right": "12/12",
+  "c5_day": "27 Dec",
+  "c5_release": "3.2.0",
+  "c5_right": "12/12"
  }
 }

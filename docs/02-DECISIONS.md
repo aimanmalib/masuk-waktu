@@ -1248,3 +1248,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **No new Sentry alert:** version 3 already applies a stricter form of the rule while it runs (`GroundingFailed`).
 - **In the write-up:** the sentence on the first run's missing tool spans moved to `docs/MEASUREMENTS.md`, to stay inside the length limit.
 - **Undo:** `git revert`.
+
+## D79. The demo film opens on the two Langkawi traces (28 Dec 2026)
+
+- **Why:** the write-up's title is about Malay, and the film never showed it. Its first picture was an older home page, and the tool span
+  showed JAKIM's bearing as raw HTML entities.
+- **Decision:** the film opens on version 1's two Langkawi traces side by side: the same `NO_RECORD!`, "not available" in English, 19:30 in
+  Malay. Johor Bahru follows on the current home page. The entity row is cut (`video/cuts.json`). The scene on tokens read back from Sentry
+  makes room for the daily canary; those rows are still in `docs/MEASUREMENTS.md`.
+- **One word differs from the plan:** "Many of yesterday's right answers are wrong today", not all of them. Between two canary mornings, 6 of
+  the 12 expected times change, on each of the four pairs of days. A test keeps the claim to at least a third.
+- **The canary card names its five mornings** (`video/filem.json` `angka.canary`), so a sixth morning does not make the film out of date.
+- **Not linked yet:** the write-up and the README keep the uploaded film until the new one is on YouTube. `docs/submission/YOUTUBE.md` lists both.
+- **Undo:** `git revert`; the linked film is not touched.

@@ -4,8 +4,13 @@
  "gap": 14,
  "cuts": {
   "sentry-trace": { "from": "masuk-waktu-shot-01-v1-green-trace.png", "x": [264, 1600], "y": [[49, 980]] },
-  "sentry-span": { "from": "masuk-waktu-shot-02-tool-span.png", "x": [1076, 1580], "y": [[276, 456], [719, 742], [897, 940], [1094, 1377], [1503, 1568]] },
+  "sentry-span": { "from": "masuk-waktu-shot-02-tool-span.png", "x": [1076, 1580], "y": [[276, 456], [719, 742], [897, 940], [1094, 1207], [1239, 1377], [1503, 1568]] },
   "sentry-explore": { "from": "masuk-waktu-shot-12-explore-failures.png", "x": [264, 1600], "y": [[49, 1100]] },
-  "sentry-dashboard": { "from": "masuk-waktu-shot-09-dashboard.png", "x": [264, 1600], "y": [[104, 800]] }
+  "sentry-dashboard": { "from": "masuk-waktu-shot-09-dashboard.png", "x": [264, 1600], "y": [[104, 800]] },
+  "sentry-pair-en-tool": { "from": "masuk-waktu-shot-jk2-en-tool.png", "x": [1076, 1580], "y": [[282, 326], [398, 424], [560, 770]] },
+  "sentry-pair-ms-tool": { "from": "masuk-waktu-shot-jk2-ms-tool.png", "x": [1076, 1580], "y": [[282, 326], [398, 424], [560, 770]] },
+  "sentry-pair-en-chat": { "from": "masuk-waktu-shot-jk2-en-chat.png", "x": [1076, 1580], "y": [[282, 326], [572, 634]] },
+  "sentry-pair-ms-chat": { "from": "masuk-waktu-shot-jk2-ms-chat.png", "x": [1076, 1580], "y": [[282, 326], [572, 634]] },
+  "sentry-canary": { "from": "masuk-waktu-shot-jg-dashboard.png", "x": [940, 1584], "y": [[599, 855]] }
  }
 }

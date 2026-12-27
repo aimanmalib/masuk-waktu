@@ -130,7 +130,7 @@ The English question went out four seconds later, and its tool spans say the sam
 
 Version 1 got no record in 40 runs, 20 in each language. In English it said so 20 times out of 20. In Malay it gave a time in 11 of 20, all of them wrong, by 2 to 27 minutes.
 
-Those 40 traces hold 444 spans, and Sentry marks every one `ok`. What gives them away is an attribute I put on the tool span myself: filter on `jakim.status:"NO_RECORD!"`, then group by `eval.lang`.
+Those 40 traces hold 444 spans, and Sentry marks every one `ok`. What gives 27 of them away is an attribute I put on the tool span myself: filter on `jakim.status:"NO_RECORD!"`, then group by `eval.lang`.
 
 Catching these takes no answer key: `python -m eval.unsourced` lists every time given without a timetable. It finds these 11, and none in versions 2 and 3.
 
@@ -194,9 +194,9 @@ The agent asked for the right zone and the right date. JAKIM's `week` timetable 
 
 The next release reads JAKIM's month first and tries `week` last. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
 
-**A daily canary.** Yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions again. It got 59 of 60 right over five days and four releases. The one miss was the demo's own daily spending cap.
+**A daily canary.** Many of yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions. It got 59 of 60 right over five days and four releases. The one miss was the demo's own daily spending cap.
 
-My canary had stopped too: it took its answer key from the same `week` timetable that was failing. Since the fix: 36 of 36.
+My canary had stopped too: its answer key came from the same `week` timetable that was failing. Since the fix: 36 of 36.
 
 ### What I would copy into the next agent
 
