@@ -1285,3 +1285,10 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Title on a phone:** a word with a hyphen no longer breaks at the hyphen. "prayer-time" is 272 px wide at the title's size and the narrowest
   phone we test leaves 280 px.
 - **Undo:** `git revert`, then `python -m eval.export_stage`.
+
+## D82. The write-up and the README link the film that opens on Langkawi (28 Dec 2026)
+
+- **Why:** the film of D79 is on YouTube now, so the first thing a reader sees in it is the finding the title names.
+- **Decision:** the new address in `docs/submission/POST.md`, `README.md` and `docs/submission/YOUTUBE.md`. The upload was made from the file whose
+  hash is in `video/JANA.json`; a test ties the three files and the hash together. The hosted demo does not link the film, so nothing is deployed.
+- **Undo:** `git revert`; the earlier film is still at its old address.

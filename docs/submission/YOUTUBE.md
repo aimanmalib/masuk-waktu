@@ -2,12 +2,9 @@
 
 The file is `video/demo.mp4` (90 seconds, 1920 × 1080). Its hash and loudness are in `video/JANA.json`.
 
-The film linked now: https://youtu.be/lSMxflsQs68, uploaded 25 Dec 2026 from the file with sha256
-`a3661121e5935ca858a222bd0465e328e85282fe3841ac091a036c52c6d9453f`. The write-up and the README link to this one. The earlier film stays
-at its old address, and nothing links to it.
-
-To upload: the film of 28 Dec 2026, sha256 `095136a7fbfc29620e1e1e72b2a077dbfe0dce14c78f510e0d2d780b094c494d`.
-It opens on the two Langkawi traces (D79). The write-up and the README link to it once it has an address; until then they keep the film above.
+The film linked now: https://youtu.be/w8xq5ix_UJA, uploaded 28 Dec 2026 from the file with sha256
+`095136a7fbfc29620e1e1e72b2a077dbfe0dce14c78f510e0d2d780b094c494d`. It opens on the two Langkawi traces (D79). The write-up and the README
+link to this one. The two earlier films stay at their old addresses, and nothing links to them.
 
 | Field | Value |
 | --- | --- |

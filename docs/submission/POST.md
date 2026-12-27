@@ -40,7 +40,7 @@ The agent is Pydantic AI with Llama 3.3 70B on Cloudflare Workers AI. I built th
 
 Live, no account needed: https://masuk-waktu.sasateguh.com. Every answer shows its Sentry trace ID and the steps behind it. The live agent is version 3.2.
 
-{% youtube lSMxflsQs68 %}
+{% youtube w8xq5ix_UJA %}
 
 Three things to try on the [Ask page](https://masuk-waktu.sasateguh.com/try):
 
