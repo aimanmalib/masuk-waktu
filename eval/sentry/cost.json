@@ -1,0 +1,33 @@
+{
+ "window": {
+  "environment": "eval",
+  "start": "2026-12-16T00:00:00",
+  "end": "2026-12-27T00:00:00"
+ },
+ "models": {
+  "70b": {
+   "calls": 1087,
+   "tokens_in": 929266,
+   "tokens_out": 27925,
+   "sentry_usd": 0.33519
+  },
+  "8b": {
+   "calls": 690,
+   "tokens_in": 549757,
+   "tokens_out": 19736,
+   "sentry_usd": null
+  },
+  "glm": {
+   "calls": 202,
+   "tokens_in": 166579,
+   "tokens_out": 26529,
+   "sentry_usd": 0.02069
+  },
+  "mistral": {
+   "calls": 104,
+   "tokens_in": 36310,
+   "tokens_out": 2788,
+   "sentry_usd": 0.014292
+  }
+ }
+}

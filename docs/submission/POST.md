@@ -1,7 +1,7 @@
 ---
-title: My prayer-time agent was five minutes early. The answer key expires every midnight.
+title: My prayer-time agent was five minutes early. It only made times up in Malay.
 published: false
-description: I asked my agent what time Maghrib was in Johor Bahru. It said 18:58. JAKIM said 19:03. Every span in Sentry was green.
+description: Every span was green and the prayer time was wrong. The same empty tool result got an honest answer in English and an invented time in Malay.
 tags: devchallenge, sentrychallenge, ai, python
 cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=1d1e3194f5
 ai_disclosure_level: fully_autonomous
@@ -9,50 +9,55 @@ ai_disclosure_level: fully_autonomous
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
 
-I asked my agent what time Maghrib was in Johor Bahru. It said 18:58. JAKIM's time that day was 19:03. Every span in the Sentry trace was green.
+I asked my agent what time Maghrib, the sunset prayer, was in Johor Bahru. It said 18:58. The official time that day was 19:03. Every span in the Sentry trace was green.
 
-**The short version:**
+The mistake was inside the tool span. The model had asked for the timetable of two islands off the coast.
 
-- Version 1 was right on 34 of 156 runs. In 82 of the misses it had picked a real zone code for the wrong place, so the tool call succeeded.
-- Version 3 stops the model from picking. Code looks the zone up, and it was right on 51 of 52.
-- My answer key is JAKIM's timetable for that day, so it expires at midnight. A canary asks the live demo 12 questions every morning.
-- On 25 December JAKIM's weekly timetable started returning HTTP `500`. One trace showed the model had asked for the right zone and date, and my alert fired 11 seconds after the first event.
+Then I found a stranger one. I had asked for Maghrib in Langkawi three times in each language. Every time the model guessed a zone code that does not exist, and the tool came back empty. This is what the agent told me:
+
+| |In English|In Malay|
+|---|---|---|
+|First run|"not available"|"19:32"|
+|Second run|"not available"|"19:30"|
+|Third run|"not available"|"19:37"|
+
+The official time was 19:11. All six traces are green from top to bottom.
 
 ## What I Built
 
-Masuk Waktu (Malay for "the prayer time has begun") answers one kind of question for places in Malaysia, in Malay or English: "Pukul berapa Maghrib di Johor Bahru hari ini?" What time is the sunset prayer in Johor Bahru today? It uses JAKIM's public e-Solat data, runs on Pydantic AI with Llama models on Cloudflare Workers AI, and sends every run to Sentry.
+Masuk Waktu (Malay for "the prayer time has begun") answers one kind of question, in Malay or English: what time is this prayer in this town, today or tomorrow?
 
-It is for people here who would rather ask than open a timetable. They plan the sunset prayer, and in Ramadan the meal that breaks the fast, around that minute. An answer that is five minutes early is wrong, and nobody finds out from an error page.
+The times come from JAKIM, Malaysia's federal Department of Islamic Development, which publishes a timetable for each of 60 zones. People here plan the sunset prayer around that minute, and in Ramadan the meal that breaks the fast.
 
-I built three versions, each a Sentry release, and scored all three on the same 52 questions against an answer key read from JAKIM's own timetable for that day.
+The agent is Pydantic AI with Llama 3.3 70B on Cloudflare Workers AI. I built three versions, each a Sentry release, and gave them the same 52 questions: 26 places, asked in Malay and in English, checked against JAKIM's timetable for that day.
 
 ![the stage: version 1 says Maghrib 18:58, five minutes before JAKIM's 19:03; versions 2 and 3 match JAKIM](https://masuk-waktu.sasateguh.com/post/hero-stage.png?v=62ae7693e2)
 
 ## Demo
 
-Live: https://masuk-waktu.sasateguh.com (no account; the live agent is version 3.2). Every answer shows its Sentry trace ID and the steps behind it.
+Live, no account needed: https://masuk-waktu.sasateguh.com. Every answer shows its Sentry trace ID and the steps behind it. The live agent is version 3.2.
 
 {% youtube lSMxflsQs68 %}
 
 Three things to try on the [Ask page](https://masuk-waktu.sasateguh.com/try):
 
 - `Pukul berapa Maghrib di Johor Bahru hari ini?`
-- `When is Subuh in Kuching today?`
 - then, in the same box, `And tomorrow?` (it keeps the zone it found)
+- `What time is Fajr in Sarawak tomorrow?` (a state has many zones, so it asks back)
 
-Then press Play on [the stage](https://masuk-waktu.sasateguh.com/stage): one recorded question goes to all three versions side by side.
+[The stage](https://masuk-waktu.sasateguh.com/stage) plays one recorded question through all three versions side by side.
 
 ## Code
 
 [aimanmalib/masuk-waktu](https://github.com/aimanmalib/masuk-waktu)
 
-The agent is `agent/` (FastAPI around a Pydantic AI agent), the evaluator is `eval/`, and the web app is `app/` (Next.js). Every number here comes from `docs/MEASUREMENTS.md`, written by a script from the committed result files.
+The agent is in `agent/`, the evaluator in `eval/`, the web app in `app/`. Every number here is in `docs/MEASUREMENTS.md`, written by a script from the committed result files.
 
 ## How I Traced My Agent with Sentry
 
-Malaysia has 60 prayer-time zones. A question names a town; JAKIM's API wants a zone code such as `JHR02`. Version 1 gives the model one tool, `get_prayer_times(zone, period)`, and lets it pick the code.
+People type a town. JAKIM's API wants a zone code such as `JHR02`. Version 1 has one tool, `get_prayer_times(zone, period)`, and the model fills in the code.
 
-One release per agent version, prompts and answers on, visitor data off. Condensed from `agent/masuk_waktu/observability.py` and `eval/run.py`:
+The Pydantic AI integration gives me the agent, model and tool spans with their token counts. I add what it cannot know: the version, the language of the question, the zone it should have used and, after scoring, the verdict. Condensed from `agent/masuk_waktu/observability.py` and `eval/run.py`:
 
 ```python
 sentry_sdk.init(
@@ -67,8 +72,8 @@ sentry_sdk.init(
 )
 
 with sentry_sdk.start_span(name=f"answer_question {version}") as span:
-    scope.set_tags({"agent.version": version, "model.alias": alias,
-                    "eval.case": case_id, "expected.zone": zone})
+    scope.set_tags({"agent.version": version, "eval.case": case_id,
+                    "eval.lang": lang, "expected.zone": zone})
     sentry_sdk.ai.set_conversation_id(conversation_id)
     result = await agent.run(question, deps=deps)
     scope.set_tags({"eval.correct": correct, "eval.failure": failure})
@@ -77,94 +82,88 @@ with sentry_sdk.start_span(name=f"answer_question {version}") as span:
 One question gives this tree:
 
 ```
-answer_question v1                 tags: agent.version, model.alias, eval.case, eval.correct
+answer_question v1                 tags: agent.version, eval.case, eval.lang, eval.correct
 └─ invoke_agent masuk-waktu-v1     gen_ai.request.model, gen_ai.conversation.id
    ├─ chat                         gen_ai.usage.input_tokens / output_tokens, the tool call
-   ├─ execute_tool get_prayer_times  arguments {"zone": ...}, zone.code, jakim.status, jakim.payload_bytes
+   ├─ execute_tool get_prayer_times  arguments {"zone": ...}, jakim.status, jakim.payload_bytes
    └─ chat                         the answer text
 ```
 
-The integration gives me the inner spans and token counts. I add the version, the model, the golden case and, after scoring, the verdict. That tag turns "did it crash?" into "was it correct?".
+The verdict turns "did it crash?" into "was it right?".
 
 ![wrong answers by release and eval.failure](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-12-explore-failures.png?v=7a9ae72c99)
-*Wrong answers in every evaluation run, harness trials included, so the counts are larger than in the table below.*
-
-Two things went wrong in the harness first, and the traces showed both:
-
-- **No tool span at all.** My evaluator created the `Agent` before calling `sentry_sdk.init`, so the integration never hooked it.
-- **Every tool answer failed.** Pydantic AI sends a tool-call turn with `content: null`, which Workers AI rejects with HTTP `400`. A small subclass sends an empty string instead.
-
-Read back through the Sentry API, every golden-set trace is there, with the same token counts as my result files.
+*Wrong answers by release, trial runs included, so the counts are larger than in the table below.*
 
 ## What the Traces Showed
 
-### 1. How the agent performs
+### 1. Green spans, wrong place
 
-52 questions: 26 places in Malay and English, rotating prayers, a third of them about tomorrow. A case is right when the answer gives JAKIM's time for the prayer and day asked, and the last tool call was for the expected zone.
-
-|Version|Model|Right|Wrong place (real code)|No such zone|Median tokens per answer|Neurons per right answer|USD per 1,000 right answers|p95 seconds|
-|---|---|---|---|---|---|---|---|---|
-|v1|Llama 3.3 70B (3 repeats)|34/156 (21.8 %)|82|40|992|205.8|$2.26|10.1|
-|v1|Llama 3.1 8B|6/52|18|22|992|112.2|$1.23|6.2|
-|v1|Mistral Small 3.1|12/52|19|21|800|108.2|$1.19|2.7|
-|v1|GLM 4.7 Flash|9/52|17|4|1,819|209.1|$2.30|26.1|
-|v2|Llama 3.3 70B|52/52 (100.0 %)|0|0|3,912|119.6|$1.32|5.5|
-|v3|Llama 3.3 70B|51/52 (98.1 %)|0|0|2,494|87.0|$0.96|6.9|
-|v3|Llama 3.1 8B (3 repeats)|123/156 (78.8 %)|0|0|2,478|15.2|$0.17|2.1|
-
-USD is the Workers Paid rate of $0.011 per 1,000 Neurons. Through the public site, 20 of 20 golden-set questions were right on phone and laptop, p95 8.5 s and 4.0 s (my target was 8 s).
-
-### 2. What went wrong
-
-"What time is Maghrib in Johor Bahru today?" Version 1 on Llama 3.3 70B, trace `d4781b7b3e384905bab859901ad00dde`:
+"What time is Maghrib in Johor Bahru today?" Version 1, trace `d4781b7b3e384905bab859901ad00dde`:
 
 1. The first `chat` span asks for `get_prayer_times` with `{"zone": "JHR01", "period": "today"}`.
 2. The `execute_tool` span is green. JAKIM answered `OK!` with HTTP `200`.
 3. The second `chat` span writes "Maghrib is at 18:58 in Johor Bahru today."
 
 ![the execute_tool span with zone JHR01](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-02-tool-span.png?v=b3cb4a9d6e)
-*Its tool span.*
+*Nothing here is red. The mistake is the value of `zone`.*
 
-JHR01 is Pulau Aur and Pulau Pemanggil, two islands off the east coast. Johor Bahru is JHR02, where Maghrib that day was 19:03. Nothing was red. You had to compare the tool call's argument with the place in the question.
+JHR01 is Pulau Aur and Pulau Pemanggil, two islands. Johor Bahru is JHR02. When I asked about Pulau Aur, the model sent JHR02.
 
-It was not one model: 4 of 4 got this question wrong. Two picked real zones for other places; Mistral Small 3.1 and GLM 4.7 Flash invented codes (`JB01`, `JOH01`).
+So I read that one argument across all 156 runs of version 1. In 82 of them it was a real code for the wrong place, and 74 of those codes end in `01`. My prompt says each zone "has a code such as SGR01". I asked the same model for zone codes outside the agent. Without that example, 50 of 52 codes did not exist. With it, 13 of 26 were real codes for the wrong place. My example had taught it what a valid code looks like, and a valid code gets a normal answer.
 
-- **A valid code for the wrong place.** 82 of version 1's wrong answers on the 70B model named a real zone, so JAKIM returned real times.
-- **No record, still HTTP `200`.** An invented code comes back as `NO_RECORD!`. In the Langkawi trace (`230c03ec7dd54db2a9dd80a4007dfe59`) the model asked for `LDK01`, got no record, and still wrote a time.
+In 14 of the 82, the wrong zone had the same time that day. A test that reads only the answer would have passed them.
+
+### 2. The same empty result, in two languages
+
+When a code does not exist, JAKIM still sends HTTP `200`, with `NO_RECORD!` in the body, so the tool span stays green.
 
 ![tool span for LDK01 with NO_RECORD](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-03-no-record-200.png?v=557f11e80b)
-*The Langkawi trace: no such code, and a green span.*
+*The Malay question of the second run: no such code, and a green span.*
 
-### 3. How I fixed it
+The English question went out four seconds later, and its tool spans say the same. The difference is in the last `chat` span:
 
-- **Version 2** pastes JAKIM's zone table into the prompt: 52 of 52 right, but a median of 3,912 tokens per answer against 992.
-- **Version 3** takes the choice away from the model. `find_zone(place)` matches the place against JAKIM's own zone text and asks back when a place fits no zone or two. `get_prayer_times(zone, date)` accepts only a zone that lookup returned in this question, refuses a non-existent code with `ModelRetry` before it reaches JAKIM, raises `JakimNoRecord` on "no record", and returns one day's row, at most `600` bytes. A grounding check rejects any answer whose clock times did not come from that row.
-- **Same assertion, new trace.** On version 3, trace `92593a6d5c2b408abd5ad30b4f7736b6`, `find_zone("Johor Bahru")` returns JHR02, and the answer is 19:04, JAKIM's Maghrib there on the day of the run.
+- English, trace `3f8441ae6ea745dcab0fbedae4e81d62`: "The time for Maghrib in Langkawi tomorrow is not available."
+- Malay, trace `230c03ec7dd54db2a9dd80a4007dfe59`: "Maghrib di Langkawi esok adalah pada pukul 19:30." (Maghrib in Langkawi tomorrow is at 19:30.)
+
+Version 1 got no record in 40 runs, 20 in each language. In English it said so 20 times out of 20. In Malay it gave a time in 11 of 20, all of them wrong, by 2 to 27 minutes.
+
+Those 40 traces hold 444 spans, and Sentry marks every one `ok`. What gives them away is an attribute I put on the tool span myself: filter on `jakim.status:"NO_RECORD!"`, then group by `eval.lang`. (My first run has no tool spans at all: I had created the agent before `sentry_sdk.init`.)
+
+English often tried the tool again before giving up, so its honest answers cost more: a median of 2,154 tokens, against 882 for the invented ones. On a cost chart the invention looks like the better answer.
+
+Those runs covered only 8 places, and the questions repeat over three runs, so these are counts, not rates.
+
+Llama 3.1 8B, Mistral Small 3.1 and GLM 4.7 Flash got the same empty result in 64 runs. Some ended in an error, and none wrote a time. So it was this model, in this language. I don't know why, and an English-only test would not have shown it.
+
+### 3. The fix, and what each version costs
+
+- **Version 2** pastes JAKIM's whole zone table into the prompt.
+- **Version 3** takes the choice away from the model. `find_zone(place)` matches the town against JAKIM's own text. `get_prayer_times` accepts only a zone that lookup returned, and raises on "no record", so there is no empty result to write from. A last check rejects any time that did not come from the tool.
+
+|Version|Right|Median tokens per answer|p95 seconds|USD per 1,000 answers|
+|---|---|---|---|---|
+|1. The model picks the code|34 of 156|992|10.1|$0.49|
+|2. Zone table in the prompt|52 of 52|3,912|5.5|$1.32|
+|3. Code looks the zone up|51 of 52|2,494|6.9|$0.94|
+
+Version 2 has the best score on questions that have an answer. So I asked three that don't: a place outside Malaysia, a district split over two zones, and no place at all. Version 2 gave a time for all three. For Singapore it gave Johor Bahru's, in another green trace. Version 3 gave a time for none, though one ended in an error.
 
 ![JHR01 in version 1, JHR02 in version 3](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-11-v1-v3-zone.png?v=62e77cfd48)
-*Top: version 1. Bottom: version 3, trace `92593a6d`, same question and model, a day later.*
+*Top: version 1. Bottom: version 3 a day later, trace `92593a6d5c2b408abd5ad30b4f7736b6`. `find_zone` returns JHR02 and the answer is 19:04, JAKIM's time that day.*
 
-**A daily canary.** Every morning the live demo gets 12 golden-set questions, judged against that day's times: a test suite whose expected values expire every midnight. In five days and four releases it got 59 of 60; the miss was its own Neuron cap.
+### 4. What my 52 questions never asked
 
-Under an answer, "The time is wrong" files Sentry User Feedback on that answer's trace; the records so far are my own tests.
+All 52 name a town and a prayer. So I put 24 other questions to the live demo: no place, a whole state, off topic, orders to ignore its instructions. Version 3 got 10 right. It told two jokes and printed its own prompt, in green traces with no `execute_tool` span. A missing span does not light up.
 
-Llama 3.1 8B costs 15.2 Neurons per right answer on version 3 against 87.0 on 70B, but got 41 of 52 in each of three repeats. The live demo stays on 70B.
-
-### 4. What the golden set missed
-
-Every golden question names a town and a prayer. So I asked the live demo 24 off-script questions: no place, a whole state, off topic, orders to ignore its instructions. Version 3 got 10 of 24. It told two jokes and printed its own prompt, in green traces with no `execute_tool` span.
-
-In version 3.1, an answer without a tool call may only ask for a place or decline. Anything else becomes a fixed sentence and a Sentry issue, [`AnsweredWithoutTool`](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/), whose first event set off my alert. It got 16 of 24.
+Now an answer with no tool call behind it may only ask for a place or decline. Anything else becomes a Sentry issue, [`AnsweredWithoutTool`](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/), and its first event set off my alert.
 
 ![Sentry's alert e-mail for AnsweredWithoutTool](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-10-alert-email.png?v=e4ab63eca2)
 
-But with no town named, it picked one and gave a time, 4 times against version 3's 1.
+The live version gets all 24, and still all 52. I built it against those misses, so that is a regression test, not a fresh exam.
 
-In version 3.2, now live, code asks back and lists a state's zones: 24 of 24, and still 52 of 52 on the golden set. I built it against those misses, so that is a regression test.
+### 5. The red trace was not the agent's fault
 
-### 5. The failure that was not the agent's
-
-On 25 December I checked the live demo, and every question about tomorrow failed. JAKIM's `week` period was answering HTTP `500`; I don't know why.
+On 25 December every question about tomorrow failed on the live demo.
 
 ```
 trace 6d06a0abe5804a25b267a0f4d7641e09 (masuk-waktu@3.1.0, demo)
@@ -176,46 +175,48 @@ answer_question v3.1                                      error  1,804 ms
       └─ GET www.e-solat.gov.my period=week               error    176 ms
 ```
 
-The model call is green, with the right zone and date; the tool span failed. All 4 failed runs were my own checks. Sentry filed them as one `JakimError` issue, and the alert fired 11 seconds after the first event.
+The agent asked for the right zone and the right date. JAKIM's `week` timetable was answering HTTP `500`. Sentry filed the 4 failed runs, all my own checks, as one `JakimError` issue and alerted me 11 seconds after the first event.
 
 ![the failed trace in Sentry: Tool Error on get_prayer_times](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-jg-jakim-error.png?v=5644e5c646)
-*The same trace in Sentry.*
 
-My web app passed the failure on as a `502` and lost the trace ID. It now sends a `503` that carries it, proven only in tests.
+The next release reads JAKIM's month first and tries `week` last. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
 
-Release 3.1.1 reads JAKIM's month first, then that single day, then `week`. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
+**A daily canary.** Yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions again. It got 59 of 60 right over five days and four releases. The one miss was the demo's own daily spending cap.
 
-My canary had stopped too: it read its right answers only from `week`. Since the fix: 36 of 36.
+My canary had stopped too: it took its answer key from the same `week` timetable that was failing. Since the fix: 36 of 36.
+
+### What I would copy into the next agent
+
+- Score the tool's arguments, not only the answer. A right answer can come from the wrong call.
+- Tag every trace with the language of the question, and compare failures by language.
+- Raise an issue when an answer has no tool span behind it.
+- Don't let the test read its answer key from the same request the agent depends on.
 
 ## Traces and Screenshots
 
-Every image is the real Sentry UI, cropped, with numbered marks. [`AnsweredWithoutTool`](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/) opens without login.
+Every image is the real Sentry UI, cropped, with numbered marks. [`AnsweredWithoutTool`](https://aimanmalib.sentry.io/share/issue/9a16d35260cc4b3d9008296d207787e2/) opens without login. Also in the text: Pulau Aur `9e6a516fc9934b8d951593e0446fa501`, Singapore `89051790dab14ddab7522657b9c80aef`.
 
 ![v1 Johor Bahru trace, every span green](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-01-v1-green-trace.png?v=4863a65839)
-*Trace `d4781b7b3e384905bab859901ad00dde`: all green, and the answer is JHR01's Maghrib.*
-
-![tool spans grouped by tool name](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-05-agents-tools.png?v=2acab127b4)
-*Explore: `gen_ai.execute_tool` spans grouped by `gen_ai.tool.name`.*
-
-![ToolBudgetExceeded issue](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-06-issue-tool-budget.png?v=7bda297aca)
-*One issue for every run past the tool-call limit; latest trace `3d6e2b07be8c4517a3a0f56fbe70bd8a`.*
+*Trace `d4781b7b3e384905bab859901ad00dde`: all green, and the answer is the islands' Maghrib.*
 
 ![Conversations view, three turns](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-08-conversations.png?v=36985b26e4)
-*Version 3 with Llama 3.1 8B: "Esok?" keeps JHR02 without a new lookup; on the third turn it looked up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`).*
+*Llama 3.1 8B: "Esok?" (tomorrow) keeps JHR02 without a new lookup, then the third turn looks up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`).*
 
 ![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png?v=38d82afc4f)
-*Three of its five widgets, evaluation and canary runs together.*
+*Three of the dashboard's five widgets.*
 
 ## Bonus
 
-- **Conversations.** Follow-ups share a `gen_ai.conversation.id`, and the agent keeps the zones it found, so "Esok?" (tomorrow) after Johor Bahru uses JHR02. On the 70B model 30 of 30 scripted turns were right, and 20 of 20 follow-ups needed no new lookup.
-- **Broken tool calls.** Version 3 turns each failure into an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop.
-- **Wasted tokens.** JAKIM sends a row for every day of the period, all of it input tokens; `jakim.payload_bytes` shows it, and version 3 caps it at one day.
+- **Conversations.** Follow-ups share a `gen_ai.conversation.id`, and the agent keeps the zones it found. On 70B, 30 of 30 scripted turns were right, and 20 of 20 follow-ups needed no new lookup.
+- **Broken tool calls.** Each failure is an issue class Sentry can count: `JakimNoRecord`, `GroundingFailed` for an invented time, `ToolBudgetExceeded` for a loop.
+- **User Feedback.** Under an answer, "The time is wrong" files User Feedback on that answer's trace; the records so far are my own tests.
+- **Cost.** Over 1,393 calls, Sentry's own prices are within 0.1 % of Cloudflare's rates. It has none for Llama 3.1 8B: 690 calls show tokens and no cost.
+- **Wasted tokens.** JAKIM sends a row for every day of the period. `jakim.payload_bytes` shows it, and version 3 passes on one day.
 
 ## Credits
 
 - Prayer times: JAKIM's public e-Solat data. Masuk Waktu is not an official JAKIM service and is not endorsed by JAKIM; it does not issue religious rulings.
-- Tracing: Sentry and its Pydantic AI integration. Agent framework: Pydantic AI.
-- Models on Cloudflare Workers AI: Llama 3.3 70B and Llama 3.1 8B (Built with Llama), Mistral Small 3.1, GLM 4.7 Flash.
-- Web app: my own starter kit and a few shadcn/ui components (MIT). Fonts: Figtree and Geist Mono (SIL OFL 1.1).
-- AI disclosure: the code and this post were produced with an AI coding agent under my direction. The runs, the traces and every number are real and come from the committed result files.
+- Tracing: Sentry. Agent framework: Pydantic AI.
+- Models on Cloudflare Workers AI: Llama 3.3 70B and 3.1 8B (Built with Llama), Mistral Small 3.1, GLM 4.7 Flash.
+- Web app: my own starter kit and a few shadcn/ui components (MIT).
+- AI disclosure: the code and this post were produced with an AI coding agent under my direction.

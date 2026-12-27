@@ -29,6 +29,11 @@
     "from_repeats": 3,
     "to_repeats": 2
   },
+  "empty_tool": {
+    "_about": "eval/empty_tool.py: Neurons it may use in one UTC day (one arm of 52 questions needs about 2,400), and what it must leave of the free day for the live demo.",
+    "neurons_per_day": 7200,
+    "keep_for_the_demo": 1000
+  },
   "sentry_pull": {
     "_about": "H5 (PRD 3): eval/sentry_pull.py reads every trace of the committed result files back from the Sentry API and compares its tokens and invoke_agent duration with the result file. Pulled numbers are kept in `dir`, because the free plan keeps traces for 30 days.",
     "dir": "eval/sentry",

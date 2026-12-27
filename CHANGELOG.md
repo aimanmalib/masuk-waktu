@@ -5,7 +5,10 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
-Nothing yet.
+- The write-up has a new second half to its title and a new finding: with the same empty tool result, version 1 said so in English and made up
+  a time in 11 of 20 Malay runs. `eval/argument.py` writes the counts into `docs/MEASUREMENTS.md`, from the committed runs.
+- `eval/sentry_cost.py` compares the cost Sentry shows for the evaluation's model calls with Cloudflare's rates for the same tokens.
+- `eval/empty_tool.py` can ask version 1 all 52 questions with a timetable that is always empty. It has not been run yet.
 
 ## v1.0.8 (2026-12-27)
 

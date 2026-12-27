@@ -1,0 +1,8 @@
+{
+ "runs": 40,
+ "traces": 40,
+ "with_tool_span": 27,
+ "spans_by_status": {
+  "ok": 444
+ }
+}

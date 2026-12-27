@@ -6,6 +6,11 @@ cd "$(dirname "$0")/.."
 (cd agent && uv run --locked pytest -q)
 # Result files well formed, and docs/MEASUREMENTS.md exactly what eval/score.py writes from them.
 uv run --locked --project agent python -m eval.score --check
+# What version 1 put in the tool call and wrote from an empty result (same result files), and what Sentry says the calls cost.
+uv run --locked --project agent python -m eval.argument --check
+uv run --locked --project agent python -m eval.sentry_cost --check
+# Version 1 with a timetable that is always empty (passes while there are no answers yet).
+uv run --locked --project agent python -m eval.empty_tool --check
 # data/stage.json (the /stage replay) exactly what eval/export_stage.py writes from the result and trace files.
 uv run --locked --project agent python -m eval.export_stage --check
 # The H5 section (Sentry spans read back and compared with the result files) matches the committed eval/sentry files.

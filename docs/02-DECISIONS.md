@@ -1160,3 +1160,18 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Tests:** `tests/e2e/home-hero.spec.ts` reads the page with scripts off, then samples the whole first run at 320, 360 and 390 px in both
   languages: the finding is readable in every sample, and no text or sun touches another text.
 - **Undo:** `git revert`.
+
+## D72. The title's second half names the language finding; the write-up opens on it (27 Dec 2026)
+
+- **Why:** reading the committed runs again showed something the write-up had not said. Version 1 on `70b` was told `NO_RECORD!` in 40 runs,
+  20 in each language. In English it said there was no time in 20 of 20; in Malay it wrote a time in 11 of 20, all wrong. A blind comparison
+  of titles also preferred a second half that says what happened over "The answer key expires every midnight."
+- **Decision:** the title is "My prayer-time agent was five minutes early. It only made times up in Malay." The first half, which the home
+  page, the share card, the cover, the README and the video share (D54), stays. Replaces: the second half of the title in D54.
+- **What the title covers:** runs of version 1 with an empty tool result, the ones counted in the section "Version 1: the argument, and the
+  empty result" of `docs/MEASUREMENTS.md`. Eight places over three repeated runs, so the write-up gives counts, not rates.
+- **Where the numbers come from:** `eval/argument.py` (result files and the span statuses kept in `eval/sentry/empty.json`) and
+  `eval/sentry_cost.py` (the totals kept in `eval/sentry/cost.json`). `scripts/gate.sh` checks both sections.
+- **Still open:** `eval/empty_tool.py` asks version 1 all 52 questions with a timetable that is always empty, in three arms. It has no answers
+  yet, and the write-up does not mention it. If the split between the languages does not hold there, the title goes back.
+- **Undo:** `git revert`.
