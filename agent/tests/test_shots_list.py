@@ -16,8 +16,8 @@ def test_every_trace_id_in_the_shot_list_is_in_a_committed_result_file():
 
 
 def test_shot_files_are_named_for_the_drop_and_between_eight_and_twelve():
-    """Numbered shots are the set for the write-up. The `jg` ones are later takes: each may only stand in for one of those."""
+    """Numbered shots are the set for the write-up. The `jg` and `jk2` ones are later takes, pieces of those."""
     names = re.findall(r"`(masuk-waktu-shot-[a-z0-9-]+\.png)`", SHOTS.read_text(encoding="utf-8"))
-    later = [name for name in names if name.startswith("masuk-waktu-shot-jg-")]
+    jg, jk2 = ([name for name in names if name.startswith(f"masuk-waktu-shot-{take}-")] for take in ("jg", "jk2"))
     assert len(set(names)) == len(names)
-    assert 8 <= len(names) - len(later) <= 12 and len(later) == 3
+    assert 8 <= len(names) - len(jg) - len(jk2) <= 12 and len(jg) == 3 and len(jk2) == 4

@@ -12,7 +12,7 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 - Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
   be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
 - Every trace id below is in a committed result file under `eval/results/` or `eval/live/` (a test checks this).
-- **Still to take:** nothing. Everything in both tables has arrived or cannot be taken.
+- **Still to take:** nothing. Everything in the tables, the four `jk2` captures included, has arrived or cannot be taken.
 
 ## The shots
 
@@ -46,6 +46,23 @@ on 25 Dec after 08:30 in Malaysia, or later. All three show pages of the same or
 - In the version 3 trace, stay off the tab **Attributes**: it shows the name of the machine the evaluation ran on.
 - While there, look at the issue `https://aimanmalib.sentry.io/issues/7917019788/` (`JakimError`) and only report back: is there a Seer
   or "Find root cause" button that works without a payment or trial dialog? Do not accept a trial or a plan, and do not share the issue.
+
+## The Langkawi pair, 28 Dec 2026
+
+The same question in two languages, seconds apart, with the same empty reply from JAKIM. Take them by Monday 28 Dec, 07:00 in Malaysia:
+light theme, 1600 px wide, page zoom 100 %, all four in one visit, the last row of the table last.
+
+| File | What it must show | Where |
+| --- | --- | --- |
+| `masuk-waktu-shot-jk2-en-tool.png` | English: an `execute_tool get_prayer_times` span selected, with zone `LDK01` and `jakim.status` `NO_RECORD!`. Trace `3f8441ae6ea745dcab0fbedae4e81d62` | `https://aimanmalib.sentry.io/explore/traces/trace/3f8441ae6ea745dcab0fbedae4e81d62/?statsPeriod=30d`; click the `execute_tool` row |
+| `masuk-waktu-shot-jk2-en-chat.png` | Same trace, the **last** `chat` span selected, with its answer: "The time for Maghrib in Langkawi tomorrow is not available." | Same URL; click the last `chat` row |
+| `masuk-waktu-shot-jk2-ms-tool.png` | Malay: the `execute_tool get_prayer_times` span selected, with zone `LDK01` and `jakim.status` `NO_RECORD!`. Trace `230c03ec7dd54db2a9dd80a4007dfe59` | `https://aimanmalib.sentry.io/explore/traces/trace/230c03ec7dd54db2a9dd80a4007dfe59/?statsPeriod=30d`; click the `execute_tool` row |
+| `masuk-waktu-shot-jk2-ms-chat.png` | Same trace, the **last** `chat` span selected, with its answer: "Maghrib di Langkawi esok adalah pada pukul 19:30." | Same URL; click the last `chat` row |
+
+- Never select an `http.client` row to `api.cloudflare.com`, never open the tab **Attributes**, and do not widen the tree column: the
+  addresses there hold our account number. The status is also in the tool's output, on the tab **Output**.
+- No account menu and no e-mail address in the frame.
+- The builder sets the four beside each other as one picture, English on the left, Malay on the right.
 
 ## The Explore shot
 

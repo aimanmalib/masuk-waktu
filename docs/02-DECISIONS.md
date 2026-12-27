@@ -1175,3 +1175,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Still open:** `eval/empty_tool.py` asks version 1 all 52 questions with a timetable that is always empty, in three arms. It has no answers
   yet, and the write-up does not mention it. If the split between the languages does not hold there, the title goes back.
 - **Undo:** `git revert`.
+
+## D73. The always-empty timetable, two arms of three: the language split holds on 26 places, but English is not at zero (27 Dec 2026)
+
+- **What ran:** `eval/empty_tool.py`, arms `released` and `malay-prompt`, 52 questions each, side by side in two processes on one ledger. Both
+  files are complete and committed under `eval/results/empty/`; the counts are in `docs/MEASUREMENTS.md`.
+- **As released:** a time was made up for 15 of 26 Malay questions and 2 of 26 English ones. The split D72 found on 8 places holds on 26. "Only
+  in Malay" does not: Ipoh and Shah Alam got an invented Isha in English.
+- **With the prompt in Malay:** 6 of 26 in Malay, 7 of 26 in English. The Malay prompt lowered one and raised the other, and the invented
+  answers to English questions came back in Malay. It moved the problem; it did not remove it.
+- **Read with care:** one run per question and arm. A question that ended in the tool-call limit counts as an error, not as an invention.
+- **Decision:** the write-up stays as it is until the third arm, `malay-reply`, has run. Then `--post` writes the table, the sentences and the
+  second half of the title from the counts. With English above zero that half becomes "It made times up, mostly in Malay."
+- **Undo:** `git revert`; the result files stay, because they are only ever added to.

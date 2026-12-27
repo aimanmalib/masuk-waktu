@@ -8,7 +8,9 @@ releases and are described in the [README](README.md#how-it-works).
 - The write-up has a new second half to its title and a new finding: with the same empty tool result, version 1 said so in English and made up
   a time in 11 of 20 Malay runs. `eval/argument.py` writes the counts into `docs/MEASUREMENTS.md`, from the committed runs.
 - `eval/sentry_cost.py` compares the cost Sentry shows for the evaluation's model calls with Cloudflare's rates for the same tokens.
-- `eval/empty_tool.py` can ask version 1 all 52 questions with a timetable that is always empty. It has not been run yet.
+- `eval/empty_tool.py` asked version 1 all 52 questions with a timetable that is always empty. As released it made up a time for 15 of 26 Malay
+  questions and 2 of 26 English ones. With its prompt in Malay it was 6 and 7. The third arm, JAKIM's sentence in Malay, has not been run yet.
+- `docs/submission/SHOTS.md` lists four captures of the Langkawi pair, the same question in English and in Malay.
 
 ## v1.0.8 (2026-12-27)
 
