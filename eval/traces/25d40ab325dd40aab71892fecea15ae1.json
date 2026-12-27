@@ -1,0 +1,44 @@
+{
+ "trace_id": "25d40ab325dd40aab71892fecea15ae1",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1766.8,
+   "start": 1797552731.19257,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 1822,
+   "tokens_out": 33,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 2.3,
+   "start": 1797552732.961597,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"KDH06\", \"period\": \"week\"}",
+   "output": "{\"prayerTime\": [{\"hijri\": \"1448-07-08\", \"date\": \"18-Dis-2026\", \"day\": \"Friday\", \"imsak\": \"06:02:00\", \"fajr\": \"06:12:00\", \"syuruk\": \"07:24:00\", \"dhuha\": \"07:51:00\", \"dhuhr\": \"13:20:00\", \"asr\": \"16:41:00\", \"maghrib\": \"19:11:00\", \"isha\": \"20:26:00\"}, {\"hijri\": \"1448-07-09\", \"date\": \"19-Dis-2026\", \"day\": \"Saturday\", \"imsak\": \"06:02:00\", \"fajr\": \"06:12:00\", \"syuruk\": \"07:24:00\", \"dhuha\": \"07:51:00\", \"dhuhr\": \"13:20:00\", \"asr\": \"16:41:00\", \"maghrib\": \"19:12:00\", \"isha\": \"20:27:00\"}, {\"hijri\": \"1448-07-10\", \"date\": \"20-Dis-2026\", \"day\": \"Sunday\", \"imsak\": \"06:03:00\", \"fajr\": \"06:13:00\", \"syuruk\": \"07:25:00\", \"dhuha\": \"07:52:00\", \"dhuhr\": \"13:21:00\", \"asr\": \"16:42:00\", \"maghrib\": \"19:12:00\", \"isha\": \"20:27:00\"}, {\"hijri\": \"1448-07-11\", \"date\": \"21-Dis-2026\", \"day\": \"Monday\", \"imsak\": \"06:03:00\", \"fajr\": \"06:13:00\", \"syuruk\": \"07:25:00\", \"dhuha\": \"07:52:00\", \"dhuhr\": \"13:21:00\", \"asr\": \"16:42:00\", \"maghrib\": \"19:13:00\", \"isha\": \"20:28:00\"}, {\"hijri\": \"1448-07-12\", \"date\": \"22-Dis-2026\", \"day\": \"Tuesday\", \"imsak\": \"06:04:00\", \"fajr\": \"06:14:00\", \"syuruk\": \"07:26:00\", \"dhuha\": \"07:53:00\", \"dhuhr\": \"13:22:00\", \"asr\": \"16:43:00\", \"maghrib\": \"19:13:00\", \"isha\": \"20:28:00\"}, {\"hijri\": \"1448-07-13\", \"date\": \"23-Dis-2026\", \"day\": \"Wednesday\", \"imsak\": \"06:04:00\", \"fajr\": \"06:14:00\", \"syuruk\": \"07:26:00\", \"dhuha\": \"07:53:00\", \"dhuhr\": \"13:22:00\", \"asr\": \"16:43:00\", \"maghrib\": \"19:14:00\", \"isha\": \"20:29:00\"}, {\"hijri\": \"1448-07-14\", \"date\": \"24-Dis-2026\", \"day\": \"Thursday\", \"imsak\": \"06:05:00\", \"fajr\": \"06:15:00\", \"syuruk\": \"07:27:00\", \"dhuha\": \"07:54:00\", \"dhuhr\": \"13:23:00\", \"asr\": \"16:44:00\", \"maghrib\": \"19:14:00\", \"isha\": \"20:29:00\"}, {\"hijri\": \"1448-07-15\", \"date\": \"25-Dis-2026\", \"day\": \"Friday\", \"imsak\": \"06:05:00\", \"fajr\": \"06:15:00\", \"syuruk\": \"07:27:00\", \"dhuha\": \"07:54:00\", \"dhuhr\": \"13:23:00\", \"asr\": \"16:44:00\", \"maghrib\": \"19:15:00\", \"isha\": \"20:30:00\"}], \"status\": \"OK!\", \"serverTime\": \"2026-12-18 08:12:08\", \"periodType\": \"week\", \"lang\": \"ms_my\", \"zone\": \"KDH06\"}",
+   "bytes": 1990
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1299.9,
+   "start": 1797552732.966366,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 2725,
+   "tokens_out": 17,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

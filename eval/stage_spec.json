@@ -1,6 +1,11 @@
 {
   "_about": "What eval/export_stage.py puts on /stage. The model for each version comes from agent/config/agent.json (v3 = the demo model). Change a value here; no code change.",
-  "cases": ["jb-maghrib-en", "jb-maghrib-ms"],
+  "cases": ["jb-maghrib-en", "jb-maghrib-ms", "langkawi-maghrib-en", "langkawi-maghrib-ms"],
+  "pinned": {
+    "_about": "Case, then version, then run: replay this run instead of the newest one. These are the two Langkawi traces the write-up quotes.",
+    "langkawi-maghrib-en": { "v1": "v1-70b-202612161010" },
+    "langkawi-maghrib-ms": { "v1": "v1-70b-202612161010" }
+  },
   "versions": ["v1", "v2", "v3"],
   "traces_dir": "eval/traces",
   "out": "data/stage.json",

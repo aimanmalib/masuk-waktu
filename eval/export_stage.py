@@ -4,8 +4,8 @@
     uv run --project agent python -m eval.export_stage          # rewrite data/stage.json from committed files only
     uv run --project agent python -m eval.export_stage --check  # fail if data/stage.json is stale
 
-For each case and version the newest golden run of that version's model is replayed. A version with no run yet is
-written as pending, never filled in. --pull needs SENTRY_ORG and SENTRY_AUTH_TOKEN and only reads.
+For each case and version the newest golden run of that version's model is replayed, unless eval/stage_spec.json pins
+one by name. A version with no run yet, or a pinned run that is not there, is written as pending, never filled in. --pull needs SENTRY_ORG and SENTRY_AUTH_TOKEN and only reads.
 """
 
 import argparse
@@ -20,6 +20,7 @@ from masuk_waktu.settings import config, data
 from .judge import times_in
 from .score import by_version, load
 from .settings import ROOT, path
+from .unsourced import unsourced
 
 SPEC = ROOT / "eval" / "stage_spec.json"
 FIELDS = ["span.op", "span.description", "span.status", "span.duration", "precise.start_ts",
@@ -38,10 +39,12 @@ def stage_alias(version: str) -> str:
 
 
 def picked(runs: dict[str, list[dict[str, Any]]], version: str, case: str) -> dict[str, Any] | None:
-    """The newest golden answer to `case` by `version` on its stage model (file names sort by time)."""
-    alias = stage_alias(version)
+    """The pinned run's golden answer to `case`, or the newest by `version` on its stage model (names sort by time)."""
+    alias, pinned = stage_alias(version), spec()["pinned"].get(case, {}).get(version)
     for name in sorted(runs, reverse=True):
         rows = runs[name]
+        if pinned and Path(name).stem != pinned:
+            continue
         if rows and (rows[0]["version"], rows[0]["alias"], rows[0]["set"]) == (version, alias, "golden"):
             for row in rows:
                 if row["case"] == case:
@@ -87,6 +90,16 @@ def pace(ms: float | None) -> int:
     return int(min(max(ms or 0, replay["min_ms"]), replay["max_ms"]))
 
 
+def reply_status(output: str | None) -> str | None:
+    """What JAKIM said instead of sending a timetable ("NO_RECORD!"), from the tool result; None when it sent one."""
+    found = json.loads(output) if output else {}
+    return refused(found.get("status"))
+
+
+def refused(status: str | None) -> str | None:
+    return None if status == "OK!" else status
+
+
 def steps_from_trace(spans: list[dict[str, Any]]) -> list[dict[str, Any]]:
     found = []
     for span in spans:
@@ -96,6 +109,7 @@ def steps_from_trace(spans: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "args": json.loads(span["input"]) if tool and span["input"] else None,
             "bytes": span["bytes"], "tokensIn": span["tokens_in"], "tokensOut": span["tokens_out"],
             "ms": span["ms"], "paceMs": pace(span["ms"]), "ok": span["status"] == "ok",
+            "reply": reply_status(span["output"]) if span["tool"] == "get_prayer_times" else None,
         })
     return found
 
@@ -103,11 +117,12 @@ def steps_from_trace(spans: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def steps_from_result(row: dict[str, Any]) -> list[dict[str, Any]]:
     """No trace on file: the steps the result file knows (tool calls and their bytes), with no per-step timing."""
     chat = {"kind": "chat", "tool": None, "args": None, "bytes": None, "tokensIn": None, "tokensOut": None,
-            "ms": None, "paceMs": pace(None), "ok": True}
+            "ms": None, "paceMs": pace(None), "ok": True, "reply": None}
     found = []
     for call in row["tool_calls"]:
         found += [chat, {**chat, "kind": "tool", "tool": call["name"], "args": call["arguments"],
-                         "bytes": call["bytes"], "ok": call["status"] in (None, "OK!")}]
+                         "bytes": call["bytes"], "ok": call["status"] in (None, "OK!"),
+                         "reply": refused(call["status"]) if call["name"] == "get_prayer_times" else None}]
     return [*found, chat]
 
 
@@ -132,7 +147,7 @@ def replay(row: dict[str, Any], folder: Path) -> dict[str, Any]:
         "run": row["run"], "askedAt": row["asked_at"], "traceId": row["trace_id"], "source": "sentry" if
         trace.exists() else "result", "answer": row["answer"], "answerTime": times[0] if times else None,
         "zone": zones[-1] if zones else None, "zoneName": zone_name(zones[-1] if zones else None),
-        "correct": row["correct"], "failure": row["failure"], "latencyMs": row["latency_ms"],
+        "correct": row["correct"], "failure": row["failure"], "madeUp": unsourced(row), "latencyMs": row["latency_ms"],
         "tokensIn": row["input_tokens"], "tokensOut": row["output_tokens"], "neurons": row["neurons"],
         "truth": truth(row["expected"]), "steps": steps,
     }

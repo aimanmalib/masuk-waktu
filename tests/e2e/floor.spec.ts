@@ -25,10 +25,11 @@ for (const path of PAGES) {
   });
 }
 
-test("floor: the stage after a full replay at 320 px", async ({ page }) => {
+for (const place of ["Johor Bahru", "Langkawi"]) test(`floor: the stage after a full replay at 320 px, ${place}`, async ({ page }) => {
   const log = watch(page);
   await page.setViewportSize(NARROW);
   await page.goto("/stage");
+  await page.getByText(place, { exact: true }).click();
   await page.getByRole("button", { name: en.stage.play }).click();
   await expect(page.locator("[data-version=v1] [data-phase=done]")).toBeVisible();
   await expectFloor(page);

@@ -1,0 +1,83 @@
+{
+ "trace_id": "9c5d282b56af431dab892142797dcc87",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1569.6,
+   "start": 1797639069.153957,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 707,
+   "tokens_out": 50,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1228.4,
+   "start": 1797639070.731889,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 810,
+   "tokens_out": 25,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 7.6,
+   "start": 1797639071.981,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "find_zone",
+   "input": "{\"place\": \"Langkawi\"}",
+   "output": "{\"query\": \"Langkawi\", \"status\": \"found\", \"code\": \"KDH06\", \"state\": \"Kedah\", \"text\": \"Langkawi\", \"matched\": \"Langkawi\", \"match\": \"exact\"}",
+   "bytes": 136
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1352.7,
+   "start": 1797639071.99828,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 883,
+   "tokens_out": 32,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 4.2,
+   "start": 1797639073.356879,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"KDH06\", \"date\": \"2026-12-20\"}",
+   "output": "{\"zone\": \"KDH06\", \"date\": \"2026-12-20\", \"hijri\": \"1448-07-10\", \"times\": {\"imsak\": \"06:03\", \"fajr\": \"06:13\", \"syuruk\": \"07:25\", \"dhuhr\": \"13:21\", \"asr\": \"16:42\", \"maghrib\": \"19:12\", \"isha\": \"20:27\"}}",
+   "bytes": 198
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 930.7,
+   "start": 1797639073.365544,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 1011,
+   "tokens_out": 18,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

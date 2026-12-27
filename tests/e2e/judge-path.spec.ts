@@ -118,6 +118,32 @@ test("stage: recorded runs walked by hand then played, with real span numbers; u
   log.expectClean();
 });
 
+test("stage: Langkawi in both languages, an answer in words and a time that was made up", async ({ page }) => {
+  const log = watch(page);
+  await page.goto("/stage");
+  const place = "Langkawi";
+  const pair = stage.cases.filter((c: { place: string }) => c.place === place);
+  expect(pair.map((c: { lang: string }) => c.lang).sort()).toEqual(["en", "ms"]);
+  await page.getByText(place, { exact: true }).click();
+  for (const c of pair) {
+    await page.getByText(en.stage.lang[c.lang], { exact: true }).click();
+    // changing the language keeps the place
+    await expect(page.getByTestId("stage-question")).toContainText(c.question);
+    await page.getByRole("button", { name: en.stage.play }).click();
+    const [v1] = c.runs;
+    const col = page.locator("section[data-version=v1]");
+    await expect(col.locator("[data-outcome=wrong] [data-stamp]")).toHaveText(v1.madeUp ? en.stage.madeUp : en.stage.noTime);
+    await expect(col).toContainText(fill(en.stage.reply, { reply: "NO_RECORD!" }));
+    await expect(col).toContainText(fill(en.stage.noSuchZone, { zone: v1.zone }));
+    if (v1.answerTime) await expect(col.locator("[data-outcome]")).toContainText(v1.answerTime);
+    else await expect(col.getByTestId("stage-words")).toContainText(v1.answer);
+    await expect(col.getByTestId("trace-id")).toHaveText(v1.traceId);
+    const right = c.runs.filter((r: { correct?: boolean }) => r.correct).length;
+    await expect(page.getByTestId("caption")).toHaveText(fill(en.stage.captionDoneEmpty, { right, count: c.runs.length }));
+  }
+  log.expectClean();
+});
+
 test("language: the toggle switches every screen and the choice survives a reload", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");

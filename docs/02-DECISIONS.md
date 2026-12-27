@@ -1261,3 +1261,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **The canary card names its five mornings** (`video/filem.json` `angka.canary`), so a sixth morning does not make the film out of date.
 - **Not linked yet:** the write-up and the README keep the uploaded film until the new one is on YouTube. `docs/submission/YOUTUBE.md` lists both.
 - **Undo:** `git revert`; the linked film is not touched.
+
+## D80. The stage plays the Langkawi pair, from the runs the write-up quotes (28 Dec 2026)
+
+- **Why:** the write-up's title is about an answer made up in Malay, and the stage could only play Johor Bahru, which shows a different failure.
+- **Decision:** two more cases in `eval/stage_spec.json`, and a place switch beside the language switch. Johor Bahru stays first, because the
+  home page replays the first case.
+- **Pinned runs:** the export took the newest run of each version, and there the Malay answer says 19:37. The write-up quotes the second run, 19:30.
+  `pinned` names that run. If it is ever missing the column says "Not recorded yet"; another run never takes its place. A test ties both trace
+  IDs and both answers to `docs/submission/POST.md`.
+- **Two statuses, side by side:** the tool span is `status ok` and JAKIM's reply inside it is `NO_RECORD!`. The step now prints both.
+- **"Made up", not "19 min late":** the rule is the one in `eval/unsourced.py`, so the page and the measurements cannot disagree.
+- **Undo:** `git revert`, or remove the two cases from the spec and run `python -m eval.export_stage`.

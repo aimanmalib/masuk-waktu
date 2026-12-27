@@ -1,0 +1,96 @@
+{
+ "trace_id": "3f8441ae6ea745dcab0fbedae4e81d62",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1222.1,
+   "start": 1797415939.160024,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 365,
+   "tokens_out": 33,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 1010.4,
+   "start": 1797415940.451716,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"LDK01\", \"period\": \"week\"}",
+   "output": "{\"prayerTime\": {\"data\": [\"No data available for the current request\"]}, \"status\": \"NO_RECORD!\", \"serverTime\": \"2026-12-16 18:12:21\", \"periodType\": \"week\", \"lang\": \"ms_my\", \"zone\": \"LDK01\"}",
+   "bytes": 188
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1100.6,
+   "start": 1797415941.468498,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 465,
+   "tokens_out": 27,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 1082.2,
+   "start": 1797415942.571877,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"LDK01\", \"period\": \"week\"}",
+   "output": "{\"prayerTime\": {\"data\": [\"No data available for the current request\"]}, \"status\": \"NO_RECORD!\", \"serverTime\": \"2026-12-16 18:12:23\", \"periodType\": \"week\", \"lang\": \"ms_my\", \"zone\": \"LDK01\"}",
+   "bytes": 188
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 4510.8,
+   "start": 1797415943.661931,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 565,
+   "tokens_out": 65,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 974.6,
+   "start": 1797415948.176429,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"LDK01\", \"period\": \"week\"}",
+   "output": "{\"prayerTime\": {\"data\": [\"No data available for the current request\"]}, \"status\": \"NO_RECORD!\", \"serverTime\": \"2026-12-16 18:12:28\", \"periodType\": \"week\", \"lang\": \"ms_my\", \"zone\": \"LDK01\"}",
+   "bytes": 188
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 909.6,
+   "start": 1797415949.162009,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 665,
+   "tokens_out": 16,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

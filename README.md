@@ -35,7 +35,8 @@ spans carried: the tool's arguments, the bytes it returned and the tokens each m
    - then a follow-up in the same box, such as `And tomorrow?`
    Each answer shows the zone it used, JAKIM's time and the steps the run took, with duration and tokens per step.
 3. Open [the stage](https://masuk-waktu.sasateguh.com/stage) and press **Play**. One recorded question goes to all three
-   versions side by side, span by span, with the numbers Sentry stored.
+   versions side by side, span by span, with the numbers Sentry stored. Then pick **Langkawi** and play it in English and in Malay:
+   the same empty reply from JAKIM, and only the Malay answer makes up a time.
 
 No account is needed. The live agent is version 3.2 only; versions 1, 2 and 3 appear as recorded runs.
 

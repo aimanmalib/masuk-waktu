@@ -56,22 +56,36 @@ function Recorded({ c, run, command, onPhase }: { c: StageCase; run: StageRun; c
       s.tokensIn === null ? null : t("try.stepTokens", { input: n(s.tokensIn), output: n(s.tokensOut ?? 0) }),
       s.bytes === null ? null : t("try.stepBytes", { bytes: n(s.bytes) }),
       t(s.ok ? "stage.statusOk" : "stage.statusError"),
+      s.reply === null ? null : t("stage.reply", { reply: s.reply }),
     ].filter((m): m is string => m !== null),
     ms: s.paceMs,
   }));
   const done = state.phase === "done";
   const truth = run.truth;
   const off = run.answerTime ? minutesBetween(run.answerTime, truth.time) : null;
+  // What the stamp says about a wrong answer. A time with no timetable behind it is not "late": it was made up.
+  const verdict = () => {
+    if (run.madeUp) return t("stage.madeUp");
+    if (off === null) return t("stage.noTime");
+    if (off > 0) return t("probe.early", { minutes: off });
+    return off < 0 ? t("stage.late", { minutes: -off }) : t("stage.wrong");
+  };
 
   return (
     <div className="mt-6" data-phase={state.phase}>
       <Stepper steps={steps} active={state.step} runId={state.runId} layout="list" />
       <div className="rounded-xl border border-foreground p-4" data-outcome={done ? (run.correct ? "right" : "wrong") : "running"}>
         <p className="text-sm font-semibold">{t("probe.agentSaid")}</p>
-        <p className={cn("font-mono text-3xl font-bold tabular-nums tracking-display transition-opacity", !done && "opacity-25")}>
-          {run.answerTime ?? t("stage.noTime")}
+        {run.answerTime ? (
+          <p className={cn("font-mono text-3xl font-bold tabular-nums tracking-display transition-opacity", !done && "opacity-25")}>{run.answerTime}</p>
+        ) : (
+          <p lang={c.lang} data-testid="stage-words" className={cn("mt-1 text-lg font-semibold transition-opacity", !done && "opacity-25")}>
+            “{run.answer}”
+          </p>
+        )}
+        <p className="mt-1 font-mono text-xs">
+          {run.zone && (run.zoneName ? t("probe.zone", { zone: run.zone, zoneName: run.zoneName }) : t("stage.noSuchZone", { zone: run.zone }))}
         </p>
-        <p className="mt-1 font-mono text-xs">{run.zone ? t("probe.zone", { zone: run.zone, zoneName: run.zoneName ?? "" }) : ""}</p>
         <div className={cn("mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-foreground pt-3", !done && "invisible")} aria-hidden={!done}>
           <div className="min-w-0">
             <p className="text-sm">{t("probe.truth", { place: c.place, zone: truth.zone })}</p>
@@ -82,7 +96,7 @@ function Recorded({ c, run, command, onPhase }: { c: StageCase; run: StageRun; c
               <Stamp tone="ink" className="text-sm">{t("stage.right")}</Stamp>
             ) : (
               <Stamp className="text-sm">
-                {off !== null && off > 0 ? t("probe.early", { minutes: off }) : off !== null && off < 0 ? t("stage.late", { minutes: -off }) : t("stage.wrong")}
+                {verdict()}
               </Stamp>
             ))}
         </div>

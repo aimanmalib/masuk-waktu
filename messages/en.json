@@ -128,6 +128,7 @@
     "v3": "v3: zone lookup and checks",
     "v3Lead": "Code finds the zone; the answer is checked against the tool.",
     "question": "Question",
+    "language": "Language",
     "lang": {
       "en": "English",
       "ms": "Malay"
@@ -135,6 +136,7 @@
     "captionIdle": "Press Play to replay the recorded runs at the pace they ran. Every span finished with status ok.",
     "captionRunning": "Replaying the spans.",
     "captionDone": "Every span was ok. Answers for the wrong place: {wrong} of {count}.",
+    "captionDoneEmpty": "Every span was ok, but JAKIM had no record for the zone v1 guessed. Answers that match JAKIM: {right} of {count}. Play it in the other language too.",
     "pendingLead": "This version's golden-set run on {model} is still going. Its column fills in from the result file when it finishes.",
     "step": {
       "pick": "Model call: choose a zone",
@@ -147,7 +149,10 @@
     "ms": "{ms} ms",
     "statusOk": "status ok",
     "statusError": "status error",
-    "noTime": "No time",
+    "reply": "JAKIM said {reply}",
+    "noTime": "No time given",
+    "noSuchZone": "Zone {zone}: JAKIM has no such code",
+    "madeUp": "Made up",
     "right": "Matches JAKIM",
     "late": "{minutes} min late",
     "wrong": "Wrong answer",

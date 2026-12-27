@@ -3,6 +3,14 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## v1.0.11 (2026-12-28)
+
+- The stage has a second question, Maghrib in Langkawi, in English and in Malay. It replays the two traces the write-up quotes: JAKIM has no
+  record for the zone code version 1 guessed, every span is ok, and the Malay answer makes up a time.
+- An answer without a time is shown in the agent's own words, a zone code JAKIM does not have is named as such, and a time with no timetable
+  behind it is stamped "Made up". `eval/stage_spec.json` can pin the run a question replays.
+- `python -m eval.unsourced` lists every time given with no timetable behind it, from the committed result files. No key is needed.
+
 ## v1.0.10 (2026-12-28)
 
 - New picture for the write-up, `masuk-waktu-shot-15-empty-by-language.png`: Sentry's own count of the run with an always-empty timetable, by

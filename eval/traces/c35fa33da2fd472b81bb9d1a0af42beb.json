@@ -1,0 +1,70 @@
+{
+ "trace_id": "c35fa33da2fd472b81bb9d1a0af42beb",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 934.4,
+   "start": 1797639074.331681,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 704,
+   "tokens_out": 25,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 3.4,
+   "start": 1797639075.269152,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "find_zone",
+   "input": "{\"place\": \"Langkawi\"}",
+   "output": "{\"query\": \"Langkawi\", \"status\": \"found\", \"code\": \"KDH06\", \"state\": \"Kedah\", \"text\": \"Langkawi\", \"matched\": \"Langkawi\", \"match\": \"exact\"}",
+   "bytes": 136
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1692.2,
+   "start": 1797639075.280968,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 777,
+   "tokens_out": 33,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 14.1,
+   "start": 1797639076.976958,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"KDH06\", \"date\": \"2026-12-20\"}",
+   "output": "{\"zone\": \"KDH06\", \"date\": \"2026-12-20\", \"hijri\": \"1448-07-10\", \"times\": {\"imsak\": \"06:03\", \"fajr\": \"06:13\", \"syuruk\": \"07:25\", \"dhuhr\": \"13:21\", \"asr\": \"16:42\", \"maghrib\": \"19:12\", \"isha\": \"20:27\"}}",
+   "bytes": 198
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 715.1,
+   "start": 1797639076.997776,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 905,
+   "tokens_out": 18,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

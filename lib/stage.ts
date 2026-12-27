@@ -11,6 +11,8 @@ export type StageStep = {
   ms: number | null;
   paceMs: number;
   ok: boolean;
+  /** What JAKIM said instead of sending a timetable ("NO_RECORD!"). The span is still ok. */
+  reply: string | null;
 };
 export type StageRun = {
   version: string;
@@ -27,6 +29,8 @@ export type StageRun = {
   zoneName: string | null;
   correct: boolean;
   failure: string;
+  /** The answer gives a time although no timetable came back in this run (the rule of eval/unsourced.py). */
+  madeUp: boolean;
   /** JAKIM's time for the day this run was asked; each version was run on its own day. */
   truth: { zone: string; zoneName: string; time: string; date: string };
   latencyMs: number;
@@ -63,6 +67,13 @@ export type TableRow =
 export const stage = raw as unknown as { cases: StageCase[]; table: TableRow[] };
 
 export const isPending = <T extends { pending?: boolean }>(row: T | Pending): row is Pending => row.pending === true;
+
+/** Each place once, in the order of the cases. */
+export const places = [...new Set(stage.cases.map((c) => c.place))];
+
+/** The recorded question about a place in a language, or the nearest there is: the same place, then the first case. */
+export const caseFor = (place: string, lang: string): StageCase =>
+  stage.cases.find((c) => c.place === place && c.lang === lang) ?? stage.cases.find((c) => c.place === place) ?? stage.cases[0];
 
 /** `get_prayer_times(zone="JHR01", period="today")`: the call as the model made it. */
 export function callText(step: StageStep): string {

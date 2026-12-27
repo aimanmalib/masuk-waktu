@@ -35,6 +35,39 @@ def test_the_newest_run_of_the_stage_model_is_replayed():
     assert picked(runs(old), "v2", "jb-maghrib-en") is None
 
 
+def test_a_pinned_run_is_replayed_instead_of_a_newer_one_and_never_replaced():
+    case, name = "langkawi-maghrib-en", spec()["pinned"]["langkawi-maghrib-en"]["v1"]
+    pinned, newer = row(name, case=case), row(f"v1-{stage_alias('v1')}-202712310000", case=case)
+    assert picked(runs(pinned, newer), "v1", case)["run"] == name
+    assert picked(runs(newer), "v1", case) is None
+
+
+def test_the_langkawi_pair_on_the_stage_is_the_pair_the_write_up_quotes():
+    post = (ROOT / "docs" / "submission" / "POST.md").read_text(encoding="utf-8")
+    cases = {c["id"]: c for c in json.loads((ROOT / spec()["out"]).read_text(encoding="utf-8"))["cases"]}
+    assert list(cases)[0] == "jb-maghrib-en"  # the home page replays the first case
+    for case_id in spec()["pinned"]:
+        if case_id == "_about":
+            continue
+        v1 = cases[case_id]["runs"][0]
+        assert v1["traceId"] in post and v1["answer"] in post
+        assert v1["source"] == "sentry" and {s["reply"] for s in v1["steps"] if s["kind"] == "tool"} == {"NO_RECORD!"}
+        assert v1["madeUp"] is (v1["answerTime"] is not None)
+
+
+def test_an_empty_reply_is_shown_while_its_span_stays_ok(tmp_path):
+    first = row(f"v1-{stage_alias('v1')}-202612160000", zone="LDK01")
+    first["tool_calls"][0]["status"] = "NO_RECORD!"
+    span = {"span.op": "gen_ai.execute_tool", "span.status": "ok", "span.duration": 1.5, "precise.start_ts": 2.0,
+            "gen_ai.tool.name": "get_prayer_times", "gen_ai.tool.input": '{"zone": "LDK01"}',
+            "gen_ai.tool.output": '{"status": "NO_RECORD!"}'}
+    (tmp_path / f"{first['trace_id']}.json").write_text(json.dumps({"spans": [trimmed(span)]}))
+    run = build(runs(first), tmp_path)["cases"][0]["runs"][0]
+    assert run["steps"][0]["ok"] is True and run["steps"][0]["reply"] == "NO_RECORD!"
+    assert run["madeUp"] is True and run["zoneName"] is None
+    assert steps_from_result(first)[1]["reply"] == "NO_RECORD!"
+
+
 def test_a_version_without_a_run_is_pending_and_never_filled_in(tmp_path):
     out = build(runs(row(f"v1-{stage_alias('v1')}-202612160000")), tmp_path)
     case = out["cases"][0]
@@ -54,13 +87,14 @@ def test_spans_from_sentry_become_steps_and_http_spans_are_dropped(tmp_path):
         {"span.op": "gen_ai.chat", "span.status": "ok", "span.duration": 1500.04, "precise.start_ts": 1.0,
          "gen_ai.usage.input_tokens": 366, "gen_ai.usage.output_tokens": 33, "gen_ai.request.model": "m"},
         {"span.op": "gen_ai.execute_tool", "span.status": "ok", "span.duration": 1.5, "precise.start_ts": 2.0,
-         "gen_ai.tool.name": "get_prayer_times", "gen_ai.tool.input": '{"zone": "JHR01"}', "gen_ai.tool.output": "abc"},
+         "gen_ai.tool.name": "get_prayer_times", "gen_ai.tool.input": '{"zone": "JHR01"}', "gen_ai.tool.output": '{"status": "OK!"}'},
     ]
     (tmp_path / f"{first['trace_id']}.json").write_text(json.dumps({"spans": [trimmed(s) for s in spans]}))
     steps = build(runs(first), tmp_path)["cases"][0]["runs"][0]["steps"]
     assert [s["kind"] for s in steps] == ["chat", "tool"]
     assert steps[0]["ms"] == 1500.0 and steps[0]["tokensIn"] == 366
-    assert steps[1]["args"] == {"zone": "JHR01"} and steps[1]["bytes"] == 3
+    assert steps[1]["args"] == {"zone": "JHR01"} and steps[1]["bytes"] == 17
+    assert steps[1]["reply"] is None
     assert steps[1]["paceMs"] == spec()["replay"]["min_ms"]
     assert "description" not in trimmed(spans[0])
 

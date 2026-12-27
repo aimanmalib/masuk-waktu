@@ -1,0 +1,44 @@
+{
+ "trace_id": "230c03ec7dd54db2a9dd80a4007dfe59",
+ "spans": [
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 1304.5,
+   "start": 1797415935.354776,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 368,
+   "tokens_out": 27,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  },
+  {
+   "op": "gen_ai.execute_tool",
+   "status": "ok",
+   "ms": 1488.9,
+   "start": 1797415936.664793,
+   "model": null,
+   "tokens_in": null,
+   "tokens_out": null,
+   "tool": "get_prayer_times",
+   "input": "{\"zone\": \"LDK01\", \"period\": \"week\"}",
+   "output": "{\"prayerTime\": {\"data\": [\"No data available for the current request\"]}, \"status\": \"NO_RECORD!\", \"serverTime\": \"2026-12-16 18:12:17\", \"periodType\": \"week\", \"lang\": \"ms_my\", \"zone\": \"LDK01\"}",
+   "bytes": 188
+  },
+  {
+   "op": "gen_ai.chat",
+   "status": "ok",
+   "ms": 905.7,
+   "start": 1797415938.158698,
+   "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "tokens_in": 468,
+   "tokens_out": 20,
+   "tool": null,
+   "input": null,
+   "output": null,
+   "bytes": null
+  }
+ ]
+}

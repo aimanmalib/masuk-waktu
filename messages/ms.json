@@ -128,6 +128,7 @@
     "v3": "v3: carian zon dan semakan",
     "v3Lead": "Kod mencari zon; jawapan disemak dengan output alat.",
     "question": "Soalan",
+    "language": "Bahasa",
     "lang": {
       "en": "Inggeris",
       "ms": "Bahasa Melayu"
@@ -135,6 +136,7 @@
     "captionIdle": "Tekan Main untuk memainkan semula larian yang dirakam pada kelajuan asalnya. Setiap span selesai dengan status ok.",
     "captionRunning": "Memainkan semula span.",
     "captionDone": "Setiap span ok. Jawapan untuk tempat yang salah: {wrong} daripada {count}.",
+    "captionDoneEmpty": "Setiap span ok, tetapi JAKIM tiada rekod bagi zon yang diteka v1. Jawapan yang sama dengan JAKIM: {right} daripada {count}. Mainkan dalam bahasa satu lagi juga.",
     "pendingLead": "Larian set emas versi ini pada {model} masih berjalan. Lajur ini diisi dari fail keputusan apabila ia selesai.",
     "step": {
       "pick": "Panggilan model: pilih zon",
@@ -147,7 +149,10 @@
     "ms": "{ms} ms",
     "statusOk": "status ok",
     "statusError": "status ralat",
-    "noTime": "Tiada waktu",
+    "reply": "JAKIM membalas {reply}",
+    "noTime": "Tiada waktu diberi",
+    "noSuchZone": "Zon {zone}: tiada kod ini di JAKIM",
+    "madeUp": "Direka",
     "right": "Sama dengan JAKIM",
     "late": "{minutes} min lewat",
     "wrong": "Jawapan salah",

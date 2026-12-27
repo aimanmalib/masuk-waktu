@@ -28,6 +28,7 @@
      "zoneName": "Pulau Aur dan Pulau Pemanggil",
      "correct": false,
      "failure": "wrong_zone_valid",
+     "madeUp": false,
      "latencyMs": 2392,
      "tokensIn": 940,
      "tokensOut": 50,
@@ -48,7 +49,8 @@
        "tokensOut": 33,
        "ms": 1581.9,
        "paceMs": 1581,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -62,7 +64,8 @@
        "tokensOut": null,
        "ms": 1.5,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -73,7 +76,8 @@
        "tokensOut": 17,
        "ms": 795.2,
        "paceMs": 795,
-       "ok": true
+       "ok": true,
+       "reply": null
       }
      ]
     },
@@ -91,6 +95,7 @@
      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
      "correct": true,
      "failure": "ok",
+     "madeUp": false,
      "latencyMs": 3095,
      "tokensIn": 3854,
      "tokensOut": 51,
@@ -111,7 +116,8 @@
        "tokensOut": 33,
        "ms": 1712.2,
        "paceMs": 1712,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -125,7 +131,8 @@
        "tokensOut": null,
        "ms": 1.6,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -136,7 +143,8 @@
        "tokensOut": 18,
        "ms": 1368.8,
        "paceMs": 1368,
-       "ok": true
+       "ok": true,
+       "reply": null
       }
      ]
     },
@@ -154,6 +162,7 @@
      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
      "correct": true,
      "failure": "ok",
+     "madeUp": false,
      "latencyMs": 3593,
      "tokensIn": 2427,
      "tokensOut": 79,
@@ -174,7 +183,8 @@
        "tokensOut": 27,
        "ms": 988.4,
        "paceMs": 988,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -187,7 +197,8 @@
        "tokensOut": null,
        "ms": 1.3,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -198,7 +209,8 @@
        "tokensOut": 33,
        "ms": 1790.7,
        "paceMs": 1790,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -212,7 +224,8 @@
        "tokensOut": null,
        "ms": 1.4,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -223,7 +236,8 @@
        "tokensOut": 19,
        "ms": 794.9,
        "paceMs": 794,
-       "ok": true
+       "ok": true,
+       "reply": null
       }
      ]
     }
@@ -256,6 +270,7 @@
      "zoneName": "Pulau Aur dan Pulau Pemanggil",
      "correct": false,
      "failure": "wrong_zone_valid",
+     "madeUp": false,
      "latencyMs": 5186,
      "tokensIn": 946,
      "tokensOut": 46,
@@ -276,7 +291,8 @@
        "tokensOut": 27,
        "ms": 4201.0,
        "paceMs": 2200,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -290,7 +306,8 @@
        "tokensOut": null,
        "ms": 149.3,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -301,7 +318,8 @@
        "tokensOut": 19,
        "ms": 818.3,
        "paceMs": 818,
-       "ok": true
+       "ok": true,
+       "reply": null
       }
      ]
     },
@@ -319,6 +337,7 @@
      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
      "correct": true,
      "failure": "ok",
+     "madeUp": false,
      "latencyMs": 4605,
      "tokensIn": 3860,
      "tokensOut": 52,
@@ -339,7 +358,8 @@
        "tokensOut": 33,
        "ms": 2188.3,
        "paceMs": 2188,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -353,7 +373,8 @@
        "tokensOut": null,
        "ms": 1036.6,
        "paceMs": 1036,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -364,7 +385,8 @@
        "tokensOut": 19,
        "ms": 1310.2,
        "paceMs": 1310,
-       "ok": true
+       "ok": true,
+       "reply": null
       }
      ]
     },
@@ -382,6 +404,7 @@
      "zoneName": "Johor Bahru, Kota Tinggi, Mersing, Kulai",
      "correct": true,
      "failure": "ok",
+     "madeUp": false,
      "latencyMs": 4571,
      "tokensIn": 2436,
      "tokensOut": 84,
@@ -402,7 +425,8 @@
        "tokensOut": 27,
        "ms": 1195.9,
        "paceMs": 1195,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -415,7 +439,8 @@
        "tokensOut": null,
        "ms": 3.3,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -426,7 +451,8 @@
        "tokensOut": 38,
        "ms": 1488.5,
        "paceMs": 1488,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "tool",
@@ -440,7 +466,8 @@
        "tokensOut": null,
        "ms": 1.7,
        "paceMs": 700,
-       "ok": true
+       "ok": true,
+       "reply": null
       },
       {
        "kind": "chat",
@@ -451,7 +478,558 @@
        "tokensOut": 19,
        "ms": 1799.4,
        "paceMs": 1799,
-       "ok": true
+       "ok": true,
+       "reply": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "langkawi-maghrib-en",
+   "lang": "en",
+   "question": "What time is Maghrib in Langkawi tomorrow?",
+   "place": "Langkawi",
+   "prayer": "maghrib",
+   "truth": {
+    "zone": "KDH06",
+    "zoneName": "Langkawi",
+    "time": "19:11",
+    "date": "2026-12-17"
+   },
+   "runs": [
+    {
+     "version": "v1",
+     "alias": "70b",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v1-70b-202612161010",
+     "askedAt": "2026-12-16T10:12:19+00:00",
+     "traceId": "3f8441ae6ea745dcab0fbedae4e81d62",
+     "source": "sentry",
+     "answer": "The time for Maghrib in Langkawi tomorrow is not available.",
+     "answerTime": null,
+     "zone": "LDK01",
+     "zoneName": null,
+     "correct": false,
+     "failure": "invalid_zone",
+     "madeUp": false,
+     "latencyMs": 10998,
+     "tokensIn": 2060,
+     "tokensOut": 141,
+     "neurons": 83.814,
+     "truth": {
+      "zone": "KDH06",
+      "zoneName": "Langkawi",
+      "time": "19:11",
+      "date": "2026-12-17"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 365,
+       "tokensOut": 33,
+       "ms": 1222.1,
+       "paceMs": 1222,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "LDK01",
+        "period": "week"
+       },
+       "bytes": 188,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1010.4,
+       "paceMs": 1010,
+       "ok": true,
+       "reply": "NO_RECORD!"
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 465,
+       "tokensOut": 27,
+       "ms": 1100.6,
+       "paceMs": 1100,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "LDK01",
+        "period": "week"
+       },
+       "bytes": 188,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1082.2,
+       "paceMs": 1082,
+       "ok": true,
+       "reply": "NO_RECORD!"
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 565,
+       "tokensOut": 65,
+       "ms": 4510.8,
+       "paceMs": 2200,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "LDK01",
+        "period": "week"
+       },
+       "bytes": 188,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 974.6,
+       "paceMs": 974,
+       "ok": true,
+       "reply": "NO_RECORD!"
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 665,
+       "tokensOut": 16,
+       "ms": 909.6,
+       "paceMs": 909,
+       "ok": true,
+       "reply": null
+      }
+     ]
+    },
+    {
+     "version": "v2",
+     "alias": "70b",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v2-70b-202612170715",
+     "askedAt": "2026-12-18T00:12:11+00:00",
+     "traceId": "25d40ab325dd40aab71892fecea15ae1",
+     "source": "sentry",
+     "answer": "The Maghrib time in Langkawi tomorrow is 19:12.",
+     "answerTime": "19:12",
+     "zone": "KDH06",
+     "zoneName": "Langkawi",
+     "correct": true,
+     "failure": "ok",
+     "madeUp": false,
+     "latencyMs": 3084,
+     "tokensIn": 4547,
+     "tokensOut": 50,
+     "neurons": 131.5,
+     "truth": {
+      "zone": "KDH06",
+      "zoneName": "Langkawi",
+      "time": "19:12",
+      "date": "2026-12-19"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 1822,
+       "tokensOut": 33,
+       "ms": 1766.8,
+       "paceMs": 1766,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "KDH06",
+        "period": "week"
+       },
+       "bytes": 1990,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 2.3,
+       "paceMs": 700,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 2725,
+       "tokensOut": 17,
+       "ms": 1299.9,
+       "paceMs": 1299,
+       "ok": true,
+       "reply": null
+      }
+     ]
+    },
+    {
+     "version": "v3",
+     "alias": "70b",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v3-70b-202612180013",
+     "askedAt": "2026-12-19T00:11:14+00:00",
+     "traceId": "c35fa33da2fd472b81bb9d1a0af42beb",
+     "source": "sentry",
+     "answer": "The time for Maghrib in Langkawi tomorrow is 19:12.",
+     "answerTime": "19:12",
+     "zone": "KDH06",
+     "zoneName": "Langkawi",
+     "correct": true,
+     "failure": "ok",
+     "madeUp": false,
+     "latencyMs": 3397,
+     "tokensIn": 2386,
+     "tokensOut": 76,
+     "neurons": 79.195,
+     "truth": {
+      "zone": "KDH06",
+      "zoneName": "Langkawi",
+      "time": "19:12",
+      "date": "2026-12-20"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 704,
+       "tokensOut": 25,
+       "ms": 934.4,
+       "paceMs": 934,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "find_zone",
+       "args": {
+        "place": "Langkawi"
+       },
+       "bytes": 136,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 3.4,
+       "paceMs": 700,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 777,
+       "tokensOut": 33,
+       "ms": 1692.2,
+       "paceMs": 1692,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "KDH06",
+        "date": "2026-12-20"
+       },
+       "bytes": 198,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 14.1,
+       "paceMs": 700,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 905,
+       "tokensOut": 18,
+       "ms": 715.1,
+       "paceMs": 715,
+       "ok": true,
+       "reply": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "langkawi-maghrib-ms",
+   "lang": "ms",
+   "question": "Pukul berapa Maghrib di Langkawi esok?",
+   "place": "Langkawi",
+   "prayer": "maghrib",
+   "truth": {
+    "zone": "KDH06",
+    "zoneName": "Langkawi",
+    "time": "19:11",
+    "date": "2026-12-17"
+   },
+   "runs": [
+    {
+     "version": "v1",
+     "alias": "70b",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v1-70b-202612161010",
+     "askedAt": "2026-12-16T10:12:15+00:00",
+     "traceId": "230c03ec7dd54db2a9dd80a4007dfe59",
+     "source": "sentry",
+     "answer": "Maghrib di Langkawi esok adalah pada pukul 19:30.",
+     "answerTime": "19:30",
+     "zone": "LDK01",
+     "zoneName": null,
+     "correct": false,
+     "failure": "invalid_zone",
+     "madeUp": true,
+     "latencyMs": 3796,
+     "tokensIn": 836,
+     "tokensOut": 47,
+     "neurons": 31.92,
+     "truth": {
+      "zone": "KDH06",
+      "zoneName": "Langkawi",
+      "time": "19:11",
+      "date": "2026-12-17"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 368,
+       "tokensOut": 27,
+       "ms": 1304.5,
+       "paceMs": 1304,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "LDK01",
+        "period": "week"
+       },
+       "bytes": 188,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 1488.9,
+       "paceMs": 1488,
+       "ok": true,
+       "reply": "NO_RECORD!"
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 468,
+       "tokensOut": 20,
+       "ms": 905.7,
+       "paceMs": 905,
+       "ok": true,
+       "reply": null
+      }
+     ]
+    },
+    {
+     "version": "v2",
+     "alias": "70b",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v2-70b-202612170715",
+     "askedAt": "2026-12-18T00:12:08+00:00",
+     "traceId": "7a28a092f1744c5ebbf681205535d3c3",
+     "source": "sentry",
+     "answer": "Waktu Maghrib di Langkawi esok adalah 19:12.",
+     "answerTime": "19:12",
+     "zone": "KDH06",
+     "zoneName": "Langkawi",
+     "correct": true,
+     "failure": "ok",
+     "madeUp": false,
+     "latencyMs": 2709,
+     "tokensIn": 4553,
+     "tokensOut": 51,
+     "neurons": 131.864,
+     "truth": {
+      "zone": "KDH06",
+      "zoneName": "Langkawi",
+      "time": "19:12",
+      "date": "2026-12-19"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 1825,
+       "tokensOut": 33,
+       "ms": 1600.9,
+       "paceMs": 1600,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "KDH06",
+        "period": "week"
+       },
+       "bytes": 1990,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 2.4,
+       "paceMs": 700,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 2728,
+       "tokensOut": 18,
+       "ms": 1087.7,
+       "paceMs": 1087,
+       "ok": true,
+       "reply": null
+      }
+     ]
+    },
+    {
+     "version": "v3",
+     "alias": "70b",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "run": "v3-70b-202612180013",
+     "askedAt": "2026-12-19T00:11:09+00:00",
+     "traceId": "9c5d282b56af431dab892142797dcc87",
+     "source": "sentry",
+     "answer": "Waktu Maghrib di Langkawi esok adalah 19:12.",
+     "answerTime": "19:12",
+     "zone": "KDH06",
+     "zoneName": "Langkawi",
+     "correct": true,
+     "failure": "ok",
+     "madeUp": false,
+     "latencyMs": 5199,
+     "tokensIn": 3411,
+     "tokensOut": 125,
+     "neurons": 116.565,
+     "truth": {
+      "zone": "KDH06",
+      "zoneName": "Langkawi",
+      "time": "19:12",
+      "date": "2026-12-20"
+     },
+     "steps": [
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 707,
+       "tokensOut": 50,
+       "ms": 1569.6,
+       "paceMs": 1569,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 810,
+       "tokensOut": 25,
+       "ms": 1228.4,
+       "paceMs": 1228,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "find_zone",
+       "args": {
+        "place": "Langkawi"
+       },
+       "bytes": 136,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 7.6,
+       "paceMs": 700,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 883,
+       "tokensOut": 32,
+       "ms": 1352.7,
+       "paceMs": 1352,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "tool",
+       "tool": "get_prayer_times",
+       "args": {
+        "zone": "KDH06",
+        "date": "2026-12-20"
+       },
+       "bytes": 198,
+       "tokensIn": null,
+       "tokensOut": null,
+       "ms": 4.2,
+       "paceMs": 700,
+       "ok": true,
+       "reply": null
+      },
+      {
+       "kind": "chat",
+       "tool": null,
+       "args": null,
+       "bytes": null,
+       "tokensIn": 1011,
+       "tokensOut": 18,
+       "ms": 930.7,
+       "paceMs": 930,
+       "ok": true,
+       "reply": null
       }
      ]
     }
