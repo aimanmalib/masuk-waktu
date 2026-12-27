@@ -12,7 +12,7 @@ Sentry organisation, so these pictures are the evidence. Take them from the acco
 - Put each file in the file drop under the exact name given (`masuk-waktu-shot-*.png`). A shot marked **later** can only
   be taken once the data it shows exists; skip it and note that in the drop folder if it is still missing.
 - Every trace id below is in a committed result file under `eval/results/` or `eval/live/` (a test checks this).
-- **Still to take:** the one capture in "The experiment, 28 Dec 2026". Everything else has arrived or cannot be taken.
+- **Still to take:** nothing. Everything has arrived or cannot be taken.
 
 ## The shots
 
@@ -140,6 +140,9 @@ caption names the version 3 trace it shows, `92593a6d…`, the one cited in the 
 span above and the last `chat` span below. Only Sentry's side panel is used, because the span tree shows the model provider's address. The
 English run called the tool three times and got the same reply each time; the picture shows the first call.
 
+`masuk-waktu-shot-15-empty-by-language.png` is the capture of the experiment: the search bar and all ten rows. Four columns are set side by
+side, with the empty space between them left out, so the numbers can be read on a phone.
+
 `shot-02` skips the row `bearing`, which that trace recorded with raw HTML entities. Spans recorded since 25 Dec 2026 have the signs.
 
 ## What arrived (19 Dec 2026)
@@ -157,5 +160,7 @@ from 1.0.0 to 3.2.0, input tokens, and the canary by day. `jg-v3-trace` is the l
 section on JAKIM's failure and took the place of `shot-04`, which the write-up no longer uses: the limit is twelve pictures. In that
 capture Sentry draws the failed tool row in its usual colour; "Tool Error" in the side panel is what marks it, and the issue hangs on the
 agent's run. The rows with the model provider's address are cut out of both traces (`left_out` in `design/post-shots.json`).
+
+The capture of the experiment arrived on 28 Dec 2026 at 03:54 in Malaysia. Its ten counts are the ten of the table above.
 
 `shot-12` arrived on 23 Dec 2026 with all 11 rows; it stands next to the tag it shows, in the section on tracing.

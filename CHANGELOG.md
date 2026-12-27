@@ -3,6 +3,12 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## v1.0.10 (2026-12-28)
+
+- New picture for the write-up, `masuk-waktu-shot-15-empty-by-language.png`: Sentry's own count of the run with an always-empty timetable, by
+  arm, language and verdict. A test compares the table in `docs/submission/SHOTS.md` with the committed answers.
+- The write-up shows both arms of that run as a table, and its title ends "It made times up, mostly in Malay."
+
 ## v1.0.9 (2026-12-28)
 
 - New picture for the write-up, `masuk-waktu-shot-14-langkawi-pair.png`: the same question in English and in Malay, the same empty tool

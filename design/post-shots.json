@@ -201,6 +201,21 @@
         { "panel": 4, "strip": 1, "box": [1096, 608, 1431, 628], "badge": "left" }
       ],
       "legend": ["no record", "the same", "so it says there is no time", "but it writes a time: 19:30"]
+    },
+    "masuk-waktu-shot-15-empty-by-language.png": {
+      "scale": 1.35,
+      "smallest_text": 14,
+      "panels": [
+        { "source": "masuk-waktu-shot-jk4-empty.png", "strips": [[656, 1046]], "y": [128, 167] },
+        { "source": "masuk-waktu-shot-jk4-empty.png", "strips": [[624, 802], [910, 1000], [1106, 1240], [1450, 1583]], "y": [581, 1110] }
+      ],
+      "marks": [
+        { "panel": 1, "box": [1545, 782, 1571, 803], "badge": "left" },
+        { "panel": 1, "box": [1553, 1076, 1571, 1097], "badge": "left" },
+        { "panel": 1, "box": [1553, 880, 1571, 901], "badge": "left" },
+        { "panel": 1, "box": [1553, 929, 1571, 950], "badge": "left" }
+      ],
+      "legend": ["as released, made up in Malay", "in English", "Malay prompt: in English", "in Malay"]
     }
   }
 }

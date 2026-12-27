@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,3 +27,14 @@ def test_shot_files_are_named_for_the_drop_and_between_eight_and_twelve():
     assert len(set(names)) == len(names)
     to_take = set(names) - set(jg) - set(jk2) - set(jk4) - composed
     assert 8 <= len(to_take) <= 12 and len(jg) == 3 and len(jk2) == 4 and len(jk4) == 1
+
+
+def test_the_counts_expected_of_the_experiment_are_those_of_the_committed_answers():
+    """The capture was compared with this table by eye, so the table itself must be right: every row, and no row missing."""
+    verdict = {"said so": "ok", "made up": "made_up_time", "error": "error"}
+    lines = re.findall(r"^\| (released|malay-prompt|malay-reply) \| (en|ms) \| (\w+) \| (\d+) \|$", SHOTS.read_text(encoding="utf-8"), re.MULTILINE)
+    answers = [json.loads(line) for file in (ROOT / "eval" / "results" / "empty").glob("*.jsonl")
+               for line in file.read_text(encoding="utf-8").splitlines()]
+    counted = Counter((row["arm"], row["lang"], verdict[row["outcome"]]) for row in answers)
+    assert len(lines) == 10
+    assert {(arm, lang, end): int(count) for arm, lang, end, count in lines} == dict(counted)

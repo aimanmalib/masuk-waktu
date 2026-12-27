@@ -1223,3 +1223,14 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **One word:** a test in English alone "would have shown little of this", not "none": it would have met the 2 made-up times in English.
 - **Taken out:** the paragraph on the token cost of the honest answers. It is true, and still in `docs/MEASUREMENTS.md`, but not the point here.
 - **Undo:** `git revert`.
+
+## D77. The experiment is shown in Sentry's own count, all ten rows (28 Dec 2026)
+
+- **Why:** the write-up's table of the always-empty run came from our result files only. The same verdicts are on the spans, so Sentry can count
+  them, and a judge can see that it does.
+- **Decision:** `shot-15` is Explore, Traces, `eval.set:empty-tool`, grouped by `eval.arm`, `eval.lang` and `eval.failure`. No row is left out,
+  the errors and the 2 made-up times in English included. Only the empty space between the columns is cut.
+- **Checked:** the ten counts in the capture equal those in `docs/MEASUREMENTS.md`. A picture cannot be read by a test, so the expected counts
+  stand in `docs/submission/SHOTS.md` and a test compares them with `eval/results/empty/`.
+- **Order:** as in D74, the picture goes live first (v1.0.10) and the write-up links to it after HTTP 200.
+- **Undo:** `git revert`; the write-up is complete without the picture.

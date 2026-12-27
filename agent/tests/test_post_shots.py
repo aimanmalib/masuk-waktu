@@ -123,6 +123,13 @@ def test_the_pair_shows_only_the_side_panel():
         assert all(left >= 1062 for left, _ in panel["strips"])
 
 
+def test_the_experiment_shows_the_whole_table_and_nothing_of_the_sidebar():
+    """All ten rows, the errors and the made-up times in English too. Left of x = 624 are the sidebar and the account's avatar."""
+    search, rows = SHOTS["masuk-waktu-shot-15-empty-by-language.png"]["panels"]
+    assert rows["y"][0] <= 600 and rows["y"][1] >= 1100
+    assert all(left >= 624 for panel in (search, rows) for left, _ in panel["strips"])
+
+
 def test_stamp_replaces_an_old_hash_and_leaves_other_addresses_alone():
     name = next(iter(SHOTS))
     base = f"https://example.org/post/{name}"
