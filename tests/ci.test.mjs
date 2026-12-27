@@ -36,6 +36,13 @@ test("a macOS job checks for bash 3.2 and runs every README script with /bin/bas
   for (const script of new Set(readmeScripts)) assert.ok(macos[0].includes(`/bin/bash ${script}`), script);
 });
 
+test("CI can be started by hand, because a repository made public without a push starts no run", () => {
+  const on = ci.match(/^on:\n((?: .*\n|\n)+)/m)?.[1] ?? "";
+  assert.match(on, /^ {2}workflow_dispatch:\s*$/m);
+  assert.match(on, /^ {2}push:\s*$/m);
+  assert.match(on, /^ {2}pull_request:\s*$/m);
+});
+
 test("every CI job is skipped while the repository is private", () => {
   const all = jobs(ci);
   assert.ok(Object.keys(all).length >= 3);

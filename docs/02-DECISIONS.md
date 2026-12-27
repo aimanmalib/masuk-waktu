@@ -1139,3 +1139,13 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   the other three count zero input tokens. The sentence would be false and is not in the write-up.
 - **The dollar column stays** as it is: Neurons at the Workers Paid rate, worked out by `eval/score.py`.
 - **Undo:** `git revert`. The kept day stays; results are never removed.
+
+## D70. Public CI can be started by hand; `v1.0.0` becomes a GitHub release (27 Dec 2026)
+
+- **Why:** every CI job is skipped while the repository is private, and making it public is not an event `ci.yml` listens to. Without a later
+  push, the public repository would show only skipped runs.
+- **Decision:** `ci.yml` also takes `workflow_dispatch`. The private-repository guard on each job stays, so nothing runs before then. A test in
+  `tests/ci.test.mjs` keeps the three triggers.
+- **Not known yet:** none of these jobs has run on GitHub, macOS with bash 3.2 included. The same gate passes on Linux outside GitHub.
+- **Release:** `v1.0.0` gets a GitHub release from its existing tag, with its section of `CHANGELOG.md` as the notes. The tag does not move.
+- **Undo:** `git revert`; `gh release delete v1.0.0` removes the release and leaves the tag.
