@@ -5,6 +5,10 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+Nothing yet.
+
+## v1.0.8 (2026-12-27)
+
 - The home page shows the whole finding from its first paint: 18:58, "5 min early" and JAKIM's 19:03. It used to be empty until the replay
   had run. The first replay now moves only the sun, which no longer crosses the headline.
 - The write-up opens with the wrong answer and a four-line summary, before "What I Built", and has a one-line description for link previews.
