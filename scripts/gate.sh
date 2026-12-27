@@ -11,6 +11,8 @@ uv run --locked --project agent python -m eval.argument --check
 uv run --locked --project agent python -m eval.sentry_cost --check
 # Version 1 with a timetable that is always empty (passes while there are no answers yet).
 uv run --locked --project agent python -m eval.empty_tool --check
+# Every time given with no timetable behind it, found without an answer key (same result files).
+uv run --locked --project agent python -m eval.unsourced --check
 # data/stage.json (the /stage replay) exactly what eval/export_stage.py writes from the result and trace files.
 uv run --locked --project agent python -m eval.export_stage --check
 # The H5 section (Sentry spans read back and compared with the result files) matches the committed eval/sentry files.

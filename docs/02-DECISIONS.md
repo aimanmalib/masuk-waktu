@@ -1234,3 +1234,17 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   stand in `docs/submission/SHOTS.md` and a test compares them with `eval/results/empty/`.
 - **Order:** as in D74, the picture goes live first (v1.0.10) and the write-up links to it after HTTP 200.
 - **Undo:** `git revert`; the write-up is complete without the picture.
+
+## D78. A check that needs no answer key, and that anyone can repeat (28 Dec 2026)
+
+- **Why:** every finding so far rested on our golden set. A reader who has no answer key could not use the method, and could not repeat the
+  count of made-up times without trusting our verdicts.
+- **Decision:** `eval/unsourced.py` applies one rule to the committed result files: the answer gives a clock time, and no `get_prayer_times`
+  call of that run came back `OK!`. It needs no key, no network and no model call. It never reads the verdict or the expected zone; JAKIM's
+  time is only printed beside what it finds.
+- **Result:** the same 11 answers `eval/argument.py` counts from the empty results, and none in version 2, 3 or 3.2 or the three other models.
+- **What it does not do:** a real timetable for the wrong place passes. The measurements say so with the count, because that is the larger failure.
+- **Default prints, `--write` writes:** a visitor who runs the command changes no file. The gate runs `--check`.
+- **No new Sentry alert:** version 3 already applies a stricter form of the rule while it runs (`GroundingFailed`).
+- **In the write-up:** the sentence on the first run's missing tool spans moved to `docs/MEASUREMENTS.md`, to stay inside the length limit.
+- **Undo:** `git revert`.

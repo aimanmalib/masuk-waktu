@@ -130,7 +130,9 @@ The English question went out four seconds later, and its tool spans say the sam
 
 Version 1 got no record in 40 runs, 20 in each language. In English it said so 20 times out of 20. In Malay it gave a time in 11 of 20, all of them wrong, by 2 to 27 minutes.
 
-Those 40 traces hold 444 spans, and Sentry marks every one `ok`. What gives them away is an attribute I put on the tool span myself: filter on `jakim.status:"NO_RECORD!"`, then group by `eval.lang`. (My first run has no tool spans at all: I had created the agent before `sentry_sdk.init`.)
+Those 40 traces hold 444 spans, and Sentry marks every one `ok`. What gives them away is an attribute I put on the tool span myself: filter on `jakim.status:"NO_RECORD!"`, then group by `eval.lang`.
+
+Catching these takes no answer key: `python -m eval.unsourced` lists every time given without a timetable. It finds these 11, and none in versions 2 and 3.
 
 Those runs covered only 8 places. So I rigged the tool to answer `NO_RECORD!` every time and asked version 1 all 52 questions again. Then I translated my prompt into Malay and asked them once more:
 

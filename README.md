@@ -106,6 +106,13 @@ docker compose -f deploy/compose.local.yaml up --build
 Then open <http://localhost:3000>. Without a DSN the agent still answers and sends nothing. Local runs use the `dev`
 Neuron cap in `agent/config/limits.json`.
 
+To repeat one finding with no key, no model call and no answer key, list every recorded answer that gives a time although no
+timetable came back (you need [uv](https://docs.astral.sh/uv/)). It finds 11, all by version 1 and all to questions in Malay:
+
+```bash
+uv run --project agent python -m eval.unsourced
+```
+
 Prices, caps, prompts, zone aliases and every visible sentence live in config and message files, not in code. The table
 in the [development notes](docs/DEVELOPMENT.md) says which file holds what.
 
