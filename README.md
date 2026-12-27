@@ -10,7 +10,11 @@ Built in Malaysia by <a href="https://github.com/aimanmalib">Aiman Malib</a></p>
 
 Version 1 answered 34 of 156 golden-set questions right (21.8 %), and 82 of its wrong answers named a real JAKIM zone code for the wrong place.
 
-<p align="center"><img src="docs/images/demo.gif" width="800" alt="The home page replaying a recorded version 1 answer: the agent says Maghrib is at 18:58 while the sun is still on the horizon; JAKIM's 19:03 follows, and the answer is stamped five minutes early"></p>
+Asked about Langkawi with the same empty reply from JAKIM, it said in English that the time was not available (trace
+`3f8441ae6ea745dcab0fbedae4e81d62`) and in Malay that Maghrib was at 19:30 (trace `230c03ec7dd54db2a9dd80a4007dfe59`).
+With an empty reply for every zone, it made up a time for 15 of 26 Malay questions and 2 of 26 English ones.
+
+<p align="center"><img src="docs/images/demo.gif" width="800" alt="The home page with a recorded version 1 answer: the agent said Maghrib was at 18:58, stamped five minutes early, and JAKIM's time is 19:03; the sun touches the horizon at 18:58 and is below it at 19:03"></p>
 
 Masuk Waktu is a small bilingual (Malay and English) agent that answers prayer-time questions for places in Malaysia. It
 uses JAKIM's public e-Solat data, and it is built on Pydantic AI with Sentry Agent Tracing on every run. It is also a

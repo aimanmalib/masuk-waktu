@@ -20,6 +20,8 @@ async function shoot(launch, context, path, file, { play = false, wait = SETTLE_
   await page.goto(base + path, { waitUntil: "networkidle" });
   if (play) await page.getByRole("button", { name: PLAY, exact: true }).click();
   await page.waitForTimeout(wait);
+  // The controls go to the top of the picture, so a phone shows the recorded spans and not only the page's introduction.
+  if (play) await page.getByRole("button", { name: PLAY, exact: true }).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.screenshot({ path: join(out, file) });
   console.log(join(out, file));
   await browser.close();

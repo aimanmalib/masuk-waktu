@@ -1196,3 +1196,16 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   Each column shows the tool span's output and the last `chat` span's response, and nothing of the span tree.
 - **Order:** the picture goes live first (v1.0.9), and the write-up links to it only after its address answers with HTTP 200.
 - **Undo:** `git revert`; the write-up is complete without the picture.
+
+## D75. The README carries the language finding, today's pictures, and a git tag for every version (28 Dec 2026)
+
+- **Why:** the README still told only the Johor Bahru story, its home pictures were older than the home page of D71, and eleven versions in the
+  changelog, v0.4.0 to v1.0.9, had no git tag to check out.
+- **README:** two sentences after the opening one, with the two Langkawi traces and the counts of the always-empty run. English is not at
+  zero there (2 of 26), so the README does not say "only in Malay".
+- **Pictures:** `demo.gif`, `home-desktop.png` and `stage-iphone.png` were taken again from the public site at v1.0.9; `home-versions.png` came
+  out pixel-identical and stays. `scripts/readme_media.mjs` now brings the stage's controls to the top before the phone picture, because
+  without it the picture held the introduction and no span.
+- **Tags:** each new annotated tag is on the first commit whose changelog names that version. That is not always the
+  commit of the deployed images: v1.0.7 was built from `63a7818`, and v1.0.1 went live minutes before its changelog entry was committed. Tags that existed were not moved, and the new ones carry the date they were made.
+- **Undo:** `git revert` for the text and pictures.
