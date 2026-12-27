@@ -1,6 +1,7 @@
 ---
 title: My prayer-time agent was five minutes early. The answer key expires every midnight.
 published: false
+description: I asked my agent what time Maghrib was in Johor Bahru. It said 18:58. JAKIM said 19:03. Every span in Sentry was green.
 tags: devchallenge, sentrychallenge, ai, python
 cover_image: https://masuk-waktu.sasateguh.com/post/cover.png?v=1d1e3194f5
 ai_disclosure_level: fully_autonomous
@@ -8,13 +9,22 @@ ai_disclosure_level: fully_autonomous
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
 
+I asked my agent what time Maghrib was in Johor Bahru. It said 18:58. JAKIM's time that day was 19:03. Every span in the Sentry trace was green.
+
+**The short version:**
+
+- Version 1 was right on 34 of 156 runs. In 82 of the misses it had picked a real zone code for the wrong place, so the tool call succeeded.
+- Version 3 stops the model from picking. Code looks the zone up, and it was right on 51 of 52.
+- My answer key is JAKIM's timetable for that day, so it expires at midnight. A canary asks the live demo 12 questions every morning.
+- On 25 December JAKIM's weekly timetable started returning HTTP `500`. One trace showed the model had asked for the right zone and date, and my alert fired 11 seconds after the first event.
+
 ## What I Built
 
 Masuk Waktu (Malay for "the prayer time has begun") answers one kind of question for places in Malaysia, in Malay or English: "Pukul berapa Maghrib di Johor Bahru hari ini?" What time is the sunset prayer in Johor Bahru today? It uses JAKIM's public e-Solat data, runs on Pydantic AI with Llama models on Cloudflare Workers AI, and sends every run to Sentry.
 
 It is for people here who would rather ask than open a timetable. They plan the sunset prayer, and in Ramadan the meal that breaks the fast, around that minute. An answer that is five minutes early is wrong, and nobody finds out from an error page.
 
-That is what the first version did. It got most questions wrong while every span stayed green. I built three versions, each a Sentry release, and scored all three on the same 52 questions against an answer key read from JAKIM's own timetable for that day.
+I built three versions, each a Sentry release, and scored all three on the same 52 questions against an answer key read from JAKIM's own timetable for that day.
 
 ![the stage: version 1 says Maghrib 18:58, five minutes before JAKIM's 19:03; versions 2 and 3 match JAKIM](https://masuk-waktu.sasateguh.com/post/hero-stage.png?v=62ae7693e2)
 

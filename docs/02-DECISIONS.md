@@ -1119,3 +1119,13 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   without a login, with no account number, host name, breadcrumbs or e-mail. The one alert (6527581) is on, and it went off for this feedback.
 - **So:** `enabled` stays `true` in `agent/config/feedback.json`, and the write-up does not change.
 - **Undo:** as in D65.
+
+## D68. The write-up opens with the finding (27 Dec 2026)
+
+- **Why:** the first thing a reader met was what the product does. The wrong answer under green spans, which is what the traces showed, came in
+  the third paragraph.
+- **Decision:** three sentences and a four-line list, "The short version", now stand between the submission line and "What I Built". The
+  paragraph under "What I Built" that said the same is shorter. The front matter has a `description`, the line DEV shows in link previews.
+- **No new number:** every figure in the list was already in the write-up and is in `docs/MEASUREMENTS.md`.
+- **Length:** the test's limit of 1,900 words stays.
+- **Undo:** `git revert`.
