@@ -23,7 +23,7 @@ const SECTIONS = ["What I Built", "Demo", "Code", "How I Traced My Agent with Se
 const TAGS = "devchallenge, sentrychallenge, ai, python";
 // Facts of the data, not measurements: Malaysia's zone count.
 const NOT_MEASURED = new Set(["60"]);
-const WORDS = [1400, 1900];
+const WORDS = [1400, 1940];
 const IMAGES_MAX = 12;
 const SITE = "https://masuk-waktu.sasateguh.com/post/";
 

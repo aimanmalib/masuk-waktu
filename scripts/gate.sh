@@ -15,6 +15,8 @@ uv run --locked --project agent python -m eval.empty_tool --check
 uv run --locked --project agent python -m eval.unsourced --check
 # data/stage.json (the /stage replay) exactly what eval/export_stage.py writes from the result and trace files.
 uv run --locked --project agent python -m eval.export_stage --check
+# data/recorded.json (the answers /try shows when the free allowance is used up) exactly what eval/export_recorded.py writes.
+uv run --locked --project agent python -m eval.export_recorded --check
 # The H5 section (Sentry spans read back and compared with the result files) matches the committed eval/sentry files.
 uv run --locked --project agent python -m eval.sentry_pull --check
 # The H8 section (questions asked through the deployed site) matches the committed eval/live files.

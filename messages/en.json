@@ -85,13 +85,20 @@
     "stepFailed": "Failed: {error}",
     "total": "{ms} ms in all, {tokens} tokens, {neurons} Neurons",
     "errors": {
-      "budget": "The live agent has used today's free model allowance. It resets at 08:00 Malaysia time; the recorded runs on the stage still play.",
+      "budget": "The live agent has used up its free model allowance for now. Below is an answer it gave earlier; ask again later for a live one.",
       "rate": "You have asked {max} questions in {minutes} minutes. Ask again in about {wait} min.",
       "failed": "The agent stopped before it could answer. The steps below show where; the trace ID finds the same run in Sentry.",
       "unavailable": "The agent is not reachable right now. The recorded runs on the stage still play.",
       "invalid": "Write a question of up to {max} characters."
     },
     "stage": "Watch three agents",
+    "recorded": {
+      "label": "Recorded on {date} by the live agent (version {version}). Do not use it for prayer today.",
+      "question": "It was asked:",
+      "jakim": "{prayer} from JAKIM, {date}",
+      "steps": "What it looked up",
+      "trace": "Trace ID of the recorded run"
+    },
     "stepBytes": "{bytes} bytes back",
     "feedback": {
       "question": "Is this time right?",
@@ -192,7 +199,7 @@
     "limits": {
       "zones": "Only places in Malaysia, matched to one of JAKIM's 60 prayer-time zones. A place outside them gets a question back, not a guess.",
       "days": "Only days JAKIM publishes: today, tomorrow and dates near them.",
-      "allowance": "The live agent runs on a free daily model allowance. When it is used up, the agent says so until 08:00 Malaysia time.",
+      "allowance": "The live agent runs on a free daily model allowance. When it is used up, you get an answer the agent gave earlier, marked with its date.",
       "recorded": "The v1 answers on the stage are recorded failures, kept on purpose. Only version 3.2 answers live.",
       "partial": "Some golden-set runs are still going, so parts of the table on the stage say so."
     }

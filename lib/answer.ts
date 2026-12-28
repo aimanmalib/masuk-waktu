@@ -1,6 +1,8 @@
 // What /api/ask sends back (the agent's reply, or the web route's own refusal), and how the page reads it.
 // Shapes match tests/fixtures/ask, which the agent's tests hold to the agent's real replies.
 
+import type { Recorded } from "./recorded.ts";
+
 export type ToolStep = {
   kind: "tool";
   name: string;
@@ -38,6 +40,8 @@ export type Reply = {
   happened?: Happened;
   error?: ErrorCode;
   retry_after?: number;
+  /** With `error: "budget"`: an earlier answer of the live version, never a reply to this question. */
+  recorded?: Recorded;
 };
 
 /**

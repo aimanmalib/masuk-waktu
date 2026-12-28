@@ -71,8 +71,14 @@ def empty_jakim(cache: Path, sentence: str) -> JakimClient:
 
 
 def allowance(ledger: Path | None = None) -> Budget:
-    """The evaluation's own cap is 0 now that its runs are over; this is what the experiment may use today instead."""
+    """The evaluation's own cap is 0 now that its runs are over; this is what the experiment may use today instead.
+
+    That is nothing before `evaluation_paused_until` (agent/config/limits.json): until then the allowance is the demo's.
+    """
     rule, budget = settings()["empty_tool"], Budget(settings()["environment"], ledger)
+    if f"{datetime.now(UTC):%Y-%m-%d}" < config("limits")["evaluation_paused_until"]:
+        budget.cap = 0.0
+        return budget
     with closing(sqlite3.connect(budget.path, timeout=30)) as db:
         others = db.execute("SELECT COALESCE(SUM(neurons), 0) FROM calls WHERE day = ? AND environment != ?",
                             (f"{datetime.now(UTC):%Y-%m-%d}", budget.environment)).fetchone()[0]

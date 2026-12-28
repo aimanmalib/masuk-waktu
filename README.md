@@ -138,7 +138,8 @@ The agent tests use Pydantic AI's test models, so they never call a real model. 
 - Places in Malaysia only, matched to JAKIM's prayer-time zones. A place that fits no zone, or fits two, should get a
   question back instead of a guess.
 - Only days JAKIM publishes: today, tomorrow and dates near them.
-- The live agent runs on a free daily allowance. When it is used up, it says so until the next day.
+- The live agent runs on a free daily allowance. When it is used up, it says so and shows an answer it gave earlier, with its date
+  and trace ID.
 - The v1 answers on the stage are recorded failures, kept on purpose. The v2 and v3 answers there are recordings too,
   with the times of the day they ran. Do not use any of them for prayer.
 - Masuk Waktu does not issue religious rulings. Times come from JAKIM e-Solat for the zone shown; check with your local

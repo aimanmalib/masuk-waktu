@@ -1,7 +1,8 @@
-"""Neuron guard: what each model call cost, and a daily cap per environment that stops the next call.
+"""Neuron guard: what each model call cost, and a cap per environment that stops the next call.
 
-Cost is the token `usage` in the model's own answer times the rates in agent/config/models.json. The day is the UTC day,
-because that is when Cloudflare's free allocation starts again. Caps and the ledger's place are in agent/config/limits.json.
+Cost is the token `usage` in the model's own answer times the rates in agent/config/models.json. A cap counts the
+UTC day, or the last hours for an environment under `rolling_hours`: the demo, so that a new day does not hide what it used an
+hour before. Caps, hours and the ledger's place are in agent/config/limits.json.
 """
 
 import os
@@ -29,11 +30,11 @@ CREATE TABLE IF NOT EXISTS calls (
 
 
 class BudgetExceeded(Exception):
-    """This environment has used its Neurons for the UTC day. Continue tomorrow."""
+    """This environment has used its Neurons for now. Continue later."""
 
 
 class QuotaReached(BudgetExceeded):
-    """Cloudflare itself says the account's free allocation is used up. Continue tomorrow."""
+    """Cloudflare itself says the account's free allocation is used up. Continue later."""
 
 
 def is_quota_error(body: Any) -> bool:
@@ -64,7 +65,9 @@ class Budget:
     """One environment's Neurons. Every process shares the same ledger file."""
 
     def __init__(self, environment: str, path: Path | str | None = None, clock: Callable[[], float] = time.time):
-        self.cap = float(config("limits")["daily_neurons"][environment])
+        limits = config("limits")
+        self.cap = float(limits["daily_neurons"][environment])
+        self.rolling_hours = limits["rolling_hours"].get(environment)
         self.environment, self.clock = environment, clock
         self.path = Path(path) if path else default_path()
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -78,10 +81,14 @@ class Budget:
         return datetime.fromtimestamp(self.clock(), UTC).date().isoformat()
 
     def spent(self) -> float:
+        """Neurons used in the last `rolling_hours`, or in this UTC day for an environment without them."""
+        if self.rolling_hours:
+            where, since = "at > ?", self.clock() - self.rolling_hours * 3600
+        else:
+            where, since = "day = ?", self._day()
         with closing(self._connect()) as db:
             row = db.execute(
-                "SELECT COALESCE(SUM(neurons), 0) FROM calls WHERE day = ? AND environment = ?",
-                (self._day(), self.environment),
+                f"SELECT COALESCE(SUM(neurons), 0) FROM calls WHERE {where} AND environment = ?", (since, self.environment)
             ).fetchone()
         return float(row[0])
 
@@ -89,7 +96,7 @@ class Budget:
         """Call before every model request; raises when `expected` more Neurons would not fit under the cap."""
         spent = self.spent()
         if spent >= self.cap or spent + expected > self.cap:
-            raise BudgetExceeded(f"{self.environment}: {spent:.0f} of {self.cap:.0f} Neurons used today")
+            raise BudgetExceeded(f"{self.environment}: {spent:.0f} of {self.cap:.0f} Neurons used")
 
     def record(self, alias: str, input_tokens: int, output_tokens: int) -> float:
         """Call after every model request with the tokens the model reported; returns the Neurons."""

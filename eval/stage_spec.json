@@ -15,5 +15,16 @@
     "_about": "Replay pace on screen: each step plays for its real duration, clamped to this range, so a 2 ms cache hit is still visible.",
     "min_ms": 700,
     "max_ms": 2200
+  },
+  "recorded": {
+    "_about": "What eval/export_recorded.py keeps for /api/ask when the live agent's free allowance is used up: right answers of this version from these files, and the case shown per page language when the question has no recording.",
+    "version": "v3.2",
+    "files": [
+      "eval/results/v3.2-70b-202612250211.jsonl",
+      "eval/results/v3.2-70b-202612250216.jsonl",
+      "eval/canary/canary-20261228.jsonl"
+    ],
+    "defaults": { "en": "jb-maghrib-en", "ms": "jb-maghrib-ms" },
+    "out": "data/recorded.json"
   }
 }

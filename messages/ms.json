@@ -85,13 +85,20 @@
     "stepFailed": "Gagal: {error}",
     "total": "{ms} ms keseluruhan, {tokens} token, {neurons} Neurons",
     "errors": {
-      "budget": "Ejen langsung sudah menggunakan peruntukan model percuma hari ini. Ia bermula semula pada 08:00 waktu Malaysia; larian yang dirakam di pentas masih boleh dimainkan.",
+      "budget": "Ejen langsung sudah menghabiskan peruntukan model percuma buat masa ini. Di bawah ialah jawapan yang diberinya sebelum ini; tanya lagi kemudian untuk jawapan langsung.",
       "rate": "Anda sudah bertanya {max} soalan dalam {minutes} minit. Tanya semula dalam kira-kira {wait} minit.",
       "failed": "Ejen berhenti sebelum sempat menjawab. Langkah di bawah menunjukkan di mana; ID trace mencari larian yang sama dalam Sentry.",
       "unavailable": "Ejen tidak dapat dihubungi sekarang. Larian yang dirakam di pentas masih boleh dimainkan.",
       "invalid": "Tulis soalan tidak lebih daripada {max} aksara."
     },
     "stage": "Tonton tiga ejen",
+    "recorded": {
+      "label": "Dirakam pada {date} oleh ejen langsung (versi {version}). Jangan guna untuk solat hari ini.",
+      "question": "Soalannya:",
+      "jakim": "{prayer} daripada JAKIM, {date}",
+      "steps": "Apa yang dicarinya",
+      "trace": "ID trace larian yang dirakam"
+    },
     "stepBytes": "{bytes} bait dipulangkan",
     "feedback": {
       "question": "Betulkah waktu ini?",
@@ -192,7 +199,7 @@
     "limits": {
       "zones": "Hanya tempat di Malaysia, dipadankan dengan salah satu daripada 60 zon waktu solat JAKIM. Tempat di luarnya akan ditanya semula, bukan diteka.",
       "days": "Hanya hari yang JAKIM terbitkan: hari ini, esok dan tarikh berhampiran.",
-      "allowance": "Ejen langsung memakai peruntukan model percuma harian. Apabila habis, ejen memaklumkannya sehingga 8:00 pagi waktu Malaysia.",
+      "allowance": "Ejen langsung memakai peruntukan model percuma harian. Apabila habis, anda mendapat jawapan yang pernah diberikan ejen, ditanda dengan tarikhnya.",
       "recorded": "Jawapan v1 di pentas ialah kegagalan yang dirakam, disimpan dengan sengaja. Hanya versi 3.2 menjawab secara langsung.",
       "partial": "Beberapa larian set emas masih berjalan, jadi sebahagian jadual di pentas menyatakannya."
     }

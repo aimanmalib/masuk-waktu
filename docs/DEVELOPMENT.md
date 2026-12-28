@@ -18,6 +18,7 @@ Node 22 or newer. `npm run dev` for development.
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
 | Example questions, the honest-limits list | `data/demo.json` |
 | Which recorded runs the stage and home page replay, replay pace | `eval/stage_spec.json` → `python -m eval.export_stage [--pull]` writes `data/stage.json` |
+| Which recorded answers the Ask page shows when the free allowance is used up | `recorded` in `eval/stage_spec.json` → `python -m eval.export_recorded` writes `data/recorded.json` |
 | Pace of the home page scene: wait, turning the clock back, starting clock, last minutes | `data/demo.json` → `hero` |
 | Light, dark, or following the device | `kit.config.json` → `theme` (`light`, `dark`, `auto`), then `npm run tokens` |
 | Agent versions, model, tool-call cap, conversation length | `agent/config/agent.json` |

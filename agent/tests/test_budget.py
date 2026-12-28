@@ -62,3 +62,25 @@ def test_a_new_utc_day_starts_from_zero(tmp_path, clock):
     clock.now += 1
     budget.check()
     assert budget.spent() == 0
+
+
+def test_the_demo_counts_the_last_24_hours_across_midnight_utc(tmp_path, clock):
+    assert config("limits")["rolling_hours"] == {"demo": 24}  # the canary starts at the same minute every day: a UTC day
+    budget = Budget("demo", tmp_path / "ledger.sqlite", clock)
+    fill(budget, 1.1)
+    clock.now += 12 * 3600  # a new UTC day
+    with pytest.raises(BudgetExceeded):
+        budget.check()
+    clock.now += 12 * 3600 - 1
+    with pytest.raises(BudgetExceeded):
+        budget.check()
+    clock.now += 1
+    budget.check()
+    assert budget.spent() == 0
+
+
+def test_the_canary_starts_from_zero_on_a_new_utc_day(tmp_path, clock):
+    budget = Budget("canary", tmp_path / "ledger.sqlite", clock)
+    fill(budget, 1.1)
+    clock.now += 12 * 3600
+    assert budget.spent() == 0

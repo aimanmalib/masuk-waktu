@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AnswerCard } from "@/components/product/answer-card";
 import { Happened, TraceId } from "@/components/product/happened";
+import { Recorded } from "@/components/product/recorded";
 
 type Turn = { id: number; question: string; reply?: Reply };
 
@@ -67,6 +68,7 @@ function TurnView({ turn, latest }: { turn: Turn; latest: boolean }) {
           {reply.card && <AnswerCard card={reply.card} answer={reply.answer} traceId={reply.trace_id} />}
           {reply.trace_id && <TraceId id={reply.trace_id} />}
           {reply.happened && <Happened record={reply.happened} open={latest} />}
+          {reply.recorded && <Recorded record={reply.recorded} />}
         </div>
       )}
     </li>

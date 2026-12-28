@@ -1,8 +1,11 @@
 import limits from "@/agent/config/limits.json";
 import web from "@/data/try.json";
+import recordings from "@/data/recorded.json";
 import ranges from "@/data/cloudflare-ips.json";
 import { clientIp } from "@/lib/client-ip";
 import { SlidingWindow } from "@/lib/rate-limit";
+import { config } from "@/lib/config";
+import { pickRecorded } from "@/lib/recorded";
 import { forwardStatus, parseQuestion, type Reply } from "@/lib/answer";
 
 // The browser never talks to the Python agent: this route checks the question, applies the per-visitor limit and
@@ -30,7 +33,10 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
     if (response.status === 422) return reply({ error: "invalid" }, 400);
-    return reply((await response.json()) as Reply, forwardStatus(response.status, web.agentFailureStatus));
+    const body = (await response.json()) as Reply;
+    // Out of free allowance: still an error, sent with a recorded answer that says when it was given.
+    if (body.error === "budget") body.recorded = pickRecorded(asked.question, asked.lang ?? config.defaultLocale, recordings);
+    return reply(body, forwardStatus(response.status, web.agentFailureStatus));
   } catch {
     return reply({ error: "unavailable" }, 503);
   }

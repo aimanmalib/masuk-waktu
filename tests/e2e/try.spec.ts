@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { en, expectFloor, fill, ownVisitor, visitorIp, watch } from "./helpers";
+import { en, expectFloor, fill, ms, ownVisitor, visitorIp, watch } from "./helpers";
 
 // /try against the real /api/ask route and a stub agent serving tests/fixtures/ask (shapes held to the agent's
 // replies by agent/tests/test_api_web.py). Every state a visitor can reach: answer, follow-up, asked back, failures.
@@ -161,6 +161,41 @@ test("failures say what happened and what to do next", async ({ page }) => {
   await expect(page.locator("[data-error=unavailable]")).toContainText(en.try.errors.unavailable);
   await page.setViewportSize({ width: 320, height: 640 });
   await expectFloor(page);
+});
+
+test("out of free allowance: a recorded answer, dated, with its own question and trace ID, in both languages", async ({ page }) => {
+  const data = JSON.parse(readFileSync(join(__dirname, "..", "..", "data", "recorded.json"), "utf8"));
+  const day = (iso: string, locale: string) =>
+    new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kuala_Lumpur" }).format(new Date(iso));
+  // the agent's refusal goes through the real route, which adds the recording and keeps the 503
+  const refuse = async (messages: typeof en, lang: string, locale: string) => {
+    const sent = page.waitForResponse((response) => response.url().endsWith("/api/ask"));
+    await page.getByLabel(messages.try.label).fill("budget please");
+    await page.getByRole("button", { name: messages.try.ask, exact: true }).click();
+    const response = await sent;
+    const body = await response.json();
+    expect([response.status(), body.error, body.recorded.case]).toEqual([503, "budget", data.defaults[lang]]);
+    expect(body.answer).toBeUndefined();
+    const shown = page.getByTestId("recorded").last();
+    const version = data.version.replace("v", "");
+    await expect(shown.getByTestId("recorded-label")).toHaveText(fill(messages.try.recorded.label, { date: day(body.recorded.askedAt, locale), version }));
+    await expect(shown.getByTestId("recorded-question")).toHaveText(`${messages.try.recorded.question} ${body.recorded.question}`);
+    await expect(shown.getByTestId("recorded-answer")).toHaveText(body.recorded.answer);
+    await expect(shown.getByTestId("recorded-time")).toHaveText(body.recorded.time);
+    await expect(shown.locator("li[data-step=tool]")).toHaveCount(body.recorded.steps.length);
+    await expect(shown.getByTestId("trace-id")).toHaveText(body.recorded.traceId);
+    await expect(shown).toContainText(messages.try.recorded.trace);
+    await expect(page.getByTestId("answer-card")).toHaveCount(0);
+    await expectFloor(page);
+    if (process.env.SHOTS_DIR) await page.screenshot({ path: join(process.env.SHOTS_DIR, `budget-${test.info().project.name}-${lang}-${page.viewportSize()!.width}.png`), fullPage: true });
+  };
+  await page.goto("/try");
+  await refuse(en, "en", "en-MY");
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/try");
+  await page.getByRole("button", { name: "BM", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+  await refuse(ms, "ms", "ms-MY");
 });
 
 test("the route refuses a question the agent would refuse, without calling it", async ({ request }) => {

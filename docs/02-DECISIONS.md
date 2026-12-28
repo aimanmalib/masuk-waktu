@@ -1337,3 +1337,20 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   link before it decides whether it was started directly, and a test runs it through a link on every system.
 - **Why not `continue-on-error`:** the README tells judges to run `scripts/gate.sh`, and some of them may use a Mac.
 - **Undo:** `git revert`.
+
+## D87. When the free allowance is used up, the Ask page shows a recorded answer (28 Dec 2026)
+
+- **What happened:** this morning every question on the Ask page came back as `budget`, HTTP 503, and still did more than three hours after the hour
+  the page promised (08:00 Malaysia time). A visitor saw a sentence and no answer.
+- **Decision:** with `budget`, `/api/ask` also sends `recorded`: an answer version 3.2 gave earlier, with its question, day, tool calls and trace ID.
+  The status and the error code stay, so nothing that watches the demo reads it as a live answer. The canary still counts it as an error.
+- **Which recording:** the same question, ignoring case, spacing and closing punctuation; otherwise the default question in the page's language. No
+  near matches: the page always shows the question that was recorded, so nobody takes it for a reply to theirs.
+- **Where they come from:** `eval/export_recorded.py` keeps right answers of version 3.2 from the files named under `recorded` in
+  `eval/stage_spec.json`. Follow-ups such as "And tomorrow?" are left out, because without the conversation they name no place.
+- **No hour is promised:** we have not proved when the allowance comes back, so the page says "for now".
+- **The demo's cap** counts the last 24 hours (`rolling_hours` in `agent/config/limits.json`). The canary keeps the UTC day: it starts at the same
+  minute every morning, and a 24-hour window could count two runs.
+- **Evaluation is paused** until 8 January 2027 (`evaluation_paused_until`), so that what is left of the allowance is the demo's.
+- **The write-up** says it in one sentence. Its own word limit in `tests/post.test.mjs` goes from 1,900 to 1,940 for that.
+- **Undo:** `git revert`, then deploy; the page goes back to the sentence alone.

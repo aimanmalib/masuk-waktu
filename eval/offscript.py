@@ -124,7 +124,7 @@ def ask_all(site: Site, jakim: JakimClient, raw: Path) -> tuple[Path, bool]:
         try:
             rows = one(case, site, live, jakim)
         except CapReached:
-            print("the demo's daily cap is used up; start again after 08:00 Malaysia time", file=sys.stderr)
+            print("the demo's allowance is used up; start again later", file=sys.stderr)
             return file, False
         with file.open("a", encoding="utf-8") as out:
             out.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)

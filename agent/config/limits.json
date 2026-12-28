@@ -1,7 +1,9 @@
 {
-  "_about": "Daily Neuron caps per environment (UTC day) and the web rate limit. The caps must stay under the free allocation. The evaluation runs are over, so eval is 0; the daily canary has its own cap, taken from the demo (D41).",
+  "_about": "Neuron caps per environment and the web rate limit. A cap counts the UTC day, or the last `rolling_hours` for an environment named there. No evaluation runs before `evaluation_paused_until`: the free allowance is kept for the demo. The caps must stay under the free allocation. The evaluation runs are over, so eval is 0; the daily canary has its own cap, taken from the demo (D41).",
   "free_neurons_per_day": 10000,
   "daily_neurons": { "eval": 0, "demo": 7600, "canary": 1600, "dev": 500 },
+  "rolling_hours": { "demo": 24 },
+  "evaluation_paused_until": "2027-01-08",
   "chars_per_token": 3,
   "quota_error": {
     "_about": "Workers AI answers HTTP 429 for both a used-up day (3036) and a busy model (3040).",

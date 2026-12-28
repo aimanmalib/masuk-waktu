@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 import httpx
 from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models.function import FunctionModel
@@ -14,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from eval import empty_tool  # noqa: E402
 from eval.run import cases, read_rows  # noqa: E402
-from masuk_waktu.budget import Budget  # noqa: E402
+from masuk_waktu.budget import Budget, BudgetExceeded  # noqa: E402
 from masuk_waktu.settings import config  # noqa: E402
 
 MALAY = {case["question"] for case in cases("golden") if case["lang"] == "ms"}
@@ -104,6 +106,7 @@ def test_it_leaves_the_demo_its_share_of_the_free_day(tmp_path, monkeypatch):
     monkeypatch.setitem(config("limits"), "free_neurons_per_day", 10000)
     monkeypatch.setitem(empty_tool.settings()["empty_tool"], "neurons_per_day", 7200)
     monkeypatch.setitem(empty_tool.settings()["empty_tool"], "keep_for_the_demo", 1000)
+    monkeypatch.setitem(config("limits"), "evaluation_paused_until", "2000-01-01")
     ledger = tmp_path / "neurons.sqlite"
     assert empty_tool.allowance(ledger).cap == 7200
     rate = config("models")["models"]["70b"]["neurons_per_m_input"]
@@ -111,3 +114,11 @@ def test_it_leaves_the_demo_its_share_of_the_free_day(tmp_path, monkeypatch):
     assert round(empty_tool.allowance(ledger).cap) == 3000
     Budget("canary", ledger).record("70b", round(4000e6 / rate), 0)
     assert empty_tool.allowance(ledger).cap == 0
+
+
+def test_nothing_may_be_used_before_the_day_the_evaluation_is_paused_until(tmp_path, monkeypatch):
+    monkeypatch.setitem(config("limits"), "evaluation_paused_until", "2999-01-01")
+    paused = empty_tool.allowance(tmp_path / "neurons.sqlite")
+    assert paused.cap == 0
+    with pytest.raises(BudgetExceeded):
+        paused.check()

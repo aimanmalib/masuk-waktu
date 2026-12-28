@@ -5,6 +5,14 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+## v1.0.13 (2026-12-28)
+
+- When the live agent's free allowance is used up, `/api/ask` and the Ask page give a recorded answer of version 3.2: its date, its own question,
+  JAKIM's time for that day, the tool calls and the trace ID. The status stays 503 and the error stays `budget`. The recordings are in
+  `data/recorded.json`, written by `eval/export_recorded.py` from committed result files.
+- The page no longer says at what hour the allowance comes back. That hour was wrong today.
+- The demo's own cap counts the last 24 hours instead of the UTC day. The canary's cap is unchanged. The two evaluation scripts that borrow from
+  the free allowance get none of it before 8 January 2027.
 - The write-up counts six days of the canary: 71 of 72, 48 of 48 of them since JAKIM's weekly timetable failed.
 
 ## v1.0.12 (2026-12-28)
