@@ -194,9 +194,9 @@ The agent asked for the right zone and the right date. JAKIM's `week` timetable 
 
 The next release reads JAKIM's month first and tries `week` last. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
 
-**A daily canary.** Many of yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions. It got 59 of 60 right over five days and four releases. The one miss was the demo's own daily spending cap.
+**A daily canary.** Many of yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions. It got 71 of 72 right over six days and four releases. The one miss was the demo's own daily spending cap.
 
-My canary had stopped too: its answer key came from the same `week` timetable that was failing. Since the fix: 36 of 36.
+My canary had stopped too: its answer key came from the same `week` timetable that was failing. Since the fix: 48 of 48.
 
 ### What I would copy into the next agent
 

@@ -3,6 +3,10 @@
 Notable changes to Masuk Waktu. Versions are deploys of the hosted demo; the agent versions (v1, v2, v3, v3.1, v3.2) are Sentry
 releases and are described in the [README](README.md#how-it-works).
 
+## Unreleased
+
+- The write-up counts six days of the canary: 71 of 72, 48 of 48 of them since JAKIM's weekly timetable failed.
+
 ## v1.0.12 (2026-12-28)
 
 - On a phone the home page title keeps "prayer-time" on one line. A test measures the title at 320, 360 and 390 px.

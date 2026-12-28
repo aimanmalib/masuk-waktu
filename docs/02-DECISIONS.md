@@ -1316,3 +1316,11 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
   is kept as it came: asking again until JAKIM answers would be picking a result.
 - **The write-up is unchanged:** it is at its word cap, and a sentence with this result needs the caveat next to it. The README has both.
 - **Undo:** `git revert`.
+
+## D85. The canary's sixth day (28 Dec 2026)
+
+- **Decision:** the run of 28 Dec, 12 of 12 on `masuk-waktu@3.2.0`, is kept in `eval/canary/`. The write-up now says "71 of 72 right over six
+  days and four releases" and "Since the fix: 48 of 48". Both come from the generated section, and the test of D66 ties them to it.
+- **The film is unchanged:** its canary card names its five mornings, 23 to 27 December (D79), so it is still right.
+- **This is the last day the write-up counts.** The canary goes on until 8 January, and later days are not added to the text.
+- **Undo:** `git revert`. The kept day stays; results are never removed.
