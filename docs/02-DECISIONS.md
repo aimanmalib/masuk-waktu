@@ -1325,12 +1325,15 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **This is the last day the write-up counts.** The canary goes on until 8 January, and later days are not added to the text.
 - **Undo:** `git revert`. The kept day stays; results are never removed.
 
-## D86. The first public CI run failed on macOS only, and the test was fixed (28 Dec 2026)
+## D86. The first public CI runs failed on macOS only, and both causes were fixed (28 Dec 2026)
 
 - **What happened:** the repository is public, so CI ran for the first time (run 52212043243). The gate on Linux and the browser tests passed.
   The gate under macOS and bash 3.2 failed in the agent tests: 2 failed, 706 passed. Both were the test of `scripts/eval_daily.sh`, which calls
   `flock`, and macOS does not ship it.
 - **Decision:** the test now puts a stand-in `flock` first on the PATH, as it already did for `uv`, and checks that the job asks for its lock.
   The daily job is unchanged: it runs under cron on Linux only, and no reader is told to run it.
+- **The second run** (52214558298) got past the agent tests, 708 passed, and stopped at one web test of 66. `scripts/tokens.mjs --check` did
+  nothing and exited 0 when its folder was reached through a symbolic link, as the temporary folder on macOS is. The script now resolves the
+  link before it decides whether it was started directly, and a test runs it through a link on every system.
 - **Why not `continue-on-error`:** the README tells judges to run `scripts/gate.sh`, and some of them may use a Mac.
 - **Undo:** `git revert`.

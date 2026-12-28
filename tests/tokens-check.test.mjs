@@ -2,7 +2,7 @@
 // (.dockerignore), so the check must pass there without docs/images/logo.svg, and still catch a stale logo in the repo.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,19 @@ test("the check still fails on a stale README logo when docs/ is there", () => {
     writeFileSync(join(dir, "docs/images/logo.svg"), "<svg/>\n");
     assert.equal(check(dir).status, 1);
   } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a stale logo is caught through a linked folder too, like the temporary folder on macOS", () => {
+  const dir = copy(true);
+  const links = mkdtempSync(join(tmpdir(), "tokens-link-"));
+  try {
+    symlinkSync(dir, join(links, "repo"));
+    writeFileSync(join(dir, "docs/images/logo.svg"), "<svg/>\n");
+    assert.equal(check(join(links, "repo")).status, 1);
+  } finally {
+    rmSync(links, { recursive: true, force: true });
     rmSync(dir, { recursive: true, force: true });
   }
 });

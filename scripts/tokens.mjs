@@ -3,7 +3,7 @@
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
 // Code reads tokens; code does not store values. kit.config.json "theme": "auto" emits both themes as light-dark()
 // pairs (the device's setting, or the visitor's choice in <html data-theme>); "light" or "dark" emits that one only.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -150,7 +150,8 @@ export function build(tokens, config) {
   return { css: lines.join("\n") + "\n", icon, checks };
 }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+// Node resolves symlinks in import.meta.url but not in argv: compared as they come, a linked folder would skip the check and exit 0.
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1]);
 if (isMain) {
   const { css, icon, checks } = build(read("design/tokens.json"), read("kit.config.json"));
   if (process.argv.includes("--check")) {
