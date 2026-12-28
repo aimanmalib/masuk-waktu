@@ -157,6 +157,7 @@
     "statusOk": "status ok",
     "statusError": "status error",
     "reply": "JAKIM said {reply}",
+    "asked": "Asked {date}",
     "noTime": "No time given",
     "noSuchZone": "Zone {zone}: JAKIM has no such code",
     "madeUp": "Made up",

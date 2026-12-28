@@ -157,6 +157,7 @@
     "statusOk": "status ok",
     "statusError": "status ralat",
     "reply": "JAKIM membalas {reply}",
+    "asked": "Ditanya {date}",
     "noTime": "Tiada waktu diberi",
     "noSuchZone": "Zon {zone}: tiada kod ini di JAKIM",
     "madeUp": "Direka",

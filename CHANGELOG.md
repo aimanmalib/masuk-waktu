@@ -5,6 +5,13 @@ releases and are described in the [README](README.md#how-it-works).
 
 ## Unreleased
 
+## v1.0.14 (2026-12-28)
+
+- Every answer card on the stage names the day its version was asked, in Malaysia's time. JAKIM's Maghrib for Johor Bahru was 19:03 on
+  17 December and 19:04 on 18 December, and without the days the cards looked as if they disagreed.
+- The write-up's opening picture is a new capture with those days on it, and its caption says them. The dashboard picture names its day, and the
+  canary's one miss is put down to the canary's own cap, not the demo's.
+
 ## v1.0.13 (2026-12-28)
 
 - When the live agent's free allowance is used up, `/api/ask` and the Ask page give a recorded answer of version 3.2: its date, its own question,

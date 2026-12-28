@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import { cn } from "cn";
+import jakim from "@/agent/config/jakim.json";
 import { minutesBetween } from "@/lib/config";
 import { useRun, type Phase, type RunAction } from "@/lib/run";
 import { callText, isPending, spanId, type Pending, type StageCase, type StageRun } from "@/lib/stage";
@@ -40,6 +41,9 @@ export function StageColumn({ c, run, command, onPhase }: {
 function Recorded({ c, run, command, onPhase }: { c: StageCase; run: StageRun; command: Command; onPhase: (v: string, p: Phase) => void }) {
   const { t, locale } = useT();
   const n = (v: number) => v.toLocaleString(locale === "ms" ? "ms-MY" : "en-GB");
+  // JAKIM's time moves by a minute from one day to the next, so each card names the day its version was asked.
+  const askedOn = new Intl.DateTimeFormat(locale === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "short", timeZone: jakim.timezone })
+    .format(new Date(run.askedAt));
   const spans = useMemo(() => run.steps.map((s, i) => ({ id: `${i}`, op: s.kind, ms: s.paceMs })), [run]);
   const { state, dispatch } = useRun(spans);
   useEffect(() => {
@@ -75,7 +79,10 @@ function Recorded({ c, run, command, onPhase }: { c: StageCase; run: StageRun; c
     <div className="mt-6" data-phase={state.phase}>
       <Stepper steps={steps} active={state.step} runId={state.runId} layout="list" />
       <div className="rounded-xl border border-foreground p-4" data-outcome={done ? (run.correct ? "right" : "wrong") : "running"}>
-        <p className="text-sm font-semibold">{t("probe.agentSaid")}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+          <p className="font-semibold">{t("probe.agentSaid")}</p>
+          <p className="tabular-nums" data-testid="stage-asked">{t("stage.asked", { date: askedOn })}</p>
+        </div>
         {run.answerTime ? (
           <p className={cn("font-mono text-3xl font-bold tabular-nums tracking-display transition-opacity", !done && "opacity-25")}>{run.answerTime}</p>
         ) : (

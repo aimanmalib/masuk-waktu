@@ -120,6 +120,24 @@ test("stage: recorded runs walked by hand then played, with real span numbers; u
   log.expectClean();
 });
 
+test("stage: every card names the day its version was asked, in Malaysia's time and the page's language", async ({ page }) => {
+  await page.goto("/stage");
+  const c = stage.cases[0];
+  const recorded = c.runs.filter((r: { pending?: boolean }) => !r.pending);
+  // Malaysia is UTC+8 all year, so the day is worked out here without the page's own formatter
+  const day = (askedAt: string) => new Date(Date.parse(askedAt) + 8 * 3600_000).getUTCDate();
+  const card = (version: string) => page.locator(`[data-version=${version}] [data-outcome]`).getByTestId("stage-asked");
+  const december = { en: "Dec", ms: "Dis" };
+  const check = async (words: typeof en, month: string) => {
+    for (const run of recorded) await expect(card(run.version)).toHaveText(fill(words.stage.asked, { date: `${day(run.askedAt)} ${month}` }));
+  };
+  await check(en, december.en);
+  expect(await card("v1").textContent()).not.toBe(await card("v3").textContent());
+  await page.getByRole("button", { name: "BM", exact: true }).click();
+  await check(ms, december.ms);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
 test("stage: Langkawi in both languages, an answer in words and a time that was made up", async ({ page }) => {
   const log = watch(page);
   await page.goto("/stage");

@@ -34,7 +34,8 @@ The times come from JAKIM, Malaysia's federal Department of Islamic Development,
 
 The agent is Pydantic AI with Llama 3.3 70B on Cloudflare Workers AI. I built three versions, each a Sentry release, and gave them the same 52 questions: 26 places, asked in Malay and in English, checked against JAKIM's timetable for that day.
 
-![the stage: version 1 says Maghrib 18:58, five minutes before JAKIM's 19:03; versions 2 and 3 match JAKIM](https://masuk-waktu.sasateguh.com/post/hero-stage.png?v=62ae7693e2)
+![the stage: version 1 says Maghrib 18:58, five minutes before JAKIM's 19:03; versions 2 and 3 match JAKIM](https://masuk-waktu.sasateguh.com/post/hero-stage.png?v=0a9d309650)
+*Version 1 was asked on 17 December, versions 2 and 3 on 18 December, when JAKIM's time was 19:04.*
 
 ## Demo
 
@@ -194,7 +195,7 @@ The agent asked for the right zone and the right date. JAKIM's `week` timetable 
 
 The next release reads JAKIM's month first and tries `week` last. With `week` still failing, 3 of 3 questions about tomorrow got JAKIM's time.
 
-**A daily canary.** Many of yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions. It got 71 of 72 right over six days and four releases. The one miss was the demo's own daily spending cap.
+**A daily canary.** Many of yesterday's right answers are wrong today, so every morning the live demo gets 12 of the 52 questions. It got 71 of 72 right over six days and four releases. The one miss was the canary's own daily usage cap.
 
 My canary had stopped too: its answer key came from the same `week` timetable that was failing. Since the fix: 48 of 48.
 
@@ -216,7 +217,7 @@ Every image is the real Sentry UI, cropped, with numbered marks. [`AnsweredWitho
 *Llama 3.1 8B: "Esok?" (tomorrow) keeps JHR02 without a new lookup, then the third turn looks up Kuala Lumpur instead (trace `4e49b143a12c4a169307eaa9d5aa97fb`).*
 
 ![dashboard by release](https://masuk-waktu.sasateguh.com/post/masuk-waktu-shot-09-dashboard.png?v=38d82afc4f)
-*Three of the dashboard's five widgets.*
+*Three of the dashboard's five widgets, captured on 25 December.*
 
 ## Bonus
 

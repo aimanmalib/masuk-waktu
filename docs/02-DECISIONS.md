@@ -1362,3 +1362,14 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **The next run** is 52223453291, on commit `14d5c50` (D87, the code of v1.0.13). All three jobs passed on the first attempt.
 - **Decision:** nothing in the workflow changes. If `gate-bash32` is cancelled without having run a step, run that job again; if a step failed, fix it.
 - **Undo:** nothing to undo; this entry only records the runs.
+
+## D89. The stage says on which day each version was asked (28 Dec 2026)
+
+- **What was wrong:** the opening picture of the write-up shows JAKIM's time as 19:03 under version 1 and 19:04 under versions 2 and 3. Both are
+  right, because version 1 was asked on 17 December and the others on 18 December, but nothing on the picture said so.
+- **Decision:** each answer card carries "Asked 17 Dec" from the run's own `askedAt`, in Malaysia's time zone, in English and in Malay. It is inside
+  the card, so every capture of the card has it. `public/post/hero-stage.png` was captured again with `scripts/post_hero.mjs`; the times did not
+  change.
+- **The write-up:** a caption under that picture names the days. The dashboard picture says it was captured on 25 December (D63). "The demo's own
+  daily spending cap" is now "the canary's own daily usage cap", which is what `docs/MEASUREMENTS.md` calls it.
+- **Undo:** `git revert`, then deploy.
