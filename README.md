@@ -38,7 +38,9 @@ spans carried: the tool's arguments, the bytes it returned and the tokens each m
    versions side by side, span by span, with the numbers Sentry stored. Then pick **Langkawi** and play it in English and in Malay:
    the same empty reply from JAKIM, and only the Malay answer makes up a time.
 
-No account is needed. The live agent is version 3.2 only; versions 1, 2 and 3 appear as recorded runs.
+No account is needed. The live agent is version 3.2 only; versions 1, 2 and 3 appear as recorded runs. When the free
+allowance is used up, the Ask page says so and shows a recorded version 3.2 answer instead, with its date and trace ID
+([Limits](#limits)).
 
 <p align="center"><img src="docs/images/home-desktop.png" width="720" alt="Masuk Waktu home page on a desktop browser"> <img src="docs/images/stage-iphone.png" width="240" alt="The stage on an iPhone: version 1's spans for the Johor Bahru question, each with duration, tokens and status ok"></p>
 
@@ -57,8 +59,8 @@ No account is needed. The live agent is version 3.2 only; versions 1, 2 and 3 ap
   - *v3.2* (`3.2.0`, the live demo) looks up only a place the visitor wrote. For a whole state, an unknown place or no place,
     code ends the run with a fixed question back that lists JAKIM's zones, without a second model call.
 - **What Sentry sees.** The spans (`invoke_agent`, `chat`, `execute_tool`, token usage) come from the SDK's Pydantic AI
-  integration. Our code adds the version, the model, the case and its expected zone to every span. After scoring, it adds
-  the verdict, so "right" and "wrong place" can be filtered in Sentry. Failures we raise ourselves are grouped as one
+  integration. My code adds the version, the model, the case and its expected zone to every span. After scoring, it adds
+  the verdict, so "right" and "wrong place" can be filtered in Sentry. Failures I raise myself are grouped as one
   issue per class. Follow-up questions share a conversation id, so a three-turn chat is one conversation in Sentry.
 - **The web app** (`app/`, Next.js) is the only thing a browser talks to. `/api/ask` forwards a question to the agent,
   with a rate limit per visitor. User info, cookies, headers and request bodies are not sent to Sentry, and IP addresses
@@ -66,7 +68,7 @@ No account is needed. The live agent is version 3.2 only; versions 1, 2 and 3 ap
 
 Why each choice was made, and how to undo it: [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
-## What we measured
+## What I measured
 
 Every number here and on the site comes from [the measurements page](docs/MEASUREMENTS.md). `eval/score.py` writes that
 file from the result files in `eval/results/`, and the gate fails if the two disagree. A case is right when the answer
@@ -88,11 +90,11 @@ gives JAKIM's time for the prayer and day asked, and the last tool call was for 
   20 follow-ups answered without a new place lookup.
 - **Version 3.2, before it went live:** 52 of 52 right on the golden set at 86.3 Neurons per answer, and 30 of 30 conversation
   turns.
-- **Sentry agrees with our own files.** Every evaluation trace was read back from the Sentry API (`eval/sentry_pull.py`).
+- **Sentry agrees with my own files.** Every evaluation trace was read back from the Sentry API (`eval/sentry_pull.py`).
   Token counts match the result files on every trace. Over 572 golden-set traces the result file's time is a median
   4.2 ms longer than the `invoke_agent` span, the largest gap 364.6 ms, and the gap is reported, not hidden.
 - **The live site.** 20 golden-set questions asked through the public site, on a phone view (WebKit) and a laptop view
-  (Chromium): 20 of 20 right on each, p95 4.0 s on the laptop and 8.5 s on the phone, above our 8 s target.
+  (Chromium): 20 of 20 right on each, p95 4.0 s on the laptop and 8.5 s on the phone, above my 8 s target.
 
 ## Run it yourself
 
@@ -108,7 +110,8 @@ Then open <http://localhost:3000>. Without a DSN the agent still answers and sen
 Neuron cap in `agent/config/limits.json`.
 
 To repeat one finding with no key, no model call and no answer key, list every recorded answer that gives a time although no
-timetable came back (you need [uv](https://docs.astral.sh/uv/)). It finds 11, all by version 1 and all to questions in Malay:
+timetable came back (you need [uv](https://docs.astral.sh/uv/)). It finds 11, all by version 1 and all to questions in Malay;
+it counts the two runs where the timetable was always empty apart (13 and 17 of 52):
 
 ```bash
 uv run --project agent python -m eval.unsourced
