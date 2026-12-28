@@ -168,6 +168,16 @@ def needless(runs: dict[str, list[dict[str, Any]]]) -> str:
     return f"A time given to a question that called for a question back or a refusal: {'; '.join(counts)}."
 
 
+def cut_short(runs: dict[str, list[dict[str, Any]]]) -> str:
+    """Runs in which JAKIM did not answer a call, so a wrong row there is not the agent's words. Empty when there are none."""
+    counts = []
+    for name, rows in runs.items():
+        if failed := [[call for call in row["tool_calls"] if call["error"] == "JakimError"] for row in rows if row["error"] == "JakimError"]:
+            periods = sorted({call["arguments"].get("period") or "dated" for calls in failed for call in calls})
+            counts.append(f"`{name}`, {len(failed)} of {len(rows)} (timetable asked for: {', '.join(f'`{period}`' for period in periods)})")
+    return f"Ended in an error because JAKIM did not answer, counted as not right: {'; '.join(counts)}." if counts else ""
+
+
 def asked_directly(name: str) -> bool:
     return name.removeprefix(spec()["raw_prefix"]).split("-")[0] in spec()["asked_directly"]
 
@@ -200,7 +210,7 @@ def render(runs: dict[str, list[dict[str, Any]]], sentry: Path) -> str:
             part = [row for row in rows if row["group"] == group]
             cells.append(f"{sum(row['correct'] for row in part)}/{len(part)}")
         groups.append([group, *cells])
-    lines += ["", needless(runs), "", *table(["Right, by kind of question", *(f"`{name}`" for name in runs)], groups), *spans.render(runs, sentry)]
+    lines += ["", needless(runs), "", *([jakim, ""] if (jakim := cut_short(runs)) else []), *table(["Right, by kind of question", *(f"`{name}`" for name in runs)], groups), *spans.render(runs, sentry)]
     return "\n".join([*lines, END])
 
 

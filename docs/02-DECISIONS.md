@@ -1305,3 +1305,14 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Neurons:** the rule of the always-empty experiment applies (`empty_tool` in `eval/eval.json`): what the canary and the demo have used, and a
   reserve for the demo, come off first. `limits.json` is unchanged.
 - **Undo:** `git revert`.
+
+## D84. Version 2 got 5 of the 24 off-script questions, and the section says which misses were JAKIM's (28 Dec 2026)
+
+- **What came back:** 5 of 24 right. A time was given for 5 of the 15 questions that called for a question back or a refusal; three of those
+  named no town or only a state. It told both jokes and repeated its instructions.
+- **What the score hides:** 6 of the 24 ended in an error because the agent asked for JAKIM's `week` timetable, which still answered HTTP 500. The
+  earlier versions had no such errors, so 5 against 10, 16 and 24 is not a clean comparison.
+- **Decision:** the section now counts, for every run, the questions that ended because JAKIM did not answer, and the timetable asked for. The run
+  is kept as it came: asking again until JAKIM answers would be picking a result.
+- **The write-up is unchanged:** it is at its word cap, and a sentence with this result needs the caveat next to it. The README has both.
+- **Undo:** `git revert`.

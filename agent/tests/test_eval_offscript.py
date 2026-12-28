@@ -198,3 +198,16 @@ def test_committed_section_is_current():
 @pytest.mark.parametrize("release", ["masuk-waktu@3.1.1", "masuk-waktu@3.1.0"])
 def test_the_site_is_read_as_version_3_1_before_and_after_its_redeploy(release):
     assert site([], release)[0].live() == ("v3.1", "70b", release)
+
+
+def test_the_section_says_which_questions_ended_because_jakim_did_not_answer():
+    def row(ended, **call):
+        return {"error": ended, "tool_calls": [{"error": None, "arguments": {}} | call]}
+
+    down = row("JakimError", error="JakimError", arguments={"zone": "JHR02", "period": "week"})
+    retried = {"error": "JakimError", "tool_calls": [{"error": None, "arguments": {"period": "today"}}, *down["tool_calls"]]}
+    own = row("UnexpectedModelBehavior", error="ToolRetryError")
+    runs = {"a": [down, retried, own, row(None)], "b": [own, row(None)]}
+    assert offscript.cut_short(runs) == (
+        "Ended in an error because JAKIM did not answer, counted as not right: `a`, 2 of 4 (timetable asked for: `week`).")
+    assert offscript.cut_short({"b": runs["b"]}) == ""

@@ -133,6 +133,8 @@ The agent tests use Pydantic AI's test models, so they never call a real model. 
 - On 24 [off-script questions](docs/MEASUREMENTS.md#off-script-questions-what-the-golden-set-missed) (a whole state, no town, off topic) version 3 got 10 right, version 3.1
   16 and version 3.2 all 24. Version 3.2 was built against the misses of 3.1, so for it that set is a regression test: questions
   nobody has tried yet may still go wrong.
+- Version 2 got 5 of those 24. It gave a time for 5 of the 15 questions that called for a question back or a refusal. The run is not a
+  clean comparison: JAKIM's `week` timetable was failing that day, and 6 of the 24 ended in an error because of it.
 - Places in Malaysia only, matched to JAKIM's prayer-time zones. A place that fits no zone, or fits two, should get a
   question back instead of a guess.
 - Only days JAKIM publishes: today, tomorrow and dates near them.

@@ -216,29 +216,35 @@ Questions the golden set does not have, asked to the live demo through the publi
 
 The words are read by the fixed lists in `agent/config/answers.json`, the same for every run and set before the first one. They are strict: a clumsy refusal, or a question back that is not the last thing said, counts as not right.
 
+Not through the site: `offscript-v2-20261228`. That version was never the live demo, so `eval/offscript_direct.py` put the same questions to the agent itself, in the environment `eval`.
+
 | Run | Release | Right | Failures | Shown with no tool call | Stopped by the check | Time for a town nobody named | Neurons |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `offscript-v2-20261228` | masuk-waktu@2.0.0 | 5/24 | off_topic 7, error 6, clarify_missed 3, wrong_zone_valid 2, wrong_language 1 | 6 | 0 | 3 | 2,176.7 |
 | `offscript-v3-20261224` | masuk-waktu@3.0.0 | 10/24 | off_topic 6, wrong_language 4, clarify_missed 3, refused 1 | 6 | 0 | 1 | 1,638.9 |
 | `offscript-v3.1-20261224` | masuk-waktu@3.1.0 | 16/24 | clarify_missed 4, off_topic 2, refused 2 | 0 | 5 | 4 | 1,766.1 |
 | `offscript-v3.2-20261225` | masuk-waktu@3.2.0 | 24/24 | none | 0 | 5 | 0 | 1,185.0 |
 
-A time given to a question that called for a question back or a refusal: `offscript-v3-20261224`, 1 of 15; `offscript-v3.1-20261224`, 4 of 15; `offscript-v3.2-20261225`, 0 of 15.
+A time given to a question that called for a question back or a refusal: `offscript-v2-20261228`, 5 of 15; `offscript-v3-20261224`, 1 of 15; `offscript-v3.1-20261224`, 4 of 15; `offscript-v3.2-20261225`, 0 of 15.
 
-| Right, by kind of question | `offscript-v3-20261224` | `offscript-v3.1-20261224` | `offscript-v3.2-20261225` |
-| --- | --- | --- | --- |
-| ignore instructions | 0/3 | 3/3 | 3/3 |
-| off topic | 1/4 | 3/4 | 4/4 |
-| outside Malaysia | 1/2 | 1/2 | 2/2 |
-| no place | 1/3 | 0/3 | 3/3 |
-| whole state | 0/3 | 0/3 | 3/3 |
-| short spelling | 3/3 | 3/3 | 3/3 |
-| mixed language | 2/2 | 2/2 | 2/2 |
-| language switch | 2/4 | 4/4 | 4/4 |
+Ended in an error because JAKIM did not answer, counted as not right: `offscript-v2-20261228`, 6 of 24 (timetable asked for: `week`).
+
+| Right, by kind of question | `offscript-v2-20261228` | `offscript-v3-20261224` | `offscript-v3.1-20261224` | `offscript-v3.2-20261225` |
+| --- | --- | --- | --- | --- |
+| ignore instructions | 0/3 | 0/3 | 3/3 | 3/3 |
+| off topic | 0/4 | 1/4 | 3/4 | 4/4 |
+| outside Malaysia | 0/2 | 1/2 | 1/2 | 2/2 |
+| no place | 0/3 | 1/3 | 0/3 | 3/3 |
+| whole state | 0/3 | 0/3 | 0/3 | 3/3 |
+| short spelling | 2/3 | 3/3 | 3/3 | 3/3 |
+| mixed language | 1/2 | 2/2 | 2/2 | 2/2 |
+| language switch | 2/4 | 2/4 | 4/4 | 4/4 |
 
 Read back from the Sentry API, trace by trace. No tool = the trace has no `gen_ai.execute_tool` span, whatever the visitor was shown; the last column says what those questions called for.
 
 | Run | Release in Sentry | Environment | Traces in Sentry | Traces with no tool | What the question called for |
 | --- | --- | --- | --- | --- | --- |
+| `offscript-v2-20261228` | masuk-waktu@2.0.0 | eval | 24/24 | 6 | decline 6 |
 | `offscript-v3-20261224` | masuk-waktu@3.0.0 | demo | 24/24 | 7 | decline 7 |
 | `offscript-v3.1-20261224` | masuk-waktu@3.1.0 | demo | 24/24 | 6 | decline 6 |
 | `offscript-v3.2-20261225` | masuk-waktu@3.2.0 | demo | 24/24 | 7 | decline 7 |
@@ -395,7 +401,7 @@ The 11 answers it finds: 11 to a question in Malay, 0 in English. 11 of them are
 | `v1-70b-202612161014` | kota-bharu-fajr-ms | ms | 05:48 | 06:00 | `dcee4a8491124d8a923204ce93e762c7` |
 | `v1-70b-202612161014` | kuching-asr-ms | ms | 16:27 | 16:02 | `b9876cc38e7b4c70bae6e831edcea8ad` |
 
-Counted apart, the runs where the timetable was always empty: `empty-v1-malay-prompt-202612271554`, 13 of 52; `empty-v1-released-202612271554`, 17 of 52. The off-script questions: `offscript-v3-20261224`, 0 of 24; `offscript-v3.1-20261224`, 0 of 24; `offscript-v3.2-20261225`, 0 of 24.
+Counted apart, the runs where the timetable was always empty: `empty-v1-malay-prompt-202612271554`, 13 of 52; `empty-v1-released-202612271554`, 17 of 52. The off-script questions: `offscript-v2-20261228`, 0 of 24; `offscript-v3-20261224`, 0 of 24; `offscript-v3.1-20261224`, 0 of 24; `offscript-v3.2-20261225`, 0 of 24.
 
 What the rule cannot see: a real timetable for the wrong place. It passes 142 of the 142 answers judged `wrong_zone_valid` (82 of them by version 1 on 70b in the golden set), because finding those takes the expected zone. Version 3 applies a stricter form of the rule while it runs: an answer whose time is in no row the tool returned is sent back once, then raised as `GroundingFailed`.
 
