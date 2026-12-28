@@ -170,9 +170,15 @@ def test_the_daily_job_runs_the_canary_even_after_a_failed_queue(tmp_path, queue
         (tmp_path / "keys" / name).write_text("")
     uv = tmp_path / "uv"
     uv.write_text(f'#!/bin/sh\necho "$@" >> "{tmp_path}/calls"\ncase "$*" in *eval.run*) exit {queue_status};; esac\n')
-    uv.chmod(0o755)
-    environment = os.environ | {"UV": str(uv), "MASUK_WAKTU_KEYS": str(tmp_path / "keys")}
+    flock = tmp_path / "bin" / "flock"  # macOS has none; the stand-in also shows that the job asks for its lock
+    flock.parent.mkdir()
+    flock.write_text(f'#!/bin/sh\nprintf "%s\\n" "$*" >> "{tmp_path}/locks"\n')
+    for stand_in in (uv, flock):
+        stand_in.chmod(0o755)
+    path = f"{flock.parent}{os.pathsep}{os.environ['PATH']}"
+    environment = os.environ | {"PATH": path, "UV": str(uv), "MASUK_WAKTU_KEYS": str(tmp_path / "keys")}
     done = subprocess.run(["bash", tmp_path / "scripts" / "eval_daily.sh"], env=environment, capture_output=True, text=True)
     assert done.returncode == queue_status, done.stderr
+    assert (tmp_path / "locks").read_text() == "-n 9\n"
     calls = (tmp_path / "calls").read_text().splitlines()
     assert [call.split()[-1] for call in calls] == ["eval.run", "eval.canary"]
