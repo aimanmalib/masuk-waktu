@@ -1354,3 +1354,11 @@ Short records of choices made while building Masuk Waktu. Each says why, and how
 - **Evaluation is paused** until 8 January 2027 (`evaluation_paused_until`), so that what is left of the allowance is the demo's.
 - **The write-up** says it in one sentence. Its own word limit in `tests/post.test.mjs` goes from 1,900 to 1,940 for that.
 - **Undo:** `git revert`, then deploy; the page goes back to the sentence alone.
+
+## D88. The first public CI runs with all three jobs green (28 Dec 2026)
+
+- **First green run:** 52216415131, on commit `ec37b64` (D86): `gate`, `e2e` and `gate-bash32` all passed. `gate-bash32` passed on the third
+  attempt. The first two never started: GitHub cancelled them after 15 minutes in the queue because it had no macOS machine free, and no test ran.
+- **The next run** is 52223453291, on commit `14d5c50` (D87, the code of v1.0.13). All three jobs passed on the first attempt.
+- **Decision:** nothing in the workflow changes. If `gate-bash32` is cancelled without having run a step, run that job again; if a step failed, fix it.
+- **Undo:** nothing to undo; this entry only records the runs.
